@@ -19,6 +19,7 @@ v3:
   webcast/model/messages.ts:
     AnchorInfo: ModelAnchorInfo
     AuthenticationInfo: ModelAuthenticationInfo
+    GiftInfo: ModelGiftInfo
 
   webcast/model/data/oec_msg.ts:
     Tag: OecMsgTag
@@ -50,3 +51,12 @@ v3:
 
   tikcast_api_creator_succ.ts:
     ActionButton: CreatorSuccActionButton
+
+  webcast/shared/messages.ts:
+    FollowInfo: SharedFollowInfo
+    MessageDisplayInfo: SharedMessageDisplayInfo
+    OwnRoom: SharedOwnRoom
+
+  webcast/shared/merged.ts:
+    OperationInfo: SharedOperationInfo
+    OperationState: SharedOperationState
