@@ -11,7 +11,8 @@ message ArrowConfig {
 }
 
 message AvatarHashInfo {
-  int32 avatar_hash_type = 1;
+
+  data.User_AvatarHashInfo_AvatarHashType avatar_hash_type = 1;
   string avatar_hash = 2;
 }
 
@@ -80,7 +81,8 @@ message ComboBadgeInfo {
 
 message CreatorScoreDisplayInfo {
   CreatorScoreLabelInfo ecommerce_entrance_label = 1;
-  int32 score_level = 2;
+
+  data.User_CreatorScoreLevelEnum score_level = 2;
 }
 
 message CreatorScoreLabelInfo {

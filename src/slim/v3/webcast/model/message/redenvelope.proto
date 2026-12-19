@@ -30,6 +30,7 @@ message MessageRedEnvelopInfo {
   int32 super_fan_count = 16;
   envelope.model.EnvelopeRewardPool reward_pool = 17;
   repeated envelope.model.EnvelopeGift gift_infos = 18;
+  envelope.model.EnvelopeRushThresholdSelected rush_threshold = 19;
 }
 
 message WebcastEnvelopeMessage {

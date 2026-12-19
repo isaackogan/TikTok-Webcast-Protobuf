@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package webcast.chatroom.model.interact;
 
+import "webcast/chatroom/model/interact/audience.proto";
+import "webcast/linkmic/battle_common.proto";
 import "webcast/model/base/messages.proto";
 import "webcast/model/data/messages.proto";
 import "webcast/shared/messages.proto";
@@ -19,13 +21,15 @@ message BattleGamePlayContent {
   int64 group_channel_id = 2;
   repeated TeamUser team_member = 3;
   int64 source_type = 4;
-  int32 invite_type = 5;
+
+  linkmic.battle_common.BattleInviteType invite_type = 5;
 }
 
 message BattleGamePlayContent_UserInfo {
   int64 user_id = 1;
   int64 room_id = 2;
-  int32 invitation_role = 3;
+
+  linkmic.battle_common.BattleInvitationRole invitation_role = 3;
 }
 
 message BattleUserSettings {
@@ -138,8 +142,10 @@ message LinkmicDisplayTextPieces {
 
 message LinkmicShareRevenueSettingStruct {
   int64 share_revenue_setting_version_code = 1;
-  int32 linkmic_share_revenue_setting = 2;
-  int32 linkmic_share_revenue_setting_ratio = 3;
+
+  .webcast.model.data.LinkmicShareRevenueSetting linkmic_share_revenue_setting = 2;
+
+  .webcast.model.data.LinkmicUserSettingMultiGuestShareRevenueRatio linkmic_share_revenue_setting_ratio = 3;
   bool enable_setting_ratio = 4;
 }
 
@@ -150,6 +156,9 @@ message OptPairInfo {
   .webcast.model.data.OptPairStatus opt_pair_status = 3;
   int64 opt_pair_type = 4;
   repeated TeamInfo team_info = 5;
+  int32 source = 6;
+  int64 playbook_id = 7;
+  int64 task_duration_sec = 8;
 }
 
 message RandomMatchContent {
@@ -157,15 +166,18 @@ message RandomMatchContent {
   int64 source_type = 2;
   int64 paired_time = 3;
   repeated UserGroup paired_group_list = 4;
-  int32 matched_preference_tag = 20;
+
+  .webcast.model.data.MatchPreferenceTag matched_preference_tag = 20;
 }
 
 message RandomMatchContent_UserInfo {
   int64 user_id = 1;
   int64 room_id = 2;
-  int32 invitation_role_type = 3;
+
+  .webcast.model.data.CohostInvitationRoleType invitation_role_type = 3;
   .webcast.model.base.ImageModel avatar_thumb = 4;
   string nickname = 5;
+  repeated audience.PreferenceMatchOutcome preference_outcomes = 6;
 }
 
 message RivalsGameTag {

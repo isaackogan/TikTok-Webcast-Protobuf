@@ -91,6 +91,50 @@ message BattleRivalTag {
   string content = 3;
 }
 
+message BattleSeriesConfig {
+
+  data.BattleSeriesFormat format = 1;
+  int32 transition_duration_sec = 3;
+}
+
+message BattleSeriesContext {
+  int64 series_id = 1;
+  BattleSeriesConfig config = 2;
+
+  data.BattleSeriesPhase phase = 3;
+  int32 current_round = 4;
+  int64 current_battle_id = 5;
+  repeated BattleSeriesSide sides = 6;
+  map<int64, int32> win_count_by_side_id = 7;
+  BattleSeriesRoundSnapshot last_round = 8;
+  BattleSeriesFinalResult final_result = 9;
+  int64 next_battle_start_time_ms = 10;
+  int64 version = 11;
+
+  data.BattleSeriesTerminationReason termination_reason = 12;
+  int64 interrupted_side_id = 13;
+  int64 interrupted_user_id = 14;
+  int32 max_round_count = 15;
+}
+
+message BattleSeriesFinalResult {
+  map<int64, int32> side_outcome = 1;
+  int32 completed_round_count = 2;
+  int64 final_battle_id = 3;
+}
+
+message BattleSeriesRoundSnapshot {
+  int32 round_no = 1;
+  int64 battle_id = 2;
+  map<int64, int32> side_outcome = 3;
+}
+
+message BattleSeriesSide {
+  int64 side_id = 1;
+
+  data.BattleSeriesSideType side_type = 2;
+}
+
 message BattleTaskGiftAmountGuide {
   BattlePrompt guide_prompt = 1;
   int32 prompt_type = 2;
@@ -129,7 +173,8 @@ message BestTeammateRelation {
 }
 
 message CohostContentGuideInfo {
-  int32 recommended_battle_type = 1;
+
+  data.BattleType recommended_battle_type = 1;
 }
 
 message CommonCardInfo {
@@ -146,7 +191,8 @@ message CommonCardInfo {
 
 message CommunityActiveDecoration {
   int64 decoration_id = 1;
-  int32 slot_type = 2;
+
+  data.CommunitySlotType slot_type = 2;
   map<int32, base.ImageModel> images = 3;
 }
 
@@ -173,8 +219,10 @@ message CriticalStrikeCardInfo {
 }
 
 message EffectingCardQueue {
-  int32 queue_type = 1;
-  repeated int32 valid_card_types = 2;
+
+  data.BattleItemCardQueueType queue_type = 1;
+
+  repeated data.BattleItemCardType valid_card_types = 2;
   repeated EffectingCardQueueItem card_queue = 3;
   int64 queue_version = 4;
 }
@@ -251,7 +299,8 @@ message LeagueScoreInfo {
   .webcast.model.message.common.Text content_text = 4;
   bool class_opt_out = 5;
   .webcast.model.message.common.Text content_text_open = 6;
-  int32 match_theme = 7;
+
+  data.MatchTheme match_theme = 7;
   base.ImageModel left_icon = 8;
   base.ImageModel right_icon = 9;
   string right_schema_jump_link = 10;
@@ -268,6 +317,26 @@ message MatchInvitePanelConfig {
 
 message MatchOpeningAnimationConfig {
   string start_animation_rule = 1;
+  repeated string start_animation_rules = 2;
+}
+
+message MatchProgressBarEffectInfo {
+
+  data.MatchProgressBarEffectLevel effect_level = 1;
+  int64 leading_anchor_id = 2;
+  int64 enigma_leading_anchor_id = 3;
+
+  data.MatchProgressBarEffectLevel enigma_effect_level = 4;
+}
+
+message MatchProgressBarGiftEffect {
+  int64 score_delta = 1;
+
+  data.ProgressBarGiftDisplayScope display_scope = 2;
+  int64 target_user_id = 3;
+
+  data.ProgressBarGiftEffectLevel effect_level = 4;
+  base.ImageModel sender_avatar_thumb = 5;
 }
 
 message MatchPunishEffectInfo {
@@ -282,7 +351,8 @@ message MatchPunishExtraInfo {
 }
 
 message MatchThemeDisplayResource {
-  int32 match_theme = 1;
+
+  data.MatchTheme match_theme = 1;
   MatchOpeningAnimationConfig match_opening_animation_config = 2;
   MatchTitleBarConfig match_title_bar_config = 3;
   MatchInvitePanelConfig match_invite_panel_config = 4;
@@ -298,7 +368,8 @@ message MatchTitleBarDisplayRule {
 }
 
 message MatchTitleBarTrigger {
-  int32 type = 1;
+
+  data.MatchTitleBarTriggerType type = 1;
 }
 
 message MusicCardInfo {
@@ -307,7 +378,8 @@ message MusicCardInfo {
   int64 multiple = 3;
   int64 critical_strike_rate_low = 4;
   int64 critical_strike_rate_high = 5;
-  int32 detection_result = 6;
+
+  data.MusicCardDetectionResult detection_result = 6;
 }
 
 message PlaybookBizExtra {

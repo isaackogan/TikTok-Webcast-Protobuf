@@ -19,6 +19,25 @@ message EnhancementTextInfo {
   repeated EnhancementText enhancement_texts = 1;
 }
 
+message FollowInfo {
+  int64 following_count = 1;
+  int64 follower_count = 2;
+  int64 follow_status = 3;
+  int64 push_status = 4;
+}
+
+message MessageDisplayInfo {
+  int32 duration_type = 1;
+  int64 show_duration_ms = 2;
+  int64 incr_duration_ms = 3;
+  int32 stay_style = 4;
+}
+
+message OwnRoom {
+  repeated int64 room_ids = 1;
+  repeated string room_ids_str = 2;
+}
+
 message PlaceholderInfo {
   string placeholder = 1;
   string value = 2;

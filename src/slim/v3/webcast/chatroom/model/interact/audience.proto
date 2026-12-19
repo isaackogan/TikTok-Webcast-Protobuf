@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package webcast.chatroom.model.interact.audience;
+
+import "webcast/model/data/messages.proto";
+
+message PreferenceMatchOutcome {
+
+  .webcast.model.data.PreferenceType preference_type = 1;
+  int32 outcome_code = 2;
+}

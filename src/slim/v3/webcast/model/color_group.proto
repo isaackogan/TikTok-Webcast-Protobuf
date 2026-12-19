@@ -3,6 +3,7 @@ syntax = "proto3";
 package webcast.model;
 
 import "webcast/model/base/messages.proto";
+import "webcast/model/data/messages.proto";
 import "webcast/model/gift/model.proto";
 import "webcast/model/message/common.proto";
 import "webcast/model/messages.proto";
@@ -61,6 +62,9 @@ message Gift {
   ColorPickerInfo color_picker_info = 128;
   MusicGiftInfo music_info = 140;
   base.ImageModel gift_bottom_right_label_icon = 141;
+  string gallery_gift_type = 142;
+  GiftPickerInfo gift_picker_info = 143;
+  bool is_gallery_team_up_gift = 144;
   string strategy_event = 201;
 }
 
@@ -89,4 +93,10 @@ message GiftTrayInfo {
   string tray_desc_text_color = 11;
   string right_tag_jump_schema = 12;
   string gift_tray_jump_schema = 13;
+  base.ImageModel tray_texture_img = 14;
+  base.ImageModel tray_entrance_animation = 15;
+
+  data.GiftTrayBackgroundAnimationStyle background_animation_style = 16;
+  string tray_scene = 17;
+  base.ImageModel post_animation = 18;
 }

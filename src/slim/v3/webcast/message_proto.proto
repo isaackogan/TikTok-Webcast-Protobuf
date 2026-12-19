@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package webcast.message.proto;
 
+import "webcast/model/base/messages.proto";
 import "webcast/model/base/user.proto";
 import "webcast/model/data/messages.proto";
 import "webcast/shared/messages.proto";
@@ -122,4 +123,17 @@ message TopRatedStyle {
   ShopThemeColor overlay_text_color = 4;
   ShopThemeColor overlay_background_color = 5;
   string long_text = 6;
+}
+
+message UserSummary {
+  int64 id = 1;
+  string nickname = 2;
+  model.base.ImageModel avatar_thumb = 3;
+  model.base.ImageModel avatar_medium = 4;
+  model.base.ImageModel avatar_large = 5;
+  string display_id = 6;
+  string sec_uid = 7;
+  int32 secret = 8;
+  shared.FollowInfo follow_info = 9;
+  shared.OwnRoom own_room = 10;
 }

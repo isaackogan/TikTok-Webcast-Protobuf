@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package webcast.shared;
+
+import "webcast/model/base/messages.proto";
+import "webcast/model/message/common.proto";
+
+message OperationInfo {
+  OperationState initial_state = 1;
+  OperationState success_state = 2;
+  OperationState failure_state = 3;
+}
+
+message OperationState {
+  string scene = 1;
+  model.base.ImageModel icon = 2;
+  model.message.common.Text text = 3;
+  string schema = 4;
+  int64 animation_style = 5;
+  int64 duration = 6;
+}

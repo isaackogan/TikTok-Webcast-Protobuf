@@ -3,7 +3,7 @@ syntax = "proto3";
 package webcast.model.message.linker.invite_message;
 
 import "webcast/chatroom/interact_model.proto";
-import "webcast/chatroom/model/interact_messages.proto";
+import "webcast/chatroom/model/interact/messages.proto";
 import "webcast/chatroom/model/multilive.proto";
 import "webcast/model/base/messages.proto";
 import "webcast/model/base/user_2.proto";

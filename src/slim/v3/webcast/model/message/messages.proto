@@ -4,7 +4,7 @@ package webcast.model.message;
 
 import "webcast/chatroom/api.proto";
 import "webcast/chatroom/interact_model.proto";
-import "webcast/chatroom/model/interact_messages.proto";
+import "webcast/chatroom/model/interact/messages.proto";
 import "webcast/im.proto";
 import "webcast/linkmic/common.proto";
 import "webcast/message_proto.proto";
@@ -35,6 +35,7 @@ import "webcast/model/message/linker/reply_message.proto";
 import "webcast/model/messages.proto";
 import "webcast/model/rank.proto";
 import "webcast/model/viewer_picks.proto";
+import "webcast/shared/merged.proto";
 import "webcast/shared/message.proto";
 import "webcast/shared/messages.proto";
 import "webcast/synthetic_enums.proto";
@@ -106,6 +107,12 @@ message Background {
   int32 height = 2;
   repeated string m_urls = 3;
   string m_uri = 4;
+}
+
+message Backoff {
+  int32 min_interval_ms = 1;
+  int32 max_refresh_per_scene_window = 2;
+  bool skip_if_panel_open = 3;
 }
 
 message BarrageEvent {
@@ -200,6 +207,13 @@ message CapsuleBizParams {
   CapsuleBizParamsModeratorGuide moderator_guide_info = 11;
   CapsuleBizParamsMultiGuestApplyGuide multi_guest_apply_guide = 12;
   CapsuleBizParamsEcom ecom = 13;
+  CapsuleBizParamsActivity activity_info = 14;
+}
+
+message CapsuleBizParamsActivity {
+  string activity_id = 1;
+  string next_page_url = 2;
+  string activity_recomment_type = 3;
 }
 
 message CapsuleBizParamsAnchorPinPerk {
@@ -272,6 +286,14 @@ message CapsuleBizParamsMultiGuestApplyGuide {
   LinkmicAudienceApplyGuide apply_notice_guide = 5;
 }
 
+message CapsuleBizParamsMultiGuestApplyGuideV2 {
+  .webcast.message.proto.UserSummary apply_user = 1;
+  int32 display_strategy = 2;
+  string linkmic_audience_apply_notice_reason = 3;
+  int32 notice_type = 4;
+  LinkmicAudienceApplyGuideV2 apply_notice_guide = 5;
+}
+
 message CapsuleBizParamsMultiGuestInviteGuide {
   base.user.User invitee_user = 1;
   int32 display_strategy = 2;
@@ -279,6 +301,16 @@ message CapsuleBizParamsMultiGuestInviteGuide {
   int32 notice_type = 4;
   LinkMicAudienceTurnOnGuide turn_on_guide = 5;
   LinkMicAudienceInviteGuide notice_guide = 6;
+  LinkmicAudienceInviteGroupChatMemberGuide group_chat_member_invite_guide = 7;
+}
+
+message CapsuleBizParamsMultiGuestInviteGuideV2 {
+  .webcast.message.proto.UserSummary invitee_user = 1;
+  int32 display_strategy = 2;
+  string linkmic_audience_invite_notice_reason = 3;
+  int32 notice_type = 4;
+  LinkMicAudienceTurnOnGuide turn_on_guide = 5;
+  LinkmicAudienceInviteGuideV2 notice_guide = 6;
   LinkmicAudienceInviteGroupChatMemberGuide group_chat_member_invite_guide = 7;
 }
 
@@ -295,6 +327,12 @@ message CapsuleBizParamsRandomGift {
   Gift gift = 3;
   int64 type = 4;
   bool filter_host = 5;
+}
+
+message CapsuleBizParamsV2 {
+  CapsuleBizParamsMultiGuestInviteGuideV2 multi_guest_invite_guide = 1;
+  CapsuleBizParamsMultiGuestApplyGuideV2 multi_guest_apply_guide = 2;
+  CapsuleBizParamsActivity activity_info = 3;
 }
 
 message CaptionContent {
@@ -404,6 +442,11 @@ message FanTicketRoomNoticeContent {
   im.ScoreType score_type = 9;
 }
 
+message Filter {
+  int32 type = 1;
+  int64 value = 2;
+}
+
 message FlashSaleAtmosphere {
   int32 status = 1;
   int64 start_time = 2;
@@ -456,6 +499,7 @@ message GameAction {
   int64 follow_user_id = 3;
   base.user.User follow_user_info = 4;
   string action_schema = 5;
+  base.ImageModel icon = 6;
 }
 
 message GiftIMPriority {
@@ -524,6 +568,7 @@ message LinkMicAudienceInviteGuide {
   int32 display_strategy = 4;
   string linkmic_audience_invite_notice_reason = 5;
   string linker_session_id = 6;
+  string match_ticket_id = 7;
 }
 
 message LinkMicAudienceNoticeText {
@@ -582,10 +627,33 @@ message LinkmicAudienceApplyGuide {
   string linker_session_id = 10;
 }
 
+message LinkmicAudienceApplyGuideV2 {
+  LinkMicAudienceNoticeText content = 1;
+  LinkMicAudienceNoticeText button_content = 2;
+  .webcast.message.proto.UserSummary user = 3;
+  int32 display_strategy = 4;
+  string linkmic_audience_apply_notice_reason = 5;
+  int64 display_position = 6;
+  string trigger_type = 7;
+  string request_id = 8;
+  string linkmic_id = 9;
+  string linker_session_id = 10;
+}
+
 message LinkmicAudienceInviteGroupChatMemberGuide {
   LinkMicAudienceNoticeText content = 1;
   LinkMicAudienceNoticeText button_content = 2;
   repeated int64 group_member_user_ids = 3;
+}
+
+message LinkmicAudienceInviteGuideV2 {
+  LinkMicAudienceNoticeText content = 1;
+  LinkMicAudienceNoticeText button_content = 2;
+  .webcast.message.proto.UserSummary user = 3;
+  int32 display_strategy = 4;
+  string linkmic_audience_invite_notice_reason = 5;
+  string linker_session_id = 6;
+  string match_ticket_id = 7;
 }
 
 message LinkmicUserToastContent {
@@ -618,7 +686,8 @@ message MusicAwardNotice {
 }
 
 message MusicEffectNotice {
-  int32 effect_tier = 1;
+
+  im.MusicEffectTier effect_tier = 1;
   int64 to_anchor_id = 2;
   int64 from_user_id = 3;
   int64 gift_id = 4;
@@ -766,6 +835,19 @@ message PublicAreaMessageCommon {
   common.Text dynamic_display_text = 13;
 }
 
+message PublicAreaMessageCommonV2 {
+  shared.MessageDisplayInfo display_info = 1;
+  int64 admin_fold_type = 2;
+  shared.OperationInfo operation_info = 3;
+  bool release_to_scroll_area = 4;
+  bool anchor_release_to_scroll_area = 5;
+  int64 scroll_gap_count = 6;
+  int64 anchor_scroll_gap_count = 7;
+  bool hide_above_scroll_area = 8;
+  bool is_anchor_marked = 9;
+  common.Text dynamic_display_text = 10;
+}
+
 message Question {
   int64 question_id = 1;
   string content = 2;
@@ -855,7 +937,8 @@ message SpecialEffectNotice {
   int64 from_user_id = 2;
   int64 to_anchor_id = 3;
   repeated AnchorPair affected_anchor_pairs = 4;
-  int32 effect_type = 5;
+
+  im.SpecialEffectType effect_type = 5;
   live.match.CommunityHeartMeInfo community_heart_me_info = 6;
   string community_heart_me_info_str = 7;
 }
@@ -882,7 +965,8 @@ message TagItem {
   data.TagType tag_type = 1;
   common.Text tag_text = 2;
   int64 tag_value = 3;
-  int32 display_location = 4;
+
+  im.PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation display_location = 4;
   map<string, string> event_tracking_fields = 5;
   string biz_name = 6;
   bool disable_count_frequency_control = 10;
@@ -917,6 +1001,12 @@ message TimeInfo {
   int64 api_send_to_goim_ms = 3;
 }
 
+message Timing {
+  int32 delay_min_ms = 1;
+  int32 delay_max_ms = 2;
+  int64 valid_for_ms = 3;
+}
+
 message TitleData {
   int64 goal_count = 1;
   int64 current_sponsor_id = 2;
@@ -949,7 +1039,8 @@ message TriggerCondition {
 message UnionAnimationInfo {
 
   im.UnionAnimationInfoType union_type = 1;
-  repeated int32 rank_type_array = 2;
+
+  repeated data.ProfitRankType rank_type_array = 2;
   int64 supported_version = 3;
 }
 
@@ -988,7 +1079,8 @@ message UseSpecialEffectCard {
   int64 anchor_id = 2;
   common.Text display_content = 3;
   repeated AnchorPair affected_anchor_pairs = 4;
-  int32 effect_type = 5;
+
+  im.SpecialEffectType effect_type = 5;
   live.match.CommunityHeartMeInfo community_heart_me_info = 6;
   string community_heart_me_info_str = 7;
 }
@@ -1075,7 +1167,8 @@ message UserPlayInfo {
 
 message ValidRanks {
   bool is_effect = 1;
-  repeated int32 rank_types = 2;
+
+  repeated data.ProfitRankType rank_types = 2;
 }
 
 message Voucher {
@@ -1193,6 +1286,9 @@ message WebcastCaptionMessage {
   int64 sentence_id = 5;
   int64 sequence_id = 6;
   bool definite = 7;
+  int64 speaker_user_id = 8;
+  string speaker_user_name = 9;
+  int64 round_id = 10;
 }
 
 message WebcastChatMessage {
@@ -1360,6 +1456,19 @@ message WebcastGiftPromptMessage {
   string pop_up_schema = 8;
 }
 
+message WebcastGiftRefreshMessage {
+
+  shared.message.CommonMessageData common = 1;
+  int32 schema_version = 2;
+  int32 refresh_scene = 3;
+  int64 event_ts_ms = 4;
+  map<string, string> scene_ctx = 5;
+  repeated Filter filters = 6;
+  Timing timing = 7;
+  Backoff backoff = 8;
+  int32 fetch_scene = 9;
+}
+
 message WebcastGuideMessage {
 
   shared.message.CommonMessageData common = 1;
@@ -1466,7 +1575,10 @@ message WebcastLinkMicArmies {
   live.match.HighScoreControlCfg fuzzy_display_config_v2 = 19;
   live.match.BattleEffectInfos effect_infos = 20;
   live.match.EnigmaBattleExtraInfo enigma_battle_extra_info = 21;
-  int32 multiplier_type = 22;
+
+  data.MultiplierType multiplier_type = 22;
+  live.match.MatchProgressBarEffectInfo match_progress_bar_effect = 23;
+  live.match.MatchProgressBarGiftEffect progress_bar_gift_effect = 24;
 }
 
 message WebcastLinkMicBattle {
@@ -1478,6 +1590,8 @@ message WebcastLinkMicBattle {
   im.LinkMicBattle_BattleAction action = 4;
   map<int64, battle.BattleResult> battle_result = 5;
   battle.BattleDisplayConfig fuzzy_display_config = 6;
+
+  bytes battle_combo = 7;
 
   data.GiftPermissionType invitee_gift_permission_type = 8;
   repeated battle.UserArmiesWrapper armies = 9;
@@ -1522,7 +1636,8 @@ message WebcastLinkMicBattleItemCard {
   UseTop2Card use_top2_card = 13;
   UseTop3Card use_top3_card = 14;
   UseVaultGloveCard use_vault_glove_card = 15;
-  int32 award_reason = 16;
+
+  im.AwardReason award_reason = 16;
   UseMusicCard use_music_card = 17;
   MusicAwardNotice music_award_notice = 18;
   MusicEffectNotice music_effect_notice = 19;
@@ -1630,6 +1745,23 @@ message WebcastLinkmicBattleTaskMessage {
   battle.BattleTaskSettle task_settle = 5;
   battle.BattleRewardSettle reward = 6;
   int64 battle_id = 20;
+}
+
+message WebcastLiveCapsuleMessage {
+
+  shared.message.CommonMessageData common = 1;
+  base.ImageModel icon = 2;
+  common.Text desc = 3;
+  common.Text button_text = 4;
+  string schema = 5;
+  int32 type = 6;
+  string scene = 7;
+  string sub_scene = 8;
+  int32 style = 9;
+  bool skip_fc = 10;
+  bool report_action = 11;
+  CapsuleBizParamsV2 biz_params = 12;
+  PublicAreaMessageCommonV2 public_area_message_common = 13;
 }
 
 message WebcastLiveGameIntroMessage {
@@ -1912,7 +2044,8 @@ message WebcastSocialMessage {
   string signature = 10;
   string signature_version = 11;
   int64 show_duration_ms = 12;
-  int32 follow_type = 13;
+
+  im.FollowType follow_type = 13;
   int64 target_user_id = 14;
   string scene = 15;
 }

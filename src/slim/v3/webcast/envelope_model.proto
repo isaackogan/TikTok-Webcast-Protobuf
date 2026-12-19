@@ -17,6 +17,7 @@ message EnvelopeGift {
 }
 
 message EnvelopeReward {
+
   int32 type = 1;
   int64 count = 2;
   int64 gift_id = 4;
@@ -25,4 +26,9 @@ message EnvelopeReward {
 
 message EnvelopeRewardPool {
   repeated EnvelopeReward rewards = 2;
+}
+
+message EnvelopeRushThresholdSelected {
+  int32 threshold_type = 1;
+  int64 threshold_value = 2;
 }

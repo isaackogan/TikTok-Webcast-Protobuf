@@ -3,6 +3,7 @@ syntax = "proto3";
 package webcast.model.message.battle;
 
 import "webcast/im.proto";
+import "webcast/linkmic/battle_common.proto";
 import "webcast/model/base/messages.proto";
 import "webcast/model/data/messages.proto";
 import "webcast/model/live_match.proto";
@@ -40,7 +41,7 @@ message BattleSetting {
 
   data.BattleSettings_BattleStatus status = 5;
 
-  data.BattleInviteType invite_type = 6;
+  linkmic.battle_common.BattleInviteType invite_type = 6;
   live.match.GiftModeMeta gift_mode_meta = 7;
 
   data.BattleType battle_type = 8;
@@ -55,6 +56,8 @@ message BattleSetting {
   data.MatchGameplayOption gameplay_option = 14;
   live.match.GiftModeMetaV2 gift_mode_meta_v2 = 15;
   live.match.GoofyEffectInfo goofy_effect_info = 16;
+  live.match.BattleSeriesContext series_context = 17;
+  bool is_next_round_accepted = 18;
 }
 
 message BattleTaskSettle {

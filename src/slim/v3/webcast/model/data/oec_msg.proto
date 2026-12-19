@@ -10,6 +10,7 @@ message AtmosphereInfo {
 }
 
 message AtomAction {
+
   int32 type = 1;
   ReqItem request_item = 2;
 }
@@ -133,6 +134,7 @@ message MsgMeta {
   int64 source_operate_ms = 1;
   int64 server_send_ms = 2;
   repeated string reasons = 3;
+  string trace_time_map = 4;
 }
 
 message OecLiveShoppingMessageV2 {
@@ -219,6 +221,8 @@ message UserInfo {
   string nick_name = 2;
   base.ImageModel avatar = 3;
   bool is_winner = 4;
+
+  string user_id_str = 5;
 }
 
 message VoucherItem {

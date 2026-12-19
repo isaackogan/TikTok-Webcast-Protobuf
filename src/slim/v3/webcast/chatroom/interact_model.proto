@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package webcast.chatroom.interact.model;
 
-import "webcast/chatroom/model/interact_messages.proto";
+import "webcast/chatroom/model/interact/messages.proto";
 import "webcast/model/data/messages.proto";
 import "webcast/shared/messages.proto";
 
@@ -90,6 +90,9 @@ message RivalExtraInfo {
   .webcast.chatroom.model.interact.UserSuggestionInfo user_suggestion_info = 22;
   .webcast.chatroom.model.interact.UserSuggestionInfo friend_suggestion_info = 23;
   .webcast.chatroom.model.interact.ActivityBadgeInfo activity_badge_info = 24;
+
+  .webcast.model.data.ForceInsertType force_insert_type = 25;
+  bool is_missed_invite = 26;
 }
 
 message Tag {

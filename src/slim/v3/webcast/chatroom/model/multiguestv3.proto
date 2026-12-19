@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package webcast.chatroom.model.multiguestv3;
 
-import "webcast/chatroom/model/interact_messages.proto";
+import "webcast/chatroom/model/interact/messages.proto";
 import "webcast/chatroom/model/multilive.proto";
 import "webcast/im.proto";
 import "webcast/linkmic/common.proto";
@@ -37,7 +37,8 @@ message JoinDirectBizContent {
 
   .webcast.model.data.MultiGuestOutsideRoomInviteSource outside_room_invite_source = 2;
   bool is_full_position_pre_approved = 3;
-  int32 mg_source_role = 4;
+
+  .webcast.model.data.MGSourceRole mg_source_role = 4;
 }
 
 message MultiLiveContent {
@@ -62,8 +63,10 @@ message PermitBizContent {
   int64 link_type_permission = 7;
   bool is_full_position_pre_approved = 8;
   bool is_quick_call_auto_approved = 9;
-  int32 mg_match_type = 10;
-  int32 linked_sub_reason = 11;
+
+  .webcast.model.data.MGMatchType mg_match_type = 10;
+
+  linkmic.common.LinkedSubReason linked_sub_reason = 11;
 }
 
 message ReplyBizContent {

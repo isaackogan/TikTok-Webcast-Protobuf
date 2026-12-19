@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package webcast.model.goal;
 
+import "webcast/model/data/messages.proto";
+
 message GoalComparison {
   int64 coins_incr = 1;
   int64 contributor_incr = 2;
@@ -22,7 +24,8 @@ message GoalReward {
   int32 audit_status = 4;
   string reward_direct_message = 5;
   string reward_template_id = 6;
-  int32 reward_source = 7;
+
+  data.GoalRewardSource reward_source = 7;
   bool is_hit_opt_ab = 8;
 }
 

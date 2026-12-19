@@ -146,6 +146,7 @@ message ViewerPickAnchorParam {
   bool viewer_wishes_queue_mode_enable = 2;
   bool viewer_wishes_priority_request_enable = 3;
   bool integrate_vw_into_liveboard = 4;
+  bool live_vw_user_template_experience_opt = 5;
 }
 
 message ViewerPicksHeaderImage {

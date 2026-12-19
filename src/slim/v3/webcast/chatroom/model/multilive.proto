@@ -30,9 +30,14 @@ message MultiLiveAnchorPanelSettings {
 
   .webcast.model.data.LinkmicUserSettingMultiGuestApplyAutoApprove multi_guest_apply_auto_approve = 14;
   int64 multi_guest_share_revenue_info_version = 15;
-  int32 show_available_spot = 16;
-  int32 save_as_default_layout = 17;
-  int32 multi_guest_allow_cohost_invitation = 18;
-  int32 multi_guest_allow_cohost_invitation_once = 19;
-  int32 disable_guest_open_camera = 20;
+
+  .webcast.model.data.LinkmicUserSettingShowAction show_available_spot = 16;
+
+  .webcast.model.data.LinkmicUserSettingShowAction save_as_default_layout = 17;
+
+  .webcast.model.data.LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation = 18;
+
+  .webcast.model.data.LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation_once = 19;
+
+  .webcast.model.data.LinkmicUserSettingDisableGuestOpenCamera disable_guest_open_camera = 20;
 }

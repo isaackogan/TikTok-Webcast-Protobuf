@@ -3,7 +3,8 @@ syntax = "proto3";
 package webcast.im;
 
 import "webcast/chatroom/interact_model.proto";
-import "webcast/chatroom/model/interact_messages.proto";
+import "webcast/chatroom/model/interact/audience.proto";
+import "webcast/chatroom/model/interact/messages.proto";
 import "webcast/linkmic/common.proto";
 import "webcast/linkmic/common_group_channel_all_user.proto";
 import "webcast/model/base/messages.proto";
@@ -16,35 +17,65 @@ import "webcast/model/messages.proto";
 import "webcast/shared/message.proto";
 import "webcast/shared/messages.proto";
 
+enum AwardReason {
+  NORMAL = 0;
+  LEAGUE_MATCH_BOOST = 1;
+}
+
 enum BarrageMessage_BarrageType {
+  option allow_alias = true;
   UNKNOWN = 0;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_UNKNOWN = 0;
   E_COM_ORDERING = 1;
+  ECOM_ORDERING = 1;
   E_COM_BUYING = 2;
-  NORMAL = 3;
+  ECOM_BUYING = 2;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_NORMAL = 3;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_NORMAL_A0C1EC1F = 3;
   SUBSCRIBE = 4;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_SUBSCRIBE = 4;
   EVENT_VIEW = 5;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_EVENT_VIEW = 5;
   EVENT_REGISTERED = 6;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_EVENT_REGISTERED = 6;
   SUBSCRIBE_GIFT = 7;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_SUBSCRIBE_GIFT = 7;
   USER_UPGRADE = 8;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_USER_UPGRADE = 8;
   GRADE_USER_ENTRANCE_NOTIFICATION = 9;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_GRADE_USER_ENTRANCE_NOTIFICATION = 9;
   FANS_LEVEL_UPGRADE = 10;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_FANS_LEVEL_UPGRADE = 10;
   FANS_LEVEL_ENTRANCE = 11;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_FANS_LEVEL_ENTRANCE = 11;
   GAME_PARTNERSHIP = 12;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_GAME_PARTNERSHIP = 12;
   GIFT_GALLERY = 13;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_GIFT_GALLERY = 13;
   E_COM_BOUGHT = 14;
+  ECOM_BOUGHT = 14;
   ENIGMA_ENTRANCE = 15;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_ENIGMA_ENTRANCE = 15;
   COMMON_BARRAGE = 100;
+  BARRAGE_MESSAGE_BARRAGE_TYPE_COMMON_BARRAGE = 100;
 }
 
 enum BarrageMessage_IconDisplayType {
+  option allow_alias = true;
   ICON_DISPLAY_TYPE_IMAGE = 0;
+  BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_IMAGE = 0;
   ICON_DISPLAY_TYPE_BADGE = 1;
+  BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_BADGE = 1;
 }
 
 enum BarrageMessage_RenderType {
+  option allow_alias = true;
   RENDER_TYPE_NATIVE = 0;
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_NATIVE = 0;
   RENDER_TYPE_HYBRID = 1;
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_HYBRID = 1;
   RENDER_TYPE_ALPHA = 2;
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_ALPHA = 2;
 }
 
 enum BarrageMessage_ShowType {
@@ -66,6 +97,10 @@ enum BattleCardMsgType {
   USE_TOP_2_CARD = 10;
   USE_TOP_3_CARD = 11;
   USE_VAULT_GLOVE_CARD = 12;
+  USE_MUSIC_CARD = 13;
+  MUSIC_AWARD_NOTICE = 14;
+  MUSIC_EFFECT_NOTICE = 15;
+  ANCHOR_LEFT_CARD_REFUND_NOTICE = 16;
 }
 
 enum BattleRewardSettle_RewardStatus {
@@ -111,9 +146,20 @@ enum DisplayStyle {
 }
 
 enum ExhibitionType {
+  option allow_alias = true;
   EXHIBITION_TYPE_DEFAULT = 0;
+  EXHIBITION_TYPE_DEFAULT_5DB7DDBE = 0;
   FOLD = 1;
+  EXHIBITION_TYPE_FOLD = 1;
   PUBLIC_SCREEN = 2;
+  EXHIBITION_TYPE_PUBLIC_SCREEN = 2;
+}
+
+enum FollowType {
+  FOLLOW_ANCHOR = 0;
+  ANCHOR_FOLLOW_GUEST = 1;
+  GUEST_FOLLOW_ANCHOR = 2;
+  GUEST_FOLLOW_GUEST = 3;
 }
 
 enum GameActionType {
@@ -121,6 +167,7 @@ enum GameActionType {
   JUMP = 1;
   FOLLOW = 2;
   COMMENT = 3;
+  SWITCH = 4;
 }
 
 enum GameRankNotifyMessage_MsgType {
@@ -143,10 +190,15 @@ enum GiftMessageVersion {
 }
 
 enum GiftSource {
+  option allow_alias = true;
   GIFT_SOURCE_UNKNOWN = 0;
+  GIFT_SOURCE_UNKNOWN_1FA536F1 = 0;
   PLATFORM = 1;
+  GIFT_SOURCE_PLATFORM = 1;
   USER_BUY_RANDOM = 2;
+  GIFT_SOURCE_USER_BUY_RANDOM = 2;
   USER_BUY_SPECIFIC = 3;
+  GIFT_SOURCE_USER_BUY_SPECIFIC = 3;
 }
 
 enum HitABStatus {
@@ -183,6 +235,15 @@ enum JumpPage {
   PK_GTE_3 = 24;
   GIFT_LIST = 25;
   RANK_STICKER_SETTING = 26;
+  AI_SCRIPT_SETTING = 27;
+  GAME_PRANK = 28;
+  REF_REVENUE_SCHEMA = 29;
+  INTERACTIVE_GAME_PLAY = 30;
+  AI_CUE_SETTING = 31;
+  LIVE_GOAL_REWARD = 32;
+  LIVE_GOAL_PIN = 33;
+  INTERACTIVE_GAME_DETAIL = 34;
+  GAME_HIGHLIGHT_HYPE = 35;
 }
 
 enum LinkLayerMessageType {
@@ -205,58 +266,73 @@ enum LinkLayerMessageType {
   LINKER_LEAVE_GROUP = 16;
   LINKER_P_2_P_GROUP_CHANGE = 17;
   LINKER_GROUP_CHANGE = 18;
+  LINKER_JOIN_GROUP_DIRECT = 19;
+  LINKER_JOIN_ROOM_DIRECT = 20;
+  LINKER_ENVELOPE_NOTIFY = 21;
 }
 
 enum LinkMicArmies_TriggerReason {
+  option allow_alias = true;
   LINK_MIC_ARMIES_TRIGGER_REASON_UNKNOWN = 0;
+  LINK_MIC_ARMIES_TRIGGER_REASON_UNKNOWN_5E7A0B6C = 0;
   SCORE_UPDATE = 1;
+  LINK_MIC_ARMIES_TRIGGER_REASON_SCORE_UPDATE = 1;
   BATTLE_END = 2;
+  LINK_MIC_ARMIES_TRIGGER_REASON_BATTLE_END = 2;
   OPT_OUT_UPDATE = 3;
+  LINK_MIC_ARMIES_TRIGGER_REASON_OPT_OUT_UPDATE = 3;
   KEEP_ALIVE = 4;
+  LINK_MIC_ARMIES_TRIGGER_REASON_KEEP_ALIVE = 4;
   EFFECT_UPDATE = 5;
+  LINK_MIC_ARMIES_TRIGGER_REASON_EFFECT_UPDATE = 5;
 }
 
 enum LinkMicBattlePunishFinish_Reason {
   TIME_UP = 0;
   CUT_SHORT = 1;
-}
-
-enum LinkMicBattle_BattleAction {
-  LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN = 0;
-  INVITE = 1;
-  REJECT = 2;
-  CANCEL = 3;
-  OPEN = 4;
-  FINISH = 5;
-  LINK_MIC_BATTLE_BATTLE_ACTION_CUT_SHORT = 6;
-  ACCEPT = 7;
-  QUIT_APPLY = 8;
-  DECLINE_QUIT = 9;
-  DECLINE_OFF_QUIT = 10;
-  LEAVE_LINKMIC = 11;
+  CUT_SHORT_REMATCH_RECOMMEND = 2;
 }
 
 enum MessageDisplayStyle {
+  option allow_alias = true;
   MESSAGE_DISPLAY_STYLE_DEFAULT = 0;
+  MESSAGE_DISPLAY_STYLE_DEFAULT_7C3093E3 = 0;
   POPUP = 1;
+  MESSAGE_DISPLAY_STYLE_POPUP = 1;
 }
 
 enum MessageType {
+  option allow_alias = true;
   SUB_SUCCESS = 0;
+  MESSAGE_TYPE_SUB_SUCCESS = 0;
   ANCHOR_REMINDER = 1;
+  MESSAGE_TYPE_ANCHOR_REMINDER = 1;
   ENTER_ROOM_EXPIRE_SOON = 2;
+  MESSAGE_TYPE_ENTER_ROOM_EXPIRE_SOON = 2;
   SUB_GOAL_CREATE_TO_ANCHOR = 3;
+  MESSAGE_TYPE_SUB_GOAL_CREATE_TO_ANCHOR = 3;
   SUB_GOAL_COMPLETE_TO_AUDIENCE = 4;
+  MESSAGE_TYPE_SUB_GOAL_COMPLETE_TO_AUDIENCE = 4;
   SUB_GOAL_COMPLETE_TO_ANCHOR = 5;
+  MESSAGE_TYPE_SUB_GOAL_COMPLETE_TO_ANCHOR = 5;
   SUB_GIFT_TIKTOK_2_USER_NOTICE = 6;
+  MESSAGE_TYPE_SUB_GIFT_TIKTOK_2_USER_NOTICE = 6;
   SUB_GIFT_TIKTOK_2_ANCHOR_NOTICE = 7;
+  MESSAGE_TYPE_SUB_GIFT_TIKTOK_2_ANCHOR_NOTICE = 7;
   SUB_GIFT_T_RECEIVES_END_NOTICE = 8;
+  SUB_GIFT_T_RECEIVE_SEND_NOTICE = 8;
   SUB_GIFTS_END_SUCCEED_ROOM_MESSAGE = 9;
+  SUB_GIFT_SEND_SUCCEED_ROOM_MESSAGE = 9;
   SUB_GIFTS_END_SUCCEED_ANCHOR_NOTICE = 10;
+  SUB_GIFT_SEND_SUCCEED_ANCHOR_NOTICE = 10;
   SUB_GIFT_LOW_VERSION_UPGRADE_NOTICE = 11;
+  MESSAGE_TYPE_SUB_GIFT_LOW_VERSION_UPGRADE_NOTICE = 11;
   SUB_GIFT_USER_BUY_AU_TH_NOTICE = 12;
+  SUB_GIFT_USER_BUY_AUTH_NOTICE = 12;
   SUB_COMMON_TEXT_NOTICE = 13;
+  MESSAGE_TYPE_SUB_COMMON_TEXT_NOTICE = 13;
   SUB_MODERATOR_PIN_PERK = 14;
+  MESSAGE_TYPE_SUB_MODERATOR_PIN_PERK = 14;
 }
 
 enum MicIdxOperation {
@@ -264,12 +340,25 @@ enum MicIdxOperation {
   MIC_IDX_OP_OFF = 1;
 }
 
+enum MusicEffectTier {
+  UNSPECIFIED = 0;
+  MUSIC_EFFECT_TIER_DEFAULT = 1;
+  SMALL = 2;
+  LARGE = 3;
+}
+
 enum OldSubscribeStatus {
+  option allow_alias = true;
   FIRST = 0;
+  OLD_SUBSCRIBE_STATUS_FIRST = 0;
   RESUB = 1;
+  OLD_SUBSCRIBE_STATUS_RESUB = 1;
   SUB_IN_GRACE_PERIOD = 2;
+  OLD_SUBSCRIBE_STATUS_SUB_IN_GRACE_PERIOD = 2;
   SUB_NOT_IN_GRACE_PERIOD = 3;
+  OLD_SUBSCRIBE_STATUS_SUB_NOT_IN_GRACE_PERIOD = 3;
   OLD_SUBSCRIBE_STATUS_DEFAULT = 100;
+  OLD_SUBSCRIBE_STATUS_DEFAULT_6B38B276 = 100;
 }
 
 enum OpType {
@@ -292,16 +381,30 @@ enum PartnershipGameOfflineMessage_OfflineGameInfo_OfflineType {
   DROPS_OFFLINE = 2;
 }
 
+enum PermitGroupType {
+  PERMIT_GROUP_TYPE_UNKNOWN = 0;
+  PERMIT_GROUP_NORMAL = 1;
+  PERMIT_GROUP_DIRECT = 2;
+}
+
 enum PinMessage_actionType {
   UN_KOWN = 0;
   PIN = 1;
   PIN_CANCEL = 2;
 }
 
-enum PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation {
+enum PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation {
   DISPLAY_LOCATION_FULL_SCREEN = 0;
   DISPLAY_LOCATION_PUBLIC_SCREEN = 1;
   DISPLAY_LOCATION_BOTH = 2;
+  DISPLAY_LOCATION_PC = 3;
+}
+
+enum PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation {
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN = 0;
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PUBLIC_SCREEN = 1;
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_BOTH = 2;
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PC = 3;
 }
 
 enum PublicAreaMessageCommon_PortraitInfo_UserMetrics_UserMetricsType {
@@ -320,6 +423,15 @@ enum RankTextMessage_RankTestMessageScene {
   MID_PEAK_MOTIVATION_PUBLIC_SCREEN_TOP = 2;
   MID_PEAK_MOTIVATION_PUBLIC_SCREEN_ENTER = 3;
   TILE_REWARD_GUIDE = 4;
+  MUSIC_SPOTLIGHT_ANCHOR_START_LIVE_GUIDE = 5;
+  MUSIC_SPOTLIGHT_ANCHOR_DENSITY_NOT_ENOUGH_GUIDE = 6;
+  MUSIC_SPOTLIGHT_ANCHOR_SCORE_NOT_ENOUGH_GUIDE = 7;
+  MUSIC_SPOTLIGHT_ANCHOR_REMOVE_RANK_WARN = 8;
+  MUSIC_SPOTLIGHT_AUDIENCE_NEW_FEATURE_GUIDE = 9;
+  MUSIC_SPOTLIGHT_AUDIENCE_ENTER_RANK_NOTIFY = 10;
+  E_COM_LIVE_ROOM_BUYER_TOP_N_UPDATE_PUBLIC_SCREEN = 11;
+  MUSIC_SPOTLIGHT_ANCHOR_REMOVE_RANK_NOTICE = 12;
+  FRIEND_RANK_MATCH_RECOMMEND_PUBLIC_SCREEN = 13;
 }
 
 enum ScoreType {
@@ -333,26 +445,49 @@ enum ShowType {
   PLUG = 1;
 }
 
+enum SpecialEffectType {
+  SPECIAL_EFFECT_DEFAULT_STUN_HAMMER = 0;
+  SPECIAL_EFFECT_COMMUNITY_HEART_ME = 1;
+}
+
 enum SubPinEventMessage_ActionType {
+  option allow_alias = true;
   SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN = 0;
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN_EC68018A = 0;
   SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN = 1;
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN_D8170675 = 1;
   UNPIN = 2;
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNPIN = 2;
+  UPDATE = 3;
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UPDATE = 3;
 }
 
 enum SubscribeType {
+  option allow_alias = true;
   ONCE = 0;
+  SUBSCRIBE_TYPE_ONCE = 0;
   AUTO = 1;
+  SUBSCRIBE_TYPE_AUTO = 1;
   SUBSCRIBE_TYPE_DEFAULT = 100;
+  SUBSCRIBE_TYPE_DEFAULT_89DE7675 = 100;
 }
 
 enum SubscribingStatus {
+  option allow_alias = true;
   SUBSCRIBING_STATUS_UNKNOWN = 0;
+  SUBSCRIBING_STATUS_UNKNOWN_29BCCC8C = 0;
   SUBSCRIBING_STATUS_ONCE = 1;
+  SUBSCRIBING_STATUS_ONCE_54F573F2 = 1;
   CIRCLE = 2;
+  SUBSCRIBING_STATUS_CIRCLE = 2;
   CIRCLE_CANCEL = 3;
+  SUBSCRIBING_STATUS_CIRCLE_CANCEL = 3;
   REFUND = 4;
+  SUBSCRIBING_STATUS_REFUND = 4;
   IN_GRACE_PERIOD = 5;
+  SUBSCRIBING_STATUS_IN_GRACE_PERIOD = 5;
   NOT_IN_GRACE_PERIOD = 6;
+  SUBSCRIBING_STATUS_NOT_IN_GRACE_PERIOD = 6;
 }
 
 enum TextType {
@@ -361,14 +496,23 @@ enum TextType {
 }
 
 enum UnionAnimationInfoType {
+  option allow_alias = true;
   NO_UNION_ANIMATION = 0;
+  UNION_ANIMATION_INFO_TYPE_NO_UNION_ANIMATION = 0;
   LOOP = 1;
+  UNION_ANIMATION_INFO_TYPE_LOOP = 1;
   LOCK = 2;
+  UNION_ANIMATION_INFO_TYPE_LOCK = 2;
+}
+
+message BizLayoutExtra {
+  string layout_key = 1;
 }
 
 message BizLayoutState {
   MultiGuestBizLayoutExtra multi_guest_biz_layout_extra = 1;
   CoHostBizLayoutExtra co_host_biz_layout_extra = 2;
+  BizLayoutExtra biz_layout_extra = 3;
 }
 
 message BizSpotExtra {
@@ -427,8 +571,13 @@ message JoinGroupBizContent {
   chatroom.model.interact.RivalsGameTag game_tag = 9;
   string new_user_education = 11;
   map<int64, chatroom.model.interact.CohostABInfo> ab_infos = 12;
-  int32 matched_preference_tag = 13;
+
+  model.data.MatchPreferenceTag matched_preference_tag = 13;
   string join_session_id = 14;
+  repeated chatroom.model.interact.audience.PreferenceMatchOutcome preference_outcomes = 15;
+
+  model.data.ForceInsertType force_insert_type = 16;
+  bool is_missed_invite = 17;
   JoinGroupMessageExtra join_group_msg_extra = 101;
 }
 
@@ -497,6 +646,9 @@ message LeaveJoinGroupContent {
   int64 group_channel_id = 2;
   string leave_source = 3;
   repeated string linked_user_ui_positions = 4;
+  linkmic.common.GroupChannelAllUser group_user = 5;
+  repeated model.message.linkcore.RTCExtraInfo group_rtc_info = 6;
+  linkmic.common.MigrationDetails migration_details = 7;
 }
 
 message LinkEnvelopeContent {
@@ -536,10 +688,12 @@ message PermitJoinGroupBizContent {
 
   linkmic.common.SourceType source_type = 2;
   bool skip_cancel_match = 3;
-  int32 matched_preference_tag = 4;
+
+  model.data.MatchPreferenceTag matched_preference_tag = 4;
   QuickCohostInviteeUserInfo quick_cohost_invitee_user_info = 5;
   map<string, string> invitee_trace = 6;
   string join_session_id = 7;
+  repeated chatroom.model.interact.audience.PreferenceMatchOutcome preference_outcomes = 8;
 }
 
 message PermitJoinGroupContent {
@@ -552,7 +706,8 @@ message PermitJoinGroupContent {
   linkmic.common.GroupChannelAllUser group_user = 5;
   linkmic.common.MigrationDetails migration_details = 6;
   repeated string linked_user_ui_positions = 7;
-  int32 permit_group_type = 8;
+
+  PermitGroupType permit_group_type = 8;
   linkmic.common.LayoutData cross_room_layout = 9;
 }
 
@@ -629,6 +784,7 @@ message WebcastLinkStateMessage {
   repeated linkmic.common.PosIdentity ui_pos = 13;
   repeated linkmic.common.SpotInfo spot_list = 14;
   repeated int64 audio_muted_remote_channels = 15;
-  int32 linker_mode = 16;
+
+  linkmic.common.LinkerMode linker_mode = 16;
   linkmic.common.LinkStateMultiGuestBizExtra multi_guest_biz_info = 17;
 }

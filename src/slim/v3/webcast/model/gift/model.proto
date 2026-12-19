@@ -20,7 +20,8 @@ message AssetExtra {
 
 message AuditInfo {
   int64 violation_id = 1;
-  int32 task_type = 2;
+
+  data.Goal_AuditInfo_AuditTaskType task_type = 2;
 }
 
 message BEFViewRenderSize {
@@ -30,7 +31,8 @@ message BEFViewRenderSize {
 
 message DistributionStrategy {
   AssetBase asset_base = 1;
-  int32 resource_type = 2;
+
+  data.DistributionStrategy_ResourceType resource_type = 2;
 }
 
 message DynamicRestriction {
@@ -58,10 +60,20 @@ message GiftColorInfo {
   string gift_describe = 11;
 }
 
+message GiftEffectAnimaxSpec {
+  int64 template_asset_id = 1;
+  map<string, int64> slots = 2;
+}
+
 message GiftEffectCrossScreenStickerSpec {
   map<int64, int32> single_action_asset_ids = 1;
   map<int64, int32> action_asset_ids = 2;
   map<int64, int32> reaction_asset_ids = 3;
+}
+
+message GiftEffectInlineResource {
+  int64 id = 1;
+  base.ImageModel image = 2;
 }
 
 message GiftEffectLiveGenSpec {
@@ -91,6 +103,7 @@ message GiftEffectSpecs {
   GiftEffectSerialSpec serial_spec = 4;
   GiftEffectStreamSpec stream_effect_spec = 5;
   GiftEffectLiveGenSpec live_gen_effect_spec = 6;
+  GiftEffectAnimaxSpec animax_spec = 7;
 }
 
 message GiftEffectStreamSpec {
@@ -173,6 +186,7 @@ message LiveStreamSubGoalGift {
   base.ImageModel icon = 2;
   int64 diamond_count = 3;
   int32 type = 4;
+  bool team_up_mode_gift = 5;
 }
 
 message LokiExtraContent {

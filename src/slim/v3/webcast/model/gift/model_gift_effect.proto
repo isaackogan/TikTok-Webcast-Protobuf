@@ -8,5 +8,6 @@ import "webcast/model/gift/model.proto";
 message GiftEffect {
   repeated assets.AssetsModel assets = 1;
   GiftEffectSpecs specs = 2;
+  repeated GiftEffectInlineResource inline_resources = 3;
   map<string, string> event_tracking_params = 5;
 }

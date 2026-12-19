@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package webcast.linkmic.battle_common;
+
+enum BattleInvitationRole {
+  UNKNOWN = 0;
+  INVITE_R = 1;
+  INVITEE = 2;
+}
+
+enum BattleInviteType {
+  NORMAL = 0;
+  AGAIN = 1;
+  TEAM_PAIR_INVITE_R = 2;
+  TEAM_PAIR_QUICK_RECOMMEND_COHOST_INVITEE = 3;
+  TEAM_PAIR_QUICK_RECOMMEND_SOLO_INVITEE = 4;
+  DIRECT_BATTLE = 5;
+  REMATCH_RECOMMEND = 6;
+}
