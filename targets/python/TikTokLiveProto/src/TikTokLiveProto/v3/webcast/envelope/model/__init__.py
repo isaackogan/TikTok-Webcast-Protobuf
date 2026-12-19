@@ -8,6 +8,7 @@ __all__ = (
     "EnvelopeGift",
     "EnvelopeReward",
     "EnvelopeRewardPool",
+    "EnvelopeRushThresholdSelected",
 )
 
 import typing
@@ -89,6 +90,24 @@ class EnvelopeRewardPool(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.envelope.model", "EnvelopeRewardPool", EnvelopeRewardPool
+)
+
+
+@dataclass(eq=False, repr=False)
+class EnvelopeRushThresholdSelected(betterproto2.Message):
+    threshold_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT32)
+    )
+
+    threshold_value: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        2, betterproto2.TYPE_INT64
+    )
+
+
+default_message_pool.register_message(
+    "webcast.envelope.model",
+    "EnvelopeRushThresholdSelected",
+    EnvelopeRushThresholdSelected,
 )
 
 

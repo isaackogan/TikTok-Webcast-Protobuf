@@ -301,6 +301,14 @@ class RivalExtraInfo(betterproto2.Message):
         betterproto2.field(24, betterproto2.TYPE_MESSAGE, optional=True)
     )
 
+    force_insert_type: "___model__data__.ForceInsertType" = betterproto2.field(
+        25,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ___model__data__.ForceInsertType(0),
+    )
+
+    is_missed_invite: "bool" = betterproto2.field(26, betterproto2.TYPE_BOOL)
+
 
 default_message_pool.register_message(
     "webcast.chatroom.interact.model", "RivalExtraInfo", RivalExtraInfo

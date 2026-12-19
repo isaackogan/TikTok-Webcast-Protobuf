@@ -24,6 +24,7 @@ __all__ = (
     "GroupChannelUser",
     "GroupPlayer",
     "GroupStatus",
+    "GuestSubscribeMode",
     "GuestUserInfo",
     "JoinType",
     "KickoutReason",
@@ -32,32 +33,43 @@ __all__ = (
     "LayoutState",
     "LayoutStyle",
     "LinkEnvelopeMessagePayload",
+    "LinkEnvelopeMessagePayloadLinkEnvelopeMessageType",
     "LinkMicUserAdminType",
     "LinkStateMultiGuestBizExtra",
     "LinkUserIdentity",
     "LinkUserState",
+    "LinkedSubReason",
     "LinkerMediaChangeOperator",
     "LinkerMode",
     "LinkerUserType",
     "MediaState",
+    "MigrateType",
     "MigrationDetails",
+    "MultiGuestBackgroundImageInfoType",
     "MultiGuestLayoutExtra",
     "MultiGuestLayoutNonSeiExtra",
     "MultiGuestSpotExtra",
     "MultiGuestSpotNonSeiExtra",
     "NetworkState",
     "OnlineUserState",
+    "PanelLayoutType",
     "PosIdentity",
     "PosIdentityExtra",
     "PosIdentityType",
     "ReplyStatus",
     "ResolutionDemandPayload",
+    "ResolutionDemandPayloadResolutionDemandActionType",
     "RtcConnectionState",
     "Scene",
+    "SocialGameId",
+    "SocialGameJustDanceStatus",
+    "SocialGameJustDanceUserStatus",
     "SocialGameLayoutExtra",
     "SocialGameLayoutNonSeiExtra",
+    "SocialGameStatus",
     "SocialGameUserSpotExtra",
     "SocialGameUserSpotNonSeiExtra",
+    "SocialGameUserStatus",
     "SourceType",
     "SpotInfo",
     "StateType",
@@ -92,6 +104,8 @@ class ContentPositionType(betterproto2.Enum):
 
     LIVE_STUDIO_STREAM_LANDSCAPE = 3
 
+    JUST_DANCE = 5
+
 
 class GroupStatus(betterproto2.Enum):
     GROUP_STATUS_UNKNOWN = 0
@@ -99,6 +113,18 @@ class GroupStatus(betterproto2.Enum):
     WAITING = 1
 
     LINKED = 3
+
+
+class GuestSubscribeMode(betterproto2.Enum):
+    UNDEFINED = 0
+
+    NONE = 1
+
+    AUDIO_ONLY = 2
+
+    VIDEO_ONLY = 3
+
+    AUDIO_AND_VIDEO = 4
 
 
 class JoinType(betterproto2.Enum):
@@ -164,7 +190,7 @@ class KickoutReason(betterproto2.Enum):
 
 
 class LayoutEnlargeStatus(betterproto2.Enum):
-    NONE = 0
+    LAYOUT_ENLARGE_STATUS_NONE = 0
 
     SINGLE_ENLARGED = 1
 
@@ -172,7 +198,7 @@ class LayoutEnlargeStatus(betterproto2.Enum):
 
 
 class LayoutStyle(betterproto2.Enum):
-    UNDEFINED = 0
+    LAYOUT_STYLE_UNDEFINED = 0
 
     OVERLAPPING_FLOW = 1
 
@@ -181,6 +207,18 @@ class LayoutStyle(betterproto2.Enum):
     GRID_FLOW = 3
 
     GRID_FIXED = 4
+
+
+class LinkedSubReason(betterproto2.Enum):
+    LINKED_SUB_REASON_UNKNOWN = 0
+
+    REJECT_RETRY_AUTO_PERMIT = 1
+
+
+class LinkEnvelopeMessagePayloadLinkEnvelopeMessageType(betterproto2.Enum):
+    LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN = 0
+
+    LINK_ENVELOPE_MESSAGE_TYPE_RESOLUTION_DEMAND = 1
 
 
 class LinkerMode(betterproto2.Enum):
@@ -221,6 +259,30 @@ class MediaState(betterproto2.Enum):
     MEDIA_MUTED_OCCUPIED = 4
 
 
+class MigrateType(betterproto2.Enum):
+    DEFAULT = 0
+
+    MIGRATE_GROUP = 1
+
+    PERMIT_JOIN_MERGE = 2
+
+    JOIN_DIRECT_MERGE = 3
+
+    LEAVE_GROUP_SPLITED = 4
+
+    PERMIT_JOIN_FALLBACK_GROUP_CHANGED = 5
+
+
+class MultiGuestBackgroundImageInfoType(betterproto2.Enum):
+    IMAGE_INFO_TYPE_UNKNOWN = 0
+
+    IMAGE_INFO_TYPE_AIGC_BACKGROUND = 1
+
+    IMAGE_INFO_TYPE_AIGC_WALLPAPER = 2
+
+    IMAGE_INFO_TYPE_STICKER_ID = 3
+
+
 class NetworkState(betterproto2.Enum):
     STATE_NETWORK_UNDEFINED = 0
 
@@ -243,6 +305,34 @@ class OnlineUserState(betterproto2.Enum):
     STATE_NORMAL = 1
 
     STATE_PAUSED = 2
+
+
+class PanelLayoutType(betterproto2.Enum):
+    PANEL_LAYOUT_TYPE_UNDEFINED = 0
+
+    FULL_SCREEN = 1
+
+    PANEL_LAYOUT_TYPE_OVERLAPPING_FLOW = 2
+
+    PANEL_LAYOUT_TYPE_OVERLAPPING_FIXED = 3
+
+    PANEL_LAYOUT_TYPE_GRID_FLOW = 4
+
+    PANEL_LAYOUT_TYPE_GRID_FIXED = 5
+
+    GRID_FIXED_DOUBLE_LARGE = 6
+
+    OVERLAPPING_FIXED_DOUBLE_CAMP = 7
+
+    UGC = 8
+
+    AUDIO_FIXED_GRID = 9
+
+    AUDIO_SPOTLIGHT = 10
+
+    THEATER = 11
+
+    ROUND_TABLE = 12
 
 
 class PosIdentityType(betterproto2.Enum):
@@ -320,6 +410,18 @@ class ReplyStatus(betterproto2.Enum):
 
     REFUSE_IN_COHOST_WITH_GUEST = 31
 
+    REFUSE_SERVER_IN_COHOST_WITH_GUEST = 33
+
+    REFUSE_SERVER_EXCEPTION = 34
+
+
+class ResolutionDemandPayloadResolutionDemandActionType(betterproto2.Enum):
+    RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN = 0
+
+    RESOLUTION_DEMAND_ACTION_TYPE_DEMAND = 1
+
+    RESOLUTION_DEMAND_ACTION_TYPE_CANCEL = 2
+
 
 class RtcConnectionState(betterproto2.Enum):
     STATE_RTC_UNDEFINED = 0
@@ -335,6 +437,96 @@ class Scene(betterproto2.Enum):
     CO_HOST = 2
 
     MULTI_LIVE = 4
+
+
+class SocialGameId(betterproto2.Enum):
+    SOCIAL_GAME_ID_NONE = 0
+
+    SOCIAL_GAME_ID_JUST_DANCE = 1000
+
+    LUDO = 1001
+
+
+class SocialGameJustDanceStatus(betterproto2.Enum):
+    SOCIAL_GAME_JUST_DANCE_STATUS_NONE = 0
+
+    PREPARE = 1
+
+    START = 2
+
+    FINISH = 3
+
+    PREPARE_LAYOUT = 6
+
+    DATA_INVALID = 99
+
+
+class SocialGameJustDanceUserStatus(betterproto2.Enum):
+    SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE = 0
+
+    SOCIAL_GAME_JUST_DANCE_USER_STATUS_PREPARE = 1
+
+    READY = 2
+
+
+class SocialGameStatus(betterproto2.Enum):
+    NONE = 0
+
+    PREPARE = 1
+
+    START = 2
+
+    FINISH = 3
+
+    PREPARE_LAYOUT = 6
+
+    DATA_INVALID = 99
+
+    @classmethod
+    def betterproto_value_to_renamed_proto_names(cls) -> dict[int, str]:
+        return {
+            0: "SOCIAL_GAME_STATUS_NONE",
+            1: "SOCIAL_GAME_STATUS_PREPARE",
+            2: "SOCIAL_GAME_STATUS_START",
+            3: "SOCIAL_GAME_STATUS_FINISH",
+            6: "SOCIAL_GAME_STATUS_PREPARE_LAYOUT",
+            99: "SOCIAL_GAME_STATUS_DATA_INVALID",
+        }
+
+    @classmethod
+    def betterproto_renamed_proto_names_to_value(cls) -> dict[str, int]:
+        return {
+            "SOCIAL_GAME_STATUS_NONE": 0,
+            "SOCIAL_GAME_STATUS_PREPARE": 1,
+            "SOCIAL_GAME_STATUS_START": 2,
+            "SOCIAL_GAME_STATUS_FINISH": 3,
+            "SOCIAL_GAME_STATUS_PREPARE_LAYOUT": 6,
+            "SOCIAL_GAME_STATUS_DATA_INVALID": 99,
+        }
+
+
+class SocialGameUserStatus(betterproto2.Enum):
+    NONE = 0
+
+    PREPARE = 1
+
+    READY = 2
+
+    @classmethod
+    def betterproto_value_to_renamed_proto_names(cls) -> dict[int, str]:
+        return {
+            0: "SOCIAL_GAME_USER_STATUS_NONE",
+            1: "SOCIAL_GAME_USER_STATUS_PREPARE",
+            2: "SOCIAL_GAME_USER_STATUS_READY",
+        }
+
+    @classmethod
+    def betterproto_renamed_proto_names_to_value(cls) -> dict[str, int]:
+        return {
+            "SOCIAL_GAME_USER_STATUS_NONE": 0,
+            "SOCIAL_GAME_USER_STATUS_PREPARE": 1,
+            "SOCIAL_GAME_USER_STATUS_READY": 2,
+        }
 
 
 class SourceType(betterproto2.Enum):
@@ -369,6 +561,10 @@ class SourceType(betterproto2.Enum):
     TOPIC_QUICK_RECOMMEND = 14
 
     ONLINE_FRIEND_CAPSULE = 15
+
+    NR_SELF_LOSS_CAPSULE = 16
+
+    NR_OPPONENT_LOSS_CAPSULE = 17
 
     WEEKLY_RANK = 20
 
@@ -454,6 +650,54 @@ class SourceType(betterproto2.Enum):
 
     CCPK_QUICK_RE_COMMAND = 63
 
+    LEAGUE_MATCH_DIRECT_BATTLE_ACTIVITY_PAGE = 64
+
+    LEAGUE_MATCH_DIRECT_BATTLE_QUICK_PAIR = 65
+
+    LEAGUE_MATCH_DIRECT_BATTLE_QUICK_RE_COMMAND = 66
+
+    LEAGUE_MATCH_DIRECT_BATTLE_ACTIVITY_PAGE_PROFILE = 67
+
+    LEAGUE_MATCH_DIRECT_BATTLE_RANK_LIST_PROFILE = 68
+
+    MUSIC_SPOTLIGHT = 69
+
+    FRIEND_RANK_LIST_PAGE = 70
+
+    FRIEND_SUGGESTION_CAPSULE = 71
+
+    SEARCH_FRIEND_SECTION = 72
+
+    COMPANION_QUICK_COHOST = 73
+
+    COMPANION_FRIEND_COHOST = 74
+
+    COMPANION_QUICK_COHOST_QUICK_RE_COMMAND = 75
+
+    CCPK_MATCH_MANIA_INVITE = 76
+
+    CCPK_MATCH_MANIA_QUICK_PAIR = 77
+
+    CCPK_MATCH_MANIA_QUICK_RECOMMEND = 78
+
+    MUSIC_ON_STAGE_DIRECT_BATTLE_INVITE = 79
+
+    MUSIC_ON_STAGE_DIRECT_BATTLE_QUICK_PAIR = 80
+
+    MUSIC_ON_STAGE_DIRECT_BATTLE_QUICK_RECOMMEND = 81
+
+    BI_INVITATION_CAPSULE = 82
+
+    QUICK_INVITE_CAPSULE_QUICK_PAIR = 83
+
+    QUICK_INVITE_CAPSULE_QUICK_RECOMMEND = 84
+
+    QUICK_INVITE_CAPSULE_QUICK_RECOMMEND_DURING_COHOST = 85
+
+    MATCH_CAMPAIGN_DIRECT_BATTLE_ACTIVITY_PAGE = 86
+
+    FRIEND_RANK_LIST_PAGE_RECOMMEND = 87
+
 
 class StateType(betterproto2.Enum):
     STATE_INVALID = 0
@@ -519,8 +763,8 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class AnchorPanelLayoutTypeSetting(betterproto2.Message):
-    panel_layout_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        1, betterproto2.TYPE_INT32
+    panel_layout_type: "PanelLayoutType" = betterproto2.field(
+        1, betterproto2.TYPE_ENUM, default_factory=lambda: PanelLayoutType(0)
     )
 
     max_position: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
@@ -549,8 +793,10 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class BackgroundImageInfo(betterproto2.Message):
-    info_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    info_type: "MultiGuestBackgroundImageInfoType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: MultiGuestBackgroundImageInfoType(0),
     )
 
     image_info: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
@@ -653,8 +899,8 @@ default_message_pool.register_message(
 class CohostTypeSpotExtra(betterproto2.Message):
     is_enlarged: "bool" = betterproto2.field(1, betterproto2.TYPE_BOOL)
 
-    content_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(2, betterproto2.TYPE_INT32)
+    content_type: "ContentPositionType" = betterproto2.field(
+        2, betterproto2.TYPE_ENUM, default_factory=lambda: ContentPositionType(0)
     )
 
     pre_enlarge_spot_id: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
@@ -927,6 +1173,10 @@ class LayoutState(betterproto2.Message):
         betterproto2.field(6, betterproto2.TYPE_MESSAGE, optional=True)
     )
 
+    from_source: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        7, betterproto2.TYPE_STRING
+    )
+
 
 default_message_pool.register_message(
     "webcast.linkmic.common", "LayoutState", LayoutState
@@ -935,8 +1185,14 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class LinkEnvelopeMessagePayload(betterproto2.Message):
-    message_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    message_type: "LinkEnvelopeMessagePayloadLinkEnvelopeMessageType" = (
+        betterproto2.field(
+            1,
+            betterproto2.TYPE_ENUM,
+            default_factory=lambda: LinkEnvelopeMessagePayloadLinkEnvelopeMessageType(
+                0
+            ),
+        )
     )
 
     resolution_demand_payload: "ResolutionDemandPayload | None" = betterproto2.field(
@@ -1069,6 +1325,10 @@ class MigrationDetails(betterproto2.Message):
         3, betterproto2.TYPE_INT64
     )
 
+    migrate_type: "MigrateType" = betterproto2.field(
+        4, betterproto2.TYPE_ENUM, default_factory=lambda: MigrateType(0)
+    )
+
 
 default_message_pool.register_message(
     "webcast.linkmic.common", "MigrationDetails", MigrationDetails
@@ -1097,8 +1357,8 @@ class MultiGuestLayoutExtra(betterproto2.Message):
         5, betterproto2.TYPE_ENUM, default_factory=lambda: LayoutEnlargeStatus(0)
     )
 
-    current_panel_layout_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        6, betterproto2.TYPE_INT32
+    current_panel_layout_type: "PanelLayoutType" = betterproto2.field(
+        6, betterproto2.TYPE_ENUM, default_factory=lambda: PanelLayoutType(0)
     )
 
     social_game: "SocialGameLayoutExtra | None" = betterproto2.field(
@@ -1116,6 +1376,8 @@ class MultiGuestLayoutNonSeiExtra(betterproto2.Message):
     social_game: "SocialGameLayoutNonSeiExtra | None" = betterproto2.field(
         1, betterproto2.TYPE_MESSAGE, optional=True
     )
+
+    enable_sharebg_show: "bool" = betterproto2.field(2, betterproto2.TYPE_BOOL)
 
 
 default_message_pool.register_message(
@@ -1137,8 +1399,8 @@ class MultiGuestSpotExtra(betterproto2.Message):
         betterproto2.field(5, betterproto2.TYPE_INT32)
     )
 
-    content_position_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        6, betterproto2.TYPE_INT32
+    content_position_type: "ContentPositionType" = betterproto2.field(
+        6, betterproto2.TYPE_ENUM, default_factory=lambda: ContentPositionType(0)
     )
 
     social_game_user: "SocialGameUserSpotExtra | None" = betterproto2.field(
@@ -1185,6 +1447,10 @@ class PosIdentityExtra(betterproto2.Message):
         1, betterproto2.TYPE_STRING
     )
 
+    guest_subscribe_mode: "GuestSubscribeMode" = betterproto2.field(
+        2, betterproto2.TYPE_ENUM, default_factory=lambda: GuestSubscribeMode(0)
+    )
+
 
 default_message_pool.register_message(
     "webcast.linkmic.common", "PosIdentityExtra", PosIdentityExtra
@@ -1193,8 +1459,10 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class ResolutionDemandPayload(betterproto2.Message):
-    action: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    action: "ResolutionDemandPayloadResolutionDemandActionType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ResolutionDemandPayloadResolutionDemandActionType(0),
     )
 
     width_ratio: "float" = betterproto2.field(2, betterproto2.TYPE_DOUBLE)
@@ -1233,12 +1501,12 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class SocialGameLayoutExtra(betterproto2.Message):
-    game_id: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    game_id: "SocialGameId" = betterproto2.field(
+        1, betterproto2.TYPE_ENUM, default_factory=lambda: SocialGameId(0)
     )
 
-    game_just_dance_status: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        2, betterproto2.TYPE_INT32
+    game_just_dance_status: "SocialGameJustDanceStatus" = betterproto2.field(
+        2, betterproto2.TYPE_ENUM, default_factory=lambda: SocialGameJustDanceStatus(0)
     )
 
     game_session_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
@@ -1265,6 +1533,38 @@ class SocialGameLayoutExtra(betterproto2.Message):
         8, betterproto2.TYPE_STRING
     )
 
+    loki_update_ts: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(9, betterproto2.TYPE_INT64)
+    )
+
+    external_room_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        10, betterproto2.TYPE_STRING
+    )
+
+    external_round_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        11, betterproto2.TYPE_STRING
+    )
+
+    social_game_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(12, betterproto2.TYPE_INT64)
+    )
+
+    game_provider_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        13, betterproto2.TYPE_INT64
+    )
+
+    external_game_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        14, betterproto2.TYPE_INT64
+    )
+
+    stream_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        15, betterproto2.TYPE_STRING
+    )
+
+    game_status: "SocialGameStatus" = betterproto2.field(
+        16, betterproto2.TYPE_ENUM, default_factory=lambda: SocialGameStatus(0)
+    )
+
 
 default_message_pool.register_message(
     "webcast.linkmic.common", "SocialGameLayoutExtra", SocialGameLayoutExtra
@@ -1285,13 +1585,23 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class SocialGameUserSpotExtra(betterproto2.Message):
-    game_just_dance_user_status: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        1, betterproto2.TYPE_INT32
+    game_just_dance_user_status: "SocialGameJustDanceUserStatus" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: SocialGameJustDanceUserStatus(0),
     )
 
     is_enlarged: "bool" = betterproto2.field(2, betterproto2.TYPE_BOOL)
 
     is_main_content: "bool" = betterproto2.field(3, betterproto2.TYPE_BOOL)
+
+    render_type: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(4, betterproto2.TYPE_INT64)
+    )
+
+    game_user_status: "SocialGameUserStatus" = betterproto2.field(
+        5, betterproto2.TYPE_ENUM, default_factory=lambda: SocialGameUserStatus(0)
+    )
 
 
 default_message_pool.register_message(

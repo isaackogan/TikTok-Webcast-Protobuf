@@ -20,6 +20,7 @@ __all__ = (
     "StoreOfficialLabel",
     "TopRatedInfo",
     "TopRatedStyle",
+    "UserSummary",
 )
 
 import typing
@@ -496,7 +497,56 @@ default_message_pool.register_message(
 )
 
 
+@dataclass(eq=False, repr=False)
+class UserSummary(betterproto2.Message):
+    id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT64)
+    )
+
+    nickname: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    avatar_thumb: "__model__base__.ImageModel | None" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    avatar_medium: "__model__base__.ImageModel | None" = betterproto2.field(
+        4, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    avatar_large: "__model__base__.ImageModel | None" = betterproto2.field(
+        5, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    display_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        6, betterproto2.TYPE_STRING
+    )
+
+    sec_uid: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        7, betterproto2.TYPE_STRING
+    )
+
+    secret: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(8, betterproto2.TYPE_INT32)
+    )
+
+    follow_info: "__shared__.FollowInfo | None" = betterproto2.field(
+        9, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    own_room: "__shared__.OwnRoom | None" = betterproto2.field(
+        10, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.message.proto", "UserSummary", UserSummary
+)
+
+
 from ... import shared as __shared__
+from ...model import base as __model__base__
 from ...model import data as __model__data__
 from ...model.base import user as __model__base__user__
 from ...model.message import common as __model__message__common__

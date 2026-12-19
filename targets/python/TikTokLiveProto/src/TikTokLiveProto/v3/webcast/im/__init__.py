@@ -4,6 +4,7 @@
 # This file has been @generated
 
 __all__ = (
+    "AwardReason",
     "BarrageMessageBarrageType",
     "BarrageMessageIconDisplayType",
     "BarrageMessageRenderType",
@@ -12,6 +13,7 @@ __all__ = (
     "BattleRewardSettleRewardStatus",
     "BattleTaskMessageType",
     "BattleTaskSettleResult",
+    "BizLayoutExtra",
     "BizLayoutState",
     "BizSpotExtra",
     "BizSpotInfo",
@@ -25,6 +27,7 @@ __all__ = (
     "ControlAction",
     "DisplayStyle",
     "ExhibitionType",
+    "FollowType",
     "GameActionType",
     "GameRankNotifyMessageMsgType",
     "GiftMessageIgnoreConfig",
@@ -58,15 +61,18 @@ __all__ = (
     "MicIdxOperation",
     "MultiGuestBizLayoutExtra",
     "MultiGuestBizSpotExtra",
+    "MusicEffectTier",
     "MuteStatus",
     "OldSubscribeStatus",
     "OpType",
     "P2PGroupChangeContent",
     "PartnershipDropsUpdateMessageChangeMode",
     "PartnershipGameOfflineMessageOfflineGameInfoOfflineType",
+    "PermitGroupType",
     "PermitJoinGroupBizContent",
     "PermitJoinGroupContent",
     "PinMessageActionType",
+    "PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation",
     "PublicAreaMessageCommonCreatorSuccessInfoTopicDisplayLocation",
     "PublicAreaMessageCommonPortraitInfoUserMetricsUserMetricsType",
     "PushHeader",
@@ -78,6 +84,7 @@ __all__ = (
     "ScoreType",
     "ShowType",
     "SoundWareEffectExtra",
+    "SpecialEffectType",
     "SubPinEventMessageActionType",
     "SubscribeType",
     "SubscribingStatus",
@@ -103,54 +110,104 @@ _COMPILER_VERSION = "0.9.0"
 betterproto2.check_compiler_version(_COMPILER_VERSION)
 
 
+class AwardReason(betterproto2.Enum):
+    NORMAL = 0
+
+    LEAGUE_MATCH_BOOST = 1
+
+
 class BarrageMessageBarrageType(betterproto2.Enum):
     UNKNOWN = 0
 
+    BARRAGE_MESSAGE_BARRAGE_TYPE_UNKNOWN = 0
+
     E_COM_ORDERING = 1
+
+    ECOM_ORDERING = 1
 
     E_COM_BUYING = 2
 
-    NORMAL = 3
+    ECOM_BUYING = 2
+
+    BARRAGE_MESSAGE_BARRAGE_TYPE_NORMAL = 3
+
+    BARRAGE_MESSAGE_BARRAGE_TYPE_NORMAL_A0C1EC1F = 3
 
     SUBSCRIBE = 4
 
+    BARRAGE_MESSAGE_BARRAGE_TYPE_SUBSCRIBE = 4
+
     EVENT_VIEW = 5
+
+    BARRAGE_MESSAGE_BARRAGE_TYPE_EVENT_VIEW = 5
 
     EVENT_REGISTERED = 6
 
+    BARRAGE_MESSAGE_BARRAGE_TYPE_EVENT_REGISTERED = 6
+
     SUBSCRIBE_GIFT = 7
+
+    BARRAGE_MESSAGE_BARRAGE_TYPE_SUBSCRIBE_GIFT = 7
 
     USER_UPGRADE = 8
 
+    BARRAGE_MESSAGE_BARRAGE_TYPE_USER_UPGRADE = 8
+
     GRADE_USER_ENTRANCE_NOTIFICATION = 9
+
+    BARRAGE_MESSAGE_BARRAGE_TYPE_GRADE_USER_ENTRANCE_NOTIFICATION = 9
 
     FANS_LEVEL_UPGRADE = 10
 
+    BARRAGE_MESSAGE_BARRAGE_TYPE_FANS_LEVEL_UPGRADE = 10
+
     FANS_LEVEL_ENTRANCE = 11
+
+    BARRAGE_MESSAGE_BARRAGE_TYPE_FANS_LEVEL_ENTRANCE = 11
 
     GAME_PARTNERSHIP = 12
 
+    BARRAGE_MESSAGE_BARRAGE_TYPE_GAME_PARTNERSHIP = 12
+
     GIFT_GALLERY = 13
+
+    BARRAGE_MESSAGE_BARRAGE_TYPE_GIFT_GALLERY = 13
 
     E_COM_BOUGHT = 14
 
+    ECOM_BOUGHT = 14
+
     ENIGMA_ENTRANCE = 15
 
+    BARRAGE_MESSAGE_BARRAGE_TYPE_ENIGMA_ENTRANCE = 15
+
     COMMON_BARRAGE = 100
+
+    BARRAGE_MESSAGE_BARRAGE_TYPE_COMMON_BARRAGE = 100
 
 
 class BarrageMessageIconDisplayType(betterproto2.Enum):
     ICON_DISPLAY_TYPE_IMAGE = 0
 
+    BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_IMAGE = 0
+
     ICON_DISPLAY_TYPE_BADGE = 1
+
+    BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_BADGE = 1
 
 
 class BarrageMessageRenderType(betterproto2.Enum):
     RENDER_TYPE_NATIVE = 0
 
+    BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_NATIVE = 0
+
     RENDER_TYPE_HYBRID = 1
 
+    BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_HYBRID = 1
+
     RENDER_TYPE_ALPHA = 2
+
+    BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_ALPHA = 2
 
 
 class BarrageMessageShowType(betterproto2.Enum):
@@ -185,6 +242,14 @@ class BattleCardMsgType(betterproto2.Enum):
     USE_TOP_3_CARD = 11
 
     USE_VAULT_GLOVE_CARD = 12
+
+    USE_MUSIC_CARD = 13
+
+    MUSIC_AWARD_NOTICE = 14
+
+    MUSIC_EFFECT_NOTICE = 15
+
+    ANCHOR_LEFT_CARD_REFUND_NOTICE = 16
 
 
 class BattleRewardSettleRewardStatus(betterproto2.Enum):
@@ -306,9 +371,25 @@ class DisplayStyle(betterproto2.Enum):
 class ExhibitionType(betterproto2.Enum):
     EXHIBITION_TYPE_DEFAULT = 0
 
+    EXHIBITION_TYPE_DEFAULT_5DB7DDBE = 0
+
     FOLD = 1
 
+    EXHIBITION_TYPE_FOLD = 1
+
     PUBLIC_SCREEN = 2
+
+    EXHIBITION_TYPE_PUBLIC_SCREEN = 2
+
+
+class FollowType(betterproto2.Enum):
+    FOLLOW_ANCHOR = 0
+
+    ANCHOR_FOLLOW_GUEST = 1
+
+    GUEST_FOLLOW_ANCHOR = 2
+
+    GUEST_FOLLOW_GUEST = 3
 
 
 class GameActionType(betterproto2.Enum):
@@ -319,6 +400,8 @@ class GameActionType(betterproto2.Enum):
     FOLLOW = 2
 
     COMMENT = 3
+
+    SWITCH = 4
 
 
 class GameRankNotifyMessageMsgType(betterproto2.Enum):
@@ -350,11 +433,19 @@ class GiftMessageVersion(betterproto2.Enum):
 class GiftSource(betterproto2.Enum):
     GIFT_SOURCE_UNKNOWN = 0
 
+    GIFT_SOURCE_UNKNOWN_1FA536F1 = 0
+
     PLATFORM = 1
+
+    GIFT_SOURCE_PLATFORM = 1
 
     USER_BUY_RANDOM = 2
 
+    GIFT_SOURCE_USER_BUY_RANDOM = 2
+
     USER_BUY_SPECIFIC = 3
+
+    GIFT_SOURCE_USER_BUY_SPECIFIC = 3
 
 
 class HitAbStatus(betterproto2.Enum):
@@ -420,6 +511,24 @@ class JumpPage(betterproto2.Enum):
 
     RANK_STICKER_SETTING = 26
 
+    AI_SCRIPT_SETTING = 27
+
+    GAME_PRANK = 28
+
+    REF_REVENUE_SCHEMA = 29
+
+    INTERACTIVE_GAME_PLAY = 30
+
+    AI_CUE_SETTING = 31
+
+    LIVE_GOAL_REWARD = 32
+
+    LIVE_GOAL_PIN = 33
+
+    INTERACTIVE_GAME_DETAIL = 34
+
+    GAME_HIGHLIGHT_HYPE = 35
+
 
 class LinkLayerMessageType(betterproto2.Enum):
     LINKER_UNKNOWN = 0
@@ -460,51 +569,71 @@ class LinkLayerMessageType(betterproto2.Enum):
 
     LINKER_GROUP_CHANGE = 18
 
+    LINKER_JOIN_GROUP_DIRECT = 19
+
+    LINKER_JOIN_ROOM_DIRECT = 20
+
+    LINKER_ENVELOPE_NOTIFY = 21
+
 
 class LinkMicArmiesTriggerReason(betterproto2.Enum):
     LINK_MIC_ARMIES_TRIGGER_REASON_UNKNOWN = 0
 
+    LINK_MIC_ARMIES_TRIGGER_REASON_UNKNOWN_5E7A0B6C = 0
+
     SCORE_UPDATE = 1
+
+    LINK_MIC_ARMIES_TRIGGER_REASON_SCORE_UPDATE = 1
 
     BATTLE_END = 2
 
+    LINK_MIC_ARMIES_TRIGGER_REASON_BATTLE_END = 2
+
     OPT_OUT_UPDATE = 3
+
+    LINK_MIC_ARMIES_TRIGGER_REASON_OPT_OUT_UPDATE = 3
 
     KEEP_ALIVE = 4
 
+    LINK_MIC_ARMIES_TRIGGER_REASON_KEEP_ALIVE = 4
+
     EFFECT_UPDATE = 5
+
+    LINK_MIC_ARMIES_TRIGGER_REASON_EFFECT_UPDATE = 5
 
 
 class LinkMicBattleBattleAction(betterproto2.Enum):
-    LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN = 0
+    LINK_MIC_BATTLE_ACTION_UNKNOWN = 0
 
-    INVITE = 1
+    LINK_MIC_BATTLE_ACTION_INVITE = 1
 
-    REJECT = 2
+    LINK_MIC_BATTLE_ACTION_REJECT = 2
 
-    CANCEL = 3
+    LINK_MIC_BATTLE_ACTION_CANCEL = 3
 
-    OPEN = 4
+    LINK_MIC_BATTLE_ACTION_OPEN = 4
 
-    FINISH = 5
+    LINK_MIC_BATTLE_ACTION_FINISH = 5
 
-    LINK_MIC_BATTLE_BATTLE_ACTION_CUT_SHORT = 6
+    LINK_MIC_BATTLE_ACTION_CUT_SHORT = 6
 
-    ACCEPT = 7
+    LINK_MIC_BATTLE_ACTION_ACCEPT = 7
 
-    QUIT_APPLY = 8
+    LINK_MIC_BATTLE_ACTION_QUIT_APPLY = 8
 
-    DECLINE_QUIT = 9
+    LINK_MIC_BATTLE_ACTION_DECLINE_QUIT = 9
 
-    DECLINE_OFF_QUIT = 10
+    LINK_MIC_BATTLE_ACTION_DECLINE_OFF_QUIT = 10
 
-    LEAVE_LINKMIC = 11
+    LINK_MIC_BATTLE_ACTION_LEAVE_LINKMIC = 11
 
 
 class LinkMicBattlePunishFinishReason(betterproto2.Enum):
     TIME_UP = 0
 
     CUT_SHORT = 1
+
+    CUT_SHORT_REMATCH_RECOMMEND = 2
 
 
 class MemberMessageAction(betterproto2.Enum):
@@ -694,45 +823,89 @@ class MemberMessageAction(betterproto2.Enum):
 class MessageDisplayStyle(betterproto2.Enum):
     MESSAGE_DISPLAY_STYLE_DEFAULT = 0
 
+    MESSAGE_DISPLAY_STYLE_DEFAULT_7C3093E3 = 0
+
     POPUP = 1
+
+    MESSAGE_DISPLAY_STYLE_POPUP = 1
 
 
 class MessageType(betterproto2.Enum):
     SUB_SUCCESS = 0
 
+    MESSAGE_TYPE_SUB_SUCCESS = 0
+
     ANCHOR_REMINDER = 1
+
+    MESSAGE_TYPE_ANCHOR_REMINDER = 1
 
     ENTER_ROOM_EXPIRE_SOON = 2
 
+    MESSAGE_TYPE_ENTER_ROOM_EXPIRE_SOON = 2
+
     SUB_GOAL_CREATE_TO_ANCHOR = 3
+
+    MESSAGE_TYPE_SUB_GOAL_CREATE_TO_ANCHOR = 3
 
     SUB_GOAL_COMPLETE_TO_AUDIENCE = 4
 
+    MESSAGE_TYPE_SUB_GOAL_COMPLETE_TO_AUDIENCE = 4
+
     SUB_GOAL_COMPLETE_TO_ANCHOR = 5
+
+    MESSAGE_TYPE_SUB_GOAL_COMPLETE_TO_ANCHOR = 5
 
     SUB_GIFT_TIKTOK_2_USER_NOTICE = 6
 
+    MESSAGE_TYPE_SUB_GIFT_TIKTOK_2_USER_NOTICE = 6
+
     SUB_GIFT_TIKTOK_2_ANCHOR_NOTICE = 7
+
+    MESSAGE_TYPE_SUB_GIFT_TIKTOK_2_ANCHOR_NOTICE = 7
 
     SUB_GIFT_T_RECEIVES_END_NOTICE = 8
 
+    SUB_GIFT_T_RECEIVE_SEND_NOTICE = 8
+
     SUB_GIFTS_END_SUCCEED_ROOM_MESSAGE = 9
+
+    SUB_GIFT_SEND_SUCCEED_ROOM_MESSAGE = 9
 
     SUB_GIFTS_END_SUCCEED_ANCHOR_NOTICE = 10
 
+    SUB_GIFT_SEND_SUCCEED_ANCHOR_NOTICE = 10
+
     SUB_GIFT_LOW_VERSION_UPGRADE_NOTICE = 11
+
+    MESSAGE_TYPE_SUB_GIFT_LOW_VERSION_UPGRADE_NOTICE = 11
 
     SUB_GIFT_USER_BUY_AU_TH_NOTICE = 12
 
+    SUB_GIFT_USER_BUY_AUTH_NOTICE = 12
+
     SUB_COMMON_TEXT_NOTICE = 13
 
+    MESSAGE_TYPE_SUB_COMMON_TEXT_NOTICE = 13
+
     SUB_MODERATOR_PIN_PERK = 14
+
+    MESSAGE_TYPE_SUB_MODERATOR_PIN_PERK = 14
 
 
 class MicIdxOperation(betterproto2.Enum):
     MIC_IDX_OP_ON = 0
 
     MIC_IDX_OP_OFF = 1
+
+
+class MusicEffectTier(betterproto2.Enum):
+    UNSPECIFIED = 0
+
+    MUSIC_EFFECT_TIER_DEFAULT = 1
+
+    SMALL = 2
+
+    LARGE = 3
 
 
 class MuteStatus(betterproto2.Enum):
@@ -758,13 +931,23 @@ class MuteStatus(betterproto2.Enum):
 class OldSubscribeStatus(betterproto2.Enum):
     FIRST = 0
 
+    OLD_SUBSCRIBE_STATUS_FIRST = 0
+
     RESUB = 1
+
+    OLD_SUBSCRIBE_STATUS_RESUB = 1
 
     SUB_IN_GRACE_PERIOD = 2
 
+    OLD_SUBSCRIBE_STATUS_SUB_IN_GRACE_PERIOD = 2
+
     SUB_NOT_IN_GRACE_PERIOD = 3
 
+    OLD_SUBSCRIBE_STATUS_SUB_NOT_IN_GRACE_PERIOD = 3
+
     OLD_SUBSCRIBE_STATUS_DEFAULT = 100
+
+    OLD_SUBSCRIBE_STATUS_DEFAULT_6B38B276 = 100
 
 
 class OpType(betterproto2.Enum):
@@ -795,6 +978,14 @@ class PartnershipGameOfflineMessageOfflineGameInfoOfflineType(betterproto2.Enum)
     DROPS_OFFLINE = 2
 
 
+class PermitGroupType(betterproto2.Enum):
+    PERMIT_GROUP_TYPE_UNKNOWN = 0
+
+    PERMIT_GROUP_NORMAL = 1
+
+    PERMIT_GROUP_DIRECT = 2
+
+
 class PinMessageActionType(betterproto2.Enum):
     UN_KOWN = 0
 
@@ -803,12 +994,44 @@ class PinMessageActionType(betterproto2.Enum):
     PIN_CANCEL = 2
 
 
+class PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation(
+    betterproto2.Enum
+):
+    DISPLAY_LOCATION_FULL_SCREEN = 0
+
+    DISPLAY_LOCATION_PUBLIC_SCREEN = 1
+
+    DISPLAY_LOCATION_BOTH = 2
+
+    DISPLAY_LOCATION_PC = 3
+
+
 class PublicAreaMessageCommonCreatorSuccessInfoTopicDisplayLocation(betterproto2.Enum):
     DISPLAY_LOCATION_FULL_SCREEN = 0
 
     DISPLAY_LOCATION_PUBLIC_SCREEN = 1
 
     DISPLAY_LOCATION_BOTH = 2
+
+    DISPLAY_LOCATION_PC = 3
+
+    @classmethod
+    def betterproto_value_to_renamed_proto_names(cls) -> dict[int, str]:
+        return {
+            0: "PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN",
+            1: "PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PUBLIC_SCREEN",
+            2: "PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_BOTH",
+            3: "PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PC",
+        }
+
+    @classmethod
+    def betterproto_renamed_proto_names_to_value(cls) -> dict[str, int]:
+        return {
+            "PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN": 0,
+            "PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PUBLIC_SCREEN": 1,
+            "PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_BOTH": 2,
+            "PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PC": 3,
+        }
 
 
 class PublicAreaMessageCommonPortraitInfoUserMetricsUserMetricsType(betterproto2.Enum):
@@ -838,6 +1061,24 @@ class RankTextMessageRankTestMessageScene(betterproto2.Enum):
 
     TILE_REWARD_GUIDE = 4
 
+    MUSIC_SPOTLIGHT_ANCHOR_START_LIVE_GUIDE = 5
+
+    MUSIC_SPOTLIGHT_ANCHOR_DENSITY_NOT_ENOUGH_GUIDE = 6
+
+    MUSIC_SPOTLIGHT_ANCHOR_SCORE_NOT_ENOUGH_GUIDE = 7
+
+    MUSIC_SPOTLIGHT_ANCHOR_REMOVE_RANK_WARN = 8
+
+    MUSIC_SPOTLIGHT_AUDIENCE_NEW_FEATURE_GUIDE = 9
+
+    MUSIC_SPOTLIGHT_AUDIENCE_ENTER_RANK_NOTIFY = 10
+
+    E_COM_LIVE_ROOM_BUYER_TOP_N_UPDATE_PUBLIC_SCREEN = 11
+
+    MUSIC_SPOTLIGHT_ANCHOR_REMOVE_RANK_NOTICE = 12
+
+    FRIEND_RANK_MATCH_RECOMMEND_PUBLIC_SCREEN = 13
+
 
 class ScoreType(betterproto2.Enum):
     SCORE_TYPE_UNKNOWN = 0
@@ -853,36 +1094,72 @@ class ShowType(betterproto2.Enum):
     PLUG = 1
 
 
+class SpecialEffectType(betterproto2.Enum):
+    SPECIAL_EFFECT_DEFAULT_STUN_HAMMER = 0
+
+    SPECIAL_EFFECT_COMMUNITY_HEART_ME = 1
+
+
 class SubPinEventMessageActionType(betterproto2.Enum):
     SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN = 0
 
+    SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN_EC68018A = 0
+
     SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN = 1
 
+    SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN_D8170675 = 1
+
     UNPIN = 2
+
+    SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNPIN = 2
+
+    UPDATE = 3
+
+    SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UPDATE = 3
 
 
 class SubscribeType(betterproto2.Enum):
     ONCE = 0
 
+    SUBSCRIBE_TYPE_ONCE = 0
+
     AUTO = 1
 
+    SUBSCRIBE_TYPE_AUTO = 1
+
     SUBSCRIBE_TYPE_DEFAULT = 100
+
+    SUBSCRIBE_TYPE_DEFAULT_89DE7675 = 100
 
 
 class SubscribingStatus(betterproto2.Enum):
     SUBSCRIBING_STATUS_UNKNOWN = 0
 
+    SUBSCRIBING_STATUS_UNKNOWN_29BCCC8C = 0
+
     SUBSCRIBING_STATUS_ONCE = 1
+
+    SUBSCRIBING_STATUS_ONCE_54F573F2 = 1
 
     CIRCLE = 2
 
+    SUBSCRIBING_STATUS_CIRCLE = 2
+
     CIRCLE_CANCEL = 3
+
+    SUBSCRIBING_STATUS_CIRCLE_CANCEL = 3
 
     REFUND = 4
 
+    SUBSCRIBING_STATUS_REFUND = 4
+
     IN_GRACE_PERIOD = 5
 
+    SUBSCRIBING_STATUS_IN_GRACE_PERIOD = 5
+
     NOT_IN_GRACE_PERIOD = 6
+
+    SUBSCRIBING_STATUS_NOT_IN_GRACE_PERIOD = 6
 
 
 class TextType(betterproto2.Enum):
@@ -894,9 +1171,25 @@ class TextType(betterproto2.Enum):
 class UnionAnimationInfoType(betterproto2.Enum):
     NO_UNION_ANIMATION = 0
 
+    UNION_ANIMATION_INFO_TYPE_NO_UNION_ANIMATION = 0
+
     LOOP = 1
 
+    UNION_ANIMATION_INFO_TYPE_LOOP = 1
+
     LOCK = 2
+
+    UNION_ANIMATION_INFO_TYPE_LOCK = 2
+
+
+@dataclass(eq=False, repr=False)
+class BizLayoutExtra(betterproto2.Message):
+    layout_key: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message("webcast.im", "BizLayoutExtra", BizLayoutExtra)
 
 
 @dataclass(eq=False, repr=False)
@@ -907,6 +1200,10 @@ class BizLayoutState(betterproto2.Message):
 
     co_host_biz_layout_extra: "CoHostBizLayoutExtra | None" = betterproto2.field(
         2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    biz_layout_extra: "BizLayoutExtra | None" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, optional=True
     )
 
 
@@ -1117,13 +1414,27 @@ class JoinGroupBizContent(betterproto2.Message):
         )
     )
 
-    matched_preference_tag: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        13, betterproto2.TYPE_INT32
+    matched_preference_tag: "_model__data__.MatchPreferenceTag" = betterproto2.field(
+        13,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: _model__data__.MatchPreferenceTag(0),
     )
 
     join_session_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
         14, betterproto2.TYPE_STRING
     )
+
+    preference_outcomes: "list[_chatroom__model__interact__audience__.PreferenceMatchOutcome]" = betterproto2.field(
+        15, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+    force_insert_type: "_model__data__.ForceInsertType" = betterproto2.field(
+        16,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: _model__data__.ForceInsertType(0),
+    )
+
+    is_missed_invite: "bool" = betterproto2.field(17, betterproto2.TYPE_BOOL)
 
     join_group_msg_extra: "JoinGroupMessageExtra | None" = betterproto2.field(
         101, betterproto2.TYPE_MESSAGE, optional=True
@@ -1355,6 +1666,18 @@ class LeaveJoinGroupContent(betterproto2.Message):
         4, betterproto2.TYPE_STRING, repeated=True
     )
 
+    group_user: "_linkmic__common__.GroupChannelAllUser | None" = betterproto2.field(
+        5, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    group_rtc_info: "list[_model__message__linkcore__.RtcExtraInfo]" = (
+        betterproto2.field(6, betterproto2.TYPE_MESSAGE, repeated=True)
+    )
+
+    migration_details: "_linkmic__common__.MigrationDetails | None" = (
+        betterproto2.field(7, betterproto2.TYPE_MESSAGE, optional=True)
+    )
+
 
 default_message_pool.register_message(
     "webcast.im", "LeaveJoinGroupContent", LeaveJoinGroupContent
@@ -1497,8 +1820,10 @@ class PermitJoinGroupBizContent(betterproto2.Message):
 
     skip_cancel_match: "bool" = betterproto2.field(3, betterproto2.TYPE_BOOL)
 
-    matched_preference_tag: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        4, betterproto2.TYPE_INT32
+    matched_preference_tag: "_model__data__.MatchPreferenceTag" = betterproto2.field(
+        4,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: _model__data__.MatchPreferenceTag(0),
     )
 
     quick_cohost_invitee_user_info: "QuickCohostInviteeUserInfo | None" = (
@@ -1515,6 +1840,10 @@ class PermitJoinGroupBizContent(betterproto2.Message):
 
     join_session_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
         7, betterproto2.TYPE_STRING
+    )
+
+    preference_outcomes: "list[_chatroom__model__interact__audience__.PreferenceMatchOutcome]" = betterproto2.field(
+        8, betterproto2.TYPE_MESSAGE, repeated=True
     )
 
 
@@ -1557,8 +1886,8 @@ class PermitJoinGroupContent(betterproto2.Message):
         7, betterproto2.TYPE_STRING, repeated=True
     )
 
-    permit_group_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        8, betterproto2.TYPE_INT32
+    permit_group_type: "PermitGroupType" = betterproto2.field(
+        8, betterproto2.TYPE_ENUM, default_factory=lambda: PermitGroupType(0)
     )
 
     cross_room_layout: "_linkmic__common__.LayoutData | None" = betterproto2.field(
@@ -1885,8 +2214,10 @@ class WebcastLinkStateMessage(betterproto2.Message):
         15, betterproto2.TYPE_INT64, repeated=True
     )
 
-    linker_mode: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(16, betterproto2.TYPE_INT32)
+    linker_mode: "_linkmic__common__.LinkerMode" = betterproto2.field(
+        16,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: _linkmic__common__.LinkerMode(0),
     )
 
     multi_guest_biz_info: "_linkmic__common__.LinkStateMultiGuestBizExtra | None" = (
@@ -1957,6 +2288,7 @@ from .. import model as _model__
 from .. import shared as _shared__
 from ..chatroom.interact import model as _chatroom__interact__model__
 from ..chatroom.model import interact as _chatroom__model__interact__
+from ..chatroom.model.interact import audience as _chatroom__model__interact__audience__
 from ..linkmic import common as _linkmic__common__
 from ..model import base as _model__base__
 from ..model import data as _model__data__

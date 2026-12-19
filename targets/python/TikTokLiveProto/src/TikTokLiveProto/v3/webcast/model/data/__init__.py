@@ -14,21 +14,29 @@ __all__ = (
     "BadgeSceneType",
     "BadgeTextPosition",
     "BattleAbTestType",
-    "BattleInviteType",
+    "BattleItemCardQueueType",
+    "BattleItemCardType",
     "BattleResultResult",
     "BattleScene",
+    "BattleSeriesFormat",
+    "BattleSeriesPhase",
+    "BattleSeriesSideType",
+    "BattleSeriesTerminationReason",
     "BattleSettingsBattleStatus",
     "BattleType",
     "ClassType",
     "CoHostPermissoinType",
     "CohostAbTestType",
+    "CohostInvitationRoleType",
     "CohostLayoutMode",
     "CohostNudgeInfo",
+    "CommunitySlotType",
     "ContentSource",
     "DetailBlockReason",
     "DiffInfo",
     "DisplayControlHorizontalOnclickTriggerType",
     "DisplayStatus",
+    "DistributionStrategyResourceType",
     "EffectStruct",
     "EmotePrivateType",
     "EmoteScene",
@@ -38,13 +46,17 @@ __all__ = (
     "EnvelopeDisplay",
     "EnvelopeFollowShowStatus",
     "EventUserInfo",
+    "ForceInsertType",
     "GamepadTaskType",
     "GiftPanelBeaconBubbleType",
     "GiftPermissionType",
     "GiftShowType",
     "GiftStructSchemeGiftType",
+    "GiftTrayBackgroundAnimationStyle",
     "GiftTrayStyle",
+    "GoalAuditInfoAuditTaskType",
     "GoalMessageSource",
+    "GoalRewardSource",
     "GuestMicCameraChangeScene",
     "GuestMicCameraManageOp",
     "HashtagNamespace",
@@ -62,26 +74,41 @@ __all__ = (
     "LinkmicReplyType",
     "LinkmicShareRevenueSetting",
     "LinkmicStatus",
+    "LinkmicUserSettingDisableGuestOpenCamera",
     "LinkmicUserSettingDisableVideoLinkmic",
     "LinkmicUserSettingLayout",
+    "LinkmicUserSettingMultiGuestAllowCohostInvitation",
     "LinkmicUserSettingMultiGuestApplyAutoApprove",
+    "LinkmicUserSettingMultiGuestShareRevenueRatio",
     "LinkmicUserSettingShowAction",
     "LinkmicUserStatus",
     "LiveEventInfoEventPayMethod",
     "MatchGameplayOption",
     "MatchInfoMultiplierType",
+    "MatchPreferenceTag",
+    "MatchProgressBarEffectLevel",
+    "MatchTheme",
+    "MatchTitleBarTriggerType",
+    "MgMatchType",
+    "MgSourceRole",
     "MsgFilter",
     "MultiGuestOutsideRoomInviteSource",
+    "MultiplierType",
+    "MusicCardDetectionResult",
     "OptPairStatus",
     "PaidEventPreview",
     "PerceptionDialogIconType",
     "PinCardType",
+    "PinSource",
     "PollAppealStatus",
     "PollEndType",
     "PollKind",
     "PollTemplateStatus",
     "Position",
+    "PreferenceType",
     "ProfitRankType",
+    "ProgressBarGiftDisplayScope",
+    "ProgressBarGiftEffectLevel",
     "PunishTypeId",
     "ReserveReplyStatus",
     "RewardCondition",
@@ -105,6 +132,8 @@ __all__ = (
     "TimerStatus",
     "TopicActionType",
     "UrlDataStruct",
+    "UserAvatarHashInfoAvatarHashType",
+    "UserCreatorScoreLevelEnum",
     "UserEcommerceEntranceCreatorType",
     "UserEcommerceEntranceEntranceType",
     "UserEcommerceEntranceSellingPointLiveSellingPointType",
@@ -169,25 +198,49 @@ class ActionButtonType(betterproto2.Enum):
 
     INVITE_ON_MIC = 18
 
+    GALLERY = 19
+
+    E_COMMERCE_APP_PC = 20
+
+    MULTI_GUEST_INVITATION = 21
+
+    MULTI_GUEST_ACCEPTANCE = 22
+
 
 class AffiliatedInfoStickerShowScene(betterproto2.Enum):
     NORMAL = 0
 
+    AFFILIATED_INFO_STICKER_SHOW_SCENE_NORMAL = 0
+
     SETTLING = 1
 
+    AFFILIATED_INFO_STICKER_SHOW_SCENE_SETTLING = 1
+
     SETTLED = 2
+
+    AFFILIATED_INFO_STICKER_SHOW_SCENE_SETTLED = 2
 
 
 class AuditStatus(betterproto2.Enum):
     AUDIT_STATUS_UNKNOWN = 0
 
+    AUDIT_STATUS_UNKNOWN_8EEE67F7 = 0
+
     PASS = 1
+
+    AUDIT_STATUS_PASS = 1
 
     FAILED = 2
 
+    AUDIT_STATUS_FAILED = 2
+
     REVIEWING = 3
 
+    AUDIT_STATUS_REVIEWING = 3
+
     FORBIDDEN = 4
+
+    AUDIT_STATUS_FORBIDDEN = 4
 
 
 class AuditTaskType(betterproto2.Enum):
@@ -199,111 +252,261 @@ class AuditTaskType(betterproto2.Enum):
 class BadgeDisplayType(betterproto2.Enum):
     BADGE_DISPLAY_TYPE_UNKNOWN = 0
 
+    BADGE_DISPLAY_TYPE_UNKNOWN_2D40EEB7 = 0
+
     IMAGE = 1
+
+    BADGE_DISPLAY_TYPE_IMAGE = 1
 
     TEXT = 2
 
+    BADGE_DISPLAY_TYPE_TEXT = 2
+
     STRING = 3
 
+    BADGE_DISPLAY_TYPE_STRING = 3
+
     COMBINE = 4
+
+    BADGE_DISPLAY_TYPE_COMBINE = 4
 
 
 class BadgeExhibitionType(betterproto2.Enum):
     BADGE = 0
 
+    BADGE_EXHIBITION_TYPE_BADGE = 0
+
     IDENTITY_LABEL = 1
+
+    BADGE_EXHIBITION_TYPE_IDENTITY_LABEL = 1
 
 
 class BadgePriorityType(betterproto2.Enum):
     BADGE_PRIORITY_TYPE_UNKNOWN = 0
 
+    BADGE_PRIORITY_TYPE_UNKNOWN_1B758C8A = 0
+
     STRONG_RELATION = 10
+
+    BADGE_PRIORITY_TYPE_STRONG_RELATION = 10
 
     PLATFORM = 20
 
+    BADGE_PRIORITY_TYPE_PLATFORM = 20
+
     RELATION = 30
+
+    BADGE_PRIORITY_TYPE_RELATION = 30
 
     ACTIVITY = 40
 
+    BADGE_PRIORITY_TYPE_ACTIVITY = 40
+
     RANK_LIST = 50
+
+    BADGE_PRIORITY_TYPE_RANK_LIST = 50
 
 
 class BadgeSceneType(betterproto2.Enum):
     BADGE_SCENE_TYPE_UNKNOWN = 0
 
+    BADGE_SCENE_TYPE_UNKNOWN_FFAE3B05 = 0
+
     ADMIN = 1
+
+    BADGE_SCENE_TYPE_ADMIN = 1
 
     FIRST_RECHARGE = 2
 
+    BADGE_SCENE_TYPE_FIRST_RECHARGE = 2
+
     FRIENDS = 3
+
+    BADGE_SCENE_TYPE_FRIENDS = 3
 
     SUBSCRIBER = 4
 
+    BADGE_SCENE_TYPE_SUBSCRIBER = 4
+
     BADGE_SCENE_TYPE_ACTIVITY = 5
+
+    BADGE_SCENE_TYPE_ACTIVITY_18336EB6 = 5
 
     BADGE_SCENE_TYPE_RANK_LIST = 6
 
+    RANKLIST = 6
+
     NEW_SUBSCRIBER = 7
+
+    BADGE_SCENE_TYPE_NEW_SUBSCRIBER = 7
 
     USER_GRADE = 8
 
+    BADGE_SCENE_TYPE_USER_GRADE = 8
+
     STATE_CONTROLLED_MEDIA = 9
+
+    BADGE_SCENE_TYPE_STATE_CONTROLLED_MEDIA = 9
 
     FANS = 10
 
+    BADGE_SCENE_TYPE_FANS = 10
+
     LIVE_PRO = 11
+
+    BADGE_SCENE_TYPE_LIVE_PRO = 11
 
     ANCHOR = 12
 
+    BADGE_SCENE_TYPE_ANCHOR = 12
+
     CLASS_RANK = 13
 
+    C_LASS_RANK = 13
+
     ENIGMA = 14
+
+    BADGE_SCENE_TYPE_ENIGMA = 14
+
+    TOP_BUYER = 15
+
+    BADGE_SCENE_TYPE_TOP_BUYER = 15
+
+    GUARDIAN = 16
+
+    BADGE_SCENE_TYPE_GUARDIAN = 16
 
 
 class BadgeTextPosition(betterproto2.Enum):
     BADGE_TEXT_POSITION_UNKNOWN = 0
 
+    BADGE_TEXT_POSITION_UNKNOWN_9412B657 = 0
+
     RIGHT = 1
 
+    BADGE_TEXT_POSITION_RIGHT = 1
+
     BELOW = 2
+
+    BADGE_TEXT_POSITION_BELOW = 2
 
 
 class BattleAbTestType(betterproto2.Enum):
     UNKNOWN_AB_TEST_TYPE = 0
 
+    BATTLE_AB_TEST_TYPE_UNKNOWN_AB_TEST_TYPE = 0
+
     MEANWHILE_INVITE = 1
+
+    BATTLE_AB_TEST_TYPE_MEANWHILE_INVITE = 1
 
     SPECIFIED_GIFT = 2
 
+    BATTLE_AB_TEST_TYPE_SPECIFIED_GIFT = 2
+
     RT_C_MESSAGE_CHANNEL = 3
+
+    RTC_MESSAGE_CHANNEL = 3
 
     CONNECTION_TIME_OUT = 4
 
+    BATTLE_AB_TEST_TYPE_CONNECTION_TIME_OUT = 4
+
     REMATCH_SKIP_TEAMMATE = 5
 
+    BATTLE_AB_TEST_TYPE_REMATCH_SKIP_TEAMMATE = 5
+
     OPT_INVITEE_4048 = 6
+
+    BATTLE_AB_TEST_TYPE_OPT_INVITEE_4048 = 6
 
     TIME_CALIBRATE = 7
 
     LIVE_MATCH_IS_PLAY_BOOK_ENABLED = 8
 
+    LIVE_MATCH_IS_PLAYBOOK_ENABLED = 8
+
     LIVE_MATCH_PLAY_BOOK_IS_DESIGNATED_GIFT_ENABLED = 9
+
+    LIVE_MATCH_PLAYBOOK_IS_DESIGNATED_GIFT_ENABLED = 9
 
     LIVE_MATCH_PLAY_BOOK_IS_PUNISH_EFFECT_ENABLED = 10
 
+    LIVE_MATCH_PLAYBOOK_IS_PUNISH_EFFECT_ENABLED = 10
+
     MATCH_ICE_SHOWDOWN = 11
 
+    BATTLE_AB_TEST_TYPE_MATCH_ICE_SHOWDOWN = 11
 
-class BattleInviteType(betterproto2.Enum):
-    BATTLE_INVITE_TYPE_NORMAL = 0
+    MATCH_PLAY_BOOK_OPTIMISATION = 12
 
-    AGAIN = 1
+    MATCH_PLAYBOOK_OPTIMISATION = 12
 
-    TEAM_PAIR_INVITE_R = 2
+    REMATCH_OPTIMIZATION = 13
 
-    TEAM_PAIR_QUICK_RECOMMEND_COHOST_INVITEE = 3
+    BATTLE_AB_TEST_TYPE_REMATCH_OPTIMIZATION = 13
 
-    TEAM_PAIR_QUICK_RECOMMEND_SOLO_INVITEE = 4
+    MATCH_PLAY_BOOK_USABILITY = 14
+
+    MATCH_PLAYBOOK_USABILITY = 14
+
+    GOOFY_EFFECT_MATCH_ENABLED = 15
+
+    BATTLE_AB_TEST_TYPE_GOOFY_EFFECT_MATCH_ENABLED = 15
+
+    LIVE_MATCH_MUSIC_CARD_ENABLED = 16
+
+    BATTLE_AB_TEST_TYPE_LIVE_MATCH_MUSIC_CARD_ENABLED = 16
+
+    LIVE_MATCH_BO_3 = 17
+
+    LIVE_MATCH_CONFLICT_WITH_MANUAL_COHOST_OPT_ENABLED = 18
+
+    LIVE_MATCH_CONFLICT_WITH_QUICK_COHOST_OPT_ENABLED = 19
+
+    LIVE_MATCH_CONLICT_WITH_OTHER_COHOST_OPT_ENABLED = 20
+
+    LIVE_MATCH_INVITE_WAITING_BLOCK_CAPSULE_ENABLED = 21
+
+
+class BattleItemCardQueueType(betterproto2.Enum):
+    BATTLE_ITEM_CARD_QUEUE_UNKNOWN = 0
+
+    BATTLE_ITEM_CARD_QUEUE_CRITICAL = 1
+
+    BATTLE_ITEM_CARD_QUEUE_SMOKE = 2
+
+    BATTLE_ITEM_CARD_QUEUE_EXTRA_TIME = 3
+
+    BATTLE_ITEM_CARD_QUEUE_SPECIAL_EFFECT = 4
+
+    BATTLE_ITEM_CARD_QUEUE_TOP_2 = 5
+
+    BATTLE_ITEM_CARD_QUEUE_TOP_3 = 6
+
+
+class BattleItemCardType(betterproto2.Enum):
+    UNKNOWN_CARD = 0
+
+    CRITICAL_STRIKE_CARD = 1
+
+    SMOKE_CARD = 2
+
+    EXTRA_TIME_CARD = 3
+
+    SPECIAL_EFFECT_CARD = 4
+
+    POTION_CARD = 5
+
+    WAVE_CARD = 6
+
+    TOP_2_CARD = 7
+
+    TOP_3_CARD = 8
+
+    VAULT_GLOVE_CARD = 9
+
+    MUSIC_CARD = 11
 
 
 class BattleResultResult(betterproto2.Enum):
@@ -319,83 +522,209 @@ class BattleScene(betterproto2.Enum):
 
     TEAM_PAIR = 1
 
+    DIRECT_BATTLE = 2
+
+
+class BattleSeriesFormat(betterproto2.Enum):
+    BATTLE_SERIES_FORMAT_UNKNOWN = 0
+
+    BO_3 = 2
+
+
+class BattleSeriesPhase(betterproto2.Enum):
+    BATTLE_SERIES_PHASE_UNKNOWN = 0
+
+    PENDING = 1
+
+    INVITING = 2
+
+    ROUND_PENDING = 3
+
+    ROUND_PLAYING = 4
+
+    ROUND_SETTLING = 5
+
+    TERMINAL = 6
+
+    FINISHED = 7
+
+    CANCELED = 8
+
+
+class BattleSeriesSideType(betterproto2.Enum):
+    BATTLE_SERIES_SIDE_TYPE_UNKNOWN = 0
+
+    INDIVIDUAL = 1
+
+    TEAM = 2
+
+
+class BattleSeriesTerminationReason(betterproto2.Enum):
+    BATTLE_SERIES_TERMINATION_REASON_UNKNOWN = 0
+
+    BATTLE_SERIES_TERMINATION_REASON_NORMAL = 1
+
+    PARTICIPANT_EXIT = 2
+
+    CANCELED_BEFORE_START = 3
+
+    UN_RECOVERABLE_ERROR = 4
+
+    ENDED_BY_PARTICIPANT = 5
+
 
 class BattleSettingsBattleStatus(betterproto2.Enum):
     BATTLE_NOT_STARTED = 0
 
+    BATTLE_SETTINGS_BATTLE_STATUS_BATTLE_NOT_STARTED = 0
+
     BATTLE_STARTED = 1
+
+    BATTLE_SETTINGS_BATTLE_STATUS_BATTLE_STARTED = 1
 
     BATTLE_FINISHED = 2
 
+    BATTLE_SETTINGS_BATTLE_STATUS_BATTLE_FINISHED = 2
+
     BATTLE_PUNISH_STARTED = 3
 
+    BATTLE_SETTINGS_BATTLE_STATUS_BATTLE_PUNISH_STARTED = 3
+
     BATTLE_PUNISH_FINISHED = 4
+
+    BATTLE_SETTINGS_BATTLE_STATUS_BATTLE_PUNISH_FINISHED = 4
 
 
 class BattleType(betterproto2.Enum):
     UNKNOWN_BATTLE_TYPE = 0
 
+    BATTLE_TYPE_UNKNOWN_BATTLE_TYPE = 0
+
     NORMAL_BATTLE = 1
+
+    BATTLE_TYPE_NORMAL_BATTLE = 1
 
     TEAM_BATTLE = 2
 
+    BATTLE_TYPE_TEAM_BATTLE = 2
+
     INDIVIDUAL_BATTLE = 3
+
+    BATTLE_TYPE_INDIVIDUAL_BATTLE = 3
 
     NUM_1_VN = 4
 
+    BATTLE_TYPE_NUM_1_VN = 4
+
     TAKE_THE_STAGE = 51
+
+    BATTLE_TYPE_TAKE_THE_STAGE = 51
 
     GROUP_SHOW = 52
 
+    BATTLE_TYPE_GROUP_SHOW = 52
+
     BEANS = 53
 
+    BATTLE_TYPE_BEANS = 53
+
     GROUP_RANK_LIST = 54
+
+    BATTLE_TYPE_GROUP_RANK_LIST = 54
+
+    AGENCY_RANK_LIST = 55
+
+    BATTLE_TYPE_AGENCY_RANK_LIST = 55
 
 
 class ClassType(betterproto2.Enum):
     NONE = 0
 
+    CLASS_TYPE_NONE = 0
+
     D_5 = 100
+
+    CLASS_TYPE_D_5 = 100
 
     D_4 = 200
 
+    CLASS_TYPE_D_4 = 200
+
     D_3 = 300
+
+    CLASS_TYPE_D_3 = 300
 
     D_2 = 400
 
+    CLASS_TYPE_D_2 = 400
+
     D_1 = 500
+
+    CLASS_TYPE_D_1 = 500
 
     C_5 = 600
 
+    CLASS_TYPE_C_5 = 600
+
     C_4 = 700
+
+    CLASS_TYPE_C_4 = 700
 
     C_3 = 800
 
+    CLASS_TYPE_C_3 = 800
+
     C_2 = 900
+
+    CLASS_TYPE_C_2 = 900
 
     C_1 = 1000
 
+    CLASS_TYPE_C_1 = 1000
+
     B_5 = 1100
+
+    CLASS_TYPE_B_5 = 1100
 
     B_4 = 1200
 
+    CLASS_TYPE_B_4 = 1200
+
     B_3 = 1300
+
+    CLASS_TYPE_B_3 = 1300
 
     B_2 = 1400
 
+    CLASS_TYPE_B_2 = 1400
+
     B_1 = 1500
+
+    CLASS_TYPE_B_1 = 1500
 
     A_5 = 1600
 
+    CLASS_TYPE_A_5 = 1600
+
     A_4 = 1700
+
+    CLASS_TYPE_A_4 = 1700
 
     A_3 = 1800
 
+    CLASS_TYPE_A_3 = 1800
+
     A_2 = 1900
+
+    CLASS_TYPE_A_2 = 1900
 
     A_1 = 2000
 
+    CLASS_TYPE_A_1 = 2000
+
     S = 2100
+
+    CLASS_TYPE_S = 2100
 
 
 class CohostAbTestType(betterproto2.Enum):
@@ -408,6 +737,14 @@ class CohostAbTestType(betterproto2.Enum):
     QUICK_PAIR_NEW_ARCH_SWITCH = 3
 
     COHOST_INVITATION_TEXT = 4
+
+
+class CohostInvitationRoleType(betterproto2.Enum):
+    COHOST_INVITATION_ROLE_TYPE_UNKNOWN = 0
+
+    INVITE_R = 1
+
+    INVITEE = 2
 
 
 class CohostLayoutMode(betterproto2.Enum):
@@ -432,142 +769,332 @@ class CoHostPermissoinType(betterproto2.Enum):
     MULTI_HOST_PERM = 2
 
 
+class CommunitySlotType(betterproto2.Enum):
+    SLOT_UNKNOWN = 0
+
+    SLOT_HAND = 1
+
+    SLOT_FACE = 2
+
+    SLOT_HEAD = 3
+
+    SLOT_BACK = 4
+
+    SLOT_SKIN = 5
+
+
 class ContentSource(betterproto2.Enum):
     CONTENT_SOURCE_UNKNOWN = 0
 
+    CONTENT_SOURCE_UNKNOWN_D9980C97 = 0
+
     CONTENT_SOURCE_NORMAL = 1
 
+    CONTENT_SOURCE_NORMAL_CBE58966 = 1
+
     CAMERA = 2
+
+    CONTENT_SOURCE_CAMERA = 2
 
 
 class DetailBlockReason(betterproto2.Enum):
     BLOCK_REASON_NONE = 0
 
+    DETAIL_BLOCK_REASON_BLOCK_REASON_NONE = 0
+
     IN_LINKMIC = 100
+
+    DETAIL_BLOCK_REASON_IN_LINKMIC = 100
 
     MULTI_HOST_FULL = 101
 
+    DETAIL_BLOCK_REASON_MULTI_HOST_FULL = 101
+
     IN_COHOST_LINKMIC = 102
+
+    DETAIL_BLOCK_REASON_IN_COHOST_LINKMIC = 102
 
     DEAL_OTHER_INVITE = 103
 
+    DETAIL_BLOCK_REASON_DEAL_OTHER_INVITE = 103
+
     DEAL_OTHER_APPLY = 104
+
+    DETAIL_BLOCK_REASON_DEAL_OTHER_APPLY = 104
 
     IN_PK_STATUS = 105
 
+    DETAIL_BLOCK_REASON_IN_PK_STATUS = 105
+
     SELF_IN_PK_STATUS = 106
+
+    DETAIL_BLOCK_REASON_SELF_IN_PK_STATUS = 106
 
     IN_COHOST_INVITE_APPLY = 107
 
+    DETAIL_BLOCK_REASON_IN_COHOST_INVITE_APPLY = 107
+
     IN_AUDIENCE_LINKMIC = 108
+
+    DETAIL_BLOCK_REASON_IN_AUDIENCE_LINKMIC = 108
 
     WAITING_AUTO_MATCH = 109
 
+    DETAIL_BLOCK_REASON_WAITING_AUTO_MATCH = 109
+
     INVITE_NEED_TO_JOIN = 110
+
+    DETAIL_BLOCK_REASON_INVITE_NEED_TO_JOIN = 110
 
     JOIN_NEED_TO_INVITE = 111
 
+    DETAIL_BLOCK_REASON_JOIN_NEED_TO_INVITE = 111
+
     IN_TAKE_THE_STAGE_STATUS = 112
+
+    DETAIL_BLOCK_REASON_IN_TAKE_THE_STAGE_STATUS = 112
 
     SELF_IN_TAKE_THE_STAGE_STATUS = 113
 
+    DETAIL_BLOCK_REASON_SELF_IN_TAKE_THE_STAGE_STATUS = 113
+
     IN_CATCH_BEANS = 114
+
+    DETAIL_BLOCK_REASON_IN_CATCH_BEANS = 114
 
     SELF_IN_CATCH_BEANS = 115
 
+    DETAIL_BLOCK_REASON_SELF_IN_CATCH_BEANS = 115
+
     JOINING_LAST_SEAT = 116
+
+    DETAIL_BLOCK_REASON_JOINING_LAST_SEAT = 116
 
     IN_COHOST_X_MULTIGUEST = 117
 
+    IN_COHOST_X_MULTI_GUEST = 117
+
     SELF_IN_COHOST_X_MULTIGUEST = 118
+
+    SELF_IN_COHOST_X_MULTI_GUEST = 118
+
+    GUEST_INCOMPATIBLE_VERSION = 119
+
+    DETAIL_BLOCK_REASON_GUEST_INCOMPATIBLE_VERSION = 119
+
+    UNSUPPORTED_GUEST_PLAY_MODE = 120
+
+    UNSUPPORTED_GUEST_PLAYMODE = 120
+
+    SELF_GUEST_INCOMPATIBLE_VERSION = 121
+
+    DETAIL_BLOCK_REASON_SELF_GUEST_INCOMPATIBLE_VERSION = 121
+
+    SELF_UNSUPPORTED_GUEST_PLAY_MODE = 122
+
+    SELF_UNSUPPORTED_GUEST_PLAYMODE = 122
+
+    ANCHOR_CONTROL_GROUP_FOR_COHOST_X_MULTIGUEST = 123
+
+    DETAIL_BLOCK_REASON_ANCHOR_CONTROL_GROUP_FOR_COHOST_X_MULTIGUEST = 123
+
+    ANCHOR_NOT_COMPATIBLE_VERSION = 124
+
+    DETAIL_BLOCK_REASON_ANCHOR_NOT_COMPATIBLE_VERSION = 124
+
+    COHOST_X_MULTIGUEST_DENY = 125
+
+    DETAIL_BLOCK_REASON_COHOST_X_MULTIGUEST_DENY = 125
+
+    WAITING_BATTLE_INVITE = 126
 
     NO_LINKMIC_PERMISSION = 200
 
+    DETAIL_BLOCK_REASON_NO_LINKMIC_PERMISSION = 200
+
     ANCHOR_LINKMIC_SETTING_CLOSED = 202
+
+    DETAIL_BLOCK_REASON_ANCHOR_LINKMIC_SETTING_CLOSED = 202
 
     ANCHOR_LINKMIC_REFUSE_NOT_FOLLOWER = 203
 
+    DETAIL_BLOCK_REASON_ANCHOR_LINKMIC_REFUSE_NOT_FOLLOWER = 203
+
     ANCHOR_LINKMIC_BLOCK_INVITATION_OF_LIVE = 204
+
+    DETAIL_BLOCK_REASON_ANCHOR_LINKMIC_BLOCK_INVITATION_OF_LIVE = 204
 
     ANCHOR_LINKMIC_REFUSE_FRIEND_INVITE = 205
 
+    DETAIL_BLOCK_REASON_ANCHOR_LINKMIC_REFUSE_FRIEND_INVITE = 205
+
     ANCHOR_LINKMIC_REFUSE_FRIEND_APPLY = 206
+
+    DETAIL_BLOCK_REASON_ANCHOR_LINKMIC_REFUSE_FRIEND_APPLY = 206
 
     ANCHOR_LINKMIC_REFUSE_NOT_FRIEND_INVITE = 207
 
+    DETAIL_BLOCK_REASON_ANCHOR_LINKMIC_REFUSE_NOT_FRIEND_INVITE = 207
+
     ANCHOR_LINKMIC_REFUSE_NOT_FRIEND_APPLY = 208
+
+    DETAIL_BLOCK_REASON_ANCHOR_LINKMIC_REFUSE_NOT_FRIEND_APPLY = 208
 
     ANCHOR_LINKMIC_BLOCK_INVITATION_OF_MULTI_HOST = 209
 
+    DETAIL_BLOCK_REASON_ANCHOR_LINKMIC_BLOCK_INVITATION_OF_MULTI_HOST = 209
+
     ANCHOR_LINKMIC_BLOCK_APPLY_OF_MULTI_HOST = 210
+
+    DETAIL_BLOCK_REASON_ANCHOR_LINKMIC_BLOCK_APPLY_OF_MULTI_HOST = 210
 
     ROOM_PAUSED = 300
 
+    DETAIL_BLOCK_REASON_ROOM_PAUSED = 300
+
     LIVE_TYPE_AUDIO = 301
+
+    DETAIL_BLOCK_REASON_LIVE_TYPE_AUDIO = 301
 
     ROOM_INTERACTION_CONFLICT = 302
 
+    DETAIL_BLOCK_REASON_ROOM_INTERACTION_CONFLICT = 302
+
     RIVAL_VERSION_NOT_SUPPORT = 303
+
+    DETAIL_BLOCK_REASON_RIVAL_VERSION_NOT_SUPPORT = 303
 
     SELF_VERSION_NOT_SUPPORT = 304
 
+    DETAIL_BLOCK_REASON_SELF_VERSION_NOT_SUPPORT = 304
+
     MATURE_THEME_MISMATCH = 305
+
+    DETAIL_BLOCK_REASON_MATURE_THEME_MISMATCH = 305
 
     SELF_IN_OFFICIAL_CHANNEL = 306
 
+    DETAIL_BLOCK_REASON_SELF_IN_OFFICIAL_CHANNEL = 306
+
     RIVAL_IN_OFFICIAL_CHANNEL = 307
+
+    DETAIL_BLOCK_REASON_RIVAL_IN_OFFICIAL_CHANNEL = 307
 
     IN_OFFICIAL_BACKUP_CHANNEL = 308
 
+    DETAIL_BLOCK_REASON_IN_OFFICIAL_BACKUP_CHANNEL = 308
+
     RIVAL_RESERVE_FULL = 309
+
+    DETAIL_BLOCK_REASON_RIVAL_RESERVE_FULL = 309
 
     ANCHOR_NOT_LIVING = 310
 
+    DETAIL_BLOCK_REASON_ANCHOR_NOT_LIVING = 310
+
     ANCHOR_IS_SELF = 311
+
+    DETAIL_BLOCK_REASON_ANCHOR_IS_SELF = 311
 
     PRIVATE_ROOM = 312
 
+    DETAIL_BLOCK_REASON_PRIVATE_ROOM = 312
+
     BLOCKED_BY_RIVAL = 313
+
+    DETAIL_BLOCK_REASON_BLOCKED_BY_RIVAL = 313
 
     SELF_BLOCKED_RIVAL = 314
 
+    DETAIL_BLOCK_REASON_SELF_BLOCKED_RIVAL = 314
+
     VIEWER_REGION_NOT_SUPPORT = 315
+
+    DETAIL_BLOCK_REASON_VIEWER_REGION_NOT_SUPPORT = 315
 
     SUBSCRIBER_ROOM = 316
 
+    DETAIL_BLOCK_REASON_SUBSCRIBER_ROOM = 316
+
     REGIONAL_BLOCK = 317
+
+    DETAIL_BLOCK_REASON_REGIONAL_BLOCK = 317
 
     PENALTY_BANNED = 318
 
+    DETAIL_BLOCK_REASON_PENALTY_BANNED = 318
+
     BLOCK_PROGRAM_LIVE_TAB_ROOM = 319
+
+    DETAIL_BLOCK_REASON_BLOCK_PROGRAM_LIVE_TAB_ROOM = 319
 
     USER_NOT_ONLINE = 320
 
+    DETAIL_BLOCK_REASON_USER_NOT_ONLINE = 320
+
     IN_LIVE_STUDIO = 321
+
+    DETAIL_BLOCK_REASON_IN_LIVE_STUDIO = 321
 
     ANCHOR_NO_FEATURE_ACCESS = 323
 
+    DETAIL_BLOCK_REASON_ANCHOR_NO_FEATURE_ACCESS = 323
+
+    INNER_CHANNEL_NOT_READY = 324
+
+    DETAIL_BLOCK_REASON_INNER_CHANNEL_NOT_READY = 324
+
     NETWORK_ERROR = 400
 
+    DETAIL_BLOCK_REASON_NETWORK_ERROR = 400
+
     ROOM_FILTER_ERROR = 401
+
+    DETAIL_BLOCK_REASON_ROOM_FILTER_ERROR = 401
+
+    NOT_RECOMMEND = 500
+
+    DETAIL_BLOCK_REASON_NOT_RECOMMEND = 500
 
 
 class DisplayControlHorizontalOnclickTriggerType(betterproto2.Enum):
     ONCLICK_TRIGGER_TYPE_UNKNOWN = 0
 
+    DISPLAY_CONTROL_HORIZONTAL_ONCLICK_TRIGGER_TYPE_ONCLICK_TRIGGER_TYPE_UNKNOWN = 0
+
     ONCLICK_TRIGGER_TYPE_LEFT = 1
+
+    DISPLAY_CONTROL_HORIZONTAL_ONCLICK_TRIGGER_TYPE_ONCLICK_TRIGGER_TYPE_LEFT = 1
 
     ONCLICK_TRIGGER_TYPE_MIDDLE = 2
 
+    DISPLAY_CONTROL_HORIZONTAL_ONCLICK_TRIGGER_TYPE_ONCLICK_TRIGGER_TYPE_MIDDLE = 2
+
     ONCLICK_TRIGGER_TYPE_RIGHT = 3
 
+    DISPLAY_CONTROL_HORIZONTAL_ONCLICK_TRIGGER_TYPE_ONCLICK_TRIGGER_TYPE_RIGHT = 3
+
     ONCLICK_TRIGGER_TYPE_ALL_AREA = 4
+
+    DISPLAY_CONTROL_HORIZONTAL_ONCLICK_TRIGGER_TYPE_ONCLICK_TRIGGER_TYPE_ALL_AREA = 4
 
 
 class DisplayStatus(betterproto2.Enum):
     DISPLAY_STATUS_NORMAL = 0
 
+    DISPLAY_STATUS_NORMAL_3B12A223 = 0
+
     SHADOW = 1
+
+    DISPLAY_STATUS_SHADOW = 1
+
+
+class DistributionStrategyResourceType(betterproto2.Enum):
+    RESOURCE_TYPE_UNKNOWN = 0
+
+    RESOURCE_TYPE_FACE_STICKER = 1
+
+    RESOURCE_TYPE_FACE_PREFAB = 2
 
 
 class EmotePrivateType(betterproto2.Enum):
@@ -585,13 +1112,25 @@ class EmoteScene(betterproto2.Enum):
 
     FANS_CLUB = 2
 
+    SUPER_FAN = 3
+
 
 class EmoteType(betterproto2.Enum):
     EMOTE_TYPE_NORMAL = 0
 
+    EMOTE_TYPE_NORMAL_7C29285F = 0
+
     WITH_STICKER = 1
 
+    EMOTE_TYPE_WITH_STICKER = 1
+
     EMOTE_TYPE_FANS = 2
+
+    EMOTE_TYPE_FANS_9A0CF5ED = 2
+
+    EMOTE_TYPE_SUPER_FAN = 3
+
+    EMOTE_TYPE_SUPER_FAN_4D4F1D91 = 3
 
 
 class EntranceGroupType(betterproto2.Enum):
@@ -602,6 +1141,10 @@ class EntranceGroupType(betterproto2.Enum):
     E_COMMERCE = 2
 
     ENTRANCE_GROUP_TYPE_GAME = 3
+
+    CONTENT_SPOTLIGHT = 5
+
+    FRIEND = 6
 
 
 class EnvelopeBusinessType(betterproto2.Enum):
@@ -633,7 +1176,11 @@ class EnvelopeBusinessType(betterproto2.Enum):
 
     BUSINESS_TYPE_MOY_GT_M_POPULARITY_TICKET = 14
 
-    SUPER_FAN_BOX = 19
+    BUSINESS_TYPE_SUPER_FAN = 19
+
+    BUSINESS_TYPE_BATTLE_MATCH_VIRTUAL_TICKET = 20
+
+    BUSINESS_TYPE_USER_GIFT = 21
 
 
 class EnvelopeDisplay(betterproto2.Enum):
@@ -642,6 +1189,8 @@ class EnvelopeDisplay(betterproto2.Enum):
     NEW = 1
 
     HIDE = 2
+
+    ENVELOPE_PUBLIC_SCREEN_NOTICE = 3
 
 
 class EnvelopeFollowShowStatus(betterproto2.Enum):
@@ -652,6 +1201,12 @@ class EnvelopeFollowShowStatus(betterproto2.Enum):
     ENVELOPE_FOLLOW_NOT_SHOW = 2
 
 
+class ForceInsertType(betterproto2.Enum):
+    FORCE_INSERT_TYPE_NONE = 0
+
+    MISS_INVITE = 1
+
+
 class GamepadTaskType(betterproto2.Enum):
     PARTNERSHIP = 0
 
@@ -660,6 +1215,12 @@ class GamepadTaskType(betterproto2.Enum):
     EVENT = 2
 
     ORG = 3
+
+    CREATOR_CODE = 4
+
+    EXTERNAL_GAMEPAD = 5
+
+    INTERACTIVE_GAME = 6
 
 
 class GiftPanelBeaconBubbleType(betterproto2.Enum):
@@ -683,25 +1244,51 @@ class GiftPanelBeaconBubbleType(betterproto2.Enum):
 class GiftPermissionType(betterproto2.Enum):
     UNKNOWN_TYPE = 0
 
+    GIFT_PERMISSION_TYPE_UNKNOWN_TYPE = 0
+
     NO_GIFT_PERMISSION = 1
+
+    GIFT_PERMISSION_TYPE_NO_GIFT_PERMISSION = 1
 
     ANCHOR_CLOSE = 2
 
+    GIFT_PERMISSION_TYPE_ANCHOR_CLOSE = 2
+
     HAS_GIFT_PERMISSION = 3
 
+    GIFT_PERMISSION_TYPE_HAS_GIFT_PERMISSION = 3
+
     ANCHOR_BANNED = 4
+
+    GIFT_PERMISSION_TYPE_ANCHOR_BANNED = 4
 
 
 class GiftShowType(betterproto2.Enum):
     GIFT_SHOW_DEFAULT = 0
 
+    GIFT_SHOW_TYPE_GIFT_SHOW_DEFAULT = 0
+
     GIFT_SHOW_NAME = 1
+
+    GIFT_SHOW_TYPE_GIFT_SHOW_NAME = 1
 
 
 class GiftStructSchemeGiftType(betterproto2.Enum):
     SCHEME_GIFT_TYPE_NONE = 0
 
     SCHEME_GIFT_TYPE_MAGIC = 1
+
+    SCHEME_GIFT_TYPE_OUTFIT = 2
+
+    SCHEME_GIFT_TYPE_SHINY_CARD = 3
+
+
+class GiftTrayBackgroundAnimationStyle(betterproto2.Enum):
+    GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE = 0
+
+    LIGHT = 1
+
+    STRONG = 2
 
 
 class GiftTrayStyle(betterproto2.Enum):
@@ -712,22 +1299,66 @@ class GiftTrayStyle(betterproto2.Enum):
     GALLERY_REPURCHASE_BACKGROUND = 2
 
 
+class GoalAuditInfoAuditTaskType(betterproto2.Enum):
+    AUDIT_TASK_TYPE_DEFAULT = 0
+
+    AUDIT_TASK_TYPE_APPEAL = 1
+
+
 class GoalMessageSource(betterproto2.Enum):
     GOAL_MESSAGE_SOURCE_UNKNOWN = 0
 
+    GOAL_MESSAGE_SOURCE_UNKNOWN_CDD883BA = 0
+
     COMMIT = 1
+
+    GOAL_MESSAGE_SOURCE_COMMIT = 1
 
     PROGRESS_UPDATE = 2
 
+    GOAL_MESSAGE_SOURCE_PROGRESS_UPDATE = 2
+
     PIN = 3
+
+    GOAL_MESSAGE_SOURCE_PIN = 3
 
     UNPIN = 4
 
+    UN_PIN = 4
+
     REVIEW_CALLBACK = 5
+
+    GOAL_MESSAGE_SOURCE_REVIEW_CALLBACK = 5
 
     SUSPEND = 6
 
+    GOAL_MESSAGE_SOURCE_SUSPEND = 6
+
     CHALLENGE_PROMPT = 7
+
+    GOAL_MESSAGE_SOURCE_CHALLENGE_PROMPT = 7
+
+    FLASH_GOAL_PROMPT = 8
+
+    GOAL_MESSAGE_SOURCE_FLASH_GOAL_PROMPT = 8
+
+    FLASH_GOAL_START = 9
+
+    GOAL_MESSAGE_SOURCE_FLASH_GOAL_START = 9
+
+    FLASH_GOAL_LIGHT_TORCH = 10
+
+    GOAL_MESSAGE_SOURCE_FLASH_GOAL_LIGHT_TORCH = 10
+
+    GOAL_REWARD_START = 11
+
+    GOAL_MESSAGE_SOURCE_GOAL_REWARD_START = 11
+
+
+class GoalRewardSource(betterproto2.Enum):
+    GOAL_REWARD_SOURCE_DEFAULT = 0
+
+    CUSTOM = 1
 
 
 class GuestMicCameraChangeScene(betterproto2.Enum):
@@ -741,6 +1372,8 @@ class GuestMicCameraChangeScene(betterproto2.Enum):
 
     COHOST_WITH_GUEST = 4
 
+    ANCHOR_DISABLE_GUEST_OPEN_CAMERA = 5
+
 
 class GuestMicCameraManageOp(betterproto2.Enum):
     OPEN_MIC = 0
@@ -753,17 +1386,29 @@ class GuestMicCameraManageOp(betterproto2.Enum):
 
     CLOSE_MIC_PUNISH = 4
 
+    CLOSE_ALL_MIC = 5
+
+    CLOSE_ALL_CAMERA = 6
+
 
 class HashtagNamespace(betterproto2.Enum):
     GLOBAL = 0
 
+    HASHTAG_NAMESPACE_GLOBAL = 0
+
     GAMING = 1
+
+    HASHTAG_NAMESPACE_GAMING = 1
 
 
 class HorizontalPaddingRule(betterproto2.Enum):
     USE_MIDDLE_AND_WIDTH = 0
 
+    HORIZONTAL_PADDING_RULE_USE_MIDDLE_AND_WIDTH = 0
+
     USE_LEFT_AND_MIDDLE_AND_RIGHT = 1
+
+    HORIZONTAL_PADDING_RULE_USE_LEFT_AND_MIDDLE_AND_RIGHT = 1
 
 
 class IceShowdownSetting(betterproto2.Enum):
@@ -809,9 +1454,15 @@ class LinkmicApplierSortSetting(betterproto2.Enum):
 class LinkmicGiftExpressionStrategy(betterproto2.Enum):
     CONTROL_V1 = 0
 
+    LINKMIC_GIFT_EXPRESSION_STRATEGY_CONTROL_V1 = 0
+
     EXPERIMENT_V1 = 1
 
+    LINKMIC_GIFT_EXPRESSION_STRATEGY_EXPERIMENT_V1 = 1
+
     EXPERIMENT_V2 = 2
+
+    LINKMIC_GIFT_EXPRESSION_STRATEGY_EXPERIMENT_V2 = 2
 
 
 class LinkmicMultiLiveEnum(betterproto2.Enum):
@@ -830,6 +1481,8 @@ class LinkmicPlayType(betterproto2.Enum):
     PLAY_TYPE_OFF_LIVE = 3
 
     PLAY_TYPE_OFFLINE = 4
+
+    PLAY_TYPE_DIRECT_BATTLE = 5
 
 
 class LinkmicReplyType(betterproto2.Enum):
@@ -860,8 +1513,16 @@ class LinkmicStatus(betterproto2.Enum):
     MULTI_LINKING_ONLY_FOLLOWING = 4
 
 
-class LinkmicUserSettingDisableVideoLinkmic(betterproto2.Enum):
+class LinkmicUserSettingDisableGuestOpenCamera(betterproto2.Enum):
     UN_SET = 0
+
+    STATUS_OPEN = 1
+
+    STATUS_CLOSE = 2
+
+
+class LinkmicUserSettingDisableVideoLinkmic(betterproto2.Enum):
+    LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET = 0
 
     OPEN_AND_SHOW = 1
 
@@ -878,8 +1539,16 @@ class LinkmicUserSettingLayout(betterproto2.Enum):
     FLOATING = 1
 
 
-class LinkmicUserSettingMultiGuestApplyAutoApprove(betterproto2.Enum):
+class LinkmicUserSettingMultiGuestAllowCohostInvitation(betterproto2.Enum):
     NOT_SET = 0
+
+    OPEN = 1
+
+    CLOSE = 2
+
+
+class LinkmicUserSettingMultiGuestApplyAutoApprove(betterproto2.Enum):
+    LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET = 0
 
     ALL_AUDIENCE = 1
 
@@ -890,6 +1559,16 @@ class LinkmicUserSettingMultiGuestApplyAutoApprove(betterproto2.Enum):
     ONLY_GIFT_ER = 4
 
 
+class LinkmicUserSettingMultiGuestShareRevenueRatio(betterproto2.Enum):
+    LINKMIC_USER_SETTING_MULTI_GUEST_SHARE_REVENUE_RATIO_NOT_SET = 0
+
+    ZERO = 1
+
+    NUM_30 = 2
+
+    NUM_70 = 3
+
+
 class LinkmicUserSettingShowAction(betterproto2.Enum):
     CHECKED = 0
 
@@ -897,9 +1576,9 @@ class LinkmicUserSettingShowAction(betterproto2.Enum):
 
     LINKMIC_USER_SETTING_SHOW_ACTION_HIDE = 2
 
-    OPEN = 3
+    LINKMIC_USER_SETTING_SHOW_ACTION_OPEN = 3
 
-    CLOSE = 4
+    LINKMIC_USER_SETTING_SHOW_ACTION_CLOSE = 4
 
 
 class LinkmicUserStatus(betterproto2.Enum):
@@ -951,9 +1630,15 @@ class LinkUserType(betterproto2.Enum):
 class LiveEventInfoEventPayMethod(betterproto2.Enum):
     EVENT_PAY_METHOD_INVALID = 0
 
+    LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_INVALID = 0
+
     EVENT_PAY_METHOD_COINS = 1
 
+    LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_COINS = 1
+
     EVENT_PAY_METHOD_CASH = 2
+
+    LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_CASH = 2
 
 
 class MatchGameplayOption(betterproto2.Enum):
@@ -962,6 +1647,8 @@ class MatchGameplayOption(betterproto2.Enum):
     MATCH_OPTION_SPECIFIC_GIFT = 1
 
     MATCH_OPTION_ICE_SHOWDOWN = 2
+
+    MATCH_OPTION_GOOFY_EFFECT = 5
 
 
 class MatchInfoMultiplierType(betterproto2.Enum):
@@ -975,6 +1662,82 @@ class MatchInfoMultiplierType(betterproto2.Enum):
 
     VAULT_GLOVE = 4
 
+    MUSIC = 5
+
+
+class MatchPreferenceTag(betterproto2.Enum):
+    UNSPECIFIED = 0
+
+    MUSIC = 1
+
+    @classmethod
+    def betterproto_value_to_renamed_proto_names(cls) -> dict[int, str]:
+        return {
+            0: "MATCH_PREFERENCE_TAG_UNSPECIFIED",
+            1: "MATCH_PREFERENCE_TAG_MUSIC",
+        }
+
+    @classmethod
+    def betterproto_renamed_proto_names_to_value(cls) -> dict[str, int]:
+        return {
+            "MATCH_PREFERENCE_TAG_UNSPECIFIED": 0,
+            "MATCH_PREFERENCE_TAG_MUSIC": 1,
+        }
+
+
+class MatchProgressBarEffectLevel(betterproto2.Enum):
+    MATCH_PROGRESS_BAR_EFFECT_LEVEL_UNKNOWN = 0
+
+    L_1 = 1
+
+    L_2 = 2
+
+    L_3 = 3
+
+    L_4 = 4
+
+
+class MatchTheme(betterproto2.Enum):
+    MATCH_THEME_UNKNOWN = 0
+
+    MATCH_THEME_NORMAL = 1
+
+    LEAGUE_MATCH = 2
+
+    CCPK_MATCH_MANIA = 3
+
+    EOY_26 = 4
+
+
+class MatchTitleBarTriggerType(betterproto2.Enum):
+    INVALID = 0
+
+    MATCH_OPEN = 1
+
+    RULE = 2
+
+    MATCH_PUNISH_START = 3
+
+    MATCH_PUNISH_ONGOING = 4
+
+
+class MgMatchType(betterproto2.Enum):
+    MG_MATCH_TYPE_DEFAULT = 0
+
+    RANDOM_CHAT = 1
+
+    DANCE_PARTY = 2
+
+    NEARBY = 3
+
+
+class MgSourceRole(betterproto2.Enum):
+    MG_SOURCE_ROLE_ANCHOR = 0
+
+    MG_SOURCE_ROLE_ADMIN = 1
+
+    GUEST = 2
+
 
 class MultiGuestOutsideRoomInviteSource(betterproto2.Enum):
     OUTSIDE_ROOM_INVITE_SOURCE_UNKNOWN = 0
@@ -986,68 +1749,170 @@ class MultiGuestOutsideRoomInviteSource(betterproto2.Enum):
     OUTSIDE_ROOM_INVITE_SOURCE_EMPTY_POSITION = 3
 
 
+class MultiplierType(betterproto2.Enum):
+    MULTIPLIER_UNKNOWN = 0
+
+    MULTIPLIER_CRITICAL_STRIKE = 1
+
+    MULTIPLIER_TOP_2 = 2
+
+    MULTIPLIER_TOP_3 = 3
+
+    MULTIPLIER_VAULT_GLOVE = 4
+
+    MULTIPLIER_MUSIC = 5
+
+
+class MusicCardDetectionResult(betterproto2.Enum):
+    DETECTING = 0
+
+    REWARDED = 1
+
+    NOT_REWARDED = 2
+
+
 class OptPairStatus(betterproto2.Enum):
     OPT_PAIR_STATUS_UNKNOWN = 0
 
     OFFLINE = 1
 
-    FINISHED = 2
+    OPT_PAIR_STATUS_FINISHED = 2
 
 
 class PerceptionDialogIconType(betterproto2.Enum):
     ICON_TYPE_NONE = 0
 
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_NONE = 0
+
     ICON_TYPE_WARNING = 1
+
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_WARNING = 1
 
     ICON_TYPE_LINKMIC = 2
 
+    ICON_TYPE_LINK_MIC = 2
+
     ICON_TYPE_GUEST_LINKMIC = 3
+
+    ICON_TYPE_GUEST_LINK_MIC = 3
 
     ICON_TYPE_LIVE = 4
 
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_LIVE = 4
+
     ICON_TYPE_TREASURE_BOX = 5
+
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_TREASURE_BOX = 5
 
     ICON_TYPE_MUTE = 6
 
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_MUTE = 6
+
     ICON_GAMEPAD_ACCESS_REVOKED = 7
+
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_GAMEPAD_ACCESS_REVOKED = 7
 
     ICON_TYPE_BAN_REPORT_LIVE_SINGLE_ROOM = 8
 
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_BAN_REPORT_LIVE_SINGLE_ROOM = 8
+
     ICON_TYPE_BAN_REPORT_LIVE_ALL_ROOM = 9
+
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_BAN_REPORT_LIVE_ALL_ROOM = 9
 
     ICON_TYPE_BAN_REPORT_LIVE_GREEN_SCREEN = 10
 
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_BAN_REPORT_LIVE_GREEN_SCREEN = 10
+
     ICON_TYPE_GIFT = 11
+
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_GIFT = 11
 
     ICON_TYPE_APPEAL_SUCCESS = 12
 
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_APPEAL_SUCCESS = 12
+
     ICON_TYPE_MATCH = 13
+
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_MATCH = 13
 
     ICON_TYPE_LIVE_GOAL = 14
 
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_LIVE_GOAL = 14
+
     ICON_TYPE_SUBSCRIPTION = 15
+
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_SUBSCRIPTION = 15
 
     ICON_TYPE_STAR_COMMENT = 16
 
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_STAR_COMMENT = 16
+
     ICON_TYPE_RANKING = 17
 
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_RANKING = 17
+
     ICON_TYPE_COMMON = 18
+
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_COMMON = 18
+
+    ICON_TYPE_MONET_IZ_ATION = 19
+
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_MONET_IZ_ATION = 19
+
+    ICON_TYPE_SERVICE_PLUS_ACCESS = 20
+
+    PERCEPTION_DIALOG_ICON_TYPE_ICON_TYPE_SERVICE_PLUS_ACCESS = 20
 
 
 class PinCardType(betterproto2.Enum):
     UNKNOWN_PIN_CARD_TYPE = 0
 
+    PIN_CARD_TYPE_UNKNOWN_PIN_CARD_TYPE = 0
+
     CUSTOMIZED_BENEFIT_E_NUM = 1
+
+    CUSTOMIZED_BENEFIT_ENUM = 1
 
     SUB_GOAL_E_NUM = 2
 
+    SUB_GOAL_ENUM = 2
+
     UP_SELL_DM = 3
+
+    UPSELL_DM = 3
 
     UP_SELL_LEAD_SGEN = 4
 
+    UPSELL_LEADS_GEN = 4
+
     SMB_SUB_PLAN = 5
 
+    PIN_CARD_TYPE_SMB_SUB_PLAN = 5
+
     SMB_COURSE = 6
+
+    SERVICE_PLUS_BIO_PAGE = 7
+
+    PIN_CARD_TYPE_SERVICE_PLUS_BIO_PAGE = 7
+
+    CALENDLY = 8
+
+    PIN_CARD_TYPE_CALENDLY = 8
+
+    THIRD_PARTY_LINK = 9
+
+    PIN_CARD_TYPE_THIRD_PARTY_LINK = 9
+
+
+class PinSource(betterproto2.Enum):
+    PIN_SOURCE_UNKNOWN = 0
+
+    SMB = 1
+
+    LEADS_ADS = 2
+
+    AI_ASSISTANT = 3
 
 
 class PollAppealStatus(betterproto2.Enum):
@@ -1071,117 +1936,293 @@ class PollEndType(betterproto2.Enum):
 class PollKind(betterproto2.Enum):
     POLL_KIND_NORMAL = 0
 
+    POLL_KIND_NORMAL_388068FE = 0
+
     POLL_KIND_GIFT = 1
+
+    POLL_KIND_GIFT_2E57A2C8 = 1
 
     CUSTOMIZABLE = 2
 
+    POLL_KIND_CUSTOMIZABLE = 2
+
     CUSTOMIZABLE_GIFT = 3
+
+    POLL_KIND_CUSTOMIZABLE_GIFT = 3
 
     QUICK_GIFT = 4
 
+    POLL_KIND_QUICK_GIFT = 4
+
     EMOTE = 5
+
+    POLL_KIND_EMOTE = 5
 
 
 class PollTemplateStatus(betterproto2.Enum):
     TO_BE_REVIEWED = 0
 
+    POLL_TEMPLATE_STATUS_TO_BE_REVIEWED = 0
+
     UNDER_REVIEW = 1
+
+    POLL_TEMPLATE_STATUS_UNDER_REVIEW = 1
 
     REVIEWED = 2
 
+    POLL_TEMPLATE_STATUS_REVIEWED = 2
+
     REFUSED = 3
+
+    POLL_TEMPLATE_STATUS_REFUSED = 3
 
 
 class Position(betterproto2.Enum):
     POSITION_UNKNOWN = 0
 
+    POSITION_UNKNOWN_39D6551B = 0
+
     LEFT = 1
 
+    POSITION_LEFT = 1
+
     POSITION_RIGHT = 2
+
+    POSITION_RIGHT_A5C77E5D = 2
+
+
+class PreferenceType(betterproto2.Enum):
+    PREFERENCE_TYPE_UNSPECIFIED = 0
+
+    PREFERENCE_TYPE_MUSIC = 1
+
+    REGION = 2
 
 
 class ProfitRankType(betterproto2.Enum):
     TYPE_HOURLY_RANK = 0
 
+    PROFIT_RANK_TYPE_TYPE_HOURLY_RANK = 0
+
     TYPE_WEEKLY_RANK = 1
+
+    PROFIT_RANK_TYPE_TYPE_WEEKLY_RANK = 1
 
     TYPE_HOURLY_STAR_RANK = 2
 
+    PROFIT_RANK_TYPE_TYPE_HOURLY_STAR_RANK = 2
+
     TYPE_WEEKLY_RISING_RANK_ACTIVITY = 3
+
+    PROFIT_RANK_TYPE_TYPE_WEEKLY_RISING_RANK_ACTIVITY = 3
 
     TYPE_WEEKLY_RISING_RANK = 4
 
+    PROFIT_RANK_TYPE_TYPE_WEEKLY_RISING_RANK = 4
+
     TYPE_WEEKLY_ROOKIE = 5
+
+    PROFIT_RANK_TYPE_TYPE_WEEKLY_ROOKIE = 5
 
     TYPE_E_COMMERCE_WEEKLY = 6
 
-    TYPE_E_COMMERCE_DAILY = 7
+    PROFIT_RANK_TYPE_TYPE_E_COMMERCE_WEEKLY = 6
+
+    DEPRECATED_TYPE_E_COMMERCE_DAILY = 7
+
+    PROFIT_RANK_TYPE_DEPRECATED_TYPE_E_COMMERCE_DAILY = 7
 
     TYPE_DAILY_RANK = 8
 
+    PROFIT_RANK_TYPE_TYPE_DAILY_RANK = 8
+
     TYPE_FIRST_GIFT_RANK = 9
+
+    PROFIT_RANK_TYPE_TYPE_FIRST_GIFT_RANK = 9
 
     TYPE_GAME_RANK = 10
 
+    PROFIT_RANK_TYPE_TYPE_GAME_RANK = 10
+
     TYPE_DAILY_GAME = 11
+
+    PROFIT_RANK_TYPE_TYPE_DAILY_GAME = 11
 
     TYPE_HALL_OF_FAME_RANK = 12
 
+    PROFIT_RANK_TYPE_TYPE_HALL_OF_FAME_RANK = 12
+
     TYPE_RANK_LEAGUE = 13
+
+    PROFIT_RANK_TYPE_TYPE_RANK_LEAGUE = 13
 
     DAILY_ROOKIE = 14
 
     TYPE_TEAM_RANK = 15
 
+    PROFIT_RANK_TYPE_TYPE_TEAM_RANK = 15
+
     TYPE_CLASS_RANK = 16
+
+    PROFIT_RANK_TYPE_TYPE_CLASS_RANK = 16
 
     TYPE_DAILY_GAME_PUB_G = 20
 
+    TYPE_DAILY_GAME_PUBG = 20
+
     TYPE_DAILY_GAME_MLB_B = 21
+
+    TYPE_DAILY_GAME_MLBB = 21
 
     TYPE_DAILY_GAME_FREE_FIRE = 22
 
+    PROFIT_RANK_TYPE_TYPE_DAILY_GAME_FREE_FIRE = 22
+
     TYPE_WEEKLY_GAME_SUBCATEGORY_ONE = 23
+
+    TYPE_WEEKLY_GAME_SUB_CATEGORY_ONE = 23
 
     TYPE_WEEKLY_GAME_SUBCATEGORY_TWO = 24
 
+    TYPE_WEEKLY_GAME_SUB_CATEGORY_TWO = 24
+
     TYPE_WEEKLY_GAME_SUBCATEGORY_THREE = 25
+
+    TYPE_WEEKLY_GAME_SUB_CATEGORY_THREE = 25
 
     TYPE_WEEKLY_E_COMMERCE_COLLECTIBLES = 26
 
+    TYPE_WEEKLY_ECOMMERCE_COLLECTIBLES = 26
+
     TYPE_WEEKLY_E_COMMERCE_BEAUTY_PERSONAL_CARE = 27
+
+    TYPE_WEEKLY_ECOMMERCE_BEAUTY_PERSONAL_CARE = 27
 
     TYPE_WEEKLY_E_COMMERCE_WOMEN_WEAR_UNDERWEAR = 28
 
+    TYPE_WEEKLY_ECOMMERCE_WOMEN_WEAR_UNDER_WEAR = 28
+
+    TYPE_E_COMMERCE_DAILY = 29
+
+    PROFIT_RANK_TYPE_TYPE_E_COMMERCE_DAILY = 29
+
+    TYPE_E_COMMERCE_DAILY_F_MCG = 30
+
+    TYPE_E_COMMERCE_DAILY_FMCG = 30
+
+    TYPE_E_COMMERCE_DAILY_FASHION = 31
+
+    PROFIT_RANK_TYPE_TYPE_E_COMMERCE_DAILY_FASHION = 31
+
+    TYPE_E_COMMERCE_DAILY_LIFESTYLE = 32
+
+    PROFIT_RANK_TYPE_TYPE_E_COMMERCE_DAILY_LIFESTYLE = 32
+
+    TYPE_E_COMMERCE_DAILY_ELECTRONICS = 33
+
+    PROFIT_RANK_TYPE_TYPE_E_COMMERCE_DAILY_ELECTRONICS = 33
+
+    TYPE_FRIEND_RANK = 34
+
+    PROFIT_RANK_TYPE_TYPE_FRIEND_RANK = 34
+
+    TYPE_ONLINE_AUDIENCE = 40
+
+    PROFIT_RANK_TYPE_TYPE_ONLINE_AUDIENCE = 40
+
+    TYPE_GUARDIAN_RANK = 41
+
+    PROFIT_RANK_TYPE_TYPE_GUARDIAN_RANK = 41
+
+    TYPE_MUSIC_SPOTLIGHT = 60
+
+    PROFIT_RANK_TYPE_TYPE_MUSIC_SPOTLIGHT = 60
+
     TYPE_CAMPAIGN_LEAGUEMATCH_RANK = 101
+
+    TYPE_CAMPAIGN_LEAGUE_MATCH_RANK = 101
+
+
+class ProgressBarGiftDisplayScope(betterproto2.Enum):
+    DISPLAY_SCOPE_UNKNOWN = 0
+
+    ALL_MATCH_ROOMS = 1
+
+    SPECIFIED_USER = 2
+
+
+class ProgressBarGiftEffectLevel(betterproto2.Enum):
+    PROGRESS_BAR_GIFT_EFFECT_LEVEL_UNKNOWN = 0
+
+    SCORE_ONLY = 1
+
+    AVATAR = 2
+
+    LARGE_AVATAR = 3
 
 
 class PunishTypeId(betterproto2.Enum):
     PUNISH_TYPE_IDUN_KNOWN = 0
 
+    PUNISH_TYPE_ID_UNKNOWN = 0
+
+    INTERRUPT_ROOM = 1
+
+    PUNISH_TYPE_ID_INTERRUPT_ROOM = 1
+
+    NR = 3
+
+    PUNISH_TYPE_IDNR = 3
+
+    BAN_WEBCAST = 4
+
+    PUNISH_TYPE_ID_BAN_WEBCAST = 4
+
     BAN_LINKMIC = 9
+
+    BAN_LINK_MIC = 9
 
     BAN_GAME_PARTNERSHIP = 25
 
+    PUNISH_TYPE_ID_BAN_GAME_PARTNERSHIP = 25
+
     REMOVE_GAME_PARTNERSHIP = 26
+
+    PUNISH_TYPE_ID_REMOVE_GAME_PARTNERSHIP = 26
 
     BAN_COHOST_LINKMIC = 55
 
+    BAN_CO_HOST_LINKMIC = 55
+
     AUTHORITY_LIMIT_MATCH = 57
+
+    PUNISH_TYPE_ID_AUTHORITY_LIMIT_MATCH = 57
 
     BAN_VOICE_CHAT = 59
 
+    PUNISH_TYPE_ID_BAN_VOICE_CHAT = 59
+
     BAN_LIVE_GOAL = 64
+
+    PUNISH_TYPE_ID_BAN_LIVE_GOAL = 64
 
     VIEWER_LIMIT = 70
 
+    PUNISH_TYPE_ID_VIEWER_LIMIT = 70
+
     LIVE_CONSOLE_BAN = 76
+
+    PUNISH_TYPE_ID_LIVE_CONSOLE_BAN = 76
 
 
 class ReserveReplyStatus(betterproto2.Enum):
     RESERVE_REPLY_STATUS_UNKNOWN = 0
 
+    RESERVE_REPLY_STATUS_UNKNOWN_947A4C87 = 0
+
     WAIT_FORME = 1
+
+    WAIT_FOR_ME = 1
 
 
 class RewardCondition(betterproto2.Enum):
@@ -1191,13 +2232,21 @@ class RewardCondition(betterproto2.Enum):
 
     REWARD_CONDITION_FANS_CLUB = 2
 
+    REWARD_CONDITION_SUPER_FAN = 3
+
 
 class RivalExtraInfoAnchorLayer(betterproto2.Enum):
     ANCHOR_LAYER_UNKNOWN = 0
 
+    RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_UNKNOWN = 0
+
     ANCHOR_LAYER_TOP = 1
 
+    RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_TOP = 1
+
     ANCHOR_LAYER_SMALL = 2
+
+    RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_SMALL = 2
 
 
 class RivalExtraInfoBattleInfoBattleInfoType(betterproto2.Enum):
@@ -1215,35 +2264,69 @@ class RivalExtraInfoBattleInfoBattleInfoType(betterproto2.Enum):
 class RivalExtraInfoInviteBlockReason(betterproto2.Enum):
     RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_NONE = 0
 
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_NONE_D5ACBE3A = 0
+
     IS_LINKING = 1
+
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_IS_LINKING = 1
 
     INVITATION_DENIED = 2
 
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_INVITATION_DENIED = 2
+
     PERMISSION_DENIED = 3
+
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_PERMISSION_DENIED = 3
 
     LOW_CLIENT_VERSION = 4
 
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_LOW_CLIENT_VERSION = 4
+
     RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_ROOM_PAUSED = 5
+
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_ROOM_PAUSED_FCC8AAE8 = 5
 
     LINKMIC_FULL = 6
 
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_LINKMIC_FULL = 6
+
     MATURE_THEME_NOT_MATCH = 7
+
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_MATURE_THEME_NOT_MATCH = 7
 
     RESERVE_FULL = 8
 
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_RESERVE_FULL = 8
+
     RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_REGIONAL_BLOCK = 9
+
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_REGIONAL_BLOCK_C56FF432 = 9
+
+    BIZ_CONFLICT = 10
+
+    RIVAL_EXTRA_INFO_INVITE_BLOCK_REASON_BIZ_CONFLICT = 10
 
 
 class RivalExtraInfoTextType(betterproto2.Enum):
     TEXT_TYPE_UNKNOWN = 0
 
+    RIVAL_EXTRA_INFO_TEXT_TYPE_TEXT_TYPE_UNKNOWN = 0
+
     CURRO_OMF_AN_TICKET = 1
+
+    CUR_ROOM_FAN_TICKET = 1
 
     TOTAL_DIAMOND_COUNT = 2
 
+    RIVAL_EXTRA_INFO_TEXT_TYPE_TOTAL_DIAMOND_COUNT = 2
+
     DISTANCE = 3
 
+    RIVAL_EXTRA_INFO_TEXT_TYPE_DISTANCE = 3
+
     DISTANCE_CITY = 4
+
+    RIVAL_EXTRA_INFO_TEXT_TYPE_DISTANCE_CITY = 4
 
 
 class SovLockInfoType(betterproto2.Enum):
@@ -1277,9 +2360,15 @@ class SovStatus(betterproto2.Enum):
 class SubPinCardTextTextType(betterproto2.Enum):
     UNKNOWN_TEXT_TYPE = 0
 
+    SUB_PIN_CARD_TEXT_TEXT_TYPE_UNKNOWN_TEXT_TYPE = 0
+
     ORIGINAL_TEXT = 1
 
+    SUB_PIN_CARD_TEXT_TEXT_TYPE_ORIGINAL_TEXT = 1
+
     STARLING_KEY = 2
+
+    SUB_PIN_CARD_TEXT_TEXT_TYPE_STARLING_KEY = 2
 
 
 class SubPinCardTextTextType(betterproto2.Enum):
@@ -1293,11 +2382,19 @@ class SubPinCardTextTextType(betterproto2.Enum):
 class SubSplitPeriod(betterproto2.Enum):
     SUB_SPLIT_PERIOD_UNKNOWN = 0
 
+    SUB_SPLIT_PERIOD_UNKNOWN_4C04D002 = 0
+
     ANNOUNCEMENT = 1
+
+    SUB_SPLIT_PERIOD_ANNOUNCEMENT = 1
 
     TRANSITION = 2
 
+    SUB_SPLIT_PERIOD_TRANSITION = 2
+
     OFFICIAL = 3
+
+    SUB_SPLIT_PERIOD_OFFICIAL = 3
 
 
 class TagType(betterproto2.Enum):
@@ -1397,53 +2494,179 @@ class TagType(betterproto2.Enum):
 
     CREATOR_CRM_TAG_TYPE_HIGH_ACTIVE_THIS_ROOM = 58
 
+    CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_0 = 60
+
+    CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_1 = 61
+
+    CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_2 = 62
+
+    CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_3 = 63
+
+    CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_4 = 64
+
+    CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_5 = 65
+
+    CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_6 = 66
+
+    CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_7 = 67
+
+    CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_8 = 68
+
+    CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_9 = 69
+
+    CREATOR_CRM_TAG_TYPE_FANS_RELATIONSHIP_MILESTONE = 71
+
+    CREATOR_CRM_TAG_TYPE_FANS_MILESTONE_TODAY_CARD = 72
+
+    CREATOR_CRM_TAG_TYPE_SUPER_FAN_PURCHASE = 74
+
+    CREATOR_CRM_TAG_TYPE_SUPER_FAN_MONTHS = 75
+
     FANS_HIGHLIGHT = 100
+
+    CREATOR_CRM_TAG_TYPE_AI_TAG_AVAILABLE = 201
+
+    CREATOR_CRM_TAG_TYPE_AI_TAG_GENERATED = 202
+
+    CREATOR_CRM_TAG_TYPE_AI_TAG_PINED = 203
+
+    CREATOR_CRM_TAG_TYPE_MULTI_GUEST_INVITATION_CUE = 204
+
+    CREATOR_CRM_TAG_TYPE_AI_TAG_PINED_BY_HOST = 210
+
+    CREATOR_CRM_TAG_TYPE_PK_MVP_TIMES = 1001
+
+    CREATOR_CRM_TAG_TYPE_SPONSOR_TIMES = 1002
+
+    CREATOR_CRM_TAG_TYPE_JOIN_TEAM_DAYS = 1003
+
+    CREATOR_CRM_TAG_TYPE_WATCH_LIVE_DAYS = 1004
+
+    E_COMMERCE_TAG_SEA_LAT_FREQUENT_BUYER = 1010
+
+    E_COMMERCE_TAG_SEA_LAT_BUYER = 1011
+
+    E_COMMERCE_TAG_SEA_LAT_POTENTIAL_BUYER = 1012
+
+    E_COMMERCE_TAG_SEA_LAT_BROWSER = 1013
+
+    E_COMMERCE_TAG_SEA_LAT_LONG_TIME_VIEWER = 1014
+
+    E_COMMERCE_TAG_SEA_LAT_COMMENTER = 1015
+
+    E_COMMERCE_TAG_SEA_LAT_FOLLOWER = 1016
+
+    E_COMMERCE_TAG_SEA_LAT_VIEWER = 1017
 
 
 class TagV2TagClassification(betterproto2.Enum):
     TAG_V2_TAG_CLASSIFICATION_UNKNOWN = 0
 
+    TAG_V2_TAG_CLASSIFICATION_UNKNOWN_CBBC79C3 = 0
+
     COHOST_HISTORY = 1
+
+    TAG_V2_TAG_CLASSIFICATION_COHOST_HISTORY = 1
 
     FIRST_DEGREE_RELATION = 2
 
+    TAG_V2_TAG_CLASSIFICATION_FIRST_DEGREE_RELATION = 2
+
     SECOND_DEGREE_RELATION = 3
+
+    TAG_V2_TAG_CLASSIFICATION_SECOND_DEGREE_RELATION = 3
 
     RANK = 4
 
+    TAG_V2_TAG_CLASSIFICATION_RANK = 4
+
     SIMILAR_INTERESTS = 5
+
+    TAG_V2_TAG_CLASSIFICATION_SIMILAR_INTERESTS = 5
+
+    VERTICAL_TAG = 6
+
+    TAG_V2_TAG_CLASSIFICATION_VERTICAL_TAG = 6
 
 
 class TimerDetailAntidirtStatus(betterproto2.Enum):
     PASS = 0
 
+    PASS_470402BD = 0
+
     FAILED = 1
+
+    FAILED_ECA56917 = 1
 
     @classmethod
     def betterproto_value_to_renamed_proto_names(cls) -> dict[int, str]:
         return {
             0: "TIMER_DETAIL_ANTIDIRT_STATUS_PASS",
+            0: "TIMER_DETAIL_ANTIDIRT_STATUS_PASS_470402BD",
             1: "TIMER_DETAIL_ANTIDIRT_STATUS_FAILED",
+            1: "TIMER_DETAIL_ANTIDIRT_STATUS_FAILED_ECA56917",
         }
 
     @classmethod
     def betterproto_renamed_proto_names_to_value(cls) -> dict[str, int]:
         return {
             "TIMER_DETAIL_ANTIDIRT_STATUS_PASS": 0,
+            "TIMER_DETAIL_ANTIDIRT_STATUS_PASS_470402BD": 0,
             "TIMER_DETAIL_ANTIDIRT_STATUS_FAILED": 1,
+            "TIMER_DETAIL_ANTIDIRT_STATUS_FAILED_ECA56917": 1,
         }
 
 
 class TimerDetailAuditStatus(betterproto2.Enum):
-    TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_UNKNOWN = 0
+    AUDIT_STATUS_UNKNOWN = 0
+
+    AUDIT_STATUS_UNKNOWN_B9D7BEB0 = 0
 
     AUDIT_STATUS_PASS = 1
 
+    AUDIT_STATUS_PASS_A00CB1B8 = 1
+
     AUDIT_STATUS_FAILED = 2
+
+    AUDIT_STATUS_FAILED_E35271C8 = 2
 
     AUDIT_STATUS_REVIEWING = 3
 
+    AUDIT_STATUS_REVIEWING_34E517F4 = 3
+
     AUDIT_STATUS_FORBIDDEN = 4
+
+    AUDIT_STATUS_FORBIDDEN_9674E872 = 4
+
+    @classmethod
+    def betterproto_value_to_renamed_proto_names(cls) -> dict[int, str]:
+        return {
+            0: "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_UNKNOWN",
+            0: "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_UNKNOWN_B9D7BEB0",
+            1: "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_PASS",
+            1: "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_PASS_A00CB1B8",
+            2: "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_FAILED",
+            2: "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_FAILED_E35271C8",
+            3: "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_REVIEWING",
+            3: "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_REVIEWING_34E517F4",
+            4: "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_FORBIDDEN",
+            4: "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_FORBIDDEN_9674E872",
+        }
+
+    @classmethod
+    def betterproto_renamed_proto_names_to_value(cls) -> dict[str, int]:
+        return {
+            "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_UNKNOWN": 0,
+            "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_UNKNOWN_B9D7BEB0": 0,
+            "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_PASS": 1,
+            "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_PASS_A00CB1B8": 1,
+            "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_FAILED": 2,
+            "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_FAILED_E35271C8": 2,
+            "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_REVIEWING": 3,
+            "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_REVIEWING_34E517F4": 3,
+            "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_FORBIDDEN": 4,
+            "TIMER_DETAIL_AUDIT_STATUS_AUDIT_STATUS_FORBIDDEN_9674E872": 4,
+        }
 
 
 class TimerDetailAuditTaskType(betterproto2.Enum):
@@ -1451,17 +2674,41 @@ class TimerDetailAuditTaskType(betterproto2.Enum):
 
     AUDIT_TASK_TYPE_APPEAL = 1
 
+    @classmethod
+    def betterproto_value_to_renamed_proto_names(cls) -> dict[int, str]:
+        return {
+            0: "TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT",
+            1: "TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL",
+        }
+
+    @classmethod
+    def betterproto_renamed_proto_names_to_value(cls) -> dict[str, int]:
+        return {
+            "TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT": 0,
+            "TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL": 1,
+        }
+
 
 class TimerStatus(betterproto2.Enum):
     NOT_STARTED = 0
 
+    TIMER_STATUS_NOT_STARTED = 0
+
     RUNNING = 1
+
+    TIMER_STATUS_RUNNING = 1
 
     PAUSED = 2
 
+    TIMER_STATUS_PAUSED = 2
+
     CANCELLED = 3
 
+    TIMER_STATUS_CANCELLED = 3
+
     TIMER_STATUS_FINISHED = 4
+
+    TIMER_STATUS_FINISHED_C5637E2A = 4
 
 
 class TopicActionType(betterproto2.Enum):
@@ -1484,22 +2731,62 @@ class TopicActionType(betterproto2.Enum):
         }
 
 
+class UserAvatarHashInfoAvatarHashType(betterproto2.Enum):
+    AVATAR_HASH_TYPE_UNKNOWN = 0
+
+    USER_AVATAR_HASH_INFO_AVATAR_HASH_TYPE_AVATAR_HASH_TYPE_UNKNOWN = 0
+
+    AVATAR_HASH_TYPE_BYTE_PREVIEW = 1
+
+    USER_AVATAR_HASH_INFO_AVATAR_HASH_TYPE_AVATAR_HASH_TYPE_BYTE_PREVIEW = 1
+
+    AVATAR_HASH_TYPE_THUMB_HASH = 2
+
+    USER_AVATAR_HASH_INFO_AVATAR_HASH_TYPE_AVATAR_HASH_TYPE_THUMB_HASH = 2
+
+
+class UserCreatorScoreLevelEnum(betterproto2.Enum):
+    USER_CREATOR_SCORE_LEVEL_ENUM_UNKNOWN = 0
+
+    LOW = 1
+
+    MEDIUM = 2
+
+    HIGH = 3
+
+    EXCELLENT = 4
+
+
 class UserEcommerceEntranceCreatorType(betterproto2.Enum):
     UNDEFINED = 0
 
+    USER_ECOMMERCE_ENTRANCE_CREATOR_TYPE_UNDEFINED = 0
+
     USER_ECOMMERCE_ENTRANCE_CREATOR_TYPE_OFFICIAL = 1
+
+    USER_ECOMMERCE_ENTRANCE_CREATOR_TYPE_OFFICIAL_73354336 = 1
 
     MARKET = 2
 
+    USER_ECOMMERCE_ENTRANCE_CREATOR_TYPE_MARKET = 2
+
     USER_ECOMMERCE_ENTRANCE_CREATOR_TYPE_NORMAL = 3
+
+    USER_ECOMMERCE_ENTRANCE_CREATOR_TYPE_NORMAL_80ED8200 = 3
 
 
 class UserEcommerceEntranceEntranceType(betterproto2.Enum):
     PROFILE = 0
 
+    USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_PROFILE = 0
+
     SHOWCASE = 1
 
+    USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_SHOWCASE = 1
+
     SHOP = 2
+
+    USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_SHOP = 2
 
 
 class UserEcommerceEntranceSellingPointLiveSellingPointType(betterproto2.Enum):
@@ -1523,23 +2810,43 @@ class UserEcommerceEntranceShopEntranceInfoStoreLabelShopIdentityLabelType(
 ):
     USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_UNKNOWN = 0
 
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_UNKNOWN_FD7920B9 = 0
+
     TOP_BRAND = 1
+
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_TOP_BRAND = 1
 
     OFFICIAL_SHOP = 2
 
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_OFFICIAL_SHOP = 2
+
     AUTHORIZED_SHOP = 3
+
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_AUTHORIZED_SHOP = 3
 
     GOLDEN_SHOP = 4
 
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_GOLDEN_SHOP = 4
+
     SILVER_SHOP = 5
+
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_SILVER_SHOP = 5
 
     GB_TOP_BRAND = 51
 
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_GB_TOP_BRAND = 51
+
     MALL = 101
+
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_MALL = 101
 
     TOP_CHOICE = 102
 
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_TOP_CHOICE = 102
+
     NORMAL_BLUE_V = 1000
+
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_SHOP_IDENTITY_LABEL_TYPE_NORMAL_BLUE_V = 1000
 
 
 class UserEcommerceEntranceShopEntranceInfoStoreLabelStoreBrandLabelType(
@@ -1547,9 +2854,15 @@ class UserEcommerceEntranceShopEntranceInfoStoreLabelStoreBrandLabelType(
 ):
     USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_STORE_BRAND_LABEL_TYPE_NONE = 0
 
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_STORE_BRAND_LABEL_TYPE_NONE_1E6B039E = 0
+
     USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_STORE_BRAND_LABEL_TYPE_OFFICIAL = 1
 
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_STORE_BRAND_LABEL_TYPE_OFFICIAL_3CC75585 = 1
+
     AUTHORIZED = 2
+
+    USER_ECOMMERCE_ENTRANCE_SHOP_ENTRANCE_INFO_STORE_LABEL_STORE_BRAND_LABEL_TYPE_AUTHORIZED = 2
 
     STORE_BRAND_LABEL_TYPE_BLUE_V = 3
 
@@ -1567,21 +2880,37 @@ class UserEcommerceEntranceViewVersion(betterproto2.Enum):
 class UserFansClubFansClubDataUserFansClubStatus(betterproto2.Enum):
     NOT_JOINED = 0
 
+    USER_FANS_CLUB_FANS_CLUB_DATA_USER_FANS_CLUB_STATUS_NOT_JOINED = 0
+
     ACTIVE = 1
 
+    USER_FANS_CLUB_FANS_CLUB_DATA_USER_FANS_CLUB_STATUS_ACTIVE = 1
+
     INACTIVE = 2
+
+    USER_FANS_CLUB_FANS_CLUB_DATA_USER_FANS_CLUB_STATUS_INACTIVE = 2
 
 
 class UserSubscribeInfoPayStatus(betterproto2.Enum):
     SUB_STATUS_UNKNOWN = 0
 
+    USER_SUBSCRIBE_INFO_PAY_STATUS_SUB_STATUS_UNKNOWN = 0
+
     SUB_STATUS_ONE_TIME = 1
+
+    USER_SUBSCRIBE_INFO_PAY_STATUS_SUB_STATUS_ONE_TIME = 1
 
     SUB_STATUS_AUTO_DEDUCTION = 2
 
+    USER_SUBSCRIBE_INFO_PAY_STATUS_SUB_STATUS_AUTO_DEDUCTION = 2
+
     SUB_STATUS_AUTO_DEDUCTION_CANCELED = 3
 
+    USER_SUBSCRIBE_INFO_PAY_STATUS_SUB_STATUS_AUTO_DEDUCTION_CANCELED = 3
+
     SUB_STATUS_REVOKE = 4
+
+    USER_SUBSCRIBE_INFO_PAY_STATUS_SUB_STATUS_REVOKE = 4
 
 
 class UserEmoteUploadSource(betterproto2.Enum):
@@ -1597,7 +2926,11 @@ class UserEmoteUploadSource(betterproto2.Enum):
 class VerticalPaddingRule(betterproto2.Enum):
     USE_DEFAULT = 0
 
+    VERTICAL_PADDING_RULE_USE_DEFAULT = 0
+
     USE_TOP_AND_BOTTOM = 1
+
+    VERTICAL_PADDING_RULE_USE_TOP_AND_BOTTOM = 1
 
 
 @dataclass(eq=False, repr=False)

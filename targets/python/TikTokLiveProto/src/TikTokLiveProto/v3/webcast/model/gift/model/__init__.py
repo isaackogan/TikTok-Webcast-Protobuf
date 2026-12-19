@@ -14,7 +14,9 @@ __all__ = (
     "FlyingMicResources",
     "GiftColorInfo",
     "GiftEffect",
+    "GiftEffectAnimaxSpec",
     "GiftEffectCrossScreenStickerSpec",
+    "GiftEffectInlineResource",
     "GiftEffectLiveGenSpec",
     "GiftEffectLynxSpec",
     "GiftEffectPrefabSpec",
@@ -109,8 +111,10 @@ class AuditInfo(betterproto2.Message):
         betterproto2.field(1, betterproto2.TYPE_INT64)
     )
 
-    task_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(2, betterproto2.TYPE_INT32)
+    task_type: "__data__.GoalAuditInfoAuditTaskType" = betterproto2.field(
+        2,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.GoalAuditInfoAuditTaskType(0),
     )
 
 
@@ -141,8 +145,10 @@ class DistributionStrategy(betterproto2.Message):
         1, betterproto2.TYPE_MESSAGE, optional=True
     )
 
-    resource_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(2, betterproto2.TYPE_INT32)
+    resource_type: "__data__.DistributionStrategyResourceType" = betterproto2.field(
+        2,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.DistributionStrategyResourceType(0),
     )
 
 
@@ -247,6 +253,10 @@ class GiftEffect(betterproto2.Message):
         2, betterproto2.TYPE_MESSAGE, optional=True
     )
 
+    inline_resources: "list[GiftEffectInlineResource]" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
     event_tracking_params: "dict[str, str]" = betterproto2.field(
         5,
         betterproto2.TYPE_MAP,
@@ -258,6 +268,26 @@ class GiftEffect(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.gift.model", "GiftEffect", GiftEffect
+)
+
+
+@dataclass(eq=False, repr=False)
+class GiftEffectAnimaxSpec(betterproto2.Message):
+    template_asset_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        1, betterproto2.TYPE_INT64
+    )
+
+    slots: "dict[str, int]" = betterproto2.field(
+        2,
+        betterproto2.TYPE_MAP,
+        map_meta=betterproto2.map_meta(
+            betterproto2.TYPE_STRING, betterproto2.TYPE_INT64
+        ),
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.gift.model", "GiftEffectAnimaxSpec", GiftEffectAnimaxSpec
 )
 
 
@@ -292,6 +322,22 @@ default_message_pool.register_message(
     "webcast.model.gift.model",
     "GiftEffectCrossScreenStickerSpec",
     GiftEffectCrossScreenStickerSpec,
+)
+
+
+@dataclass(eq=False, repr=False)
+class GiftEffectInlineResource(betterproto2.Message):
+    id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT64)
+    )
+
+    image: "__base__.ImageModel | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.gift.model", "GiftEffectInlineResource", GiftEffectInlineResource
 )
 
 
@@ -383,6 +429,10 @@ class GiftEffectSpecs(betterproto2.Message):
 
     live_gen_effect_spec: "GiftEffectLiveGenSpec | None" = betterproto2.field(
         6, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    animax_spec: "GiftEffectAnimaxSpec | None" = betterproto2.field(
+        7, betterproto2.TYPE_MESSAGE, optional=True
     )
 
 
@@ -668,6 +718,8 @@ class LiveStreamSubGoalGift(betterproto2.Message):
     type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
         betterproto2.field(4, betterproto2.TYPE_INT32)
     )
+
+    team_up_mode_gift: "bool" = betterproto2.field(5, betterproto2.TYPE_BOOL)
 
 
 default_message_pool.register_message(

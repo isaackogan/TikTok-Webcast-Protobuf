@@ -98,6 +98,10 @@ class MessageRedEnvelopInfo(betterproto2.Message):
         18, betterproto2.TYPE_MESSAGE, repeated=True
     )
 
+    rush_threshold: "___envelope__model__.EnvelopeRushThresholdSelected | None" = (
+        betterproto2.field(19, betterproto2.TYPE_MESSAGE, optional=True)
+    )
+
 
 default_message_pool.register_message(
     "webcast.model.message.redenvelope", "MessageRedEnvelopInfo", MessageRedEnvelopInfo

@@ -18,6 +18,11 @@ __all__ = (
     "BattlePrompt",
     "BattlePromptElem",
     "BattleRivalTag",
+    "BattleSeriesConfig",
+    "BattleSeriesContext",
+    "BattleSeriesFinalResult",
+    "BattleSeriesRoundSnapshot",
+    "BattleSeriesSide",
     "BattleTaskGiftAmountGuide",
     "BattleTeamResult",
     "BattleTeamUser",
@@ -42,6 +47,8 @@ __all__ = (
     "LeagueScoreInfo",
     "MatchInvitePanelConfig",
     "MatchOpeningAnimationConfig",
+    "MatchProgressBarEffectInfo",
+    "MatchProgressBarGiftEffect",
     "MatchPunishEffectInfo",
     "MatchPunishExtraInfo",
     "MatchThemeDisplayResource",
@@ -362,6 +369,164 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class BattleSeriesConfig(betterproto2.Message):
+    format: "__data__.BattleSeriesFormat" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.BattleSeriesFormat(0),
+    )
+
+    transition_duration_sec: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        3, betterproto2.TYPE_INT32
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.live.match", "BattleSeriesConfig", BattleSeriesConfig
+)
+
+
+@dataclass(eq=False, repr=False)
+class BattleSeriesContext(betterproto2.Message):
+    series_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT64)
+    )
+
+    config: "BattleSeriesConfig | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    phase: "__data__.BattleSeriesPhase" = betterproto2.field(
+        3, betterproto2.TYPE_ENUM, default_factory=lambda: __data__.BattleSeriesPhase(0)
+    )
+
+    current_round: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(4, betterproto2.TYPE_INT32)
+    )
+
+    current_battle_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        5, betterproto2.TYPE_INT64
+    )
+
+    sides: "list[BattleSeriesSide]" = betterproto2.field(
+        6, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+    win_count_by_side_id: "dict[int, int]" = betterproto2.field(
+        7,
+        betterproto2.TYPE_MAP,
+        map_meta=betterproto2.map_meta(
+            betterproto2.TYPE_INT64, betterproto2.TYPE_INT32
+        ),
+    )
+
+    last_round: "BattleSeriesRoundSnapshot | None" = betterproto2.field(
+        8, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    final_result: "BattleSeriesFinalResult | None" = betterproto2.field(
+        9, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    next_battle_start_time_ms: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        10, betterproto2.TYPE_INT64
+    )
+
+    version: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(11, betterproto2.TYPE_INT64)
+    )
+
+    termination_reason: "__data__.BattleSeriesTerminationReason" = betterproto2.field(
+        12,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.BattleSeriesTerminationReason(0),
+    )
+
+    interrupted_side_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        13, betterproto2.TYPE_INT64
+    )
+
+    interrupted_user_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        14, betterproto2.TYPE_INT64
+    )
+
+    max_round_count: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        15, betterproto2.TYPE_INT32
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.live.match", "BattleSeriesContext", BattleSeriesContext
+)
+
+
+@dataclass(eq=False, repr=False)
+class BattleSeriesFinalResult(betterproto2.Message):
+    side_outcome: "dict[int, int]" = betterproto2.field(
+        1,
+        betterproto2.TYPE_MAP,
+        map_meta=betterproto2.map_meta(
+            betterproto2.TYPE_INT64, betterproto2.TYPE_INT32
+        ),
+    )
+
+    completed_round_count: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        2, betterproto2.TYPE_INT32
+    )
+
+    final_battle_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        3, betterproto2.TYPE_INT64
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.live.match", "BattleSeriesFinalResult", BattleSeriesFinalResult
+)
+
+
+@dataclass(eq=False, repr=False)
+class BattleSeriesRoundSnapshot(betterproto2.Message):
+    round_no: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT32)
+    )
+
+    battle_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(2, betterproto2.TYPE_INT64)
+    )
+
+    side_outcome: "dict[int, int]" = betterproto2.field(
+        3,
+        betterproto2.TYPE_MAP,
+        map_meta=betterproto2.map_meta(
+            betterproto2.TYPE_INT64, betterproto2.TYPE_INT32
+        ),
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.live.match", "BattleSeriesRoundSnapshot", BattleSeriesRoundSnapshot
+)
+
+
+@dataclass(eq=False, repr=False)
+class BattleSeriesSide(betterproto2.Message):
+    side_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT64)
+    )
+
+    side_type: "__data__.BattleSeriesSideType" = betterproto2.field(
+        2,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.BattleSeriesSideType(0),
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.live.match", "BattleSeriesSide", BattleSeriesSide
+)
+
+
+@dataclass(eq=False, repr=False)
 class BattleTaskGiftAmountGuide(betterproto2.Message):
     guide_prompt: "BattlePrompt | None" = betterproto2.field(
         1, betterproto2.TYPE_MESSAGE, optional=True
@@ -535,8 +700,8 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class CohostContentGuideInfo(betterproto2.Message):
-    recommended_battle_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        1, betterproto2.TYPE_INT32
+    recommended_battle_type: "__data__.BattleType" = betterproto2.field(
+        1, betterproto2.TYPE_ENUM, default_factory=lambda: __data__.BattleType(0)
     )
 
 
@@ -595,8 +760,8 @@ class CommunityActiveDecoration(betterproto2.Message):
         betterproto2.field(1, betterproto2.TYPE_INT64)
     )
 
-    slot_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(2, betterproto2.TYPE_INT32)
+    slot_type: "__data__.CommunitySlotType" = betterproto2.field(
+        2, betterproto2.TYPE_ENUM, default_factory=lambda: __data__.CommunitySlotType(0)
     )
 
     images: "dict[int, __base__.ImageModel]" = betterproto2.field(
@@ -699,12 +864,14 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class EffectingCardQueue(betterproto2.Message):
-    queue_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    queue_type: "__data__.BattleItemCardQueueType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.BattleItemCardQueueType(0),
     )
 
-    valid_card_types: "list[typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]]" = betterproto2.field(
-        2, betterproto2.TYPE_INT32, repeated=True
+    valid_card_types: "list[__data__.BattleItemCardType]" = betterproto2.field(
+        2, betterproto2.TYPE_ENUM, repeated=True
     )
 
     card_queue: "list[EffectingCardQueueItem]" = betterproto2.field(
@@ -961,8 +1128,8 @@ class LeagueScoreInfo(betterproto2.Message):
         6, betterproto2.TYPE_MESSAGE, optional=True
     )
 
-    match_theme: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(7, betterproto2.TYPE_INT32)
+    match_theme: "__data__.MatchTheme" = betterproto2.field(
+        7, betterproto2.TYPE_ENUM, default_factory=lambda: __data__.MatchTheme(0)
     )
 
     left_icon: "__base__.ImageModel | None" = betterproto2.field(
@@ -1021,11 +1188,75 @@ class MatchOpeningAnimationConfig(betterproto2.Message):
         1, betterproto2.TYPE_STRING
     )
 
+    start_animation_rules: "list[typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING, repeated=True
+    )
+
 
 default_message_pool.register_message(
     "webcast.model.live.match",
     "MatchOpeningAnimationConfig",
     MatchOpeningAnimationConfig,
+)
+
+
+@dataclass(eq=False, repr=False)
+class MatchProgressBarEffectInfo(betterproto2.Message):
+    effect_level: "__data__.MatchProgressBarEffectLevel" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.MatchProgressBarEffectLevel(0),
+    )
+
+    leading_anchor_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        2, betterproto2.TYPE_INT64
+    )
+
+    enigma_leading_anchor_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        3, betterproto2.TYPE_INT64
+    )
+
+    enigma_effect_level: "__data__.MatchProgressBarEffectLevel" = betterproto2.field(
+        4,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.MatchProgressBarEffectLevel(0),
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.live.match", "MatchProgressBarEffectInfo", MatchProgressBarEffectInfo
+)
+
+
+@dataclass(eq=False, repr=False)
+class MatchProgressBarGiftEffect(betterproto2.Message):
+    score_delta: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT64)
+    )
+
+    display_scope: "__data__.ProgressBarGiftDisplayScope" = betterproto2.field(
+        2,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.ProgressBarGiftDisplayScope(0),
+    )
+
+    target_user_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT64)
+    )
+
+    effect_level: "__data__.ProgressBarGiftEffectLevel" = betterproto2.field(
+        4,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.ProgressBarGiftEffectLevel(0),
+    )
+
+    sender_avatar_thumb: "__base__.ImageModel | None" = betterproto2.field(
+        5, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.live.match", "MatchProgressBarGiftEffect", MatchProgressBarGiftEffect
 )
 
 
@@ -1077,8 +1308,8 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class MatchThemeDisplayResource(betterproto2.Message):
-    match_theme: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    match_theme: "__data__.MatchTheme" = betterproto2.field(
+        1, betterproto2.TYPE_ENUM, default_factory=lambda: __data__.MatchTheme(0)
     )
 
     match_opening_animation_config: "MatchOpeningAnimationConfig | None" = (
@@ -1129,8 +1360,10 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class MatchTitleBarTrigger(betterproto2.Message):
-    type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    type: "__data__.MatchTitleBarTriggerType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.MatchTitleBarTriggerType(0),
     )
 
 
@@ -1161,8 +1394,10 @@ class MusicCardInfo(betterproto2.Message):
         5, betterproto2.TYPE_INT64
     )
 
-    detection_result: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        6, betterproto2.TYPE_INT32
+    detection_result: "__data__.MusicCardDetectionResult" = betterproto2.field(
+        6,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.MusicCardDetectionResult(0),
     )
 
 

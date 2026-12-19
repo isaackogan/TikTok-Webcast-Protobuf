@@ -86,8 +86,8 @@ class GoalReward(betterproto2.Message):
         6, betterproto2.TYPE_STRING
     )
 
-    reward_source: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(7, betterproto2.TYPE_INT32)
+    reward_source: "_data__.GoalRewardSource" = betterproto2.field(
+        7, betterproto2.TYPE_ENUM, default_factory=lambda: _data__.GoalRewardSource(0)
     )
 
     is_hit_opt_ab: "bool" = betterproto2.field(8, betterproto2.TYPE_BOOL)
@@ -152,3 +152,6 @@ class SubGoalPinInfo(betterproto2.Message):
 default_message_pool.register_message(
     "webcast.model.goal", "SubGoalPinInfo", SubGoalPinInfo
 )
+
+
+from .. import data as _data__

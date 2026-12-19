@@ -113,24 +113,44 @@ class MultiLiveAnchorPanelSettings(betterproto2.Message):
         15, betterproto2.TYPE_INT64
     )
 
-    show_available_spot: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        16, betterproto2.TYPE_INT32
+    show_available_spot: "___model__data__.LinkmicUserSettingShowAction" = (
+        betterproto2.field(
+            16,
+            betterproto2.TYPE_ENUM,
+            default_factory=lambda: ___model__data__.LinkmicUserSettingShowAction(0),
+        )
     )
 
-    save_as_default_layout: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        17, betterproto2.TYPE_INT32
+    save_as_default_layout: "___model__data__.LinkmicUserSettingShowAction" = (
+        betterproto2.field(
+            17,
+            betterproto2.TYPE_ENUM,
+            default_factory=lambda: ___model__data__.LinkmicUserSettingShowAction(0),
+        )
     )
 
-    multi_guest_allow_cohost_invitation: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        18, betterproto2.TYPE_INT32
+    multi_guest_allow_cohost_invitation: "___model__data__.LinkmicUserSettingMultiGuestAllowCohostInvitation" = betterproto2.field(
+        18,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ___model__data__.LinkmicUserSettingMultiGuestAllowCohostInvitation(
+            0
+        ),
     )
 
-    multi_guest_allow_cohost_invitation_once: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        19, betterproto2.TYPE_INT32
+    multi_guest_allow_cohost_invitation_once: "___model__data__.LinkmicUserSettingMultiGuestAllowCohostInvitation" = betterproto2.field(
+        19,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ___model__data__.LinkmicUserSettingMultiGuestAllowCohostInvitation(
+            0
+        ),
     )
 
-    disable_guest_open_camera: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        20, betterproto2.TYPE_INT32
+    disable_guest_open_camera: "___model__data__.LinkmicUserSettingDisableGuestOpenCamera" = betterproto2.field(
+        20,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ___model__data__.LinkmicUserSettingDisableGuestOpenCamera(
+            0
+        ),
     )
 
 

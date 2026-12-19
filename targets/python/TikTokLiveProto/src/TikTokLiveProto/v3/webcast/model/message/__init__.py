@@ -14,6 +14,7 @@ __all__ = (
     "AtmosphereTagInfo",
     "AwardCardNotice",
     "Background",
+    "Backoff",
     "BarrageEvent",
     "BarrageTypeEcomLiveParam",
     "BarrageTypeFansLevelParam",
@@ -27,6 +28,7 @@ __all__ = (
     "CampaignBannerDisplay",
     "CampaignBannerDisplayResult",
     "CapsuleBizParams",
+    "CapsuleBizParamsActivity",
     "CapsuleBizParamsAnchorPinPerk",
     "CapsuleBizParamsCohost",
     "CapsuleBizParamsCommentFlaggedPrompt",
@@ -37,9 +39,12 @@ __all__ = (
     "CapsuleBizParamsGamingModeratorsCommentGuide",
     "CapsuleBizParamsModeratorGuide",
     "CapsuleBizParamsMultiGuestApplyGuide",
+    "CapsuleBizParamsMultiGuestApplyGuideV2",
     "CapsuleBizParamsMultiGuestInviteGuide",
+    "CapsuleBizParamsMultiGuestInviteGuideV2",
     "CapsuleBizParamsNewAnchorEffect",
     "CapsuleBizParamsRandomGift",
+    "CapsuleBizParamsV2",
     "CaptionContent",
     "CardObtainGuide",
     "CohostInviteStateNotifyContent",
@@ -54,6 +59,7 @@ __all__ = (
     "EffectConfigBean",
     "Extra",
     "FanTicketRoomNoticeContent",
+    "Filter",
     "FlashSaleAtmosphere",
     "FlashSaleAtmosphereInfo",
     "FlashSaleEnhancementInfo",
@@ -80,7 +86,9 @@ __all__ = (
     "LinkerUpdateUserContent",
     "LinkerWaitingListChangeContent",
     "LinkmicAudienceApplyGuide",
+    "LinkmicAudienceApplyGuideV2",
     "LinkmicAudienceInviteGroupChatMemberGuide",
+    "LinkmicAudienceInviteGuideV2",
     "LinkmicUserInfo",
     "LinkmicUserToastContent",
     "LivePermissionInfo",
@@ -107,6 +115,7 @@ __all__ = (
     "PromotionInfo",
     "PublicAreaCommon",
     "PublicAreaMessageCommon",
+    "PublicAreaMessageCommonV2",
     "PunishEventInfo",
     "Question",
     "RankAnimationInfo",
@@ -127,6 +136,7 @@ __all__ = (
     "TemplateContent",
     "TextEffect",
     "TimeInfo",
+    "Timing",
     "TitleData",
     "Topic",
     "TriggerCondition",
@@ -166,6 +176,7 @@ __all__ = (
     "WebcastGiftMessage",
     "WebcastGiftPanelUpdateMessage",
     "WebcastGiftPromptMessage",
+    "WebcastGiftRefreshMessage",
     "WebcastGuideMessage",
     "WebcastHourlyRankRewardMessage",
     "WebcastImDeleteMessage",
@@ -179,6 +190,7 @@ __all__ = (
     "WebcastLinkMicFanTicketMethod",
     "WebcastLinkMicMethod",
     "WebcastLinkmicBattleTaskMessage",
+    "WebcastLiveCapsuleMessage",
     "WebcastLiveGameIntroMessage",
     "WebcastLiveIntroMessage",
     "WebcastMarqueeAnnouncementMessage",
@@ -445,6 +457,22 @@ class Background(betterproto2.Message):
 
 
 default_message_pool.register_message("webcast.model.message", "Background", Background)
+
+
+@dataclass(eq=False, repr=False)
+class Backoff(betterproto2.Message):
+    min_interval_ms: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        1, betterproto2.TYPE_INT32
+    )
+
+    max_refresh_per_scene_window: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        2, betterproto2.TYPE_INT32
+    )
+
+    skip_if_panel_open: "bool" = betterproto2.field(3, betterproto2.TYPE_BOOL)
+
+
+default_message_pool.register_message("webcast.model.message", "Backoff", Backoff)
 
 
 @dataclass(eq=False, repr=False)
@@ -769,9 +797,33 @@ class CapsuleBizParams(betterproto2.Message):
         13, betterproto2.TYPE_MESSAGE, optional=True
     )
 
+    activity_info: "CapsuleBizParamsActivity | None" = betterproto2.field(
+        14, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
 
 default_message_pool.register_message(
     "webcast.model.message", "CapsuleBizParams", CapsuleBizParams
+)
+
+
+@dataclass(eq=False, repr=False)
+class CapsuleBizParamsActivity(betterproto2.Message):
+    activity_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    next_page_url: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    activity_recomment_type: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        3, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "CapsuleBizParamsActivity", CapsuleBizParamsActivity
 )
 
 
@@ -1022,6 +1074,36 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class CapsuleBizParamsMultiGuestApplyGuideV2(betterproto2.Message):
+    apply_user: "__message__proto__.UserSummary | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    display_strategy: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        2, betterproto2.TYPE_INT32
+    )
+
+    linkmic_audience_apply_notice_reason: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        3, betterproto2.TYPE_STRING
+    )
+
+    notice_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(4, betterproto2.TYPE_INT32)
+    )
+
+    apply_notice_guide: "LinkmicAudienceApplyGuideV2 | None" = betterproto2.field(
+        5, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message",
+    "CapsuleBizParamsMultiGuestApplyGuideV2",
+    CapsuleBizParamsMultiGuestApplyGuideV2,
+)
+
+
+@dataclass(eq=False, repr=False)
 class CapsuleBizParamsMultiGuestInviteGuide(betterproto2.Message):
     invitee_user: "_base__user__.User | None" = betterproto2.field(
         1, betterproto2.TYPE_MESSAGE, optional=True
@@ -1056,6 +1138,44 @@ default_message_pool.register_message(
     "webcast.model.message",
     "CapsuleBizParamsMultiGuestInviteGuide",
     CapsuleBizParamsMultiGuestInviteGuide,
+)
+
+
+@dataclass(eq=False, repr=False)
+class CapsuleBizParamsMultiGuestInviteGuideV2(betterproto2.Message):
+    invitee_user: "__message__proto__.UserSummary | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    display_strategy: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        2, betterproto2.TYPE_INT32
+    )
+
+    linkmic_audience_invite_notice_reason: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        3, betterproto2.TYPE_STRING
+    )
+
+    notice_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(4, betterproto2.TYPE_INT32)
+    )
+
+    turn_on_guide: "LinkMicAudienceTurnOnGuide | None" = betterproto2.field(
+        5, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    notice_guide: "LinkmicAudienceInviteGuideV2 | None" = betterproto2.field(
+        6, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    group_chat_member_invite_guide: "LinkmicAudienceInviteGroupChatMemberGuide | None" = betterproto2.field(
+        7, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message",
+    "CapsuleBizParamsMultiGuestInviteGuideV2",
+    CapsuleBizParamsMultiGuestInviteGuideV2,
 )
 
 
@@ -1108,6 +1228,26 @@ class CapsuleBizParamsRandomGift(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.message", "CapsuleBizParamsRandomGift", CapsuleBizParamsRandomGift
+)
+
+
+@dataclass(eq=False, repr=False)
+class CapsuleBizParamsV2(betterproto2.Message):
+    multi_guest_invite_guide: "CapsuleBizParamsMultiGuestInviteGuideV2 | None" = (
+        betterproto2.field(1, betterproto2.TYPE_MESSAGE, optional=True)
+    )
+
+    multi_guest_apply_guide: "CapsuleBizParamsMultiGuestApplyGuideV2 | None" = (
+        betterproto2.field(2, betterproto2.TYPE_MESSAGE, optional=True)
+    )
+
+    activity_info: "CapsuleBizParamsActivity | None" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "CapsuleBizParamsV2", CapsuleBizParamsV2
 )
 
 
@@ -1462,6 +1602,20 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class Filter(betterproto2.Message):
+    type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT32)
+    )
+
+    value: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(2, betterproto2.TYPE_INT64)
+    )
+
+
+default_message_pool.register_message("webcast.model.message", "Filter", Filter)
+
+
+@dataclass(eq=False, repr=False)
 class FlashSaleAtmosphere(betterproto2.Message):
     status: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
         betterproto2.field(1, betterproto2.TYPE_INT32)
@@ -1633,6 +1787,10 @@ class GameAction(betterproto2.Message):
 
     action_schema: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
         5, betterproto2.TYPE_STRING
+    )
+
+    icon: "_base__.ImageModel | None" = betterproto2.field(
+        6, betterproto2.TYPE_MESSAGE, optional=True
     )
 
 
@@ -2022,6 +2180,54 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class LinkmicAudienceApplyGuideV2(betterproto2.Message):
+    content: "LinkMicAudienceNoticeText | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    button_content: "LinkMicAudienceNoticeText | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    user: "__message__proto__.UserSummary | None" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    display_strategy: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        4, betterproto2.TYPE_INT32
+    )
+
+    linkmic_audience_apply_notice_reason: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        5, betterproto2.TYPE_STRING
+    )
+
+    display_position: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        6, betterproto2.TYPE_INT64
+    )
+
+    trigger_type: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        7, betterproto2.TYPE_STRING
+    )
+
+    request_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        8, betterproto2.TYPE_STRING
+    )
+
+    linkmic_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        9, betterproto2.TYPE_STRING
+    )
+
+    linker_session_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        10, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "LinkmicAudienceApplyGuideV2", LinkmicAudienceApplyGuideV2
+)
+
+
+@dataclass(eq=False, repr=False)
 class LinkmicAudienceInviteGroupChatMemberGuide(betterproto2.Message):
     content: "LinkMicAudienceNoticeText | None" = betterproto2.field(
         1, betterproto2.TYPE_MESSAGE, optional=True
@@ -2069,9 +2275,51 @@ class LinkMicAudienceInviteGuide(betterproto2.Message):
         6, betterproto2.TYPE_STRING
     )
 
+    match_ticket_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        7, betterproto2.TYPE_STRING
+    )
+
 
 default_message_pool.register_message(
     "webcast.model.message", "LinkMicAudienceInviteGuide", LinkMicAudienceInviteGuide
+)
+
+
+@dataclass(eq=False, repr=False)
+class LinkmicAudienceInviteGuideV2(betterproto2.Message):
+    content: "LinkMicAudienceNoticeText | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    button_content: "LinkMicAudienceNoticeText | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    user: "__message__proto__.UserSummary | None" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    display_strategy: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        4, betterproto2.TYPE_INT32
+    )
+
+    linkmic_audience_invite_notice_reason: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        5, betterproto2.TYPE_STRING
+    )
+
+    linker_session_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        6, betterproto2.TYPE_STRING
+    )
+
+    match_ticket_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        7, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message",
+    "LinkmicAudienceInviteGuideV2",
+    LinkmicAudienceInviteGuideV2,
 )
 
 
@@ -2223,8 +2471,8 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class MusicEffectNotice(betterproto2.Message):
-    effect_tier: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    effect_tier: "__im__.MusicEffectTier" = betterproto2.field(
+        1, betterproto2.TYPE_ENUM, default_factory=lambda: __im__.MusicEffectTier(0)
     )
 
     to_anchor_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
@@ -2786,6 +3034,48 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class PublicAreaMessageCommonV2(betterproto2.Message):
+    display_info: "__shared__.MessageDisplayInfo | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    admin_fold_type: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        2, betterproto2.TYPE_INT64
+    )
+
+    operation_info: "__shared__.OperationInfo | None" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    release_to_scroll_area: "bool" = betterproto2.field(4, betterproto2.TYPE_BOOL)
+
+    anchor_release_to_scroll_area: "bool" = betterproto2.field(
+        5, betterproto2.TYPE_BOOL
+    )
+
+    scroll_gap_count: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        6, betterproto2.TYPE_INT64
+    )
+
+    anchor_scroll_gap_count: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        7, betterproto2.TYPE_INT64
+    )
+
+    hide_above_scroll_area: "bool" = betterproto2.field(8, betterproto2.TYPE_BOOL)
+
+    is_anchor_marked: "bool" = betterproto2.field(9, betterproto2.TYPE_BOOL)
+
+    dynamic_display_text: "common.Text | None" = betterproto2.field(
+        10, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "PublicAreaMessageCommonV2", PublicAreaMessageCommonV2
+)
+
+
+@dataclass(eq=False, repr=False)
 class PunishEventInfo(betterproto2.Message):
     punish_type: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
         1, betterproto2.TYPE_STRING
@@ -3125,8 +3415,8 @@ class SpecialEffectNotice(betterproto2.Message):
         4, betterproto2.TYPE_MESSAGE, repeated=True
     )
 
-    effect_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(5, betterproto2.TYPE_INT32)
+    effect_type: "__im__.SpecialEffectType" = betterproto2.field(
+        5, betterproto2.TYPE_ENUM, default_factory=lambda: __im__.SpecialEffectType(0)
     )
 
     community_heart_me_info: "_live__match__.CommunityHeartMeInfo | None" = (
@@ -3207,8 +3497,12 @@ class TagItem(betterproto2.Message):
         betterproto2.field(3, betterproto2.TYPE_INT64)
     )
 
-    display_location: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        4, betterproto2.TYPE_INT32
+    display_location: "__im__.PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation" = betterproto2.field(
+        4,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation(
+            0
+        ),
     )
 
     event_tracking_fields: "dict[str, str]" = betterproto2.field(
@@ -3314,6 +3608,24 @@ default_message_pool.register_message("webcast.model.message", "TimeInfo", TimeI
 
 
 @dataclass(eq=False, repr=False)
+class Timing(betterproto2.Message):
+    delay_min_ms: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT32)
+    )
+
+    delay_max_ms: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(2, betterproto2.TYPE_INT32)
+    )
+
+    valid_for_ms: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT64)
+    )
+
+
+default_message_pool.register_message("webcast.model.message", "Timing", Timing)
+
+
+@dataclass(eq=False, repr=False)
 class TitleData(betterproto2.Message):
     goal_count: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
         betterproto2.field(1, betterproto2.TYPE_INT64)
@@ -3405,8 +3717,8 @@ class UnionAnimationInfo(betterproto2.Message):
         default_factory=lambda: __im__.UnionAnimationInfoType(0),
     )
 
-    rank_type_array: "list[typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]]" = betterproto2.field(
-        2, betterproto2.TYPE_INT32, repeated=True
+    rank_type_array: "list[_data__.ProfitRankType]" = betterproto2.field(
+        2, betterproto2.TYPE_ENUM, repeated=True
     )
 
     supported_version: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
@@ -3731,8 +4043,8 @@ class UseSpecialEffectCard(betterproto2.Message):
         4, betterproto2.TYPE_MESSAGE, repeated=True
     )
 
-    effect_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(5, betterproto2.TYPE_INT32)
+    effect_type: "__im__.SpecialEffectType" = betterproto2.field(
+        5, betterproto2.TYPE_ENUM, default_factory=lambda: __im__.SpecialEffectType(0)
     )
 
     community_heart_me_info: "_live__match__.CommunityHeartMeInfo | None" = (
@@ -3833,8 +4145,8 @@ default_message_pool.register_message(
 class ValidRanks(betterproto2.Message):
     is_effect: "bool" = betterproto2.field(1, betterproto2.TYPE_BOOL)
 
-    rank_types: "list[typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]]" = betterproto2.field(
-        2, betterproto2.TYPE_INT32, repeated=True
+    rank_types: "list[_data__.ProfitRankType]" = betterproto2.field(
+        2, betterproto2.TYPE_ENUM, repeated=True
     )
 
 
@@ -4208,6 +4520,18 @@ class WebcastCaptionMessage(betterproto2.Message):
     )
 
     definite: "bool" = betterproto2.field(7, betterproto2.TYPE_BOOL)
+
+    speaker_user_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        8, betterproto2.TYPE_INT64
+    )
+
+    speaker_user_name: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        9, betterproto2.TYPE_STRING
+    )
+
+    round_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(10, betterproto2.TYPE_INT64)
+    )
 
 
 default_message_pool.register_message(
@@ -4780,6 +5104,54 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class WebcastGiftRefreshMessage(betterproto2.Message):
+    common: "__shared__message__.CommonMessageData | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    schema_version: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(2, betterproto2.TYPE_INT32)
+    )
+
+    refresh_scene: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT32)
+    )
+
+    event_ts_ms: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(4, betterproto2.TYPE_INT64)
+    )
+
+    scene_ctx: "dict[str, str]" = betterproto2.field(
+        5,
+        betterproto2.TYPE_MAP,
+        map_meta=betterproto2.map_meta(
+            betterproto2.TYPE_STRING, betterproto2.TYPE_STRING
+        ),
+    )
+
+    filters: "list[Filter]" = betterproto2.field(
+        6, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+    timing: "Timing | None" = betterproto2.field(
+        7, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    backoff: "Backoff | None" = betterproto2.field(
+        8, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    fetch_scene: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(9, betterproto2.TYPE_INT32)
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "WebcastGiftRefreshMessage", WebcastGiftRefreshMessage
+)
+
+
+@dataclass(eq=False, repr=False)
 class WebcastGuideMessage(betterproto2.Message):
     common: "__shared__message__.CommonMessageData | None" = betterproto2.field(
         1, betterproto2.TYPE_MESSAGE, optional=True
@@ -5145,8 +5517,16 @@ class WebcastLinkMicArmies(betterproto2.Message):
         betterproto2.field(21, betterproto2.TYPE_MESSAGE, optional=True)
     )
 
-    multiplier_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        22, betterproto2.TYPE_INT32
+    multiplier_type: "_data__.MultiplierType" = betterproto2.field(
+        22, betterproto2.TYPE_ENUM, default_factory=lambda: _data__.MultiplierType(0)
+    )
+
+    match_progress_bar_effect: "_live__match__.MatchProgressBarEffectInfo | None" = (
+        betterproto2.field(23, betterproto2.TYPE_MESSAGE, optional=True)
+    )
+
+    progress_bar_gift_effect: "_live__match__.MatchProgressBarGiftEffect | None" = (
+        betterproto2.field(24, betterproto2.TYPE_MESSAGE, optional=True)
     )
 
 
@@ -5186,6 +5566,8 @@ class WebcastLinkMicBattle(betterproto2.Message):
     fuzzy_display_config: "battle.BattleDisplayConfig | None" = betterproto2.field(
         6, betterproto2.TYPE_MESSAGE, optional=True
     )
+
+    battle_combo: "bytes" = betterproto2.field(7, betterproto2.TYPE_BYTES)
 
     invitee_gift_permission_type: "_data__.GiftPermissionType" = betterproto2.field(
         8, betterproto2.TYPE_ENUM, default_factory=lambda: _data__.GiftPermissionType(0)
@@ -5373,8 +5755,8 @@ class WebcastLinkMicBattleItemCard(betterproto2.Message):
         15, betterproto2.TYPE_MESSAGE, optional=True
     )
 
-    award_reason: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(16, betterproto2.TYPE_INT32)
+    award_reason: "__im__.AwardReason" = betterproto2.field(
+        16, betterproto2.TYPE_ENUM, default_factory=lambda: __im__.AwardReason(0)
     )
 
     use_music_card: "UseMusicCard | None" = betterproto2.field(
@@ -5708,6 +6090,62 @@ class WebcastLinkMicMethod(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.message", "WebcastLinkMicMethod", WebcastLinkMicMethod
+)
+
+
+@dataclass(eq=False, repr=False)
+class WebcastLiveCapsuleMessage(betterproto2.Message):
+    common: "__shared__message__.CommonMessageData | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    icon: "_base__.ImageModel | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    desc: "common.Text | None" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    button_text: "common.Text | None" = betterproto2.field(
+        4, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    schema: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        5, betterproto2.TYPE_STRING
+    )
+
+    type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(6, betterproto2.TYPE_INT32)
+    )
+
+    scene: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        7, betterproto2.TYPE_STRING
+    )
+
+    sub_scene: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        8, betterproto2.TYPE_STRING
+    )
+
+    style: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(9, betterproto2.TYPE_INT32)
+    )
+
+    skip_fc: "bool" = betterproto2.field(10, betterproto2.TYPE_BOOL)
+
+    report_action: "bool" = betterproto2.field(11, betterproto2.TYPE_BOOL)
+
+    biz_params: "CapsuleBizParamsV2 | None" = betterproto2.field(
+        12, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    public_area_message_common: "PublicAreaMessageCommonV2 | None" = betterproto2.field(
+        13, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "WebcastLiveCapsuleMessage", WebcastLiveCapsuleMessage
 )
 
 
@@ -6611,8 +7049,8 @@ class WebcastSocialMessage(betterproto2.Message):
         12, betterproto2.TYPE_INT64
     )
 
-    follow_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(13, betterproto2.TYPE_INT32)
+    follow_type: "__im__.FollowType" = betterproto2.field(
+        13, betterproto2.TYPE_ENUM, default_factory=lambda: __im__.FollowType(0)
     )
 
     target_user_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (

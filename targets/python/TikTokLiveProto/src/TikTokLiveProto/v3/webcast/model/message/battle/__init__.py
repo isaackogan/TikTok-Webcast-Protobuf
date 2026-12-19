@@ -135,8 +135,10 @@ class BattleSetting(betterproto2.Message):
         default_factory=lambda: __data__.BattleSettingsBattleStatus(0),
     )
 
-    invite_type: "__data__.BattleInviteType" = betterproto2.field(
-        6, betterproto2.TYPE_ENUM, default_factory=lambda: __data__.BattleInviteType(0)
+    invite_type: "___linkmic__battle_common__.BattleInviteType" = betterproto2.field(
+        6,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ___linkmic__battle_common__.BattleInviteType(0),
     )
 
     gift_mode_meta: "__live__match__.GiftModeMeta | None" = betterproto2.field(
@@ -182,6 +184,12 @@ class BattleSetting(betterproto2.Message):
     goofy_effect_info: "__live__match__.GoofyEffectInfo | None" = betterproto2.field(
         16, betterproto2.TYPE_MESSAGE, optional=True
     )
+
+    series_context: "__live__match__.BattleSeriesContext | None" = betterproto2.field(
+        17, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    is_next_round_accepted: "bool" = betterproto2.field(18, betterproto2.TYPE_BOOL)
 
 
 default_message_pool.register_message(
@@ -374,6 +382,7 @@ default_message_pool.register_message(
 
 
 from .... import im as ___im__
+from ....linkmic import battle_common as ___linkmic__battle_common__
 from ... import base as __base__
 from ... import data as __data__
 from ...live import match as __live__match__

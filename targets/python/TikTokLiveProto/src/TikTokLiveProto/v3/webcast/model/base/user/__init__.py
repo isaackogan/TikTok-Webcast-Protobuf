@@ -65,8 +65,10 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class AvatarHashInfo(betterproto2.Message):
-    avatar_hash_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        1, betterproto2.TYPE_INT32
+    avatar_hash_type: "__data__.UserAvatarHashInfoAvatarHashType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.UserAvatarHashInfoAvatarHashType(0),
     )
 
     avatar_hash: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
@@ -285,8 +287,10 @@ class CreatorScoreDisplayInfo(betterproto2.Message):
         1, betterproto2.TYPE_MESSAGE, optional=True
     )
 
-    score_level: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(2, betterproto2.TYPE_INT32)
+    score_level: "__data__.UserCreatorScoreLevelEnum" = betterproto2.field(
+        2,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __data__.UserCreatorScoreLevelEnum(0),
     )
 
 

@@ -19,9 +19,11 @@ __all__ = (
     "FansClubMember",
     "Gift",
     "GiftBoxInfo",
+    "GiftInfo",
     "GiftInfoInBox",
     "GiftLockInfo",
     "GiftPanelBanner",
+    "GiftPickerInfo",
     "GiftRandomEffectInfo",
     "GiftSeriesInfo",
     "GiftSkin",
@@ -583,6 +585,16 @@ class Gift(betterproto2.Message):
         141, betterproto2.TYPE_MESSAGE, optional=True
     )
 
+    gallery_gift_type: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        142, betterproto2.TYPE_STRING
+    )
+
+    gift_picker_info: "GiftPickerInfo | None" = betterproto2.field(
+        143, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    is_gallery_team_up_gift: "bool" = betterproto2.field(144, betterproto2.TYPE_BOOL)
+
     strategy_event: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
         201, betterproto2.TYPE_STRING
     )
@@ -609,6 +621,28 @@ class GiftBoxInfo(betterproto2.Message):
 
 
 default_message_pool.register_message("webcast.model", "GiftBoxInfo", GiftBoxInfo)
+
+
+@dataclass(eq=False, repr=False)
+class GiftInfo(betterproto2.Message):
+    gift_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT64)
+    )
+
+    gift_name: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    gift_price: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT64)
+    )
+
+    gift_image: "base.ImageModel | None" = betterproto2.field(
+        4, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message("webcast.model", "GiftInfo", GiftInfo)
 
 
 @dataclass(eq=False, repr=False)
@@ -701,6 +735,20 @@ class GiftPanelBanner(betterproto2.Message):
 default_message_pool.register_message(
     "webcast.model", "GiftPanelBanner", GiftPanelBanner
 )
+
+
+@dataclass(eq=False, repr=False)
+class GiftPickerInfo(betterproto2.Message):
+    gifts: "list[GiftInfo]" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+    more_scheme_link: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message("webcast.model", "GiftPickerInfo", GiftPickerInfo)
 
 
 @dataclass(eq=False, repr=False)
@@ -905,6 +953,30 @@ class GiftTrayInfo(betterproto2.Message):
 
     gift_tray_jump_schema: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
         13, betterproto2.TYPE_STRING
+    )
+
+    tray_texture_img: "base.ImageModel | None" = betterproto2.field(
+        14, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    tray_entrance_animation: "base.ImageModel | None" = betterproto2.field(
+        15, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    background_animation_style: "data.GiftTrayBackgroundAnimationStyle" = (
+        betterproto2.field(
+            16,
+            betterproto2.TYPE_ENUM,
+            default_factory=lambda: data.GiftTrayBackgroundAnimationStyle(0),
+        )
+    )
+
+    tray_scene: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        17, betterproto2.TYPE_STRING
+    )
+
+    post_animation: "base.ImageModel | None" = betterproto2.field(
+        18, betterproto2.TYPE_MESSAGE, optional=True
     )
 
 

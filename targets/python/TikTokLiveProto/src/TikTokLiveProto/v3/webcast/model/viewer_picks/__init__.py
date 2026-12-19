@@ -534,6 +534,10 @@ class ViewerPickAnchorParam(betterproto2.Message):
 
     integrate_vw_into_liveboard: "bool" = betterproto2.field(4, betterproto2.TYPE_BOOL)
 
+    live_vw_user_template_experience_opt: "bool" = betterproto2.field(
+        5, betterproto2.TYPE_BOOL
+    )
+
 
 default_message_pool.register_message(
     "webcast.model.viewer_picks", "ViewerPickAnchorParam", ViewerPickAnchorParam

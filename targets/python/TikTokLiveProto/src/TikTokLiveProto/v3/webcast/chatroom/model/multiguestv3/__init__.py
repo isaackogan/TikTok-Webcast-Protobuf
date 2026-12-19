@@ -123,8 +123,10 @@ class JoinDirectBizContent(betterproto2.Message):
         3, betterproto2.TYPE_BOOL
     )
 
-    mg_source_role: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(4, betterproto2.TYPE_INT32)
+    mg_source_role: "___model__data__.MgSourceRole" = betterproto2.field(
+        4,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ___model__data__.MgSourceRole(0),
     )
 
 
@@ -209,12 +211,16 @@ class PermitBizContent(betterproto2.Message):
 
     is_quick_call_auto_approved: "bool" = betterproto2.field(9, betterproto2.TYPE_BOOL)
 
-    mg_match_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(10, betterproto2.TYPE_INT32)
+    mg_match_type: "___model__data__.MgMatchType" = betterproto2.field(
+        10,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ___model__data__.MgMatchType(0),
     )
 
-    linked_sub_reason: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        11, betterproto2.TYPE_INT32
+    linked_sub_reason: "___linkmic__common__.LinkedSubReason" = betterproto2.field(
+        11,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ___linkmic__common__.LinkedSubReason(0),
     )
 
 
