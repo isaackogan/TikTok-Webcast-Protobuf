@@ -6,23 +6,52 @@
 
 /* eslint-disable */
 import type { ImageModel } from "./base/messages.js";
+import type { GoalRewardSource } from "./data/messages.js";
 export const protobufPackage = "webcast.model.goal";
 export interface AllGiftLitUpInfo {
   lastLitUpGift: GiftInfo | undefined;
   lastSponsorship: SponsorshipInfo | undefined;
 }
+export interface GalleryChallengeInfo {
+  classType: number;
+  completedLevel: number;
+  currentLevel: number;
+  currentLevelAllGiftCount: string;
+  currentLevelLitUpGiftCount: string;
+  experimentGroup: string;
+  totalLevelCount: number;
+}
 export interface GalleryMiddleTouchInfo {
   allGalleryGiftCount: string;
   allGiftLitUpInfo: AllGiftLitUpInfo | undefined;
+  challengeInfo: GalleryChallengeInfo | undefined;
+  classType: number;
   galleryLitUpGiftCount: string;
   galleryPeriod: string;
+  isTeamUpActive: boolean;
+  litUpByTeamUp: boolean;
   periodEndTime: string;
+  pinGiftInfo: GalleryPinInfo | undefined;
   region: string;
   roomEnterParams: RoomEnterParams | undefined;
   showGalleryMidTouch: boolean;
   singleLitUpInfo: SingleGiftLitUpInfo | undefined;
   sponsorshipChangeInfo: SponsorshipChangeInfo | undefined;
   timing: number;
+  unpinGiftInfo: GalleryUnpinInfo | undefined;
+}
+export interface GalleryPinInfo {
+  currentSentCount: string;
+  gift: PinGiftInfo | undefined;
+  goalCount: string;
+  pinEndTime: string;
+  pinId: string;
+  pinIdStr: string;
+  pinReadyTime: string;
+}
+export interface GalleryUnpinInfo {
+  pinId: string;
+  pinReadyTime: string;
 }
 export interface GiftInfo {
   giftIcon: ImageModel | undefined;
@@ -45,7 +74,7 @@ export interface GoalReward {
   isHitOptAb: boolean;
   rewardContent: string;
   rewardDirectMessage: string;
-  rewardSource: number;
+  rewardSource: GoalRewardSource;
   rewardTemplateId: string;
   topN: number;
 }
@@ -54,6 +83,13 @@ export interface GoalStats {
   totalCoins: string;
   totalContributor: string;
   totalNewFans: string;
+}
+export interface PinGiftInfo {
+  giftIcon: ImageModel | undefined;
+  giftId: string;
+  giftName: string;
+  giftType: string;
+  price: string;
 }
 export interface RoomEnterParams {
   sentGiftToGalleryLast6Months: boolean;

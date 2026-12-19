@@ -6,13 +6,14 @@
 
 /* eslint-disable */
 import type { Tag } from "./chatroom/interact_model.js";
-import type { ActivityBadgeInfo, CohostABInfo, CohostTopic, GamePlayContent, GiftGalleryBadgeInfo, OptPairInfo, RandomMatchContent, RivalsGameTag, TagV2, TopHostInfo, VirtualWaitingUser } from "./chatroom/model/interact_messages.js";
-import type { AgreeStatus, BackGroundImageState, CohostUserInfo, ContentPosition, GroupPlayer, GuestUserInfo, JoinType, LayoutData, LayoutState, LinkEnvelopeMessagePayload, LinkerMediaChangeOperator, LinkMicUserAdminType, LinkStateMultiGuestBizExtra, LinkUserIdentity, LinkUserState, MigrationDetails, PosIdentity, ReplyStatus, Scene, SourceType, SpotInfo, StateType } from "./linkmic/common.js";
+import type { PreferenceMatchOutcome } from "./chatroom/model/interact/audience.js";
+import type { ActivityBadgeInfo, CohostABInfo, CohostTopic, GamePlayContent, GiftGalleryBadgeInfo, OptPairInfo, RandomMatchContent, RivalsGameTag, TagV2, TopHostInfo, VirtualWaitingUser } from "./chatroom/model/interact/messages.js";
+import type { AgreeStatus, BackGroundImageState, CohostUserInfo, ContentPosition, GroupPlayer, GuestUserInfo, JoinType, LayoutData, LayoutState, LinkEnvelopeMessagePayload, LinkerMediaChangeOperator, LinkerMode, LinkMicUserAdminType, LinkStateMultiGuestBizExtra, LinkUserIdentity, LinkUserState, MigrationDetails, PosIdentity, ReplyStatus, Scene, SourceType, SpotInfo, StateType } from "./linkmic/common.js";
 import type { GroupChannelAllUser } from "./linkmic/common_group_channel_all_user.js";
 import type { ImageModel } from "./model/base/messages.js";
 import type { User } from "./model/base/user_2.js";
-import type { CohostLayoutMode, CohostNudgeInfo } from "./model/data/messages.js";
-import type { CountdownContent, CountdownForAllContent, ExecutorDispatchBatch, GuestShowdownConfigChange, GuestShowdownContent, NoticeboardContent, PlaybookGroup, PlaySnapshot, ShowContent, TextHeaderPlayContent, TopGuestMetaContent, WallpaperContent } from "./model/data/multi_guest_play.js";
+import type { CohostLayoutMode, CohostNudgeInfo, ForceInsertType, MatchPreferenceTag } from "./model/data/messages.js";
+import type { CountdownContent, CountdownForAllContent, ExecutorDispatch, ExecutorDispatchBatch, GuestShowdownConfigChange, GuestShowdownContent, NoticeboardContent, PlaybookGroup, PlaySnapshot, ShowContent, TextHeaderPlayContent, TopGuestMetaContent, WallpaperContent } from "./model/data/multi_guest_play.js";
 import type { Avatar } from "./model/data/multi_guest_social_data.js";
 import type { RTCExtraInfo } from "./model/message/linkcore.js";
 import type { Player } from "./model/message/linkcore_player.js";
@@ -23,42 +24,74 @@ import type { AuthenticationInfo } from "./shared/messages.js";
 export const protobufPackage = "webcast.im";
 export enum AudienceReserveType {
   UNKNOWN_FIELD = 0,
+  AUDIENCE_RESERVE_TYPE_UNKNOWN_FIELD = 0,
   RESERVE = 1,
+  AUDIENCE_RESERVE_TYPE_RESERVE = 1,
   CANCEL = 2,
+  AUDIENCE_RESERVE_TYPE_CANCEL = 2,
   WAIT = 3,
+  AUDIENCE_RESERVE_TYPE_WAIT = 3,
   DONE = 4,
+  AUDIENCE_RESERVE_TYPE_DONE = 4,
   REJECT = 5,
+  UNRECOGNIZED = -1,
+}
+export enum AwardReason {
+  NORMAL = 0,
+  LEAGUE_MATCH_BOOST = 1,
   UNRECOGNIZED = -1,
 }
 export enum BarrageMessageBarrageType {
   UNKNOWN = 0,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_UNKNOWN = 0,
   E_COM_ORDERING = 1,
+  ECOM_ORDERING = 1,
   E_COM_BUYING = 2,
-  NORMAL = 3,
+  ECOM_BUYING = 2,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_NORMAL = 3,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_NORMAL_A0C1EC1F = 3,
   SUBSCRIBE = 4,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_SUBSCRIBE = 4,
   EVENT_VIEW = 5,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_EVENT_VIEW = 5,
   EVENT_REGISTERED = 6,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_EVENT_REGISTERED = 6,
   SUBSCRIBE_GIFT = 7,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_SUBSCRIBE_GIFT = 7,
   USER_UPGRADE = 8,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_USER_UPGRADE = 8,
   GRADE_USER_ENTRANCE_NOTIFICATION = 9,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_GRADE_USER_ENTRANCE_NOTIFICATION = 9,
   FANS_LEVEL_UPGRADE = 10,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_FANS_LEVEL_UPGRADE = 10,
   FANS_LEVEL_ENTRANCE = 11,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_FANS_LEVEL_ENTRANCE = 11,
   GAME_PARTNERSHIP = 12,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_GAME_PARTNERSHIP = 12,
   GIFT_GALLERY = 13,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_GIFT_GALLERY = 13,
   E_COM_BOUGHT = 14,
+  ECOM_BOUGHT = 14,
   ENIGMA_ENTRANCE = 15,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_ENIGMA_ENTRANCE = 15,
   COMMON_BARRAGE = 100,
+  BARRAGE_MESSAGE_BARRAGE_TYPE_COMMON_BARRAGE = 100,
   UNRECOGNIZED = -1,
 }
 export enum BarrageMessageIconDisplayType {
   ICON_DISPLAY_TYPE_IMAGE = 0,
+  BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_IMAGE = 0,
   ICON_DISPLAY_TYPE_BADGE = 1,
+  BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_BADGE = 1,
   UNRECOGNIZED = -1,
 }
 export enum BarrageMessageRenderType {
   RENDER_TYPE_NATIVE = 0,
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_NATIVE = 0,
   RENDER_TYPE_HYBRID = 1,
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_HYBRID = 1,
   RENDER_TYPE_ALPHA = 2,
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_ALPHA = 2,
   UNRECOGNIZED = -1,
 }
 export enum BarrageMessageShowType {
@@ -80,6 +113,17 @@ export enum BattleCardMsgType {
   USE_TOP_2_CARD = 10,
   USE_TOP_3_CARD = 11,
   USE_VAULT_GLOVE_CARD = 12,
+  USE_MUSIC_CARD = 13,
+  MUSIC_AWARD_NOTICE = 14,
+  MUSIC_EFFECT_NOTICE = 15,
+  ANCHOR_LEFT_CARD_REFUND_NOTICE = 16,
+  UNRECOGNIZED = -1,
+}
+export enum BattleGameplayMessageMatchGameplayUpdateType {
+  NOT_START = 0,
+  PREPARE = 1,
+  MATCH_GAMEPLAY_UPDATE_TYPE_START = 2,
+  MATCH_GAMEPLAY_UPDATE_TYPE_CANCEL = 3,
   UNRECOGNIZED = -1,
 }
 export enum BattleNoticeType {
@@ -91,6 +135,7 @@ export enum BattleNoticeType {
   ANCHOR_MULTI_MATCH_GUIDE = 5,
   COMMON_GUIDE = 6,
   EXTREME_HIGH_SCORE = 7,
+  ANCHOR_MATCH_SETTINGS = 8,
   UNRECOGNIZED = -1,
 }
 export enum BattleRewardSettleRewardStatus {
@@ -166,12 +211,18 @@ export enum EntranceGuidanceType {
   ENTRANCE_GUIDANCE_TYPE_UNKNOWN = 0,
   ABOUT_TO_UPGRADE = 1,
   HIGHLIGHT_IS_READY = 2,
+  COMMUNITY_UPGRADE = 50,
+  COMMUNITY_REDEEM = 51,
+  CONTAINER_I_ZED = 101,
   UNRECOGNIZED = -1,
 }
 export enum ExhibitionType {
   EXHIBITION_TYPE_DEFAULT = 0,
+  EXHIBITION_TYPE_DEFAULT_5DB7DDBE = 0,
   FOLD = 1,
+  EXHIBITION_TYPE_FOLD = 1,
   PUBLIC_SCREEN = 2,
+  EXHIBITION_TYPE_PUBLIC_SCREEN = 2,
   UNRECOGNIZED = -1,
 }
 export enum FansEventType {
@@ -186,7 +237,15 @@ export enum FansEventType {
   FANS_EVENT_TYPE_FANS_LEVEL_UPGRADE = 8,
   PERSONALISED_GIFT = 9,
   SUPER_FAN_PURCHASE = 10,
+  FE_TRIGGER_EXP_CHANGE = 11,
   REFRESH_TASK_PAGE = 1001,
+  UNRECOGNIZED = -1,
+}
+export enum FollowType {
+  FOLLOW_ANCHOR = 0,
+  ANCHOR_FOLLOW_GUEST = 1,
+  GUEST_FOLLOW_ANCHOR = 2,
+  GUEST_FOLLOW_GUEST = 3,
   UNRECOGNIZED = -1,
 }
 export enum GameActionType {
@@ -194,6 +253,7 @@ export enum GameActionType {
   JUMP = 1,
   FOLLOW = 2,
   COMMENT = 3,
+  SWITCH = 4,
   UNRECOGNIZED = -1,
 }
 export enum GameMomentMessageType {
@@ -212,6 +272,14 @@ export enum GameRankNotifyMessageMsgType {
   MSG_TYPE_UN_KNOW = 255,
   UNRECOGNIZED = -1,
 }
+export enum GiftGalleryMsgType {
+  UNUSED = 0,
+  LIGHT_UP = 1,
+  ALL_SPONSORED = 2,
+  SPONSOR_CHANGE = 3,
+  LONG_TERM_RECALL = 4,
+  UNRECOGNIZED = -1,
+}
 export enum GiftMessageIgnoreConfig {
   NOT_IGNORE = 0,
   IGNORE_TRAY = 1,
@@ -226,9 +294,13 @@ export enum GiftMessageVersion {
 }
 export enum GiftSource {
   GIFT_SOURCE_UNKNOWN = 0,
+  GIFT_SOURCE_UNKNOWN_1FA536F1 = 0,
   PLATFORM = 1,
+  GIFT_SOURCE_PLATFORM = 1,
   USER_BUY_RANDOM = 2,
+  GIFT_SOURCE_USER_BUY_RANDOM = 2,
   USER_BUY_SPECIFIC = 3,
+  GIFT_SOURCE_USER_BUY_SPECIFIC = 3,
   UNRECOGNIZED = -1,
 }
 export enum GoodyBagMessageType {
@@ -272,6 +344,15 @@ export enum JumpPage {
   PK_GTE_3 = 24,
   GIFT_LIST = 25,
   RANK_STICKER_SETTING = 26,
+  AI_SCRIPT_SETTING = 27,
+  GAME_PRANK = 28,
+  REF_REVENUE_SCHEMA = 29,
+  INTERACTIVE_GAME_PLAY = 30,
+  AI_CUE_SETTING = 31,
+  LIVE_GOAL_REWARD = 32,
+  LIVE_GOAL_PIN = 33,
+  INTERACTIVE_GAME_DETAIL = 34,
+  GAME_HIGHLIGHT_HYPE = 35,
   UNRECOGNIZED = -1,
 }
 export enum LinkLayerMessageType {
@@ -294,35 +375,30 @@ export enum LinkLayerMessageType {
   LINKER_LEAVE_GROUP = 16,
   LINKER_P_2_P_GROUP_CHANGE = 17,
   LINKER_GROUP_CHANGE = 18,
+  LINKER_JOIN_GROUP_DIRECT = 19,
+  LINKER_JOIN_ROOM_DIRECT = 20,
+  LINKER_ENVELOPE_NOTIFY = 21,
   UNRECOGNIZED = -1,
 }
 export enum LinkMicArmiesTriggerReason {
   LINK_MIC_ARMIES_TRIGGER_REASON_UNKNOWN = 0,
+  LINK_MIC_ARMIES_TRIGGER_REASON_UNKNOWN_5E7A0B6C = 0,
   SCORE_UPDATE = 1,
+  LINK_MIC_ARMIES_TRIGGER_REASON_SCORE_UPDATE = 1,
   BATTLE_END = 2,
+  LINK_MIC_ARMIES_TRIGGER_REASON_BATTLE_END = 2,
   OPT_OUT_UPDATE = 3,
+  LINK_MIC_ARMIES_TRIGGER_REASON_OPT_OUT_UPDATE = 3,
   KEEP_ALIVE = 4,
+  LINK_MIC_ARMIES_TRIGGER_REASON_KEEP_ALIVE = 4,
   EFFECT_UPDATE = 5,
+  LINK_MIC_ARMIES_TRIGGER_REASON_EFFECT_UPDATE = 5,
   UNRECOGNIZED = -1,
 }
 export enum LinkMicBattlePunishFinishReason {
   TIME_UP = 0,
   CUT_SHORT = 1,
-  UNRECOGNIZED = -1,
-}
-export enum LinkMicBattleBattleAction {
-  LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN = 0,
-  INVITE = 1,
-  LINK_MIC_BATTLE_BATTLE_ACTION_REJECT = 2,
-  LINK_MIC_BATTLE_BATTLE_ACTION_CANCEL = 3,
-  OPEN = 4,
-  LINK_MIC_BATTLE_BATTLE_ACTION_FINISH = 5,
-  LINK_MIC_BATTLE_BATTLE_ACTION_CUT_SHORT = 6,
-  ACCEPT = 7,
-  QUIT_APPLY = 8,
-  DECLINE_QUIT = 9,
-  DECLINE_OFF_QUIT = 10,
-  LEAVE_LINKMIC = 11,
+  CUT_SHORT_REMATCH_RECOMMEND = 2,
   UNRECOGNIZED = -1,
 }
 export enum LinkScreenChangeMessageType {
@@ -358,25 +434,42 @@ export enum LiveShowMessageType {
 }
 export enum MessageDisplayStyle {
   MESSAGE_DISPLAY_STYLE_DEFAULT = 0,
+  MESSAGE_DISPLAY_STYLE_DEFAULT_7C3093E3 = 0,
   POPUP = 1,
+  MESSAGE_DISPLAY_STYLE_POPUP = 1,
   UNRECOGNIZED = -1,
 }
 export enum MessageType {
   SUB_SUCCESS = 0,
+  MESSAGE_TYPE_SUB_SUCCESS = 0,
   ANCHOR_REMINDER = 1,
+  MESSAGE_TYPE_ANCHOR_REMINDER = 1,
   ENTER_ROOM_EXPIRE_SOON = 2,
+  MESSAGE_TYPE_ENTER_ROOM_EXPIRE_SOON = 2,
   SUB_GOAL_CREATE_TO_ANCHOR = 3,
+  MESSAGE_TYPE_SUB_GOAL_CREATE_TO_ANCHOR = 3,
   SUB_GOAL_COMPLETE_TO_AUDIENCE = 4,
+  MESSAGE_TYPE_SUB_GOAL_COMPLETE_TO_AUDIENCE = 4,
   SUB_GOAL_COMPLETE_TO_ANCHOR = 5,
+  MESSAGE_TYPE_SUB_GOAL_COMPLETE_TO_ANCHOR = 5,
   SUB_GIFT_TIKTOK_2_USER_NOTICE = 6,
+  MESSAGE_TYPE_SUB_GIFT_TIKTOK_2_USER_NOTICE = 6,
   SUB_GIFT_TIKTOK_2_ANCHOR_NOTICE = 7,
+  MESSAGE_TYPE_SUB_GIFT_TIKTOK_2_ANCHOR_NOTICE = 7,
   SUB_GIFT_T_RECEIVES_END_NOTICE = 8,
+  SUB_GIFT_T_RECEIVE_SEND_NOTICE = 8,
   SUB_GIFTS_END_SUCCEED_ROOM_MESSAGE = 9,
+  SUB_GIFT_SEND_SUCCEED_ROOM_MESSAGE = 9,
   SUB_GIFTS_END_SUCCEED_ANCHOR_NOTICE = 10,
+  SUB_GIFT_SEND_SUCCEED_ANCHOR_NOTICE = 10,
   SUB_GIFT_LOW_VERSION_UPGRADE_NOTICE = 11,
+  MESSAGE_TYPE_SUB_GIFT_LOW_VERSION_UPGRADE_NOTICE = 11,
   SUB_GIFT_USER_BUY_AU_TH_NOTICE = 12,
+  SUB_GIFT_USER_BUY_AUTH_NOTICE = 12,
   SUB_COMMON_TEXT_NOTICE = 13,
+  MESSAGE_TYPE_SUB_COMMON_TEXT_NOTICE = 13,
   SUB_MODERATOR_PIN_PERK = 14,
+  MESSAGE_TYPE_SUB_MODERATOR_PIN_PERK = 14,
   UNRECOGNIZED = -1,
 }
 export enum MicIdxOperation {
@@ -384,12 +477,24 @@ export enum MicIdxOperation {
   MIC_IDX_OP_OFF = 1,
   UNRECOGNIZED = -1,
 }
+export enum MusicEffectTier {
+  UNSPECIFIED = 0,
+  MUSIC_EFFECT_TIER_DEFAULT = 1,
+  SMALL = 2,
+  LARGE = 3,
+  UNRECOGNIZED = -1,
+}
 export enum OldSubscribeStatus {
   FIRST = 0,
+  OLD_SUBSCRIBE_STATUS_FIRST = 0,
   RESUB = 1,
+  OLD_SUBSCRIBE_STATUS_RESUB = 1,
   SUB_IN_GRACE_PERIOD = 2,
+  OLD_SUBSCRIBE_STATUS_SUB_IN_GRACE_PERIOD = 2,
   SUB_NOT_IN_GRACE_PERIOD = 3,
+  OLD_SUBSCRIBE_STATUS_SUB_NOT_IN_GRACE_PERIOD = 3,
   OLD_SUBSCRIBE_STATUS_DEFAULT = 100,
+  OLD_SUBSCRIBE_STATUS_DEFAULT_6B38B276 = 100,
   UNRECOGNIZED = -1,
 }
 export enum OpType {
@@ -410,6 +515,12 @@ export enum PartnershipGameOfflineMessageOfflineGameInfoOfflineType {
   TASK_OFFLINE = 0,
   EVENT_OFFLINE = 1,
   DROPS_OFFLINE = 2,
+  UNRECOGNIZED = -1,
+}
+export enum PermitGroupType {
+  PERMIT_GROUP_TYPE_UNKNOWN = 0,
+  PERMIT_GROUP_NORMAL = 1,
+  PERMIT_GROUP_DIRECT = 2,
   UNRECOGNIZED = -1,
 }
 export enum PinMessageActionType {
@@ -434,10 +545,18 @@ export enum PreviewGameInfoType {
   MOMENT_ACCUMULATE_INFO = 2,
   UNRECOGNIZED = -1,
 }
-export enum PublicAreaMessageCommonCreatorSuccessInfoTopicDisplayLocation {
+export enum PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation {
   DISPLAY_LOCATION_FULL_SCREEN = 0,
   DISPLAY_LOCATION_PUBLIC_SCREEN = 1,
   DISPLAY_LOCATION_BOTH = 2,
+  DISPLAY_LOCATION_PC = 3,
+  UNRECOGNIZED = -1,
+}
+export enum PublicAreaMessageCommonCreatorSuccessInfoTopicDisplayLocation {
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN = 0,
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PUBLIC_SCREEN = 1,
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_BOTH = 2,
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PC = 3,
   UNRECOGNIZED = -1,
 }
 export enum PublicAreaMessageCommonPortraitInfoUserMetricsUserMetricsType {
@@ -456,6 +575,15 @@ export enum RankTextMessageRankTestMessageScene {
   MID_PEAK_MOTIVATION_PUBLIC_SCREEN_TOP = 2,
   MID_PEAK_MOTIVATION_PUBLIC_SCREEN_ENTER = 3,
   TILE_REWARD_GUIDE = 4,
+  MUSIC_SPOTLIGHT_ANCHOR_START_LIVE_GUIDE = 5,
+  MUSIC_SPOTLIGHT_ANCHOR_DENSITY_NOT_ENOUGH_GUIDE = 6,
+  MUSIC_SPOTLIGHT_ANCHOR_SCORE_NOT_ENOUGH_GUIDE = 7,
+  MUSIC_SPOTLIGHT_ANCHOR_REMOVE_RANK_WARN = 8,
+  MUSIC_SPOTLIGHT_AUDIENCE_NEW_FEATURE_GUIDE = 9,
+  MUSIC_SPOTLIGHT_AUDIENCE_ENTER_RANK_NOTIFY = 10,
+  E_COM_LIVE_ROOM_BUYER_TOP_N_UPDATE_PUBLIC_SCREEN = 11,
+  MUSIC_SPOTLIGHT_ANCHOR_REMOVE_RANK_NOTICE = 12,
+  FRIEND_RANK_MATCH_RECOMMEND_PUBLIC_SCREEN = 13,
   UNRECOGNIZED = -1,
 }
 export enum ScoreType {
@@ -471,18 +599,36 @@ export enum ShowType {
 }
 export enum ShowUserFinishReason {
   SHOW_USER_FINISH_REASON_UNKNOWN = 0,
+  SHOW_USER_FINISH_REASON_UNKNOWN_46218EBB = 0,
   TIME_ROVER_NORMALLY = 1,
+  TIMER_OVER_NORMALLY = 1,
   HOST_FINISH_SHOWING_GUEST = 2,
+  SHOW_USER_FINISH_REASON_HOST_FINISH_SHOWING_GUEST = 2,
   SELF_FINISH_SHOWING_GUEST = 3,
+  SHOW_USER_FINISH_REASON_SELF_FINISH_SHOWING_GUEST = 3,
   LEAVE = 4,
+  SHOW_USER_FINISH_REASON_LEAVE = 4,
   KICK_OUT = 5,
+  SHOW_USER_FINISH_REASON_KICK_OUT = 5,
   RT_C_CALLBACK_LEAVE = 6,
+  RTC_CALLBACK_LEAVE = 6,
   HOST_END_SHOW = 7,
+  SHOW_USER_FINISH_REASON_HOST_END_SHOW = 7,
   MULTIGUEST_CLOSED = 8,
+  MULTI_GUEST_CLOSED = 8,
   MULTIGUEST_RESUMED = 9,
+  MULTI_GUEST_RESUMED = 9,
   KICK_OUT_ALL_GUESTS = 10,
+  SHOW_USER_FINISH_REASON_KICK_OUT_ALL_GUESTS = 10,
   MODERATOR_FINISH_SHOWING_GUEST = 11,
+  SHOW_USER_FINISH_REASON_MODERATOR_FINISH_SHOWING_GUEST = 11,
   MODERATOR_END_SHOW = 12,
+  SHOW_USER_FINISH_REASON_MODERATOR_END_SHOW = 12,
+  UNRECOGNIZED = -1,
+}
+export enum SpecialEffectType {
+  SPECIAL_EFFECT_DEFAULT_STUN_HAMMER = 0,
+  SPECIAL_EFFECT_COMMUNITY_HEART_ME = 1,
   UNRECOGNIZED = -1,
 }
 export enum StarCommentAction {
@@ -493,24 +639,39 @@ export enum StarCommentAction {
 }
 export enum SubPinEventMessageActionType {
   SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN = 0,
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN_EC68018A = 0,
   SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN = 1,
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN_D8170675 = 1,
   UNPIN = 2,
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNPIN = 2,
+  UPDATE = 3,
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UPDATE = 3,
   UNRECOGNIZED = -1,
 }
 export enum SubscribeType {
   ONCE = 0,
+  SUBSCRIBE_TYPE_ONCE = 0,
   AUTO = 1,
+  SUBSCRIBE_TYPE_AUTO = 1,
   SUBSCRIBE_TYPE_DEFAULT = 100,
+  SUBSCRIBE_TYPE_DEFAULT_89DE7675 = 100,
   UNRECOGNIZED = -1,
 }
 export enum SubscribingStatus {
   SUBSCRIBING_STATUS_UNKNOWN = 0,
+  SUBSCRIBING_STATUS_UNKNOWN_29BCCC8C = 0,
   SUBSCRIBING_STATUS_ONCE = 1,
+  SUBSCRIBING_STATUS_ONCE_54F573F2 = 1,
   CIRCLE = 2,
+  SUBSCRIBING_STATUS_CIRCLE = 2,
   CIRCLE_CANCEL = 3,
+  SUBSCRIBING_STATUS_CIRCLE_CANCEL = 3,
   REFUND = 4,
+  SUBSCRIBING_STATUS_REFUND = 4,
   IN_GRACE_PERIOD = 5,
+  SUBSCRIBING_STATUS_IN_GRACE_PERIOD = 5,
   NOT_IN_GRACE_PERIOD = 6,
+  SUBSCRIBING_STATUS_NOT_IN_GRACE_PERIOD = 6,
   UNRECOGNIZED = -1,
 }
 export enum TextType {
@@ -520,8 +681,11 @@ export enum TextType {
 }
 export enum UnionAnimationInfoType {
   NO_UNION_ANIMATION = 0,
+  UNION_ANIMATION_INFO_TYPE_NO_UNION_ANIMATION = 0,
   LOOP = 1,
+  UNION_ANIMATION_INFO_TYPE_LOOP = 1,
   LOCK = 2,
+  UNION_ANIMATION_INFO_TYPE_LOCK = 2,
   UNRECOGNIZED = -1,
 }
 export enum WalletLiveRewardsRatioImMsgType {
@@ -533,7 +697,11 @@ export enum WhisperMessageContentEncoding {
   CONTENT_ENCODING_PLAINTEXT = 1,
   UNRECOGNIZED = -1,
 }
+export interface BizLayoutExtra {
+  layoutKey: string;
+}
 export interface BizLayoutState {
+  bizLayoutExtra: BizLayoutExtra | undefined;
   coHostBizLayoutExtra: CoHostBizLayoutExtra | undefined;
   multiGuestBizLayoutExtra: MultiGuestBizLayoutExtra | undefined;
 }
@@ -576,13 +744,16 @@ export interface JoinGroupBizContent {
   algoRequestId: string;
   cohostLayoutMode: CohostLayoutMode;
   dialog: PerceptionDialogInfo | undefined;
+  forceInsertType: ForceInsertType;
   fromRoomAgeRestricted: number;
   fromTag: Tag | undefined;
   gameTag: RivalsGameTag | undefined;
+  isMissedInvite: boolean;
   joinGroupMsgExtra: JoinGroupMessageExtra | undefined;
   joinSessionId: string;
-  matchedPreferenceTag: number;
+  matchedPreferenceTag: MatchPreferenceTag;
   newUserEducation: string;
+  preferenceOutcomes: PreferenceMatchOutcome[];
   punishInfo: PunishEventInfo | undefined;
   tag: TagV2 | undefined;
   topicInfo: CohostTopic | undefined;
@@ -647,8 +818,11 @@ export interface KickOutBizContent {
 }
 export interface LeaveJoinGroupContent {
   groupChannelId: string;
+  groupRtcInfo: RTCExtraInfo[];
+  groupUser: GroupChannelAllUser | undefined;
   leaveSource: string;
   linkedUserUiPositions: string[];
+  migrationDetails: MigrationDetails | undefined;
   operator: GroupPlayer | undefined;
 }
 export interface LinkEnvelopeContent {
@@ -700,7 +874,8 @@ export interface PermitJoinGroupBizContent {
     [key: string]: string;
   };
   joinSessionId: string;
-  matchedPreferenceTag: number;
+  matchedPreferenceTag: MatchPreferenceTag;
+  preferenceOutcomes: PreferenceMatchOutcome[];
   quickCohostInviteeUserInfo: QuickCohostInviteeUserInfo | undefined;
   replyStatus: ReplyStatus;
   skipCancelMatch: boolean;
@@ -718,7 +893,7 @@ export interface PermitJoinGroupContent {
   groupUser: GroupChannelAllUser | undefined;
   linkedUserUiPositions: string[];
   migrationDetails: MigrationDetails | undefined;
-  permitGroupType: number;
+  permitGroupType: PermitGroupType;
   type: JoinType;
 }
 export interface QuickCohostInviteeUserInfo {
@@ -860,7 +1035,7 @@ export interface WebcastLinkStateMessage {
   clientSendTime: string;
   common: CommonMessageData | undefined;
   layout: LayoutState | undefined;
-  linkerMode: number;
+  linkerMode: LinkerMode;
   multiGuestBizInfo: LinkStateMultiGuestBizExtra | undefined;
   needAck: number;
   scene: Scene;
@@ -877,6 +1052,11 @@ export interface WebcastLiveShowMessage {
   operatorUserInfo: LinkerMediaChangeOperator | undefined;
   showContent: ShowContent | undefined;
   showuserfinishreason: ShowUserFinishReason;
+}
+export interface WebcastMultiGuestSocialGameDecodeMessage {
+  common: CommonMessageData | undefined;
+  gameId: string;
+  payload: Uint8Array;
 }
 export interface WebcastMultiGuestTopGuestMessage {
   common: CommonMessageData | undefined;
@@ -907,6 +1087,11 @@ export interface WebcastPermitOutsideApplyMessage {
   common: CommonMessageData | undefined;
   permitText: string;
   permitTime: string;
+  roomId: string;
+}
+export interface WebcastPersistentExecutorDispatchMessage {
+  common: CommonMessageData | undefined;
+  executorDispatch: ExecutorDispatch | undefined;
   roomId: string;
 }
 export interface WebcastPlaySnapshotSyncMessage {

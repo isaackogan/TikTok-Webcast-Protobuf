@@ -5,11 +5,12 @@
 // source: webcast/model/mask_layer.proto
 
 /* eslint-disable */
+import type { MaskLayerMaskLayerType } from "./data/messages.js";
 import type { Text } from "./message/common.js";
 import type { PunishEventInfo } from "./message/messages.js";
 export const protobufPackage = "webcast.model";
 export interface MaskLayer {
-  maskLayerType: number;
+  maskLayerType: MaskLayerMaskLayerType;
   punishInfo: PunishEventInfo | undefined;
   subTitle: Text | undefined;
   title: Text | undefined;

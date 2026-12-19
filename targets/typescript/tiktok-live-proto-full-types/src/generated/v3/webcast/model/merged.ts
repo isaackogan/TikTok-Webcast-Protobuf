@@ -8,10 +8,11 @@
 import type { EmoteModel } from "./base/emoji.js";
 import type { ImageModel } from "./base/messages.js";
 import type { User } from "./base/user_2.js";
+import type { GiftTrayBackgroundAnimationStyle, KaraokeStatus, OfficialChannelInfoLineUpRoleType, OfficialChannelInfoLinkmicType, QuickChatDisplayType } from "./data/messages.js";
 import type { GiftColorInfo, GiftPanelBeaconBubble, GiftResource } from "./gift/model.js";
 import type { ShowInfo } from "./live/show_info.js";
 import type { Text } from "./message/common.js";
-import type { AccompanimentStruct, AudioStruct, BatchGiftInfo, ColorPickerInfo, CrossScreenEffectInfo, GiftBoxInfo, GiftLockInfo, GiftRandomEffectInfo, GiftSeriesInfo, GiftSkin, GiftSkinToGiftTextsInfo, GiftSponsorInfo, GiftText, LynxCrossScreenEffectInfo, LyricStruct, MusicGiftInfo, SchemeInfo, UGGiftStructInfo } from "./messages.js";
+import type { AccompanimentStruct, AudioStruct, BatchGiftInfo, ColorPickerInfo, CrossScreenEffectInfo, GiftBoxInfo, GiftLockInfo, GiftPickerInfo, GiftRandomEffectInfo, GiftSeriesInfo, GiftSkin, GiftSkinToGiftTextsInfo, GiftSponsorInfo, GiftText, LynxCrossScreenEffectInfo, LyricStruct, MusicGiftInfo, SchemeInfo, UGGiftStructInfo } from "./messages.js";
 export const protobufPackage = "webcast.model";
 export interface Gift {
   batchGiftInfo: BatchGiftInfo | undefined;
@@ -30,11 +31,13 @@ export interface Gift {
   duration: number;
   expirationTimestamp: string;
   forLinkmic: boolean;
+  galleryGiftType: string;
   giftBottomRightLabelIcon: ImageModel | undefined;
   giftBoxInfo: GiftBoxInfo | undefined;
   giftLabelIcon: ImageModel | undefined;
   giftLabelType: number;
   giftPanelBanner: GiftPanelBanner | undefined;
+  giftPickerInfo: GiftPickerInfo | undefined;
   giftRankRecommendInfo: string;
   giftResources: {
     [key: string]: GiftResource;
@@ -56,6 +59,7 @@ export interface Gift {
   isDisplayedOnPanel: boolean;
   isEffectBefview: boolean;
   isGalleryGift: boolean;
+  isGalleryTeamUpGift: boolean;
   isGlobalGift: boolean;
   isRandomGift: boolean;
   lockInfo: GiftLockInfo | undefined;
@@ -98,19 +102,24 @@ export interface GiftPanelBanner {
   schemaUrl: string;
 }
 export interface GiftTrayInfo {
+  backgroundAnimationStyle: GiftTrayBackgroundAnimationStyle;
   canMirror: boolean;
   giftTrayJumpSchema: string;
+  postAnimation: ImageModel | undefined;
   rightTagBgColor: string[];
   rightTagBgImg: ImageModel | undefined;
   rightTagJumpSchema: string;
   rightTagText: Text | undefined;
   trayDescTextColor: string;
   trayDynamicImg: ImageModel | undefined;
+  trayEntranceAnimation: ImageModel | undefined;
   trayNameTextColor: string;
   trayNormalBgColor: string[];
   trayNormalBgImg: ImageModel | undefined;
+  trayScene: string;
   traySmallBgColor: string[];
   traySmallBgImg: ImageModel | undefined;
+  trayTextureImg: ImageModel | undefined;
 }
 export interface KaraokeSong {
   accompanimentInfo: AccompanimentStruct | undefined;
@@ -130,7 +139,7 @@ export interface KaraokeSong {
   postlude: number;
   prelude: number;
   singer: User | undefined;
-  songStatus: number;
+  songStatus: KaraokeStatus;
   title: string;
 }
 export interface OfficialChannelInfo {
@@ -144,9 +153,9 @@ export interface OfficialChannelInfo {
   eventName: string;
   existLinkmic: boolean;
   forbiddenBeforeEnd: string;
-  linkmicType: number;
+  linkmicType: OfficialChannelInfoLinkmicType;
   maxNextTime: string;
-  roleType: number;
+  roleType: OfficialChannelInfoLineUpRoleType;
   startTimestamp: string;
 }
 export interface OfficialChannelInfo_DelayEnterTimeEntry {
@@ -169,7 +178,7 @@ export interface Portal {
   waitDuration: string;
 }
 export interface QuickChatInfo {
-  displayType: number;
+  displayType: QuickChatDisplayType;
   duration: string;
   emoteList: EmoteModel[];
   list: string[];

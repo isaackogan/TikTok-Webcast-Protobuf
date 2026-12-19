@@ -10,8 +10,110 @@ import type { EnigmaInfo } from "../base/user.js";
 import type { User } from "../base/user_2.js";
 import type { MicPositionData } from "../message/linkcore_mic_position_data.js";
 export const protobufPackage = "webcast.model.data.multi_guest_play";
-export enum PlayScene {
+export enum BarType {
+  UNSPECIFIED = 0,
+  GUEST_SHOWDOWN = 1,
+  UNRECOGNIZED = -1,
+}
+export enum CountdownForAllStatus {
   UNKNOWN = 0,
+  ONGOING = 1,
+  END = 2,
+  FINISHED = 3,
+  UNRECOGNIZED = -1,
+}
+export enum ExecutorPersistenceType {
+  EXECUTOR_PERSISTENCE_TYPE_UNSPECIFIED = 0,
+  TRANSIENT = 1,
+  PERSISTENT = 2,
+  UNRECOGNIZED = -1,
+}
+export enum ExecutorRole {
+  EXECUTOR_ROLE_UNSPECIFIED = 0,
+  HOST = 1,
+  GUEST = 2,
+  AUDIENCE = 3,
+  UNRECOGNIZED = -1,
+}
+export enum ExecutorTargetState {
+  EXECUTOR_TARGET_STATE_UNSPECIFIED = 0,
+  OPEN = 1,
+  CLOSE = 2,
+  UPDATE = 3,
+  UNRECOGNIZED = -1,
+}
+export enum ExecutorType {
+  EXECUTOR_TYPE_UNSPECIFIED = 0,
+  PLAY_BANNER = 1,
+  PANEL = 2,
+  ANIMATION = 3,
+  NAME_CAPSULE = 4,
+  PLAY_INFO_BAR = 5,
+  UNRECOGNIZED = -1,
+}
+export enum GuestShowdownRunningStep {
+  GUEST_SHOWDOWN_RUNNING_STEP_UNKNOWN = 0,
+  FIRST = 1,
+  SECOND = 2,
+  THIRD = 3,
+  GUEST_SHOWDOWN_RUNNING_STEP_END = 4,
+  UNRECOGNIZED = -1,
+}
+export enum GuestShowdownStatus {
+  GUEST_SHOWDOWN_STATUS_UNKNOWN = 0,
+  READY = 1,
+  GUEST_SHOWDOWN_STATUS_ONGOING = 2,
+  CALCULATING = 3,
+  PUNISHMENT_PERIOD = 4,
+  CLOSED = 5,
+  UNRECOGNIZED = -1,
+}
+export enum MaterialReviewStatus {
+  MATERIAL_REVIEW_STATUS_UNKNOWN = 0,
+  REVIEWING = 1,
+  PASSED = 2,
+  REJECTED = 3,
+  UNRECOGNIZED = -1,
+}
+export enum NameCapsuleType {
+  NAME_CAPSULE_TYPE_UNSPECIFIED = 0,
+  DEFAULT = 1,
+  VI_BING = 2,
+  UNRECOGNIZED = -1,
+}
+export enum NoticeboardReviewStatus {
+  NOTICEBOARD_REVIEW_STATUS_UNKNOWN = 0,
+  UNDER_REVIEW = 1,
+  TIME_OUT_RETRY = 2,
+  NOTICEBOARD_REVIEW_STATUS_PASSED = 3,
+  PASSED_BUT_NO_POSITION = 4,
+  NOTICEBOARD_REVIEW_STATUS_REJECTED = 5,
+  FAILED = 6,
+  UNRECOGNIZED = -1,
+}
+export enum NoticeboardStatus {
+  NOTICEBOARD_STATUS_UNKNOWN = 0,
+  PENDING = 1,
+  APPLIED = 2,
+  NOTICEBOARD_STATUS_END = 3,
+  NOTICEBOARD_STATUS_READY = 4,
+  NOTICEBOARD_STATUS_REVIEWING = 5,
+  UNRECOGNIZED = -1,
+}
+export enum PlayAnimationName {
+  PLAY_ANIMATION_NAME_UNSPECIFIED = 0,
+  VI_BING_STARTED = 1,
+  VI_BING_MATCHED = 2,
+  VI_BING_PASS = 3,
+  UNRECOGNIZED = -1,
+}
+export enum PlayPanelName {
+  PLAY_PANEL_NAME_UNSPECIFIED = 0,
+  VI_BING_PICK_PAIR = 1,
+  UNRECOGNIZED = -1,
+}
+export enum PlayScene {
+  PLAY_SCENE_UNKNOWN = 0,
   COUNTDOWN_FOR_ALL = 1,
   COUNTDOWN_FOR_SINGLE = 2,
   LIVE_SHOW = 3,
@@ -23,7 +125,28 @@ export enum PlayScene {
   GIFT_THRESHOLD_LINK = 9,
   NOTICE_BOARD = 10,
   PLAY_BOOK = 11,
-  GUEST_SHOWDOWN = 12,
+  PLAY_SCENE_GUEST_SHOWDOWN = 12,
+  TOP_GUEST = 13,
+  ENLARGE_GUEST = 14,
+  TEXT_HEADER = 15,
+  VI_BING_SHOW = 16,
+  JUST_DANCE = 1000,
+  UNRECOGNIZED = -1,
+}
+export enum PlayStatus {
+  PLAY_STATUS_UNSPECIFIED = 0,
+  ACTIVE = 1,
+  PLAY_STATUS_FINISHED = 2,
+  UNRECOGNIZED = -1,
+}
+export enum PlayStepName {
+  PLAY_STEP_NAME_UNSPECIFIED = 0,
+  VI_BING_IDLE = 1,
+  VI_BING_WAITING_PAIR = 2,
+  VI_BING_CHATTING = 3,
+  VI_BING_CONFIRM_RESULT = 4,
+  VI_BING_ANNOUNCING_RESULT = 5,
+  VI_BING_FINISHED = 6,
   UNRECOGNIZED = -1,
 }
 export enum PlayUserTag {
@@ -31,6 +154,36 @@ export enum PlayUserTag {
   GUEST_SHOWDOWN_NORMAL = 1,
   GUEST_SHOWDOWN_WINNER = 2,
   GUEST_SHOWDOWN_LOSER = 3,
+  UNRECOGNIZED = -1,
+}
+export enum TextHeaderStatus {
+  TEXT_HEADER_STATUS_UNKNOWN = 0,
+  TEXT_HEADER_STATUS_PENDING = 1,
+  TEXT_HEADER_STATUS_APPLIED = 2,
+  TEXT_HEADER_STATUS_END = 3,
+  UNRECOGNIZED = -1,
+}
+export enum TopGuestStatus {
+  TOP_GUEST_STATUS_UNKNOWN = 0,
+  STARTED = 1,
+  TOP_GUEST_STATUS_CLOSED = 2,
+  UNRECOGNIZED = -1,
+}
+export enum TransitionReason {
+  TRANSITION_REASON_UNKNOWN = 0,
+  NORMALLY_MATCH = 1,
+  NORMALLY_PASS = 2,
+  HOST_END = 3,
+  GUEST_LEAVE = 4,
+  MULTI_GUEST_CLOSED = 5,
+  UNRECOGNIZED = -1,
+}
+export enum VibingRoundResult {
+  VI_BING_ROUND_RESULT_UNSPECIFIED = 0,
+  VI_BING_ROUND_RESULT_MATCHED = 1,
+  VI_BING_ROUND_RESULT_PASSED = 2,
+  VI_BING_ROUND_RESULT_NO_DECISION = 3,
+  VI_BING_ROUND_RESULT_ROUND_END = 4,
   UNRECOGNIZED = -1,
 }
 export interface CountdownConfig {
@@ -58,7 +211,7 @@ export interface CountdownForAllContent {
   endTime: string;
   playConfig: CountdownForAllConfig | undefined;
   playId: string;
-  playStatus: number;
+  playStatus: CountdownForAllStatus;
   playUsers: CountdownForAllUser[];
   roomId: string;
   startTime: string;
@@ -86,18 +239,18 @@ export interface CountdownUser {
 }
 export interface ExecutorDispatch {
   executorDataVersion: string;
-  executorType: number;
+  executorType: ExecutorType;
   executorUniqueKey: string;
   params: ExecutorParams | undefined;
-  persistenceType: number;
+  persistenceType: ExecutorPersistenceType;
   playId: string;
   playNodeKey: string;
   playRoundId: string;
   reportPolicy: ExecutorReportPolicy | undefined;
-  roles: number[];
+  roles: ExecutorRole[];
   roomId: string;
   stateVersion: string;
-  targetState: number;
+  targetState: ExecutorTargetState;
 }
 export interface ExecutorDispatchBatch {
   executorDispatches: ExecutorDispatch[];
@@ -106,6 +259,7 @@ export interface ExecutorParams {
   animation: PlayAnimationParams | undefined;
   nameCapsule: PlayNameCapsuleParams | undefined;
   panel: PlayPanelParams | undefined;
+  playInfoBar: PlayInfoBarParams | undefined;
 }
 export interface ExecutorReportPolicy {
   needReportAck: boolean;
@@ -132,11 +286,11 @@ export interface GuestShowdownContent {
   partyStartTime: string;
   playConfig: GuestShowdownConfig | undefined;
   playId: string;
-  playStatus: number;
+  playStatus: GuestShowdownStatus;
   punishmentStartTime: string;
   roomId: string;
   runningPlayUsers: GuestShowdownUser[];
-  runningStep: number;
+  runningStep: GuestShowdownRunningStep;
   streamId: string;
   version: string;
 }
@@ -150,7 +304,7 @@ export interface GuestShowdownUser {
   rank: number;
   score: string;
   userId: string;
-  userTag: number;
+  userTag: PlayUserTag;
 }
 export interface NoticeboardContent {
   channelId: string;
@@ -162,36 +316,46 @@ export interface NoticeboardContent {
   position: MicPositionData | undefined;
   roomId: string;
   startTime: string;
-  status: number;
+  status: NoticeboardStatus;
   streamId: string;
   version: string;
 }
 export interface NoticeboardReviewInfo {
   mediaNodeId: string;
-  reviewStatus: number;
+  reviewStatus: NoticeboardReviewStatus;
 }
 export interface PlayAnimationParams {
-  animationName: number;
+  animationName: PlayAnimationName;
+}
+export interface PlayInfoBarParams {
+  defaultTitle: string;
+  durationMs: string;
+  endTimeMs: string;
+  stage: string;
+  starlingTitle: string;
+  startTimeMs: string;
+  type: BarType;
 }
 export interface PlayNameCapsuleParams {
   targets: PlayNameCapsuleTarget[];
 }
 export interface PlayNameCapsuleTarget {
-  capsuleType: number;
+  capsuleType: NameCapsuleType;
   linkMicId: string;
+  nameCapsuleStyle: string;
 }
 export interface PlayPanelParams {
   autoOpen: boolean;
-  panelName: number;
+  panelName: PlayPanelName;
 }
 export interface PlaySnapshot {
   currentPlayNodeKey: string;
   currentPlayRoundId: string;
-  currentStepName: number;
+  currentStepName: PlayStepName;
   latestViewModel: PlayViewModel | undefined;
   playId: string;
-  playScene: number;
-  playStatus: number;
+  playScene: PlayScene;
+  playStatus: PlayStatus;
   stateVersion: string;
 }
 export interface PlayUserInfo {
@@ -212,7 +376,7 @@ export interface PlayViewModel {
   playRoundId: string;
   roundNo: string;
   serverTimeMs: string;
-  stepName: number;
+  stepName: PlayStepName;
   waitingPairViewData: VibingWaitingPairViewData | undefined;
 }
 export interface PlaybookGroup {
@@ -259,7 +423,7 @@ export interface TextHeaderPlayContent {
   runningTextHeaderInfo: TextHeaderRecordInfo | undefined;
   selectedTextHeaderInfo: TextHeaderRecordInfo | undefined;
   startTime: string;
-  status: number;
+  status: TextHeaderStatus;
   textHeaderId: string;
   version: string;
 }
@@ -268,7 +432,7 @@ export interface TextHeaderRecordInfo {
   originMediaNodeId: string;
   originRecordId: string;
   recordId: string;
-  reviewStatus: number;
+  reviewStatus: MaterialReviewStatus;
   textHeaderMaterialInfo: TextHeaderMaterialInfo | undefined;
 }
 export interface TopGuestMetaContent {
@@ -277,7 +441,7 @@ export interface TopGuestMetaContent {
   playId: string;
   roomId: string;
   startTime: string;
-  topGuestStatus: number;
+  topGuestStatus: TopGuestStatus;
   version: string;
 }
 export interface TransitionInfo {
@@ -290,8 +454,8 @@ export interface TransitionInfo {
 }
 export interface VibingAnnouncingResultViewData {
   commonData: VibingRoundViewCommonData | undefined;
-  resultInfo: number;
-  transitionReason: number;
+  resultInfo: VibingRoundResult;
+  transitionReason: TransitionReason;
 }
 export interface VibingChattingViewData {
   commonData: VibingRoundViewCommonData | undefined;
@@ -301,7 +465,7 @@ export interface VibingConfirmResultViewData {
 }
 export interface VibingFinishedViewData {
   commonData: VibingRoundViewCommonData | undefined;
-  transitionReason: number;
+  transitionReason: TransitionReason;
 }
 export interface VibingPairInfo {
   leftLinkMicId: string;

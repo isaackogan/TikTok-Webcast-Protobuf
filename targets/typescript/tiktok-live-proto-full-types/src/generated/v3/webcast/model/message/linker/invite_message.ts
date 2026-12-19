@@ -6,7 +6,7 @@
 
 /* eslint-disable */
 import type { Tag } from "../../../chatroom/interact_model.js";
-import type { CohostABTestSetting, CohostTopic, OptPairInfo } from "../../../chatroom/model/interact_messages.js";
+import type { CohostABTestSetting, CohostTopic, OptPairInfo } from "../../../chatroom/model/interact/messages.js";
 import type { MultiLiveAnchorPanelSettings } from "../../../chatroom/model/multilive.js";
 import type { AuthenticationInfo } from "../../../shared/messages.js";
 import type { ImageModel } from "../../base/messages.js";

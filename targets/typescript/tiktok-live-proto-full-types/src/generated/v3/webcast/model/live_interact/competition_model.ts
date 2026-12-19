@@ -8,7 +8,6 @@
 import type { AnchorInfo } from "../../shared/messages.js";
 import type { ImageModel } from "../base/messages.js";
 import type { BattleType, BeansRejectReason, BeansStatus, CompetitionEndReason, CompetitionInitiateType, CompetitionReplyType, CompetitionResultsTeamInfoResult, CompetitionRoleType, CompetitionTriggerSource, GroupShowStatus, MemberRankInfoMemberRankState, TakeTheStageOrderInfoSwitchTurnReason, TakeTheStageStatus } from "../data/messages.js";
-import type { BattleComboInfo, BattleEffectInfos, BattleTask, MatchPunishExtraInfo } from "../live/match.js";
 export const protobufPackage = "webcast.model.live_interact.competition.model";
 export interface BeansInfo {
   actualEndTimestamp: string;
@@ -37,32 +36,6 @@ export interface CompetitionFinish {
   competitionFinishTime: string;
   leaveUser: CompetitionUserBase | undefined;
   reason: CompetitionEndReason;
-}
-export interface CompetitionInfo {
-  abInfos: {
-    [key: string]: CompetitionABInfo;
-  };
-  battleTask: BattleTask | undefined;
-  beansInfo: BeansInfo | undefined;
-  bizCommon: CompetitionCommon | undefined;
-  comboInfoMap: {
-    [key: string]: BattleComboInfo;
-  };
-  effectInfos: BattleEffectInfos | undefined;
-  gameplayOption: number;
-  groupRankListInfo: GroupRankListInfo | undefined;
-  groupShowInfo: GroupShowInfo | undefined;
-  mvpUserId: string;
-  takeTheStageInfo: TakeTheStageInfo | undefined;
-  teamInfos: CompetitionResultsTeamInfo[];
-}
-export interface CompetitionInfo_AbInfosEntry {
-  key: string;
-  value: CompetitionABInfo | undefined;
-}
-export interface CompetitionInfo_ComboInfoMapEntry {
-  key: string;
-  value: BattleComboInfo | undefined;
 }
 export interface CompetitionInitiate {
   giftPermissions: {
@@ -131,22 +104,6 @@ export interface CompetitionResultsTeamInfo {
   teamId: string;
   teamIdStr: string;
 }
-export interface CompetitionSettleEnd {
-  comboInfoMap: {
-    [key: string]: BattleComboInfo;
-  };
-  leaveUser: CompetitionUserBase | undefined;
-  matchPunishExtraInfo: MatchPunishExtraInfo | undefined;
-  mvpUserId: string;
-  plannedFinishTime: string;
-  reason: CompetitionEndReason;
-  takeTheStageBiz: CompetitionSettleEndTakeTheStageBiz | undefined;
-  teamInfos: CompetitionResultsTeamInfo[];
-}
-export interface CompetitionSettleEnd_ComboInfoMapEntry {
-  key: string;
-  value: BattleComboInfo | undefined;
-}
 export interface CompetitionSettleEndTakeTheStageBiz {
   takeTheStageStatus: TakeTheStageStatus;
 }
@@ -187,6 +144,7 @@ export interface FinalCallInfo {
 export interface GroupRankListInfo {
   endTimestamp: string;
   memberRankInfo: MemberRankInfo[];
+  performCountdown: PerformCountdown | undefined;
   startTimestamp: string;
 }
 export interface GroupShowInfo {
@@ -201,6 +159,12 @@ export interface MemberRankInfo {
   state: MemberRankInfoMemberRankState;
   userId: string;
   userIdStr: string;
+}
+export interface PerformCountdown {
+  autoUnperform: boolean;
+  end: string;
+  start: string;
+  userId: string;
 }
 export interface StartedInfo {
   initiateAutoFinalCall: boolean;

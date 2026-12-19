@@ -8,7 +8,8 @@
 import type { EmoteModel } from "../model/base/emoji.js";
 import type { ImageModel } from "../model/base/messages.js";
 import type { BadgeStruct } from "../model/base/user.js";
-import type { BillingType, PayChannel, PayStatus, PinCardType, SOVLockInfoType, SOVMaskInfoType, SOVStatus, SubOperationType, SubPinCardTextTextType, SubTimerStickerChangeType, SubWaveImMsgType, TimerOpType, TimerStatus, WaveStatus } from "../model/data/messages.js";
+import type { AuditStatus, BillingType, PayChannel, PayStatus, PinCardType, PinSource, SOVLockInfoType, SOVMaskInfoType, SOVStatus, SubOperationType, SubPinCardTextTextType, SubQueueStatus, SubQueueType, SubTimerStickerChangeType, SubWaveImMsgType, TimerOpType, TimerStatus, WaveStatus } from "../model/data/messages.js";
+import type { SubQueueAuditInfo } from "./api_audit_info_2.js";
 export const protobufPackage = "webcast.chatroom.api";
 export interface AnchorSubWaveChallengeSettings {
   duringTime: string;
@@ -124,7 +125,7 @@ export interface SubPinCard {
   id: string;
   image: ImageModel | undefined;
   lastPinTimestamp: string;
-  pinSource: number;
+  pinSource: PinSource;
   templateId: string;
   timeToLive: string;
   title: Text | undefined;
@@ -139,14 +140,15 @@ export interface SubPinCardText {
 }
 export interface SubQueue {
   anchorId: string;
-  auditStatus: number;
+  auditStatus: AuditStatus;
   createTimeSec: string;
   id: string;
   roomId: string;
-  status: number;
+  status: SubQueueStatus;
   title: string;
   totalCount: string;
-  type: number;
+  type: SubQueueType;
+  violationInfo: SubQueueAuditInfo | undefined;
   waitingCount: string;
 }
 export interface SubTimerSticker {

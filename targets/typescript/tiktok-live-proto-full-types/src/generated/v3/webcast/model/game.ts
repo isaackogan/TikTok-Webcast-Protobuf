@@ -6,9 +6,9 @@
 
 /* eslint-disable */
 import type { VideoMetaInfo } from "../replay_proto.js";
+import type { EmoteListResult } from "../shared/merged.js";
 import type { CommonMessageData } from "../shared/message.js";
-import type { EmoteListResult } from "../shared/messages.js";
-import type { ApplyConnectType, ApplyLimitType, GuessPinType, GuessStatus, PlayTogetherRelationTag, PlayTogetherStatus, PlayTogetherTemplateType } from "./data/messages.js";
+import type { ApplyConnectType, ApplyLimitType, AutocutType, EncodeStatus, FragmentTypeNew, GamecpAttrTouchPoint, GameHighlightType, GameTaskStatus, GoalRewardFinishStatus, GoalRewardSource, GuessPinType, GuessStatus, LiveFragmentPostByScene, LiveGoalRewardAuditStatus, PlayTogetherRelationTag, PlayTogetherStatus, PlayTogetherTemplateType, RewardStatus } from "./data/messages.js";
 import type { LiveStreamGoalContributor } from "./gift/model.js";
 import type { Text } from "./message/common.js";
 import type { PunishEventInfo } from "./message/messages.js";
@@ -19,9 +19,9 @@ export interface AutocutLogInfo {
   templeteType: string;
 }
 export interface AutocutRelationInfo {
-  autocutType: number;
+  autocutType: AutocutType;
   originFragmentSubType: string;
-  originFragmentType: number;
+  originFragmentType: FragmentTypeNew;
   publishPageTitle: string;
   templateType: string;
   templateUniqueId: string;
@@ -47,6 +47,13 @@ export interface EsportsParticipantDynamicScore {
   key: string;
   value: string;
 }
+export interface GameAttrReportThreshold {
+  attrTouchPoint: GamecpAttrTouchPoint;
+  clickThresholdDuration: number;
+  enableClickReport: boolean;
+  enableViewReport: boolean;
+  viewThresholdDuration: number;
+}
 export interface GameEmoteConfig {
   emotesCanNotBeUsedHint: string;
 }
@@ -63,13 +70,14 @@ export interface GameLiveFragment {
   coverUrl: string;
   createTime: string;
   downloadUrl: string;
-  encodeStatus: number;
+  draftIdStr: string;
+  encodeStatus: EncodeStatus;
   endTime: string;
   extra: string;
   fragmentId: string;
   fragmentIdStr: string;
   fragmentType: number;
-  gameHighlightType: number;
+  gameHighlightType: GameHighlightType;
   isEdit: number;
   isMuted: boolean;
   isPosted: boolean;
@@ -79,7 +87,7 @@ export interface GameLiveFragment {
   opTime: string;
   ownerUserId: string;
   ownerUserIdStr: string;
-  postByScene: number;
+  postByScene: LiveFragmentPostByScene;
   previewPicUrl: string;
   replayCreateTime: string;
   replayRelativeTime: string;
@@ -116,7 +124,7 @@ export interface GameTagDetail {
 export interface GameTaskInfo {
   currentValue: number;
   rewardInfo: GameTaskRewardInfo | undefined;
-  status: number;
+  status: GameTaskStatus;
   targetValue: number;
   taskId: string;
   taskType: number;
@@ -124,7 +132,7 @@ export interface GameTaskInfo {
 export interface GameTaskRewardInfo {
   rewardId: string;
   rewardValue: string;
-  status: number;
+  status: RewardStatus;
 }
 export interface GuessOptionStats {
   bonusOdds: number;
@@ -209,17 +217,17 @@ export interface LiveFragmentShowInfo {
   icon: string;
 }
 export interface LiveGoalReward {
-  auditStatus: number;
+  auditStatus: LiveGoalRewardAuditStatus;
   condition: LiveGoalRewardCondition | undefined;
   endTime: string;
-  finishStatus: number;
+  finishStatus: GoalRewardFinishStatus;
   goalId: string;
   goalIdStr: string;
   isHitOptAb: boolean;
   rewardContent: string;
   rewardDirectMessage: string;
   rewardUsers: LiveStreamGoalContributor[];
-  source: number;
+  source: GoalRewardSource;
   startTime: string;
   templateId: string;
 }
@@ -261,6 +269,7 @@ export interface PlayTogetherMember {
   applyMessage: string;
   applyTime: string;
   avatar: string;
+  enigmaInfo: Uint8Array;
   isCreatorFollow: boolean;
   isRecentPicked: boolean;
   isSendGift: boolean;
@@ -297,6 +306,23 @@ export interface Sprite {
   url: string;
   xNum: number;
   yNum: number;
+}
+export interface TaskAttributionInfo {
+  attrExtra: {
+    [key: string]: string;
+  };
+  clickThroughUrl: string;
+  commonParams: string;
+  cppUrl: string;
+  disableCardReport: boolean;
+  domain: string;
+  reportThresholdConf: GameAttrReportThreshold[];
+  viewReportScene: number;
+  viewThroughUrl: string;
+}
+export interface TaskAttributionInfo_AttrExtraEntry {
+  key: string;
+  value: string;
 }
 export interface TaskWidgetConfig {
   redPointShowTime: number;

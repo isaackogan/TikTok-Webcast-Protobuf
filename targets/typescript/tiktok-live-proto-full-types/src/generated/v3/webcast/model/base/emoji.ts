@@ -5,13 +5,13 @@
 // source: webcast/model/base/emoji.proto
 
 /* eslint-disable */
-import type { EmoteModelAuditInfo } from "../../chatroom/api_audit_info_2.js";
+import type { SubQueueAuditInfo } from "../../chatroom/api_audit_info_2.js";
 import type { EmoteUploadInfo } from "../../chatroom/api_emote_upload_info.js";
 import type { AuditStatus, ContentSource, EmotePrivateType, EmoteScene, EmoteType, RewardCondition } from "../data/messages.js";
 import type { ImageModel } from "./messages.js";
 export const protobufPackage = "webcast.model.base.emoji";
 export interface EmoteModel {
-  auditInfo: EmoteModelAuditInfo | undefined;
+  auditInfo: SubQueueAuditInfo | undefined;
   auditStatus: AuditStatus;
   contentSource: ContentSource;
   createTime: string;

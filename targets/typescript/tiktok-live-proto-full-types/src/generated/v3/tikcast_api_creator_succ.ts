@@ -15,6 +15,12 @@ export interface ActionButton {
   buttonSchema: string;
   buttonType: number;
 }
+export interface FrequencyControlRule {
+  maxCount: string;
+  reason: string;
+  windowSeconds: string;
+  windowType: number;
+}
 export interface LiveGoalParam {
   giftInfo: Gift | undefined;
   giftNum: string;

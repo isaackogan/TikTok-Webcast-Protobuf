@@ -6,17 +6,18 @@
 
 /* eslint-disable */
 import type { SubPinCard } from "../../chatroom/api.js";
-import type { CohostABInfo, CohostSettingsInfo, CohostTopic, TopicSessionStatus } from "../../chatroom/model/interact_messages.js";
+import type { CohostABInfo, CohostSettingsInfo, CohostTopic, TopicSessionStatus } from "../../chatroom/model/interact/messages.js";
 import type { LiveProInfo, StarCommentConfig } from "../../message_proto.js";
 import type { BaseProtoMessage } from "../../shared/message.js";
 import type { DisplayConfig } from "../../shared/messages.js";
 import type { ImageModel } from "../base/messages.js";
 import type { User } from "../base/user_2.js";
+import type { GlipPinCard } from "../data/glip.js";
 import type { EventCard, RankUser } from "../data/merged.js";
-import type { AILivePreviewHighlight, AILivePreviewHighlightExtra, AILiveSummary, GameGiftGuideKeywordsConfig, PreviewCommentInfo } from "../data/messages.js";
-import type { DropsRoomInfo, GameEmotesTab, GameTagDetail, GuessTaskPackInfo, GuessWidgets, PlayTogetherBasicInfo, PlayTogetherExtraInfo } from "../game.js";
+import type { AggregationScene, AILivePreviewHighlight, AILivePreviewHighlightExtra, AILiveSummary, EcomRankInfoRankType, GameGiftGuideKeywordsConfig, PreviewCommentInfo, ShowStatus, TopFrameType } from "../data/messages.js";
+import type { DropsRoomInfo, GameEmotesTab, GameTagDetail, GuessTaskPackInfo, GuessWidgets, PlayTogetherBasicInfo, PlayTogetherExtraInfo, TaskAttributionInfo } from "../game.js";
 import type { MultiLiveUserSettings } from "../linksetting.js";
-import type { CompetitionInfo } from "../live_interact/competition_model.js";
+import type { CompetitionInfo } from "../live_interact/competition_model_competition_info.js";
 import type { MaskLayer } from "../mask_layer.js";
 import type { KaraokeSong, OfficialChannelInfo, QuickChatInfo, TopFanTicket, TopFrameSummary } from "../merged.js";
 import type { Text } from "../message/common.js";
@@ -25,11 +26,11 @@ import type { BaLeadsGenInfo, Creator, GameTag, Hashtag, InteractionQuestionInfo
 import type { PollInfo } from "../poll_info.js";
 import type { WarningTag } from "../warning_tag.js";
 import type { BattleInfoResponse } from "./match_battle_info_response.js";
-import type { ActivityToggleInfo, AgeRestricted, AIAnchorAboutMeInfo, ASRSummary, AudienceLinkmicRelation, BALinkStruct, BcToggleInfo, BoardUsingInfo, CaptionInfo, ChannelInfo, CollaborativeLiveInfo, CommerceStruct, CommercialContentToggle, ContentSpotlightRankInfo, CreateLinkmicInfo, CustomTabInfo, ECLiveHeadToLiveRoomParams, EcommerceActivityInfo, EcommerceRoomHeadTag, EcommerceRoomTag, EffectInfo, EnlargeViewInfo, EnterNearByInfo, EnterRoomDecisionInfo, EpiphronDecision, FYPCommerceStruct, GiftSuspension, GroupLiveSession, GuestInfo, HighlightFragmentInfo, LikeIconInfo, LinkmicLayoutConfig, LiveFilterMsgRule, LiveGiftBoostCardRoomStatus, LiveRecordConfig, LuminanceInfo, M2GuideInfo, MsgNotifyComAvoidConfig, MsgNotifyQuota, MsgNotifyWatchContinuousQuota, MsgNotifyWatchEarlyQuota, MusicInfo, NearbyInfo, NotifyFCConfig, PaidContentInfo, PaidEvent, ParallelPullStreamInfo, PartnershipInfo, PinInfo, PollConf, PreviewCardCommentBox, PreviewCTA, ProgrammedLiveRoomTagInfo, PublicCommonDynamicText, QueueInfo, QuickGift, RegionalRestricted, RepostInfo, ResourceConfig, RoomCreateUserInfo, SecondaryPageInfo, Skin, SMBIndustryInfo, SMBInfo, SMBLivePreview, SMBToolInfo, StrategyPlatformFeatures, StreamFeature, StreamSnapShot, StreamUrl, SubUpsellInfo, TaxonomyTagInfo, ToolbarConfig, TopFrameBannerInfo, TTLSRoomInfo, WatchReasonV2 } from "./messages.js";
+import type { ActivityToggleInfo, AgeRestricted, AIAnchorAboutMeInfo, ASRSummary, AudienceLinkmicRelation, BALinkStruct, BcToggleInfo, BoardUsingInfo, CaptionInfo, ChannelInfo, CollaborativeLiveInfo, CommerceStruct, CommercialContentToggle, ContentSpotlightRankInfo, CreateLinkmicInfo, CustomTabInfo, ECLiveHeadToLiveRoomParams, EcommerceActivityInfo, EcommerceRoomHeadTag, EcommerceRoomTag, EffectInfo, EnlargeViewInfo, EnterNearByInfo, EnterRoomDecisionInfo, EpiphronDecision, FYPCommerceStruct, GiftSuspension, GroupLiveAgencyRankListInfo, GroupLiveGroupRankListInfo, GroupLiveSession, GuestInfo, HighlightFragmentInfo, LikeIconInfo, LinkmicLayoutConfig, LiveFilterMsgRule, LiveGiftBoostCardRoomStatus, LiveRecordConfig, LuminanceInfo, M2GuideInfo, MsgNotifyComAvoidConfig, MsgNotifyQuota, MsgNotifyWatchContinuousQuota, MsgNotifyWatchEarlyQuota, MusicInfo, NearbyInfo, NotifyFCConfig, PaidContentInfo, PaidEvent, ParallelPullStreamInfo, PartnershipInfo, PinInfo, PollConf, PreviewCardCommentBox, PreviewCTA, ProgrammedLiveRoomTagInfo, PublicCommonDynamicText, QueueInfo, QuickGift, RegionalRestricted, RepostInfo, ResourceConfig, RoomCreateUserInfo, SecondaryPageInfo, ShowRoomInfo, Skin, SMBIndustryInfo, SMBInfo, SMBLivePreview, SMBToolInfo, StrategyPlatformFeatures, StreamFeature, StreamSnapShot, StreamUrl, SubUpsellInfo, TaxonomyTagInfo, ToolbarConfig, TopFrameBannerInfo, TTLSFeedDefaultInfo, TTLSRoomInfo, WatchReasonV2 } from "./messages.js";
 export const protobufPackage = "webcast.model.live";
 export interface AggregationData {
   audience: User | undefined;
-  successlist: number[];
+  successlist: AggregationScene[];
 }
 export interface CoStreamer {
   owner: User | undefined;
@@ -48,7 +49,7 @@ export interface EcomRankInfo {
   canShowRank: boolean;
   displayConfig: DisplayConfig | undefined;
   ranks: EcomRankInfoRank[];
-  rankType: number;
+  rankType: EcomRankInfoRankType;
   ruleUrl: string;
   selfInfo: EcomRankInfoRank | undefined;
 }
@@ -70,6 +71,8 @@ export interface FeedRoomLabel {
   text: Text | undefined;
 }
 export interface GroupLiveInfo {
+  agencyRankList: GroupLiveAgencyRankListInfo | undefined;
+  groupRankList: GroupLiveGroupRankListInfo | undefined;
   groupShow: CompetitionInfo | undefined;
 }
 export interface KaraokeInfo {
@@ -112,6 +115,12 @@ export interface PictionaryStatistics {
   guessCorrectUv: string;
   guessTotalPv: string;
 }
+export interface RepostFeedMessageInfo {
+  followReposterCount: string;
+  followTopReposter: User[];
+  repostLiveType: number;
+  roomReposterCount: string;
+}
 export interface Room {
   activityToggleInfo: ActivityToggleInfo | undefined;
   addTtlsProductTs: string;
@@ -145,6 +154,7 @@ export interface Room {
   blurredCover: ImageModel | undefined;
   boardUsingInfo: BoardUsingInfo | undefined;
   boostStatus: LiveGiftBoostCardRoomStatus | undefined;
+  businessScene: number;
   captionInfo: CaptionInfo | undefined;
   clientVersion: string;
   collaborativeLiveInfo: CollaborativeLiveInfo | undefined;
@@ -209,6 +219,7 @@ export interface Room {
   fypCommerceInfo: FYPCommerceStruct | undefined;
   fypSkylightAvatarRefresh: string;
   fypWatchReason: WatchReason | undefined;
+  gameAttrInfo: TaskAttributionInfo | undefined;
   gameDemo: string;
   gameEmotesTab: GameEmotesTab | undefined;
   gameGiftGuideConfig: GameGiftGuideKeywordsConfig | undefined;
@@ -217,6 +228,10 @@ export interface Room {
   giftMsgStyle: number;
   giftPollVoteEnabled: boolean;
   giftSuspension: GiftSuspension | undefined;
+  glipEnabled: boolean;
+  glipPaidPartnershipPos: number;
+  glipPinCard: GlipPinCard | undefined;
+  goLiveSuggestionPregen: boolean;
   groupLiveInfo: GroupLiveInfo | undefined;
   groupLiveSession: GroupLiveSession | undefined;
   gsGuessingXtabAbParam: string;
@@ -244,6 +259,7 @@ export interface Room {
   interactionQuestionVersion: number;
   interception: boolean;
   isGame: string;
+  isLopGradingTrialRoom: boolean;
   isRepostedExpect: string;
   isStreamLowLatency: boolean;
   isTag2SfvRelationPair: boolean;
@@ -322,6 +338,7 @@ export interface Room {
   rectangleCoverImg: ImageModel | undefined;
   regionalRestricted: RegionalRestricted | undefined;
   reposted: boolean;
+  repostFeedMessageInfo: RepostFeedMessageInfo | undefined;
   repostInfo: RepostInfo | undefined;
   repostNote: string;
   roomAuth: RoomAuthStatus | undefined;
@@ -339,6 +356,7 @@ export interface Room {
   shareUrl: string;
   shortTouchItems: ShortTouchItem[];
   showEmojiList: boolean;
+  showInfo: ShowRoomInfo | undefined;
   showStarCommentEntrance: boolean;
   showWatchLiveCta: boolean;
   skin: Skin | undefined;
@@ -362,6 +380,7 @@ export interface Room {
   streamSnapshotCover: ImageModel | undefined;
   streamStatus: number;
   streamUrl: StreamUrl | undefined;
+  streamurlforrefresh: StreamUrl | undefined;
   subPinCard: SubPinCard | undefined;
   subTag: string;
   subUpsellInfo: SubUpsellInfo | undefined;
@@ -372,6 +391,7 @@ export interface Room {
   topFans: TopFanTicket[];
   topFrameSummary: TopFrameSummary | undefined;
   topFrameV2Summary: TopFrameV2Summary | undefined;
+  ttlsFeedDefaultInfo: TTLSFeedDefaultInfo | undefined;
   ttlsLiveType: string;
   ttlsRoomInfo: TTLSRoomInfo | undefined;
   useFilter: boolean;
@@ -451,7 +471,7 @@ export interface ShowInfoV2 {
   showEndTime: string;
   showIntroduction: string;
   showStartTime: string;
-  status: number;
+  status: ShowStatus;
 }
 export interface TopFrameV2Summary {
   configVersion: string;
@@ -466,7 +486,7 @@ export interface TopFrameV2Summary {
   startTime: string;
   timeTravelOffsetSec: string;
   title: string;
-  type: number;
+  type: TopFrameType;
 }
 export interface TopFrameV2Summary_ResourceConfigsEntry {
   key: string;

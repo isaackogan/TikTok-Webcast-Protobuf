@@ -6,17 +6,17 @@
 
 /* eslint-disable */
 import type { RankUserEnigmaInfo } from "../../message_proto.js";
-import type { FollowInfo } from "../../shared/anchor_info.js";
+import type { FollowInfo } from "../../shared/messages.js";
 import type { ImageModel } from "../base/messages.js";
 import type { AvatarHashInfo, BadgeStruct, PrivilegeLogExtra } from "../base/user.js";
 import type { User } from "../base/user_2.js";
 import type { KaraokeSong } from "../merged.js";
 import type { Text } from "../message/common.js";
 import type { LiveEventInfo } from "../messages.js";
-import type { CardTag, FansClubJoinStatus, FansScoreRule, HostDisplayInfo, LinkmicAudienceType, LinkmicRoleType, LinkUserType } from "./messages.js";
+import type { CardTag, EnterJoinAction, FansClubJoinStatus, FansScoreRule, HangOutCardType, HostDisplayInfo, LinkmicAudienceType, LinkmicRoleType, LinkUserType, MGEnterAction, MGEnterActionReason, MGEnterActionSourceRole } from "./messages.js";
 export const protobufPackage = "webcast.model.data";
 export interface AllLinkedUserData {
-  cardType: number;
+  cardType: HangOutCardType;
   describeMessage: CardTag | undefined;
   friendList: string[];
   linkedUserList: User[];
@@ -29,6 +29,16 @@ export interface Border {
   profileDecorationRibbon: ImageModel | undefined;
   profilePrivilegeLogExtra: PrivilegeLogExtra | undefined;
   source: string;
+}
+export interface BuddyUpState {
+  channelId: string;
+  hostIdc: string;
+  linkerSessionId: string;
+  peerStatus: number;
+  peerUser: User | undefined;
+  roleType: number;
+  roomId: string;
+  selfStatus: number;
 }
 export interface EventCard {
   cardIconUrl: string;
@@ -72,14 +82,15 @@ export interface ListUser {
   user: User | undefined;
 }
 export interface MGEnterActionInfo {
-  enterAction: number;
+  enterAction: MGEnterAction;
   enterActionLinkerSessionId: string;
   enterActionOriginLinkmicId: string;
-  enterActionReason: number;
-  enterActionSourceRole: number;
+  enterActionReason: MGEnterActionReason;
+  enterActionSourceRole: MGEnterActionSourceRole;
   enterActionSourceTimeMs: string;
   enterActionSourceUser: User | undefined;
-  joinAction: number;
+  joinAction: EnterJoinAction;
+  linkPrepareBytes: Uint8Array;
 }
 export interface MultiGuestLinkmicInfo {
   fanTicketIconUrl: string;

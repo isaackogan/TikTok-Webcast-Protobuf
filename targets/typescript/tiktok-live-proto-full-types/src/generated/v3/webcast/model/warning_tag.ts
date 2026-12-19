@@ -5,15 +5,16 @@
 // source: webcast/model/warning_tag.proto
 
 /* eslint-disable */
+import type { PerceptionDialogIconType, WarningTagTagSource } from "./data/messages.js";
 import type { Text } from "./message/common.js";
 import type { PunishEventInfo } from "./message/messages.js";
 export const protobufPackage = "webcast.model";
 export interface WarningTag {
   detailUrl: string;
   duration: string;
-  iconType: number;
+  iconType: PerceptionDialogIconType;
   punishInfo: PunishEventInfo | undefined;
   style: number;
-  tagSource: number;
+  tagSource: WarningTagTagSource;
   text: Text | undefined;
 }

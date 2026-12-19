@@ -5,38 +5,43 @@
 // source: webcast/model/message/messages.proto
 
 /* eslint-disable */
-import type { ActionButton as ActionButton2, LiveGoalParam, UserParam } from "../../../tikcast_api_creator_succ.js";
+import type { ActionButton as ActionButton2, FrequencyControlRule, LiveGoalParam, UserParam } from "../../../tikcast_api_creator_succ.js";
 import type { SubInfo, SubQueue, SubTimerSticker, SubWaveImMsg } from "../../chatroom/api.js";
 import type { RivalExtraInfo } from "../../chatroom/interact_model.js";
-import type { CohostListUser, CohostTopic, GiftGalleryBadgeSection, SubtitleSettings, TopicSessionStatus } from "../../chatroom/model/interact_messages.js";
+import type { CohostListUser, CohostTopic, GiftGalleryBadgeInfo, GiftGalleryBadgeSection, SubtitleSettings, TopicSessionStatus } from "../../chatroom/model/interact/messages.js";
 import type { GroupPlayer, LayoutData, LinkerMediaChangeOperator, LinkMicAdContent, PosIdentity } from "../../linkmic/common.js";
-import type { AnchorActivityTaskProgress, DisplayControl, PerceptionFeedbackOption, ResourceAttr } from "../../message_proto.js";
+import type { AnchorActivityTaskProgress, DisplayControl, PerceptionFeedbackOption, ResourceAttr, UserSummary } from "../../message_proto.js";
 import type { PerceptionSheetInfo } from "../../message_proto_perception_sheet_info.js";
-import type { TPTuxImage } from "../../shared/anchor_info.js";
+import type { EmoteWithIndex, OperationInfo, RightLabel } from "../../shared/merged.js";
 import type { CommonMessageData } from "../../shared/message.js";
-import type { EmoteWithIndex, EnhancementTextInfo, RightLabel } from "../../shared/messages.js";
-import type { ControlAction } from "../../synthetic_enums.js";
+import type { EnhancementTextInfo, MessageDisplayInfo, TPTuxImage } from "../../shared/messages.js";
+import type { ControlAction, LinkMicBattleBattleAction } from "../../synthetic_enums.js";
 import type { QuizAnswerInfo, QuizCallUpWebview, QuizFinalResult, QuizQuestionInfo, QuizRulesIntroduction, QuizUserIdentityInfo } from "../activity_quiz.js";
 import type { EmoteModel } from "../base/emoji.js";
 import type { ImageModel } from "../base/messages.js";
 import type { BadgeStruct, PrivilegeLogExtra } from "../base/user.js";
 import type { User } from "../base/user_2.js";
+import type { HighlightHypeRound } from "../data/game_highlight_hype.js";
+import type { GlipTaskCard } from "../data/glip.js";
 import type { MultiHostBoard } from "../data/host_board.js";
-import type { EventCard, RealtimeReminderWordInfoMsg, ReqSong } from "../data/merged.js";
-import type { ActionButtonType, AffiliatedInfoStickerShowScene, AIBeautySugContent, AiCoachImMessageData, AILiveSummary, AnchorGrowLevelImMsg, AnchorGrowLevelImMsgV2, ColdStartStatData, EnlargeScreenScene, EntryData, EventUserInfo, FansTaskType, GiftTrayStyle, GuestMicCameraChangeScene, GuestMicCameraManageOp, LinkmicReplyType, LiveJourneyImMessage, MsgFilter, PerceptionDialogIconType, PlayTogetherPermitType, PollAppealStatus, PollEndType, PollKind, PollTemplateStatus, ProfitRankType, PromoteCoupon, PunishTypeId, RealtimeLiveCenterBaseData, RealtimeLiveCenterLopInfo, RealtimeLiveCenterShopData, RealtimeLiveCenterTips, RealtimeLiveCenterTrafficToolInfoIM, RealtimeLiveCenterWhiteBoxIM, RealtimeLiveCenterWhiteBoxPreviewIM, StarCommentOption, TagType, TakeTheStageStatus, TPText, UserIdentity, UserSetting, WhiteBoxData } from "../data/messages.js";
+import type { BuddyUpState, EventCard, RealtimeReminderWordInfoMsg, ReqSong } from "../data/merged.js";
+import type { ActionButtonType, AffiliatedInfoStickerShowScene, AIBeautySugContent, AiCoachImMessageData, AILiveSummary, AnchorGrowLevelImMsg, AnchorGrowLevelImMsgV2, CampaignCenterTabEntry, ColdStartStatData, EnlargeScreenScene, EntryData, EventUserInfo, FansTaskType, GameHighlightHypeStickerLayout, GiftPermissionType, GiftTrayStyle, GuestMicCameraChangeScene, GuestMicCameraManageOp, HostDisplayInfo, LinkmicReplyType, LiveJourneyImMessage, MatchGameplayOption, MsgFilter, PerceptionDialogIconType, PictionaryStatus, PictionaryType, PlayTogetherPermitType, PollAppealStatus, PollEndType, PollKind, PollTemplateStatus, ProfitRankType, PromoteCoupon, PunishTypeId, RealtimeLiveCenterBaseData, RealtimeLiveCenterLopInfo, RealtimeLiveCenterShopData, RealtimeLiveCenterTips, RealtimeLiveCenterTrafficToolInfoIM, RealtimeLiveCenterWhiteBoxIM, RealtimeLiveCenterWhiteBoxPreviewIM, StarCommentOption, TakeTheStageStatus, TouchPointData, TPText, UserIdentity, UserSetting, WhiteBoxData } from "../data/messages.js";
 import type { PlayScene, PlayUserTag } from "../data/multi_guest_play.js";
+import type { Game3001LudoState, Game3002BallPoolState } from "../data/multi_guest_social_data.js";
 import type { AssetsModel } from "../gift/assets.js";
 import type { DynamicRestriction, GiftNotice, LiveStreamGoal, LiveStreamGoalIndicator } from "../gift/model.js";
 import type { GiftRecommendInfo } from "../gift/model_gift_recommend_info.js";
 import type { GalleryMiddleTouchInfo } from "../goal.js";
-import type { BattleComboInfo, BattleEffectInfos, BattleUserInfo, CommunityHeartMeInfo, CriticalStrikeCardInfo, EnigmaBattleExtraInfo, ExtraTimeCardInfo, IceShowdownInfo, MusicCardInfo, PotionCardInfo, SmokeCardInfo, SpecialEffectCardInfo, Top2CardInfo, Top3CardInfo, VaultGloveCardInfo, VirtualTicketEnvelopeInfo, WaveCardInfo } from "../live/match.js";
-import type { SMBInfo } from "../live/messages.js";
-import type { CompetitionContributorInfo, CompetitionInitiateInfo as CompetitionInitiateInfo1, CompetitionResultsTeamInfo, MemberRankInfo, TakeTheStageOrderInfo } from "../live_interact/competition_model.js";
+import type { AnchorMatchSettings, BattleABTestSetting, BattleComboInfo, BattleEffectInfos, BattleFeatureFlags, BattleTeamResult, BattleTeamUserArmies, BattleUserInfo, CriticalStrikeCardInfo, EnigmaBattleExtraInfo, EnigmaBattleSetting, ExtraTimeCardInfo, HighScoreControlCfg, LeagueScoreInfo, MatchPunishExtraInfo, MatchThemeDisplayResource, MusicCardInfo, PotionCardInfo, SmokeCardInfo, TeamMatchCampaign, Top2CardInfo, Top3CardInfo, VaultGloveCardInfo, VirtualTicketEnvelopeInfo, WaveCardInfo } from "../live/match.js";
+import type { CreateLinkmicInfo, SMBInfo } from "../live/messages.js";
+import type { CompetitionContributorInfo, CompetitionInitiateInfo as CompetitionInitiateInfo1, CompetitionResultsTeamInfo, MemberRankInfo, PerformCountdown, TakeTheStageOrderInfo } from "../live_interact/competition_model.js";
 import type { Gift, KaraokeSong, Portal } from "../merged.js";
 import type { BannerInRoom, Board, BorderInfo, DonationSticker, Hashtag, RoomSticker, ShortTouchTemplateData, UnifyBaseActionData, VoteUser } from "../messages.js";
 import type { ClassInfo, RankTabInfo, SettleInfo, TeamRankBonusTime } from "../rank.js";
 import type { GiftPick, ViewerPicksInfo } from "../viewer_picks.js";
-import type { BattleTruthOrDareOptOutNotice, BattleTruthOrDareTips, BattleTruthOrDareTriggerGuide, BattleTruthOrDareTriggerGuideV2 } from "./battle.js";
+import type { BattleDisplayConfig, BattleResult, BattleTruthOrDareOptOutNotice, BattleTruthOrDareTips, BattleTruthOrDareTriggerGuide, BattleTruthOrDareTriggerGuideV2, SupportedActionsWrapper, UserArmiesWrapper } from "./battle.js";
+import type { BattleSetting } from "./battle_setting.js";
+import type { BattleUserInfoWrapper } from "./battle_user_info_wrapper.js";
 import type { Text } from "./common.js";
 export const protobufPackage = "webcast.model.message";
 export interface ASRBizInfo {
@@ -272,6 +277,11 @@ export interface Background {
   mUrls: string[];
   width: number;
 }
+export interface Backoff {
+  maxRefreshPerSceneWindow: number;
+  minIntervalMs: number;
+  skipIfPanelOpen: boolean;
+}
 export interface BannerCollapseInfo {
   backgroundColor: string;
   collapseHeight: string;
@@ -283,6 +293,7 @@ export interface BannerCollapseInfo {
 export interface BannerInRoomCollection {
   activityTopRight: BannerInfo | undefined;
   bottomRight: BannerInfo | undefined;
+  campaignCenterTabEntry: CampaignCenterTabEntry | undefined;
   getBannerSuccess: boolean;
   giftPanel: BannerInfo | undefined;
   liveScene: BannerInfo | undefined;
@@ -414,6 +425,7 @@ export interface Billboard {
   billboardTypeInt: number;
   cSchema: string;
   desc: string;
+  gwpConfig: BillboardGwpConfig | undefined;
   id: string;
   imageConfig: BillboardImageConfig | undefined;
   keyMessageConfig: BillboardKeyMessageConfig | undefined;
@@ -432,6 +444,21 @@ export interface BillboardDisplayResult {
   billboardId: string;
   billboardType: number;
   displayResult: number;
+}
+export interface BillboardGwpConfig {
+  items: BillboardGwpItem[];
+  maxChosenActivityNum: number;
+}
+export interface BillboardGwpItem {
+  activityId: string;
+  chosen: boolean;
+  tiers: BillboardGwpTier[];
+}
+export interface BillboardGwpTier {
+  giftValueText: string;
+  imageUrl: string;
+  thresholdText: string;
+  tierId: string;
 }
 export interface BillboardImageConfig {
   height: number;
@@ -487,6 +514,21 @@ export interface BoostCard {
   taskId: string;
   taskSource: number;
 }
+export interface BreakData {
+  breakId: string;
+  randomInfo: BreakRandomInfo | undefined;
+}
+export interface BreakRandomInfo {
+  breakSoldId: string;
+  candidateSpots: BreakSpotData[];
+  winSpots: BreakSpotData[];
+  winUsername: string;
+  winUserProfileImageUrl: string;
+}
+export interface BreakSpotData {
+  breakSpotId: string;
+  spotName: string;
+}
 export interface BubbleDecoration {
   decorationType: number;
   image: ImageModel | undefined;
@@ -509,6 +551,11 @@ export interface CampaignBannerDisplay_DaInfoEntry {
 }
 export interface CampaignBannerDisplayResult {
   campaignBannerDisplayResult: number;
+}
+export interface CapsuleBizParamsActivity {
+  activityId: string;
+  activityRecommentType: string;
+  nextPageUrl: string;
 }
 export interface CapsuleBizParamsAnchorPinPerk {
   pinCardType: number;
@@ -563,12 +610,28 @@ export interface CapsuleBizParamsMultiGuestApplyGuide {
   linkmicAudienceApplyNoticeReason: string;
   noticeType: number;
 }
+export interface CapsuleBizParamsMultiGuestApplyGuideV2 {
+  applyNoticeGuide: LinkmicAudienceApplyGuideV2 | undefined;
+  applyUser: UserSummary | undefined;
+  displayStrategy: number;
+  linkmicAudienceApplyNoticeReason: string;
+  noticeType: number;
+}
 export interface CapsuleBizParamsMultiGuestInviteGuide {
   displayStrategy: number;
   groupChatMemberInviteGuide: LinkmicAudienceInviteGroupChatMemberGuide | undefined;
   inviteeUser: User | undefined;
   linkmicAudienceInviteNoticeReason: string;
   noticeGuide: LinkMicAudienceInviteGuide | undefined;
+  noticeType: number;
+  turnOnGuide: LinkMicAudienceTurnOnGuide | undefined;
+}
+export interface CapsuleBizParamsMultiGuestInviteGuideV2 {
+  displayStrategy: number;
+  groupChatMemberInviteGuide: LinkmicAudienceInviteGroupChatMemberGuide | undefined;
+  inviteeUser: UserSummary | undefined;
+  linkmicAudienceInviteNoticeReason: string;
+  noticeGuide: LinkmicAudienceInviteGuideV2 | undefined;
   noticeType: number;
   turnOnGuide: LinkMicAudienceTurnOnGuide | undefined;
 }
@@ -584,6 +647,11 @@ export interface CapsuleBizParamsRandomGift {
   gift: Gift | undefined;
   round: string;
   type: string;
+}
+export interface CapsuleBizParamsV2 {
+  activityInfo: CapsuleBizParamsActivity | undefined;
+  multiGuestApplyGuide: CapsuleBizParamsMultiGuestApplyGuideV2 | undefined;
+  multiGuestInviteGuide: CapsuleBizParamsMultiGuestInviteGuideV2 | undefined;
 }
 export interface CaptionContent {
   content: string;
@@ -708,7 +776,7 @@ export interface CompetitionStart {
   competitionStartTime: string;
   effectInfos: BattleEffectInfos | undefined;
   endTimestamp: string;
-  gameplayOption: number;
+  gameplayOption: MatchGameplayOption;
   initiateInfo: CompetitionInitiateInfo1 | undefined;
   takeTheStageBiz: CompetitionStartTakeTheStageBiz | undefined;
 }
@@ -725,6 +793,10 @@ export interface ContentBlock {
   isAuthorized: boolean;
   show: boolean;
   title: string;
+}
+export interface ContentKeyParams {
+  param: string;
+  paramType: string;
 }
 export interface Contributor {
   delta: string;
@@ -882,6 +954,10 @@ export interface FeatureMeta {
   roleType: number;
   tabIndex: string;
 }
+export interface Filter {
+  type: number;
+  value: string;
+}
 export interface FlareBoostedUsers {
   cnt: string;
   endTime: string;
@@ -918,6 +994,21 @@ export interface FlexImageModel {
   flexSetting: string[];
   uri: string;
   urlList: string[];
+}
+export interface FollowCard {
+  displayDuration: string;
+  followCardId: string;
+  multiUserList: User[];
+  user: User | undefined;
+}
+export interface FollowCardLite {
+  cardEndTime: string;
+  cardStartTime: string;
+  displayDuration: string;
+  followCardId: string;
+  multiUidList: string[];
+  uid: string;
+  uniqId: string;
 }
 export interface FontStyle {
   enableShadow: boolean;
@@ -969,6 +1060,8 @@ export interface GameEffectModeChangeEvent {
 }
 export interface GameInteractionEvent {
   count: number;
+  gameSessionId: string;
+  gameStatus: number;
   instruction: string;
   interactionId: string;
   playId: string;
@@ -986,6 +1079,8 @@ export interface GameInteractionMessageContent {
 }
 export interface GameInteractionMultiSourceEvent {
   count: number;
+  gameSessionId: string;
+  gameStatus: number;
   instruction: string;
   interactionId: string;
   playId: string;
@@ -1006,10 +1101,18 @@ export interface GameLiveGoalRewardMessageContent {
   roomId: string;
   userId: string;
 }
+export interface GameRevenueTipButton {
+  actionSchema: string;
+  buttonText: Text | undefined;
+  jumpPage: number;
+}
 export interface GameStatusEvent {
   gameId: string;
+  gameSessionId: string;
+  gameStatus: number;
   playId: string;
   status: number;
+  viewerPicksId: string;
 }
 export interface GameTricksGiftInfo {
   fromUserIdStr: string;
@@ -1021,6 +1124,11 @@ export interface GameTricksGiftInfo {
 export interface GameTricksMessageContent {
   gameTricksType: number;
   giftInfo: GameTricksGiftInfo | undefined;
+}
+export interface GameplayActivityData {
+  product: Product | undefined;
+  productIndex: number;
+  user: User | undefined;
 }
 export interface GetUnclaimedPoints {
   afterDailyTasksFinished: Text | undefined;
@@ -1100,7 +1208,9 @@ export interface GroupBuyConfig {
   formattedGroupBuyPrice: string;
   groupBuyPrice: string;
   instanceId: string;
+  isTiered: boolean;
   requiredMemberCount: number;
+  tieredConfig: GroupBuyTieredConfig | undefined;
   title: string;
   totalStock: string;
 }
@@ -1131,6 +1241,19 @@ export interface GroupBuyMember {
   userId: string;
   userNickname: string;
   userProfileImageUrl: string;
+}
+export interface GroupBuyTier {
+  index: number;
+  requiredMemberCount: string;
+  skuPrices: GroupBuyTierPrice[];
+}
+export interface GroupBuyTierPrice {
+  discountValue: string;
+  groupPrice: string;
+  skuId: string;
+}
+export interface GroupBuyTieredConfig {
+  tiers: GroupBuyTier[];
 }
 export interface GroupConfig {
   groupOneList: GroupLevelOne[];
@@ -1262,6 +1385,7 @@ export interface LinkMicAudienceInviteGuide {
   displayStrategy: number;
   linkerSessionId: string;
   linkmicAudienceInviteNoticeReason: string;
+  matchTicketId: string;
   user: User | undefined;
 }
 export interface LinkMicAudienceNoticeText {
@@ -1327,10 +1451,31 @@ export interface LinkmicAudienceApplyGuide {
   triggerType: string;
   user: User | undefined;
 }
+export interface LinkmicAudienceApplyGuideV2 {
+  buttonContent: LinkMicAudienceNoticeText | undefined;
+  content: LinkMicAudienceNoticeText | undefined;
+  displayPosition: string;
+  displayStrategy: number;
+  linkerSessionId: string;
+  linkmicAudienceApplyNoticeReason: string;
+  linkmicId: string;
+  requestId: string;
+  triggerType: string;
+  user: UserSummary | undefined;
+}
 export interface LinkmicAudienceInviteGroupChatMemberGuide {
   buttonContent: LinkMicAudienceNoticeText | undefined;
   content: LinkMicAudienceNoticeText | undefined;
   groupMemberUserIds: string[];
+}
+export interface LinkmicAudienceInviteGuideV2 {
+  buttonContent: LinkMicAudienceNoticeText | undefined;
+  content: LinkMicAudienceNoticeText | undefined;
+  displayStrategy: number;
+  linkerSessionId: string;
+  linkmicAudienceInviteNoticeReason: string;
+  matchTicketId: string;
+  user: UserSummary | undefined;
 }
 export interface LinkmicUserInfo {
   linkedTime: string;
@@ -1385,6 +1530,28 @@ export interface LiveSurpriseSetItem {
   skuId: string;
   totalQuantity: number;
 }
+export interface MatchIMState {
+  buddyUpState: BuddyUpState | undefined;
+  createTimeMs: string;
+  endReason: number;
+  expireAtMs: string;
+  matchEntry: number;
+  matchRound: string;
+  matchType: number;
+  status: number;
+  subjectId: string;
+  subjectType: number;
+  targetItem: MatchIMTargetItem | undefined;
+  tenantId: number;
+  ticketId: string;
+  updateTimeMs: string;
+  userId: string;
+}
+export interface MatchIMTargetItem {
+  proposalId: string;
+  targetId: string;
+  targetType: number;
+}
 export interface MatchInfo {
   matchId: string;
   participantInfoList: ParticipantInfo[];
@@ -1395,12 +1562,6 @@ export interface MemberInfo {
   isStaged: boolean;
   nickname: string;
   userId: string;
-}
-export interface MessageDisplayInfo {
-  durationType: number;
-  incrDurationMs: string;
-  showDurationMs: string;
-  stayStyle: number;
 }
 export interface MessageEntity {
   notify: WebcastRoomNotifyMessage | undefined;
@@ -1421,13 +1582,6 @@ export interface MultiLangContent {
 export interface MusicAwardNotice {
   displayContent: Text | undefined;
   isRewarded: boolean;
-  toAnchorId: string;
-}
-export interface MusicEffectNotice {
-  effectTier: number;
-  fromUserId: string;
-  giftId: string;
-  giftPrice: string;
   toAnchorId: string;
 }
 export interface NewAnchorEffectParams {
@@ -1469,8 +1623,10 @@ export interface OecLiveCreatorAction {
 }
 export interface OecLiveCreatorMessageData {
   auctionConfig: AuctionConfigV2 | undefined;
+  breakData: BreakData | undefined;
   groupBuyData: GroupBuyData | undefined;
   slashData: SlashData | undefined;
+  speedChallengeData: SpeedChallengeData | undefined;
 }
 export interface OecLiveCreatorMessageMeta {
   reason: string;
@@ -1486,25 +1642,14 @@ export interface OecLiveCreatorMessageMeta_TraceInfoMapEntry {
   key: string;
   value: string;
 }
-export interface OperationInfo {
-  failureState: OperationState | undefined;
-  initialState: OperationState | undefined;
-  successState: OperationState | undefined;
-}
-export interface OperationState {
-  animationStyle: string;
-  duration: string;
-  icon: ImageModel | undefined;
-  scene: string;
-  schema: string;
-  text: Text | undefined;
-}
 export interface OptPairInfo {
   buttonNoticeType: number;
   displayUserList: OptPairUser[];
   expectedTimeSec: string;
   mappingId: string;
   optPairType: string;
+  playbookId: string;
+  source: number;
 }
 export interface OptPairUser {
   roomId: string;
@@ -1548,10 +1693,10 @@ export interface PictionaryInfo {
   drawUrl: ImageModel | undefined;
   endTime: string;
   id: string;
-  pictionaryType: number;
+  pictionaryType: PictionaryType;
   sessionId: string;
   startTime: string;
-  status: number;
+  status: PictionaryStatus;
   word: string;
 }
 export interface Placeholder {
@@ -1615,6 +1760,7 @@ export interface PopUp {
 export interface PopularCardInfo {
   endTime: string;
   enterNumber: number;
+  startTime: string;
   status: number;
 }
 export interface PortalBuy {
@@ -1682,6 +1828,18 @@ export interface PromotionInfo {
 export interface PublicAreaCommon {
   userConsumeInRoom: string;
   userLabel: ImageModel | undefined;
+}
+export interface PublicAreaMessageCommonV2 {
+  adminFoldType: string;
+  anchorReleaseToScrollArea: boolean;
+  anchorScrollGapCount: string;
+  displayInfo: MessageDisplayInfo | undefined;
+  dynamicDisplayText: Text | undefined;
+  hideAboveScrollArea: boolean;
+  isAnchorMarked: boolean;
+  operationInfo: OperationInfo | undefined;
+  releaseToScrollArea: boolean;
+  scrollGapCount: string;
 }
 export interface PunishEventInfo {
   duration: string;
@@ -1865,6 +2023,7 @@ export interface ShortTouchPollData {
   pollEndTime: string;
   pollId: string;
   pollShowResult: boolean;
+  userType: string;
 }
 export interface Sku {
   cover: ImageModel | undefined;
@@ -1906,18 +2065,14 @@ export interface SlashSession {
   unlockFloorPrice: boolean;
   version: string;
 }
-export interface SpecialEffectNotice {
-  affectedAnchorPairs: AnchorPair[];
-  communityHeartMeInfo: CommunityHeartMeInfo | undefined;
-  communityHeartMeInfoStr: string;
-  effectType: number;
-  fromUserId: string;
-  score: string;
-  toAnchorId: string;
-}
 export interface SpecifiedDisplayText {
   displayText: Text | undefined;
   uid: string;
+}
+export interface SpeedChallengeData {
+  eventType: number;
+  instanceId: string;
+  version: string;
 }
 export interface SponsorshipInfo {
   becomeAllSponsored: boolean;
@@ -1974,6 +2129,9 @@ export interface StyleDictateParams {
   businessType: string;
   duration: number;
   entryData: EntryData | undefined;
+  focusIconClickExtendTime: number;
+  focusIconSchema: string;
+  logExtra: string;
   maxLine: string;
   maxWidth: string;
   onclickSchema: string;
@@ -1982,6 +2140,7 @@ export interface StyleDictateParams {
   preselectedMatchItemId: string;
   showTrailingArrow: boolean;
   tapDismissArea: number;
+  trailingArrowColor: string;
 }
 export interface SubGoalData {
   goal: LiveStreamGoal | undefined;
@@ -2040,22 +2199,6 @@ export interface SurpriseSetProperties {
   status: number;
   totalProductQuantity: number;
 }
-export interface TagItem {
-  bizName: string;
-  disableCountFrequencyControl: boolean;
-  disableCrmClick: boolean;
-  displayLocation: number;
-  eventTrackingFields: {
-    [key: string]: string;
-  };
-  tagText: Text | undefined;
-  tagType: TagType;
-  tagValue: string;
-}
-export interface TagItem_EventTrackingFieldsEntry {
-  key: string;
-  value: string;
-}
 export interface TaskCompleteData {
   isClearToday: boolean;
   taskType: FansTaskType;
@@ -2087,6 +2230,11 @@ export interface TimeInfo {
 }
 export interface TimeTag {
   operationTime: string;
+}
+export interface Timing {
+  delayMaxMs: number;
+  delayMinMs: number;
+  validForMs: string;
 }
 export interface TitleData {
   currentSponsorId: string;
@@ -2150,15 +2298,6 @@ export interface UseSmokeCard {
   anchorId: string;
   cardInfo: SmokeCardInfo | undefined;
   displayContent: Text | undefined;
-}
-export interface UseSpecialEffectCard {
-  affectedAnchorPairs: AnchorPair[];
-  anchorId: string;
-  cardInfo: SpecialEffectCardInfo | undefined;
-  communityHeartMeInfo: CommunityHeartMeInfo | undefined;
-  communityHeartMeInfoStr: string;
-  displayContent: Text | undefined;
-  effectType: number;
 }
 export interface UseTop2Card {
   anchorId: string;
@@ -2309,7 +2448,7 @@ export interface UserTaskProgress {
 }
 export interface ValidRanks {
   isEffect: boolean;
-  rankTypes: number[];
+  rankTypes: ProfitRankType[];
 }
 export interface ViolationInfo {
   violationType: number;
@@ -2466,13 +2605,6 @@ export interface WebcastBattleAICommentaryMessage {
   timestampExpire: string;
   timestampOrigin: string;
 }
-export interface WebcastBattleGameplayMessage {
-  battleId: string;
-  common: CommonMessageData | undefined;
-  gameplayType: number;
-  iceShowdownInfo: IceShowdownInfo | undefined;
-  updateType: number;
-}
 export interface WebcastBizStickerMessage {
   bizSticker: RoomSticker[];
   common: CommonMessageData | undefined;
@@ -2487,13 +2619,31 @@ export interface WebcastBoostedUsersMessage {
   promoteAds: PromoteAdBoostedUsers[];
   totalCnt: string;
 }
+export interface WebcastBuddyUpChangeMessage {
+  actionType: number;
+  changeReason: number;
+  common: CommonMessageData | undefined;
+  currentRoomMode: number;
+  proposalId: string;
+  roomId: string;
+}
+export interface WebcastBuddyUpChannelCreatedMessage {
+  common: CommonMessageData | undefined;
+  createLinkmicInfo: CreateLinkmicInfo | undefined;
+  proposalId: string;
+  roomId: string;
+  ticketId: string;
+}
 export interface WebcastCaptionMessage {
   common: CommonMessageData | undefined;
   content: CaptionContent[];
   definite: boolean;
   durationMs: string;
+  roundId: string;
   sentenceId: string;
   sequenceId: string;
+  speakerUserId: string;
+  speakerUserName: string;
   timestampMs: string;
 }
 export interface WebcastCohostLayoutUpdateMessage {
@@ -2629,9 +2779,12 @@ export interface WebcastCompetitionRankListMessage {
   annonuncementEvents: AnnouncementEvent[];
   common: CommonMessageData | undefined;
   competitionId: string;
+  competitionType: number;
   dataVersion: string;
   hostUserId: string;
+  maxDisplayCount: number;
   memberRankInfo: MemberRankInfo[];
+  performCountdown: PerformCountdown | undefined;
 }
 export interface WebcastControlMessage {
   action: ControlAction;
@@ -2768,7 +2921,15 @@ export interface WebcastFeedUserRoomMonitorMessage {
 export interface WebcastFollowCardMessage {
   common: CommonMessageData | undefined;
   followCardId: string;
+  followCardLite: FollowCardLite | undefined;
   maxRandom: string;
+}
+export interface WebcastFollowCardTriggerMessage {
+  common: CommonMessageData | undefined;
+  enteredAtMs: string;
+  enteredDelaySeconds: number;
+  followCard: FollowCard | undefined;
+  triggerId: string;
 }
 export interface WebcastForceFetchRecommendationsMessage {
   common: CommonMessageData | undefined;
@@ -2806,6 +2967,34 @@ export interface WebcastGameGuessToastMessage {
   showRankStr: string;
   showType: boolean;
   titleStarlingKey: string;
+}
+export interface WebcastGameHighLightHypeTipsMessage {
+  bodyCueMessage: CuesMessage | undefined;
+  buttonText: Text | undefined;
+  common: CommonMessageData | undefined;
+  ruleId: string;
+  stage: number;
+  tipsText: Text | undefined;
+  titleText: Text | undefined;
+}
+export interface WebcastGameHighlightHypeOfferMessage {
+  common: CommonMessageData | undefined;
+  eventId: string;
+  gameId: string;
+  highlightAt: string;
+  highlightType: string;
+  highlightTypeName: Text | undefined;
+  roomIdStr: string;
+}
+export interface WebcastGameHighlightHypeRoundsMessage {
+  common: CommonMessageData | undefined;
+  current: HighlightHypeRound | undefined;
+  currentBonusCoefficient: string;
+  history: HighlightHypeRound[];
+}
+export interface WebcastGameHighlightHypeStickerMessage {
+  common: CommonMessageData | undefined;
+  layout: GameHighlightHypeStickerLayout | undefined;
 }
 export interface WebcastGameInteractionMessage {
   common: CommonMessageData | undefined;
@@ -2876,6 +3065,9 @@ export interface WebcastGiftGuideMessage {
   common: CommonMessageData | undefined;
   content: Text | undefined;
   displaySeconds: string;
+  eventAttributes: {
+    [key: string]: string;
+  };
   giftId: string;
   giftIds: string[];
   guideMessageType: number;
@@ -2893,8 +3085,13 @@ export interface WebcastGiftGuideMessage {
   subTriggerName: string;
   tags: string[];
   templateType: string;
+  tpDataList: TouchPointData[];
   triggerName: string;
   useServerConfig: boolean;
+}
+export interface WebcastGiftGuideMessage_EventAttributesEntry {
+  key: string;
+  value: string;
 }
 export interface WebcastGiftNoticeMessage {
   common: CommonMessageData | undefined;
@@ -2938,6 +3135,23 @@ export interface WebcastGiftRecordCapsuleMessage {
   common: CommonMessageData | undefined;
   extra: string;
 }
+export interface WebcastGiftRefreshMessage {
+  backoff: Backoff | undefined;
+  common: CommonMessageData | undefined;
+  eventTsMs: string;
+  fetchScene: number;
+  filters: Filter[];
+  refreshScene: number;
+  sceneCtx: {
+    [key: string]: string;
+  };
+  schemaVersion: number;
+  timing: Timing | undefined;
+}
+export interface WebcastGiftRefreshMessage_SceneCtxEntry {
+  key: string;
+  value: string;
+}
 export interface WebcastGiftUnlockMessage {
   bubbleText: Text | undefined;
   common: CommonMessageData | undefined;
@@ -2948,6 +3162,21 @@ export interface WebcastGiftUnlockMessage {
 export interface WebcastGiftUpdateMessage {
   common: CommonMessageData | undefined;
   updateType: number;
+}
+export interface WebcastGlipTaskMessage {
+  card: GlipTaskCard | undefined;
+  changeMode: number;
+  common: CommonMessageData | undefined;
+  sequenceId: string;
+  taskId: string;
+}
+export interface WebcastGoLiveSuggestionMessage {
+  common: CommonMessageData | undefined;
+  content: string;
+  generateTime: string;
+  suggestionId: string;
+  tag: string;
+  title: string;
 }
 export interface WebcastGreetingMessage {
   common: CommonMessageData | undefined;
@@ -2987,6 +3216,10 @@ export interface WebcastHashtagMessage {
   common: CommonMessageData | undefined;
   hashtag: Hashtag | undefined;
 }
+export interface WebcastHostBadgeUpdateMessage {
+  common: CommonMessageData | undefined;
+  displayInfo: HostDisplayInfo | undefined;
+}
 export interface WebcastHostBoardMessage {
   board: MultiHostBoard | undefined;
   common: CommonMessageData | undefined;
@@ -3023,6 +3256,8 @@ export interface WebcastInRoomBannerRefreshMessage {
 }
 export interface WebcastInteractionHubGoalMessage {
   actionButton: ActionButton2 | undefined;
+  cbUniqId: string;
+  cbVersion: string;
   common: CommonMessageData | undefined;
   frequencyControlKey: string;
   hasButton: boolean;
@@ -3033,6 +3268,10 @@ export interface WebcastInteractionHubGoalMessage {
   interactionTips: Text | undefined;
   liveGoalParam: LiveGoalParam | undefined;
   newGiftInfo: Gift | undefined;
+  rules: FrequencyControlRule[];
+  strategyId: string;
+  strategyScene: string;
+  subType: number;
   taskProgress: AnchorActivityTaskProgress | undefined;
   userParam: UserParam | undefined;
 }
@@ -3076,6 +3315,10 @@ export interface WebcastKaraokeYouSingReqMessage {
   totalReqCount: string;
   type: number;
 }
+export interface WebcastLOPGradingTrialResMessage {
+  common: CommonMessageData | undefined;
+  gradeResult: string;
+}
 export interface WebcastLinkLayoutMessage {
   channelId: string;
   common: CommonMessageData | undefined;
@@ -3107,6 +3350,74 @@ export interface WebcastLinkMicAnchorGuideMessage {
   reserveInfo: ReserveInfo | undefined;
   user: User | undefined;
   userModelPredictionData: UserModelPredictionData[];
+}
+export interface WebcastLinkMicBattle {
+  abTestSetting: BattleABTestSetting[];
+  action: LinkMicBattleBattleAction;
+  actionByUserId: string;
+  anchorMatchSettings: {
+    [key: string]: AnchorMatchSettings;
+  };
+  anchorsInfo: BattleUserInfoWrapper[];
+  armies: UserArmiesWrapper[];
+  battleCombo: Uint8Array;
+  battleComboV2: {
+    [key: string]: BattleComboInfo;
+  };
+  battleFeatureFlags: BattleFeatureFlags | undefined;
+  battleId: string;
+  battleResult: {
+    [key: string]: BattleResult;
+  };
+  battleSettings: BattleSetting | undefined;
+  bubbleText: string;
+  common: CommonMessageData | undefined;
+  crossRoomLayout: LayoutData | undefined;
+  enigmaBattleSetting: EnigmaBattleSetting | undefined;
+  fuzzyDisplayConfig: BattleDisplayConfig | undefined;
+  fuzzyDisplayConfigV2: HighScoreControlCfg | undefined;
+  inviteeGiftPermissionType: GiftPermissionType;
+  inviteesGiftPermissionType: BattleInviteeGiftPermission[];
+  leagueInfoMap: {
+    [key: string]: GiftGalleryBadgeInfo;
+  };
+  leagueScoreInfoMap: {
+    [key: string]: LeagueScoreInfo;
+  };
+  matchPunishExtraInfo: MatchPunishExtraInfo | undefined;
+  matchThemeDisplayResource: MatchThemeDisplayResource | undefined;
+  supportedActions: SupportedActionsWrapper[];
+  teamArmies: BattleTeamUserArmies[];
+  teamBattleResult: BattleTeamResult[];
+  teamMatchCampaign: TeamMatchCampaign | undefined;
+  teamMember: TeamUsersInfo[];
+  trackingExtra: {
+    [key: string]: string;
+  };
+}
+export interface WebcastLinkMicBattle_BattleResultEntry {
+  key: string;
+  value: BattleResult | undefined;
+}
+export interface WebcastLinkMicBattle_BattleComboV2Entry {
+  key: string;
+  value: BattleComboInfo | undefined;
+}
+export interface WebcastLinkMicBattle_LeagueInfoMapEntry {
+  key: string;
+  value: GiftGalleryBadgeInfo | undefined;
+}
+export interface WebcastLinkMicBattle_LeagueScoreInfoMapEntry {
+  key: string;
+  value: LeagueScoreInfo | undefined;
+}
+export interface WebcastLinkMicBattle_AnchorMatchSettingsEntry {
+  key: string;
+  value: AnchorMatchSettings | undefined;
+}
+export interface WebcastLinkMicBattle_TrackingExtraEntry {
+  key: string;
+  value: string;
 }
 export interface WebcastLinkMicBattleArtifactMessage {
   artifacts: BattleArtifact[];
@@ -3209,6 +3520,21 @@ export interface WebcastLinkmicAudienceNoticeMessage {
   noticeType: number;
   turnOnGuide: LinkMicAudienceTurnOnGuide | undefined;
 }
+export interface WebcastLiveCapsuleMessage {
+  bizParams: CapsuleBizParamsV2 | undefined;
+  buttonText: Text | undefined;
+  common: CommonMessageData | undefined;
+  desc: Text | undefined;
+  icon: ImageModel | undefined;
+  publicAreaMessageCommon: PublicAreaMessageCommonV2 | undefined;
+  reportAction: boolean;
+  scene: string;
+  schema: string;
+  skipFc: boolean;
+  style: number;
+  subScene: string;
+  type: number;
+}
 export interface WebcastLiveCenterStatusBarMessage {
   common: CommonMessageData | undefined;
   duration: string;
@@ -3241,6 +3567,11 @@ export interface WebcastLiveIntroMessage {
 export interface WebcastLiveJourneyMessage {
   common: CommonMessageData | undefined;
   liveJourneyImMsg: LiveJourneyImMessage | undefined;
+}
+export interface WebcastLudoStateMessage {
+  common: CommonMessageData | undefined;
+  gameId: string;
+  payload: Game3001LudoState | undefined;
 }
 export interface WebcastMGOutsideInviteMessage {
   anchorAvatar: ImageModel | undefined;
@@ -3305,6 +3636,11 @@ export interface WebcastMultiGuestHangoutLandingMessage {
   expireTime: string;
   landingStrategy: number;
 }
+export interface WebcastMultiGuestMatchStateMessage {
+  common: CommonMessageData | undefined;
+  linkerSessionId: string;
+  state: MatchIMState | undefined;
+}
 export interface WebcastMultiGuestPreApproveMessage {
   audienceUserId: string;
   common: CommonMessageData | undefined;
@@ -3320,6 +3656,17 @@ export interface WebcastMultiGuestRandomMatchMessage {
   linkerSessionId: string;
   matchStatus: number;
   roomId: string;
+}
+export interface WebcastMultiGuestSocialGameBollMessage {
+  common: CommonMessageData | undefined;
+  gameId: string;
+  payload: Game3002BallPoolState | undefined;
+}
+export interface WebcastMultiGuestSocialGameIntroMessage {
+  common: CommonMessageData | undefined;
+  content: string;
+  contentKey: string;
+  contentKeyParams: ContentKeyParams[];
 }
 export interface WebcastMultiGuestSuggestMessage {
   common: CommonMessageData | undefined;
@@ -3342,6 +3689,7 @@ export interface WebcastNewPinMessage {
   ecStreamerKey: string;
   method: string;
   operator: User | undefined;
+  originalMsgId: string;
   pinMsgId: string;
   pinTime: string;
   user: User | undefined;
@@ -3432,12 +3780,14 @@ export interface WebcastOecLiveBillboardMessage {
   bornTimeMs: string;
   common: CommonMessageData | undefined;
   currentDisplayBillboards: Billboard[];
+  currentDisplayBillboardsJson: string;
   daInfo: {
     [key: string]: string;
   };
   dispersionInfo: DispersionInfo | undefined;
   needRequestRefresh: boolean;
   operatedBillboards: Billboard[];
+  operatedBillboardsJson: string;
   popUp: PopUp | undefined;
   triggerSource: number;
 }
@@ -3480,10 +3830,13 @@ export interface WebcastOecLiveHotRoomMessage_PathMapEntry {
   value: string;
 }
 export interface WebcastOecLiveManagerMessage {
+  addToCartInfo: Uint8Array;
   askDemoInfo: AskDemoInfo | undefined;
   auctionActivityData: AuctionActivityData | undefined;
   auctionResult: AuctionResult | undefined;
+  browsePdpInfo: Uint8Array;
   common: CommonMessageData | undefined;
+  gameplayActivityData: GameplayActivityData | undefined;
   giveawayInfo: GiveawayInfo | undefined;
   messageType: number;
   purchaseProductInfo: PurchaseProductInfo | undefined;
@@ -3516,6 +3869,7 @@ export interface WebcastPaidContentLiveShoppingMessage {
 export interface WebcastPartnershipAnchorMessage {
   changeMode: number;
   common: CommonMessageData | undefined;
+  toastText: string;
 }
 export interface WebcastPartnershipCardChangeMessage {
   changeMode: number;
@@ -3550,11 +3904,21 @@ export interface WebcastPartnershipPunishMessage {
   common: CommonMessageData | undefined;
   punishInfo: PunishEventInfo | undefined;
 }
+export interface WebcastPartnershipRoomSignalMessage {
+  common: CommonMessageData | undefined;
+  effectiveTsMs: string;
+  gameTagId: string;
+  isGamepadShown: boolean;
+  taskId: string;
+}
 export interface WebcastPartnershipTaskShowMessage {
   changeMode: number;
   common: CommonMessageData | undefined;
+  delaySeconds: number;
   gameId: string;
   hasShowTask: boolean;
+  needRefetch: boolean;
+  sequenceId: number;
   taskId: string;
   taskType: number;
 }
@@ -3639,6 +4003,13 @@ export interface WebcastPrivilegeDynamicEffectMessage {
   scene: string;
   stickerModel: StickerEffectModel | undefined;
 }
+export interface WebcastPrivilegeUserStateChangeMessage {
+  anchorId: string;
+  changeType: number;
+  common: CommonMessageData | undefined;
+  pullDelayMs: number;
+  targetUserId: string;
+}
 export interface WebcastProjectDModifyH5 {
   buttomRight: string;
   common: CommonMessageData | undefined;
@@ -3718,7 +4089,11 @@ export interface WebcastRealtimeUnifiedEntranceMessage {
   context: string;
   ctaSchema: string;
   ctaText: string;
+  eventTrackParams: {
+    [key: string]: string;
+  };
   excludedDisplayScenes: number[];
+  expireDurationMs: string;
   icon: string;
   messageKey: string;
   scene: string;
@@ -3729,6 +4104,10 @@ export interface WebcastRealtimeUnifiedEntranceMessage {
   targetModule: string;
   title: string;
   tuxIconName: string;
+}
+export interface WebcastRealtimeUnifiedEntranceMessage_EventTrackParamsEntry {
+  key: string;
+  value: string;
 }
 export interface WebcastRoomBottomMessage {
   actionContent: string;
@@ -3832,6 +4211,15 @@ export interface WebcastShortTouchMessage {
   extra: ShortTouchExtra | undefined;
   subBusinessType: string;
   templateData: ShortTouchTemplateData | undefined;
+}
+export interface WebcastSmartFollowUpDmBubbleMessage {
+  anchorId: string;
+  bubbleText: string;
+  commentId: string;
+  common: CommonMessageData | undefined;
+  delayMs: number;
+  expiresAtMs: string;
+  requestId: string;
 }
 export interface WebcastSpeakerMessage {
   common: CommonMessageData | undefined;

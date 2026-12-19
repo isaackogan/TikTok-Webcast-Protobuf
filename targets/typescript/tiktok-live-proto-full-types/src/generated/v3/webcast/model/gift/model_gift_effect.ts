@@ -6,13 +6,14 @@
 
 /* eslint-disable */
 import type { AssetsModel } from "./assets.js";
-import type { GiftEffectSpecs } from "./model.js";
+import type { GiftEffectInlineResource, GiftEffectSpecs } from "./model.js";
 export const protobufPackage = "webcast.model.gift.model";
 export interface GiftEffect {
   assets: AssetsModel[];
   eventTrackingParams: {
     [key: string]: string;
   };
+  inlineResources: GiftEffectInlineResource[];
   specs: GiftEffectSpecs | undefined;
 }
 export interface GiftEffect_EventTrackingParamsEntry {

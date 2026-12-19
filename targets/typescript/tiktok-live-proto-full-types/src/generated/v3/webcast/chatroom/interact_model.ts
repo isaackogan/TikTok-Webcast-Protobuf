@@ -5,9 +5,9 @@
 // source: webcast/chatroom/interact_model.proto
 
 /* eslint-disable */
-import type { CohostLayoutMode, DetailBlockReason, LinkmicPlayType, ReserveReplyStatus, RivalExtraInfoAnchorLayer, RivalExtraInfoBattleInfoBattleInfoType, RivalExtraInfoInviteBlockReason, RivalExtraInfoTextType } from "../model/data/messages.js";
+import type { CohostLayoutMode, DetailBlockReason, ForceInsertType, LinkmicPlayType, ReserveReplyStatus, RivalExtraInfoAnchorLayer, RivalExtraInfoBattleInfoBattleInfoType, RivalExtraInfoInviteBlockReason, RivalExtraInfoTextType } from "../model/data/messages.js";
 import type { UserInfo } from "../shared/messages.js";
-import type { ActivityBadgeInfo, BattleUserSettings, GiftGalleryBadgeInfo, OptPairInfo, RivalsGameTag, SubtitleSettings, TagV2, TopHostInfo, UserSuggestionInfo } from "./model/interact_messages.js";
+import type { ActivityBadgeInfo, BattleUserSettings, GiftGalleryBadgeInfo, OptPairInfo, RivalsGameTag, SubtitleSettings, TagV2, TopHostInfo, UserSuggestionInfo } from "./model/interact/messages.js";
 export const protobufPackage = "webcast.chatroom.interact.model";
 export interface AnchorLinkmicUserSettings {
   acceptMultiLinkmic: boolean;
@@ -61,10 +61,12 @@ export interface RivalExtraInfo {
   cohostLayoutMode: CohostLayoutMode;
   detailBlockReason: DetailBlockReason;
   eoyLevel: string;
+  forceInsertType: ForceInsertType;
   friendSuggestionInfo: UserSuggestionInfo | undefined;
   gameTag: RivalsGameTag | undefined;
   giftGalleryBadgeInfo: GiftGalleryBadgeInfo | undefined;
   inviteBlockReason: RivalExtraInfoInviteBlockReason;
+  isMissedInvite: boolean;
   label: string;
   linkerInfo: LinkerInfo | undefined;
   linkmicUserSettings: AnchorLinkmicUserSettings | undefined;

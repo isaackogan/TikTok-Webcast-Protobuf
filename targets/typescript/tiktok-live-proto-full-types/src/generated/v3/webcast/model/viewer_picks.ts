@@ -122,6 +122,7 @@ export interface ProfileExtraGameTricksStorage {
 }
 export interface ViewerPickAnchorParam {
   integrateVwIntoLiveboard: boolean;
+  liveVwUserTemplateExperienceOpt: boolean;
   viewerWishesPriorityRequestEnable: boolean;
   viewerWishesQueueModeEnable: boolean;
   viewerWishesUseNewSetupProcess: boolean;

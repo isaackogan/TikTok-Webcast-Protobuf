@@ -6,41 +6,42 @@
 
 /* eslint-disable */
 import type { SubPinCard } from "../../chatroom/api.js";
-import type { GiftGalleryBadgeInfo, RivalOptPairLinkmicStatus } from "../../chatroom/model/interact_messages.js";
-import type { RivalLinkmicStatus } from "../../chatroom/model/interact_messages_rival_linkmic_status.js";
-import type { AudienceReserveType, BarrageMessageBarrageType, BarrageMessageIconDisplayType, BarrageMessageRenderType, BarrageMessageShowType, BattleCardMsgType, BattleNoticeType, BattleTaskMessageType, BeansBombBombType, BizType, CompetitionMessageType, CompetitionScoreChangeTriggerReason, DisplayStyle, EntranceGuidanceType, ExhibitionType, FansEventType, GameActionType, GameMomentMessageType, GameRankNotifyMessageMsgType, GiftMessageIgnoreConfig, GiftMessageVersion, GiftSource, GoodyBagMessageType, HitABStatus, JumpPage, LinkMicArmiesTriggerReason, LinkMicBattleBattleAction, LinkMicBattlePunishFinishReason, LinkScreenChangeMessageType, LiveInfoAuditContentType, LiveInfoAuditStatus, MessageDisplayStyle, MessageType, OldSubscribeStatus, OpType, PartnershipDropsUpdateMessageChangeMode, PartnershipGameOfflineMessageOfflineGameInfoOfflineType, PinMessageActionType, PlayTogetherMessageType, PreviewGameInfoType, PublicAreaMessageCommonCreatorSuccessInfoTopicDisplayLocation, PublicAreaMessageCommonPortraitInfoUserMetricsUserMetricsType, RankTextMessageRankTestMessageScene, ScoreType, ShowType, StarCommentAction, SubPinEventMessageActionType, SubscribeType, SubscribingStatus, TextType, UnionAnimationInfoType, WalletLiveRewardsRatioImMsgType, WhisperMessageContentEncoding } from "../../im.js";
+import type { RivalLinkmicStatus } from "../../chatroom/model/interact/merged.js";
+import type { RivalOptPairLinkmicStatus } from "../../chatroom/model/interact/messages.js";
+import type { AudienceReserveType, AwardReason, BarrageMessageBarrageType, BarrageMessageIconDisplayType, BarrageMessageRenderType, BarrageMessageShowType, BattleCardMsgType, BattleGameplayMessageMatchGameplayUpdateType, BattleNoticeType, BattleTaskMessageType, BeansBombBombType, BizType, CompetitionMessageType, CompetitionScoreChangeTriggerReason, DisplayStyle, EntranceGuidanceType, ExhibitionType, FansEventType, FollowType, GameActionType, GameMomentMessageType, GameRankNotifyMessageMsgType, GiftGalleryMsgType, GiftMessageIgnoreConfig, GiftMessageVersion, GiftSource, GoodyBagMessageType, HitABStatus, JumpPage, LinkMicArmiesTriggerReason, LinkMicBattlePunishFinishReason, LinkScreenChangeMessageType, LiveInfoAuditContentType, LiveInfoAuditStatus, MessageDisplayStyle, MessageType, MusicEffectTier, OldSubscribeStatus, OpType, PartnershipDropsUpdateMessageChangeMode, PartnershipGameOfflineMessageOfflineGameInfoOfflineType, PinMessageActionType, PlayTogetherMessageType, PreviewGameInfoType, PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation, PublicAreaMessageCommonCreatorSuccessInfoTopicDisplayLocation, PublicAreaMessageCommonPortraitInfoUserMetricsUserMetricsType, RankTextMessageRankTestMessageScene, ScoreType, ShowType, SpecialEffectType, StarCommentAction, SubPinEventMessageActionType, SubscribeType, SubscribingStatus, TextType, UnionAnimationInfoType, WalletLiveRewardsRatioImMsgType, WhisperMessageContentEncoding } from "../../im.js";
 import type { LayoutData } from "../../linkmic/common.js";
 import type { DisplayControl, RankUserEnigmaInfo } from "../../message_proto.js";
 import type { MinuteGameGameplay } from "../../minute_game_model.js";
+import type { EmoteWithIndex as EmoteWithIndex1, OperationInfo, RightLabel } from "../../shared/merged.js";
 import type { CommonMessageData } from "../../shared/message.js";
-import type { EmoteWithIndex as EmoteWithIndex1, RightLabel } from "../../shared/messages.js";
+import type { MessageDisplayInfo } from "../../shared/messages.js";
 import type { CommentTag, MemberMessageAction } from "../../synthetic_enums.js";
 import type { EmoteWithIndex } from "../base/emoji.js";
 import type { ImageModel } from "../base/messages.js";
 import type { BadgeStruct, PrivilegeLogExtra } from "../base/user.js";
 import type { User } from "../base/user_2.js";
 import type { FansLevelInfo } from "../data/merged.js";
-import type { EntranceGroupType, FansLevelUpgradeInfo, GamepadTaskType, GiftPermissionType, LinkmicGiftExpressionStrategy, MsgFilter, PerceptionDialogIconType, ProfitRankType, TagType, TopicActionType, UserIdentity } from "../data/messages.js";
+import type { EntranceGroupType, FansLevelUpgradeInfo, GamepadTaskType, LinkmicGiftExpressionStrategy, MatchGameplayOption, MsgFilter, MultiplierType, PerceptionDialogIconType, ProfitRankType, TagType, TopicActionType, UserIdentity } from "../data/messages.js";
 import type { PlayScene } from "../data/multi_guest_play.js";
 import type { EsportsParticipantDynamicScore, GameEmotesTab, GameLiveFragment, GameServerFeature, GuessTemplate, GuessText, GuessWidgets, LiveGoalReward, PinCardView, PlayTogetherBasicInfo, PlayTogetherMember } from "../game.js";
 import type { AssetsModel } from "../gift/assets.js";
 import type { FlyingMicResources, LynxGiftExtra, MatchInfo, SecondaryEffectInfo } from "../gift/model.js";
 import type { AssetBundle } from "../gift/model_asset_bundle.js";
 import type { GiftEffect } from "../gift/model_gift_effect.js";
-import type { GoodyBagBaseInfo, GoodyBagSkin, GoodyBagWinnerInfo } from "../goody_bag.js";
+import type { GoodyBagBaseInfo, GoodyBagShortTouch, GoodyBagSkin, GoodyBagWinnerInfo } from "../goody_bag.js";
 import type { MultiLiveUpdateUserSettingContent } from "../linksetting.js";
-import type { AnchorMatchSettings, BattleABTestSetting, BattleComboInfo, BattleEffectInfos, BattleFeatureFlags, BattleTeamResult, BattleTeamUserArmies, EffectingCardQueue, EnigmaBattleExtraInfo, EnigmaBattleSetting, HighScoreControlCfg, LeagueScoreInfo, MatchPunishExtraInfo, MatchThemeDisplayResource, TeamMatchCampaign } from "../live/match.js";
+import type { BattleEffectInfos, BattleTeamUserArmies, ChallengeInfo, CommunityHeartMeInfo, EffectingCardQueue, EnigmaBattleExtraInfo, GoofyEffectInfo, HighScoreControlCfg, IceShowdownInfo, MatchProgressBarEffectInfo, MatchProgressBarGiftEffect, MatchPunishExtraInfo, SpecialEffectCardInfo } from "../live/match.js";
 import type { Room } from "../live/merged.js";
-import type { CompetitionCommon, CompetitionFinish, CompetitionInitiate, CompetitionReply, CompetitionResultsTeamInfo, CompetitionSettleEnd, CompetitionSettleStart, CompetitionSwitchTurn } from "../live_interact/competition_model.js";
+import type { CompetitionCommon, CompetitionFinish, CompetitionInitiate, CompetitionReply, CompetitionResultsTeamInfo, CompetitionSettleStart, CompetitionSwitchTurn } from "../live_interact/competition_model.js";
+import type { CompetitionSettleEnd } from "../live_interact/competition_model_competition_settle_end.js";
 import type { Gift, GiftTrayInfo } from "../merged.js";
 import type { GiftsBoxInfo, LikeEffect, UnifyBaseActionData } from "../messages.js";
 import type { RankTabInfo } from "../rank.js";
-import type { BattleDisplayConfig, BattleNoticeAnchorGiftGuide, BattleNoticeAnchorGuide, BattleNoticeBubbleGuide, BattleNoticeRuleGuide, BattleNoticeToast, BattleResult, BattleTaskUpdate, BattleUserArmies, SupportedActionsWrapper, UserArmiesWrapper } from "./battle.js";
+import type { BattleNoticeAnchorGiftGuide, BattleNoticeAnchorGuide, BattleNoticeBubbleGuide, BattleNoticeRuleGuide, BattleNoticeToast, BattleTaskUpdate, BattleUserArmies } from "./battle.js";
 import type { BattleRewardSettle } from "./battle_reward_settle.js";
 import type { BattleSetting } from "./battle_setting.js";
 import type { BattleTaskSettle } from "./battle_task_settle.js";
 import type { BattleTaskStart } from "./battle_task_start.js";
-import type { BattleUserInfoWrapper } from "./battle_user_info_wrapper.js";
 import type { Text } from "./common.js";
 import type { LinkerInviteContent } from "./linker/invite_message.js";
 import type { LinkedListChangeContent } from "./linker/linked_list_change_message.js";
@@ -48,7 +49,7 @@ import type { LinkerListChangeContent } from "./linker/listchangemessage.js";
 import type { LinkerAcceptNoticeContent, LinkerCancelContent, LinkerEnterContent, LinkerKickOutContent, LinkerLeaveContent, LinkerMuteContent, LinkerRandomMatchContent } from "./linker/messages.js";
 import type { LinkerMicIdxUpdateContent } from "./linker/mic_update.js";
 import type { LinkerReplyContent } from "./linker/reply_message.js";
-import type { ActionButton, AnchorLeftCardRefundNotice, AnimationData, AudienceCancelContent, AudienceRejectContent, AudienceReplyContent, AudienceReserveContent, AudienceReserveUserInfo, AwardCardNotice, BarrageEvent, BarrageTypeEcomLiveParam, BarrageTypeFansLevelParam, BarrageTypeGiftGalleryParam, BarrageTypeUserGradeParam, BattleInviteeGiftPermission, BattleNoticeAnchorMatchSettings, BattleNoticeCommonGuide, BattleNoticeExtremeHighScoreNotice, BeansArtifacts, BeansAvatar, CapsuleBizParamsAnchorPinPerk, CapsuleBizParamsCohost, CapsuleBizParamsCommentFlaggedPrompt, CapsuleBizParamsCommentFlaggedPromptForNewUser, CapsuleBizParamsCommentMuteRulePrompt, CapsuleBizParamsEcom, CapsuleBizParamsModeratorGuide, CapsuleBizParamsMultiGuestApplyGuide, CapsuleBizParamsMultiGuestInviteGuide, CapsuleBizParamsNewAnchorEffect, CapsuleBizParamsRandomGift, CardObtainGuide, CohostInviteStateNotifyContent, CohostListChangeContent, CommentLabelScore, CommentQualityScore, CompetitionScoreChangeTakeTheStageBiz, CompetitionStart, EffectConfigBean, EnlargePositionStatusSynContent, EntranceGuidanceContainer, ExpChangeData, FrequencyControl, GalleryGoalData, GalleryMiddleTouchMessage, GetUnclaimedPoints, GiftGalleryMessageGiftInfo, GiftIMPriority, GiftMonitorInfo, LinkerCloseContent, LinkerCreateContent, LinkerEnlargeStatusSynContent, LinkerGuestCancelEnlargeContent, LinkerMediaChangeContent, LinkerSysKickOutContent, LinkerUpdateUserContent, LinkerWaitingListChangeContent, LinkmicUserToastContent, MessageDisplayInfo, MultiLangContent, MusicAwardNotice, MusicEffectNotice, NewFansData, OperationInfo, PersonalisedGift, PlayTogetherPermitNoticeContent, PortraitTag, PublicAreaCommon, PunishEventInfo, RankListTabInfo, RankUpdate, RecommendComment, RoomNotifyMessageEventTracking, SpecialEffectNotice, SpecifiedDisplayText, SponsorshipInfo, StarCommentMessage, StatusText, StreamGoalData, SubGoalData, SubQueueData, SubWaveData, TagItem, TaskCompleteData, TeamRankUpdate, TeamUsersInfo, TextEffect, UnifiedGoalData, UseCriticalStrikeCard, UseExtraTimeCard, UseMusicCard, UsePotionCard, UserFanTicket, UserInteractionInfo, UseSmokeCard, UseSpecialEffectCard, UseTop2Card, UseTop3Card, UseVaultGloveCard, UseWaveCard, ValidRanks, WalletLiveRewardsRatioImMsgNotification, WaveAlgorithmData } from "./messages.js";
+import type { ActionButton, AnchorLeftCardRefundNotice, AnchorPair, AnimationData, AudienceCancelContent, AudienceRejectContent, AudienceReplyContent, AudienceReserveContent, AudienceReserveUserInfo, AwardCardNotice, BarrageEvent, BarrageTypeEcomLiveParam, BarrageTypeFansLevelParam, BarrageTypeGiftGalleryParam, BarrageTypeUserGradeParam, BattleNoticeAnchorMatchSettings, BattleNoticeCommonGuide, BattleNoticeExtremeHighScoreNotice, BeansArtifacts, BeansAvatar, CapsuleBizParamsActivity, CapsuleBizParamsAnchorPinPerk, CapsuleBizParamsCohost, CapsuleBizParamsCommentFlaggedPrompt, CapsuleBizParamsCommentFlaggedPromptForNewUser, CapsuleBizParamsCommentMuteRulePrompt, CapsuleBizParamsEcom, CapsuleBizParamsModeratorGuide, CapsuleBizParamsMultiGuestApplyGuide, CapsuleBizParamsMultiGuestInviteGuide, CapsuleBizParamsNewAnchorEffect, CapsuleBizParamsRandomGift, CardObtainGuide, CohostInviteStateNotifyContent, CohostListChangeContent, CommentLabelScore, CommentQualityScore, CompetitionScoreChangeTakeTheStageBiz, CompetitionStart, EffectConfigBean, EnlargePositionStatusSynContent, EntranceGuidanceContainer, ExpChangeData, FrequencyControl, GalleryGoalData, GalleryMiddleTouchMessage, GameRevenueTipButton, GetUnclaimedPoints, GiftGalleryMessageGiftInfo, GiftIMPriority, GiftMonitorInfo, LinkerCloseContent, LinkerCreateContent, LinkerEnlargeStatusSynContent, LinkerGuestCancelEnlargeContent, LinkerMediaChangeContent, LinkerSysKickOutContent, LinkerUpdateUserContent, LinkerWaitingListChangeContent, LinkmicUserToastContent, MultiLangContent, MusicAwardNotice, NewFansData, PersonalisedGift, PlayTogetherPermitNoticeContent, PortraitTag, PublicAreaCommon, PunishEventInfo, RankListTabInfo, RankUpdate, RecommendComment, RoomNotifyMessageEventTracking, SpecifiedDisplayText, SponsorshipInfo, StarCommentMessage, StatusText, StreamGoalData, SubGoalData, SubQueueData, SubWaveData, TaskCompleteData, TeamRankUpdate, TextEffect, UnifiedGoalData, UseCriticalStrikeCard, UseExtraTimeCard, UseMusicCard, UsePotionCard, UserFanTicket, UserInteractionInfo, UseSmokeCard, UseTop2Card, UseTop3Card, UseVaultGloveCard, UseWaveCard, ValidRanks, WalletLiveRewardsRatioImMsgNotification, WaveAlgorithmData } from "./messages.js";
 export const protobufPackage = "webcast.model.message";
 export interface BarrageTypeSubscribeGiftParam {
   giftSource: GiftSource;
@@ -60,6 +61,7 @@ export interface BeansBomb {
   targetAnchorIds: string[];
 }
 export interface CapsuleBizParams {
+  activityInfo: CapsuleBizParamsActivity | undefined;
   anchorPinPerk: CapsuleBizParamsAnchorPinPerk | undefined;
   cohost: CapsuleBizParamsCohost | undefined;
   commentFlaggedPrompt: CapsuleBizParamsCommentFlaggedPrompt | undefined;
@@ -129,6 +131,7 @@ export interface GameAction {
   actionType: GameActionType;
   followUserId: string;
   followUserInfo: User | undefined;
+  icon: ImageModel | undefined;
   jumpPage: JumpPage;
 }
 export interface GuessWidgetsData {
@@ -152,6 +155,13 @@ export interface MiddleTouchExtra {
   subQueueData: SubQueueData | undefined;
   subWaveData: SubWaveData | undefined;
   unifiedGoalData: UnifiedGoalData | undefined;
+}
+export interface MusicEffectNotice {
+  effectTier: MusicEffectTier;
+  fromUserId: string;
+  giftId: string;
+  giftPrice: string;
+  toAnchorId: string;
 }
 export interface OfflineGameInfo {
   gameId: string;
@@ -206,6 +216,31 @@ export interface PublicAreaMessageCommon {
   scrollGapCount: string;
   userInteractionInfo: UserInteractionInfo | undefined;
 }
+export interface SpecialEffectNotice {
+  affectedAnchorPairs: AnchorPair[];
+  communityHeartMeInfo: CommunityHeartMeInfo | undefined;
+  communityHeartMeInfoStr: string;
+  effectType: SpecialEffectType;
+  fromUserId: string;
+  score: string;
+  toAnchorId: string;
+}
+export interface TagItem {
+  bizName: string;
+  disableCountFrequencyControl: boolean;
+  disableCrmClick: boolean;
+  displayLocation: PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation;
+  eventTrackingFields: {
+    [key: string]: string;
+  };
+  tagText: Text | undefined;
+  tagType: TagType;
+  tagValue: string;
+}
+export interface TagItem_EventTrackingFieldsEntry {
+  key: string;
+  value: string;
+}
 export interface TimedPropData {
   giftMessage: WebcastGiftMessage | undefined;
 }
@@ -228,7 +263,7 @@ export interface Topic_EventTrackingFieldsEntry {
   value: string;
 }
 export interface UnionAnimationInfo {
-  rankTypeArray: number[];
+  rankTypeArray: ProfitRankType[];
   supportedVersion: string;
   unionType: UnionAnimationInfoType;
 }
@@ -255,6 +290,15 @@ export interface UpdatedRivals_RoomInfoMapEntry {
 export interface UpdatedRivals_OptPairLinkmicStatusEntry {
   key: string;
   value: RivalOptPairLinkmicStatus | undefined;
+}
+export interface UseSpecialEffectCard {
+  affectedAnchorPairs: AnchorPair[];
+  anchorId: string;
+  cardInfo: SpecialEffectCardInfo | undefined;
+  communityHeartMeInfo: CommunityHeartMeInfo | undefined;
+  communityHeartMeInfoStr: string;
+  displayContent: Text | undefined;
+  effectType: SpecialEffectType;
 }
 export interface UserMetrics {
   metricsValue: string;
@@ -321,6 +365,16 @@ export interface WebcastBarrageMessage {
   useMarquee: boolean;
   user: User | undefined;
   userGradeParam: BarrageTypeUserGradeParam | undefined;
+}
+export interface WebcastBattleGameplayMessage {
+  battleId: string;
+  challengeInfo: ChallengeInfo | undefined;
+  common: CommonMessageData | undefined;
+  gameplayType: MatchGameplayOption;
+  goofyEffectInfo: GoofyEffectInfo | undefined;
+  iceShowdownInfo: IceShowdownInfo | undefined;
+  isMatchChallenge: boolean;
+  updateType: BattleGameplayMessageMatchGameplayUpdateType;
 }
 export interface WebcastBottomMessage {
   bizType: BizType;
@@ -464,7 +518,9 @@ export interface WebcastGameRecommendCreateGuessMessage {
 }
 export interface WebcastGameRevenueTipsMessage {
   action: GameAction | undefined;
+  buttons: GameRevenueTipButton[];
   buttonText: Text | undefined;
+  categoryId: string;
   common: CommonMessageData | undefined;
   extra: {
     [key: string]: string;
@@ -490,7 +546,7 @@ export interface WebcastGiftGalleryMessage {
   common: CommonMessageData | undefined;
   giftInfo: GiftGalleryMessageGiftInfo | undefined;
   logId: string;
-  msgType: number;
+  msgType: GiftGalleryMsgType;
   priority: GiftIMPriority | undefined;
   publicAreaMsgCommon: PublicAreaMessageCommon | undefined;
   toUser: User | undefined;
@@ -559,6 +615,7 @@ export interface WebcastGoodyBagMessage {
   baseInfo: GoodyBagBaseInfo | undefined;
   common: CommonMessageData | undefined;
   goodyBagSkin: GoodyBagSkin | undefined;
+  shortTouchInfo: GoodyBagShortTouch | undefined;
   type: GoodyBagMessageType;
   winners: GoodyBagWinnerInfo[];
 }
@@ -633,7 +690,9 @@ export interface WebcastLinkMicArmies {
   giftId: string;
   hasTeamMatchMvpSfx: boolean;
   logId: string;
-  multiplierType: number;
+  matchProgressBarEffect: MatchProgressBarEffectInfo | undefined;
+  multiplierType: MultiplierType;
+  progressBarGiftEffect: MatchProgressBarGiftEffect | undefined;
   repeatCount: number;
   sendGiftSuccessTime: string;
   teamArmies: BattleTeamUserArmies[];
@@ -646,77 +705,10 @@ export interface WebcastLinkMicArmies_ArmiesEntry {
   key: string;
   value: BattleUserArmies | undefined;
 }
-export interface WebcastLinkMicBattle {
-  abTestSetting: BattleABTestSetting[];
-  action: LinkMicBattleBattleAction;
-  actionByUserId: string;
-  anchorMatchSettings: {
-    [key: string]: AnchorMatchSettings;
-  };
-  anchorsInfo: BattleUserInfoWrapper[];
-  armies: UserArmiesWrapper[];
-  battleComboV2: {
-    [key: string]: BattleComboInfo;
-  };
-  battleFeatureFlags: BattleFeatureFlags | undefined;
-  battleId: string;
-  battleResult: {
-    [key: string]: BattleResult;
-  };
-  battleSettings: BattleSetting | undefined;
-  bubbleText: string;
-  common: CommonMessageData | undefined;
-  crossRoomLayout: LayoutData | undefined;
-  enigmaBattleSetting: EnigmaBattleSetting | undefined;
-  fuzzyDisplayConfig: BattleDisplayConfig | undefined;
-  fuzzyDisplayConfigV2: HighScoreControlCfg | undefined;
-  inviteeGiftPermissionType: GiftPermissionType;
-  inviteesGiftPermissionType: BattleInviteeGiftPermission[];
-  leagueInfoMap: {
-    [key: string]: GiftGalleryBadgeInfo;
-  };
-  leagueScoreInfoMap: {
-    [key: string]: LeagueScoreInfo;
-  };
-  matchPunishExtraInfo: MatchPunishExtraInfo | undefined;
-  matchThemeDisplayResource: MatchThemeDisplayResource | undefined;
-  supportedActions: SupportedActionsWrapper[];
-  teamArmies: BattleTeamUserArmies[];
-  teamBattleResult: BattleTeamResult[];
-  teamMatchCampaign: TeamMatchCampaign | undefined;
-  teamMember: TeamUsersInfo[];
-  trackingExtra: {
-    [key: string]: string;
-  };
-}
-export interface WebcastLinkMicBattle_BattleResultEntry {
-  key: string;
-  value: BattleResult | undefined;
-}
-export interface WebcastLinkMicBattle_BattleComboV2Entry {
-  key: string;
-  value: BattleComboInfo | undefined;
-}
-export interface WebcastLinkMicBattle_LeagueInfoMapEntry {
-  key: string;
-  value: GiftGalleryBadgeInfo | undefined;
-}
-export interface WebcastLinkMicBattle_LeagueScoreInfoMapEntry {
-  key: string;
-  value: LeagueScoreInfo | undefined;
-}
-export interface WebcastLinkMicBattle_AnchorMatchSettingsEntry {
-  key: string;
-  value: AnchorMatchSettings | undefined;
-}
-export interface WebcastLinkMicBattle_TrackingExtraEntry {
-  key: string;
-  value: string;
-}
 export interface WebcastLinkMicBattleItemCard {
   anchorLeftCardRefundNotice: AnchorLeftCardRefundNotice | undefined;
   awardCardNotice: AwardCardNotice | undefined;
-  awardReason: number;
+  awardReason: AwardReason;
   battleId: string;
   cardObtainGuide: CardObtainGuide | undefined;
   cardQueueMap: {
@@ -934,7 +926,7 @@ export interface WebcastSocialMessage {
   action: string;
   common: CommonMessageData | undefined;
   followCount: string;
-  followType: number;
+  followType: FollowType;
   publicAreaMessageCommon: PublicAreaMessageCommon | undefined;
   scene: string;
   shareCount: number;

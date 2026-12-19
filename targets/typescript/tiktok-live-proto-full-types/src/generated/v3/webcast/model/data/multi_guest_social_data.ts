@@ -6,6 +6,7 @@
 
 /* eslint-disable */
 import type { ImageModel } from "../base/messages.js";
+import type { User } from "../base/user_2.js";
 export const protobufPackage = "webcast.model.data.multi_guest_social_data";
 export interface Avatar {
   avatarId: string;
@@ -19,6 +20,190 @@ export interface Avatar {
   updatedAt: string;
   videoDynamic: Video | undefined;
   videoStatic: Video | undefined;
+}
+export interface BallPoolAnimation {
+  complete: boolean;
+  endTime: string;
+  frames: BallPoolFrame | undefined;
+  id: string;
+  startTime: string;
+  turn: BallPoolTurn | undefined;
+}
+export interface BallPoolBall {
+  no: number;
+  position: BallPoolVec2 | undefined;
+  status: number;
+}
+export interface BallPoolCue {
+  angle: number;
+  hitPoint: BallPoolVec2 | undefined;
+  position: BallPoolVec2 | undefined;
+  power: number;
+  status: number;
+}
+export interface BallPoolFrame {
+  b0: number[];
+  b1: number[];
+  b10: number[];
+  b11: number[];
+  b12: number[];
+  b13: number[];
+  b14: number[];
+  b15: number[];
+  b2: number[];
+  b3: number[];
+  b4: number[];
+  b5: number[];
+  b6: number[];
+  b7: number[];
+  b8: number[];
+  b9: number[];
+  cue: BallPoolCue[];
+  in: number[];
+}
+export interface BallPoolGame {
+  endTime: string;
+  groups: {
+    [key: string]: number;
+  };
+  id: string;
+  reason: string;
+  startTime: string;
+  status: number;
+  winnerId: string;
+}
+export interface BallPoolGame_GroupsEntry {
+  key: string;
+  value: number;
+}
+export interface BallPoolSnapshot {
+  balls: BallPoolBall[];
+  cue: BallPoolCue | undefined;
+  game: BallPoolGame | undefined;
+  revision: string;
+  turn: BallPoolTurn | undefined;
+  users: BallPoolUser[];
+}
+export interface BallPoolTurn {
+  endTime: string;
+  isBreak: boolean;
+  no: number;
+  startTime: string;
+  status: number;
+  userId: string;
+}
+export interface BallPoolUser {
+  awayEndTime: string;
+  id: string;
+  status: number;
+  timeoutCount: number;
+  user: User | undefined;
+  userAvatar: string;
+  userNickname: string;
+}
+export interface BallPoolVec2 {
+  x: number;
+  y: number;
+}
+export interface Game3001LudoState {
+  cycle: LudoCycleState | undefined;
+  rollPreview: LudoRollPreview | undefined;
+  serverTimeMs: string;
+  snapshot: LudoSnapshot | undefined;
+}
+export interface Game3002BallPoolState {
+  animations: BallPoolAnimation[];
+  gameSessionId: string;
+  serverTimeMs: string;
+  snapshot: BallPoolSnapshot | undefined;
+}
+export interface LudoCycleCapturedPiece {
+  fromPosition: LudoPosition | undefined;
+  pieceId: number;
+  userId: string;
+}
+export interface LudoCycleMove {
+  actionSeq: string;
+  capturedPieces: LudoCycleCapturedPiece[];
+  endsAtMs: string;
+  fromPosition: LudoPosition | undefined;
+  pieceId: number;
+  startedAtMs: string;
+}
+export interface LudoCycleRoll {
+  actionSeq: string;
+  diceValue: number;
+  endsAtMs: string;
+  startedAtMs: string;
+}
+export interface LudoCycleState {
+  actorUserId: string;
+  cycleStartActionSeq: string;
+  move: LudoCycleMove | undefined;
+  resolved: boolean;
+  roll: LudoCycleRoll | undefined;
+}
+export interface LudoOperationState {
+  actionSeq: string;
+  availableAtMs: string;
+  deadlineMs: string;
+  pendingMove: LudoPendingMove | undefined;
+  phase: number;
+}
+export interface LudoPendingMove {
+  diceValue: number;
+  legalPieceIds: number[];
+}
+export interface LudoPiece {
+  pieceId: number;
+  position: LudoPosition | undefined;
+  positionRevision: string;
+}
+export interface LudoPlayerState {
+  color: number;
+  controlEpoch: string;
+  controlMode: number;
+  pieces: LudoPiece[];
+  presence: number;
+  progress: number;
+  rank: number;
+  seatId: number;
+  user: User | undefined;
+  userId: string;
+}
+export interface LudoPosition {
+  index: number;
+  zone: number;
+}
+export interface LudoRollPreview {
+  actionSeq: string;
+  controlEpoch: string;
+  gameSessionId: string;
+  nextDiceValue: number;
+}
+export interface LudoSessionState {
+  endReason: number;
+  hostUserId: string;
+  rulesVersion: string;
+  status: number;
+  turnOrder: string[];
+}
+export interface LudoSnapshot {
+  gameSessionId: string;
+  players: LudoPlayerState[];
+  revision: string;
+  roomId: string;
+  session: LudoSessionState | undefined;
+  turn: LudoTurnState | undefined;
+  view: LudoViewConfig | undefined;
+}
+export interface LudoTurnState {
+  consecutiveSixes: number;
+  operation: LudoOperationState | undefined;
+  userId: string;
+}
+export interface LudoViewConfig {
+  referenceUserId: string;
 }
 export interface Video {
   duration: number;

@@ -57,6 +57,8 @@ export interface MultiLiveUserApplySettings {
   audienceSendGiftsToAllEnum: string;
   audienceSharedInviteePanelType: string;
   backgroundStickerId: string;
+  buddyUpVisibilityScope: number;
+  createSource: number;
   extraInfo: {
     [key: string]: string;
   };
@@ -79,6 +81,7 @@ export interface MultiLiveUserApplySettings {
   randomMatchInfo: RandomMatchInfo | undefined;
   roomAudienceMultiGuestPermissionInfo: RoomAudienceMultiGuestPermissionInfo | undefined;
   roomHostMultiGuestPermissionInfo: RoomHostMultiGuestPermissionInfo | undefined;
+  roomMode: number;
   roomMultiGuestLinkmicInfo: RoomMultiGuestLinkmicInfo | undefined;
   topLiveGuide: string;
   topLiveTitle: string;

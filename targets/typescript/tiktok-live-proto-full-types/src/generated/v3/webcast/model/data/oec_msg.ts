@@ -140,6 +140,7 @@ export interface MsgMeta {
   reasons: string[];
   serverSendMs: string;
   sourceOperateMs: string;
+  traceTimeMap: string;
 }
 export interface OecLiveShoppingMessageV2 {
   actions: {
@@ -220,6 +221,7 @@ export interface UserInfo {
   isWinner: boolean;
   nickName: string;
   userId: string;
+  userIdStr: string;
 }
 export interface VoucherItem {
   creatorOperationUniqueId: string;

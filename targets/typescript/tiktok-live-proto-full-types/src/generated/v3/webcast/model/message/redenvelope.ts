@@ -5,7 +5,7 @@
 // source: webcast/model/message/redenvelope.proto
 
 /* eslint-disable */
-import type { EnvelopeEnigmaInfo, EnvelopeGift, EnvelopeRewardPool } from "../../envelope_model.js";
+import type { EnvelopeEnigmaInfo, EnvelopeGift, EnvelopeRewardPool, EnvelopeRushThresholdSelected } from "../../envelope_model.js";
 import type { CommonMessageData } from "../../shared/message.js";
 import type { ImageModel } from "../base/messages.js";
 import type { EnvelopeBusinessType, EnvelopeDisplay, EnvelopeFollowShowStatus } from "../data/messages.js";
@@ -22,6 +22,7 @@ export interface MessageRedEnvelopInfo {
   peopleCount: number;
   rewardPool: EnvelopeRewardPool | undefined;
   roomId: string;
+  rushThreshold: EnvelopeRushThresholdSelected | undefined;
   senderEnigmaInfo: EnvelopeEnigmaInfo | undefined;
   sendUserAvatar: ImageModel | undefined;
   sendUserId: string;

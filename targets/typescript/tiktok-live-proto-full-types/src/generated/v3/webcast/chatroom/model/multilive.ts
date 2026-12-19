@@ -5,7 +5,7 @@
 // source: webcast/chatroom/model/multilive.proto
 
 /* eslint-disable */
-import type { LinkmicApplierSortSetting, LinkmicUserSettingDisableVideoLinkmic, LinkmicUserSettingLayout, LinkmicUserSettingMultiGuestApplyAutoApprove, LinkmicUserSettingShowAction } from "../../model/data/messages.js";
+import type { LinkmicApplierSortSetting, LinkmicUserSettingDisableGuestOpenCamera, LinkmicUserSettingDisableVideoLinkmic, LinkmicUserSettingLayout, LinkmicUserSettingMultiGuestAllowCohostInvitation, LinkmicUserSettingMultiGuestApplyAutoApprove, LinkmicUserSettingShowAction } from "../../model/data/messages.js";
 export const protobufPackage = "webcast.chatroom.model.multilive";
 export interface MultiLiveAnchorPanelSettings {
   allowRequestFromFollowerOnly: LinkmicUserSettingShowAction;
@@ -15,16 +15,16 @@ export interface MultiLiveAnchorPanelSettings {
   allowRequestFromUser: LinkmicUserSettingShowAction;
   applierSortGiftScoreThreshold: string;
   applierSortSetting: LinkmicApplierSortSetting;
-  disableGuestOpenCamera: number;
+  disableGuestOpenCamera: LinkmicUserSettingDisableGuestOpenCamera;
   disableVideoLinkmic: LinkmicUserSettingDisableVideoLinkmic;
   enableShowMultiGuestLayout: LinkmicUserSettingShowAction;
   fixMicNum: LinkmicUserSettingShowAction;
   layout: LinkmicUserSettingLayout;
-  multiGuestAllowCohostInvitation: number;
-  multiGuestAllowCohostInvitationOnce: number;
+  multiGuestAllowCohostInvitation: LinkmicUserSettingMultiGuestAllowCohostInvitation;
+  multiGuestAllowCohostInvitationOnce: LinkmicUserSettingMultiGuestAllowCohostInvitation;
   multiGuestApplyAutoApprove: LinkmicUserSettingMultiGuestApplyAutoApprove;
   multiGuestShareRevenueInfoVersion: string;
-  saveAsDefaultLayout: number;
-  showAvailableSpot: number;
+  saveAsDefaultLayout: LinkmicUserSettingShowAction;
+  showAvailableSpot: LinkmicUserSettingShowAction;
   userId: string;
 }

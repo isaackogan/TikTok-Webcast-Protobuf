@@ -6,11 +6,11 @@
 
 /* eslint-disable */
 import type { EcommerceEntrance } from "../../message_proto.js";
-import type { FollowInfo } from "../../shared/anchor_info.js";
+import type { FollowInfo, OwnRoom } from "../../shared/messages.js";
 import type { LinkmicStatus } from "../data/messages.js";
 import type { ActivityRewardInfo, AnchorInfo, AnchorLevel, AuthenticationInfo, Author, BorderInfo, FansClubMember, LiveEventInfo, UserAttr, UserHonor } from "../messages.js";
 import type { ImageModel } from "./messages.js";
-import type { AvatarHashInfo, BadgeStruct, ComboBadgeInfo, EnigmaInfo, FansClubInfo, OwnRoom, SubscribeInfo } from "./user.js";
+import type { AvatarHashInfo, BadgeStruct, ComboBadgeInfo, EnigmaInfo, FansClubInfo, SubscribeInfo } from "./user.js";
 export const protobufPackage = "webcast.model.base.user";
 export interface User {
   activityReward: ActivityRewardInfo | undefined;

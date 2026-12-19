@@ -7,7 +7,7 @@
 /* eslint-disable */
 import type { AuditTaskType } from "../model/data/messages.js";
 export const protobufPackage = "webcast.chatroom.api";
-export interface EmoteModelAuditInfo {
+export interface SubQueueAuditInfo {
   taskType: AuditTaskType;
   violationId: string;
 }

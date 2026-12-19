@@ -8,7 +8,7 @@
 import type { ToolBarManagement } from "../message_proto.js";
 import type { ImageModel } from "./base/messages.js";
 import type { PrivilegeLogExtra } from "./base/user.js";
-import type { BannerImageBackground, BannerImageContent, EventUserInfo, ExtendImage, GameTagGameTagType, GameTagRatingSystemType, GiftStructSchemeGiftType, HashtagNamespace, LiveEventInfoEventPayMethod, PaidEventPreview, PollVoteLimitType, RechargeCustomError, UserFansClubFansClubDataUserFansClubStatus } from "./data/messages.js";
+import type { AlignMode, AudioFormat, BannerImageBackground, BannerImageContent, BoardEditorMode, BoardItemAlignment, BoardItemLayoutBoardHorizontalAnchor, BoardItemLayoutBoardItemCollisionResolve, BoardItemLayoutBoardVerticalAnchor, BoardItemStyleType, BoardItemTemplateKeyboardType, BoardItemType, BoardSource, BoardStatus, BoardVersion, EventUserInfo, ExtendImage, GameTagGameTagType, GameTagRatingSystemType, GiftStructSchemeGiftType, HashtagNamespace, ImageBackgroundRepeatMode, ImageFillMode, ImageSizeMode, ImageTransition, InteractionQuestionInfoQuestionAnswerEntryType, KaraokeStatus, LiveEventInfoEventPayMethod, LyricType, PaidEventPreview, PollVoteLimitType, RechargeCustomError, RichTextStyleType, RoomAuthStatusShareEffectTarget, RoomAuthStatusStarCommentPermissionSwitchStatus, RoomStickerStatus, SceneryContentSceneryType, ShortTouchItemAnimeType, TextDirection, TextShadowMode, TextStylePreset, UserFansClubFansClubDataUserFansClubStatus, WrapMode } from "./data/messages.js";
 import type { AssetsModel } from "./gift/assets.js";
 import type { GiftColorInfo } from "./gift/model.js";
 import type { AnchorLevelPermission } from "./live/messages.js";
@@ -48,7 +48,7 @@ export interface AudioResource {
   snippetId: string;
 }
 export interface AudioStruct {
-  audioFormat: number;
+  audioFormat: AudioFormat;
   audioUrls: string[];
   duration: number;
   id: string;
@@ -125,20 +125,20 @@ export interface Board {
   reviewId: string;
   smbReviewId: string;
   smbReviewInterceptionReasons: string[];
-  status: number;
+  status: BoardStatus;
   templateId: string;
-  version: number;
+  version: BoardVersion;
   violationId: string;
 }
 export interface BoardItem {
   boardItemContentList: BoardItemContent[];
   boardItemLayout: BoardItemLayout | undefined;
   boardItemTemplateList: BoardItemTemplate[];
-  boardItemType: number;
+  boardItemType: BoardItemType;
   canvasItemLayout: BoardItemLayout | undefined;
   canvasPosition: BoardItemPosition | undefined;
   draggable: boolean;
-  editorMode: number;
+  editorMode: BoardEditorMode;
   fullyCustomizedContent: string;
   fullyCustomizedSetting: FullyCustomizedSetting | undefined;
   id: string;
@@ -157,16 +157,16 @@ export interface BoardItemContent {
   contentText2: string;
 }
 export interface BoardItemLayout {
-  collisionResolve: number;
+  collisionResolve: BoardItemLayoutBoardItemCollisionResolve;
   defaultXSpacing: number;
   defaultYSpacing: number;
   forceLayout: boolean;
-  horizontalAnchor: number;
+  horizontalAnchor: BoardItemLayoutBoardHorizontalAnchor;
   isValid: boolean;
   layoutOrder: string;
   offsetX: number;
   offsetY: number;
-  verticalAnchor: number;
+  verticalAnchor: BoardItemLayoutBoardVerticalAnchor;
 }
 export interface BoardItemPosition {
   percentageX: string;
@@ -176,10 +176,10 @@ export interface BoardItemPosition {
   y: string;
 }
 export interface BoardItemStyle {
-  alignment: number;
+  alignment: BoardItemAlignment;
   colorTheme: string;
   fonts: string[];
-  styleType: number;
+  styleType: BoardItemStyleType;
 }
 export interface BoardItemTemplate {
   templateCharLimit: number;
@@ -187,7 +187,7 @@ export interface BoardItemTemplate {
   templateHintContent: string;
   templateHintStarlingKey: string;
   templateId: string;
-  templateKeyboardType: number;
+  templateKeyboardType: BoardItemTemplateKeyboardType;
   templateStarlingKey: string;
 }
 export interface BoardItemTransform {
@@ -274,7 +274,7 @@ export interface DonationSticker {
 export interface EdgeInsets {
   bottom: number;
   left: number;
-  mode: number;
+  mode: ImageSizeMode;
   right: number;
   top: number;
 }
@@ -297,13 +297,13 @@ export interface FansClubMember_PreferDataEntry {
   value: FansClubData | undefined;
 }
 export interface FlowSpec {
-  direction: number;
+  direction: TextDirection;
   height: SizeSpec | undefined;
   interItemSpacing: number;
   interItemSpacingV2: MeasureSpec | undefined;
   overflow: boolean;
-  rowAlignX: number;
-  rowAlignY: number;
+  rowAlignX: AlignMode;
+  rowAlignY: AlignMode;
   rowSpacing: number;
   rowSpacingV2: MeasureSpec | undefined;
   width: SizeSpec | undefined;
@@ -321,7 +321,7 @@ export interface GameTag {
   fullName: string;
   gameCategory: GameTagCategory[];
   gar: GameAgeRating[];
-  hashtagId: Uint8Array[];
+  hashtagId: string[];
   hashtagList: Hashtag[];
   id: string;
   isNewGame: boolean;
@@ -340,6 +340,12 @@ export interface GiftBoxInfo {
   isPrimaryBox: boolean;
   schemeUrl: string;
 }
+export interface GiftInfo {
+  giftId: string;
+  giftImage: ImageModel | undefined;
+  giftName: string;
+  giftPrice: string;
+}
 export interface GiftInfoInBox {
   asset: AssetsModel | undefined;
   colorId: string;
@@ -354,6 +360,10 @@ export interface GiftLockInfo {
   lockType: number;
   unlockButtonText: string;
   unlockSchema: string;
+}
+export interface GiftPickerInfo {
+  gifts: GiftInfo[];
+  moreSchemeLink: string;
 }
 export interface GiftRandomEffectInfo {
   audienceKey: string;
@@ -402,6 +412,10 @@ export interface GradeIcon {
   level: number;
   levelStr: string;
 }
+export interface GradientStop {
+  color: string;
+  position: number;
+}
 export interface Hashtag {
   id: string;
   image: ImageModel | undefined;
@@ -409,14 +423,14 @@ export interface Hashtag {
   title: string;
 }
 export interface ImageBackground {
-  alignmentX: number;
-  alignmentY: number;
+  alignmentX: AlignMode;
+  alignmentY: AlignMode;
   capInsets: EdgeInsets | undefined;
   image: ImageContent | undefined;
-  repeat: number;
+  repeat: ImageBackgroundRepeatMode;
 }
 export interface ImageContent {
-  fillMode: number;
+  fillMode: ImageFillMode;
   image: ImageModel | undefined;
   imageHeight: SizeSpec | undefined;
   imageWidth: SizeSpec | undefined;
@@ -426,7 +440,7 @@ export interface InteractionQuestionInfo {
   hasLightningStrengthen: boolean;
   hasQuickAnswer: boolean;
   hasRecommend: boolean;
-  questionAndAnswerEntry: number;
+  questionAndAnswerEntry: InteractionQuestionInfoQuestionAnswerEntryType;
 }
 export interface LikeEffect {
   effectCnt: string;
@@ -469,12 +483,12 @@ export interface LynxCrossScreenEffectInfo {
 export interface LyricStruct {
   id: string;
   klyricUrls: string[];
-  lyricStatus: number;
-  lyricType: number;
+  lyricStatus: KaraokeStatus;
+  lyricType: LyricType;
   vid: string;
 }
 export interface MeasureSpec {
-  mode: number;
+  mode: ImageSizeMode;
   value: number;
 }
 export interface MusicGiftInfo {
@@ -495,6 +509,7 @@ export interface OrganizationModel {
 export interface Paragraph {
   editable: boolean;
   maxCharLimit: string;
+  maxLines: number;
   notEditable: boolean;
   paragraphId: string;
   placeholder: string;
@@ -503,13 +518,13 @@ export interface Paragraph {
   styleRef: string;
 }
 export interface ParagraphLayout {
-  contentAlignX: number;
+  contentAlignX: AlignMode;
   height: SizeSpec | undefined;
-  rowAlign: number;
+  rowAlign: AlignMode;
   shrink: ShrinkSpec | undefined;
   startNewRow: boolean;
   width: SizeSpec | undefined;
-  wrapMode: number;
+  wrapMode: WrapMode;
 }
 export interface PollVoteLimit {
   limitType: PollVoteLimitType;
@@ -543,7 +558,7 @@ export interface RandomGiftPanelBanner {
   targetNum: string;
 }
 export interface RecommendBoardInfo {
-  boardSource: number;
+  boardSource: BoardSource;
   businessIntent: string;
   recommendBoardId: string;
   recommendReason: RecommendReason | undefined;
@@ -563,7 +578,7 @@ export interface RichTextContent {
 export interface RichTextStyle {
   color: string;
   colorBackground: ColorBackground | undefined;
-  contentAlignX: number;
+  contentAlignX: AlignMode;
   flowSpec: FlowSpec | undefined;
   fontFamily: string;
   fontSize: number;
@@ -577,8 +592,10 @@ export interface RichTextStyle {
   paragraphLayout: ParagraphLayout | undefined;
   placeholderColor: string;
   stroke: StrokeStyle | undefined;
-  textStyle: number;
-  type: number;
+  textGradient: TextGradientStyle | undefined;
+  textShadow: TextShadowStyle | undefined;
+  textStyle: TextStylePreset;
+  type: RichTextStyleType;
 }
 export interface RoomAuthMessage {
   goldenEnvelopeMessage: RoomAuthMessageGoldenEnvelope | undefined;
@@ -598,8 +615,10 @@ export interface RoomAuthStatus {
   chat: boolean;
   chatl2: boolean;
   chatsubonly: boolean;
+  commentAutoTranslation: boolean;
   commentmention: string;
   commentTrayStatus: string;
+  CommercePermission: number;
   communityflagged: boolean;
   communityflaggedreview: boolean;
   creditEntranceForAudience: boolean;
@@ -608,6 +627,8 @@ export interface RoomAuthStatus {
   customizablepoll: string;
   danmaku: boolean;
   deprecated1: boolean;
+  deprecated118: string[];
+  deprecated119: string;
   deprecated2: string;
   deprecated3: string;
   deprecated4: string;
@@ -654,6 +675,7 @@ export interface RoomAuthStatus {
   roomcontributor: boolean;
   secretroom: string;
   share: boolean;
+  ShareEffect: RoomAuthStatusShareEffectTarget;
   shoppingranking: number;
   showCreditWidget: boolean;
   spamcomments: boolean;
@@ -684,16 +706,23 @@ export interface RoomDecoration {
 }
 export interface RoomStats {
   commentCount: string;
+  deprecated1: string;
+  deprecated2: string;
+  diggCount: string;
   enterCount: number;
   fanTicket: string;
   followCount: number;
   giftUvCount: number;
   id: string;
   idStr: string;
+  likeCount: string;
+  replayFanTicket: string;
   replayViewers: number;
   roomFollowCount: string;
   shareCount: number;
   totalUser: number;
+  totalUserDesp: string;
+  userCountComposition: Uint8Array;
   watchUserCount: string;
   watermelon: number;
 }
@@ -708,7 +737,7 @@ export interface RoomSticker {
   image: ImageModel | undefined;
   name: string;
   ninePatchImage: ImageModel | undefined;
-  reviewStatus: number;
+  reviewStatus: RoomStickerStatus;
   screenHeight: string;
   screenWidth: string;
   starlingKey: string;
@@ -726,9 +755,9 @@ export interface RoomStickerAuditInfo {
 }
 export interface SceneryContent {
   imageContent: ImageContent | undefined;
-  imageTransition: number;
+  imageTransition: ImageTransition;
   scenerySource: string;
-  sceneryType: number;
+  sceneryType: SceneryContentSceneryType;
   templateImageContent: ImageContent | undefined;
 }
 export interface SchemeInfo {
@@ -739,7 +768,7 @@ export interface SchemeInfo {
 }
 export interface ShortTouchItem {
   activityId: string;
-  animeType: number;
+  animeType: ShortTouchItemAnimeType;
   fcSecond: string;
   height: string;
   iconSkin: string;
@@ -764,8 +793,20 @@ export interface ShortTouchTemplateData {
   endTime: string;
   hasInteracted: number;
   logParams: string;
+  sceneTextMap: {
+    [key: string]: ShortTouchText;
+  };
   sendUserId: string;
+  skinId: string;
   status: number;
+}
+export interface ShortTouchTemplateData_SceneTextMapEntry {
+  key: string;
+  value: ShortTouchText | undefined;
+}
+export interface ShortTouchText {
+  desc: string;
+  title: string;
 }
 export interface ShrinkSpec {
   enable: boolean;
@@ -774,7 +815,7 @@ export interface ShrinkSpec {
 export interface SizeSpec {
   maxSize: MeasureSpec | undefined;
   minSize: MeasureSpec | undefined;
-  mode: number;
+  mode: ImageSizeMode;
   value: number;
 }
 export interface SourcePB {
@@ -789,13 +830,24 @@ export interface SourcePB {
 }
 export interface StarCommentPermissionSwitch {
   offreason: string;
-  status: number;
+  status: RoomAuthStatusStarCommentPermissionSwitchStatus;
 }
 export interface StrokeStyle {
   color: string;
   offsetX: number;
   offsetY: number;
   width: number;
+}
+export interface TextGradientStyle {
+  angle: number;
+  stops: GradientStop[];
+}
+export interface TextShadowStyle {
+  color: string;
+  fadeRadius: number;
+  mode: TextShadowMode;
+  offsetX: number;
+  offsetY: number;
 }
 export interface TextSpan {
   styleRef: string;

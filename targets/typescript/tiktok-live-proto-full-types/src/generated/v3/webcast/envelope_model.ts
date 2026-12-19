@@ -26,3 +26,7 @@ export interface EnvelopeReward {
 export interface EnvelopeRewardPool {
   rewards: EnvelopeReward[];
 }
+export interface EnvelopeRushThresholdSelected {
+  thresholdType: number;
+  thresholdValue: string;
+}

@@ -6,7 +6,7 @@
 
 /* eslint-disable */
 import type { ImageModel } from "../base/messages.js";
-import type { BattleABTestType, EffectStruct, IceShowdownSetting } from "../data/messages.js";
+import type { BattleABTestType, BattleItemCardQueueType, BattleItemCardType, BattleSeriesFormat, BattleSeriesPhase, BattleSeriesSideType, BattleSeriesTerminationReason, BattleType, CommunitySlotType, EffectStruct, IceShowdownSetting, MatchProgressBarEffectLevel, MatchTheme, MatchTitleBarTriggerType, MusicCardDetectionResult, ProgressBarGiftDisplayScope, ProgressBarGiftEffectLevel } from "../data/messages.js";
 import type { BattleUserArmies } from "../message/battle.js";
 import type { Text } from "../message/common.js";
 export const protobufPackage = "webcast.model.live.match";
@@ -101,6 +101,59 @@ export interface BattleRivalTag {
   content: string;
   iconImage: ImageModel | undefined;
 }
+export interface BattleSeriesConfig {
+  format: BattleSeriesFormat;
+  transitionDurationSec: number;
+}
+export interface BattleSeriesContext {
+  config: BattleSeriesConfig | undefined;
+  currentBattleId: string;
+  currentRound: number;
+  finalResult: BattleSeriesFinalResult | undefined;
+  interruptedSideId: string;
+  interruptedUserId: string;
+  lastRound: BattleSeriesRoundSnapshot | undefined;
+  maxRoundCount: number;
+  nextBattleStartTimeMs: string;
+  phase: BattleSeriesPhase;
+  seriesId: string;
+  sides: BattleSeriesSide[];
+  terminationReason: BattleSeriesTerminationReason;
+  version: string;
+  winCountBySideId: {
+    [key: string]: number;
+  };
+}
+export interface BattleSeriesContext_WinCountBySideIdEntry {
+  key: string;
+  value: number;
+}
+export interface BattleSeriesFinalResult {
+  completedRoundCount: number;
+  finalBattleId: string;
+  sideOutcome: {
+    [key: string]: number;
+  };
+}
+export interface BattleSeriesFinalResult_SideOutcomeEntry {
+  key: string;
+  value: number;
+}
+export interface BattleSeriesRoundSnapshot {
+  battleId: string;
+  roundNo: number;
+  sideOutcome: {
+    [key: string]: number;
+  };
+}
+export interface BattleSeriesRoundSnapshot_SideOutcomeEntry {
+  key: string;
+  value: number;
+}
+export interface BattleSeriesSide {
+  sideId: string;
+  sideType: BattleSeriesSideType;
+}
 export interface BattleTask {
   battleBonusConfig: BattleBonusConfig | undefined;
   battleBonusStatus: BattleBonusStatus | undefined;
@@ -160,8 +213,40 @@ export interface BestTeammateRelation {
   bestTeammateId: string;
   userId: string;
 }
+export interface ChallengeInfo {
+  anchorAbInfo: string;
+  anchorDecisions: {
+    [key: string]: number;
+  };
+  challengeId: string;
+  countDownBarColor: GradientColor | undefined;
+  countDownEmoji: EmojiResource | undefined;
+  detailPageColor: {
+    [key: string]: GradientColor;
+  };
+  negotiationEndTimestamp: string;
+  playbookContentId: string;
+  playbookIcon: ImageModel | undefined;
+  playbookId: string;
+  playbookIntroSchema: string;
+  playbookIntroText: Text | undefined;
+  playbookNameBorderColor: string;
+  playbookNameColor: GradientColor | undefined;
+  playbookNameText: Text | undefined;
+  skipEmoji: EmojiResource | undefined;
+  skipText: Text | undefined;
+  startText: Text | undefined;
+}
+export interface ChallengeInfo_DetailPageColorEntry {
+  key: string;
+  value: GradientColor | undefined;
+}
+export interface ChallengeInfo_AnchorDecisionsEntry {
+  key: string;
+  value: number;
+}
 export interface CohostContentGuideInfo {
-  recommendedBattleType: number;
+  recommendedBattleType: BattleType;
 }
 export interface CommonCardInfo {
   cardImage: ImageModel | undefined;
@@ -179,7 +264,7 @@ export interface CommunityActiveDecoration {
   images: {
     [key: number]: ImageModel;
   };
-  slotType: number;
+  slotType: CommunitySlotType;
 }
 export interface CommunityActiveDecoration_ImagesEntry {
   key: number;
@@ -232,9 +317,9 @@ export interface EffectingCard_CardQueueMapEntry {
 }
 export interface EffectingCardQueue {
   cardQueue: EffectingCardQueueItem[];
-  queueType: number;
+  queueType: BattleItemCardQueueType;
   queueVersion: string;
-  validCardTypes: number[];
+  validCardTypes: BattleItemCardType[];
 }
 export interface EffectingCardQueueItem {
   criticalStrikeCards: CriticalStrikeCardInfo | undefined;
@@ -247,6 +332,13 @@ export interface EffectingCardQueueItem {
   top3Cards: Top3CardInfo | undefined;
   vaultGlovesCards: VaultGloveCardInfo | undefined;
   waveCards: WaveCardInfo | undefined;
+}
+export interface EmojiResource {
+  backgroundImage: ImageModel | undefined;
+  emojiImage: ImageModel | undefined;
+  emojiText: Text | undefined;
+  textBorderColor: string;
+  textColor: GradientColor | undefined;
 }
 export interface EnigmaBattleExtraInfo {
   hasStarted: boolean;
@@ -293,6 +385,11 @@ export interface GoofyEffectInfo {
   isRandomEffect: boolean;
   specificResourceId: string;
 }
+export interface GradientColor {
+  endColor: string;
+  startColor: string;
+  type: string;
+}
 export interface HighScoreControlCfg {
   normalControlApplied: boolean;
   originDisplayToUserList: string[];
@@ -311,7 +408,7 @@ export interface LeagueScoreInfo {
   isActivityPeriod: boolean;
   isOptOut: boolean;
   leftIcon: ImageModel | undefined;
-  matchTheme: number;
+  matchTheme: MatchTheme;
   rightIcon: ImageModel | undefined;
   rightSchemaJumpLink: string;
 }
@@ -325,6 +422,20 @@ export interface MatchInvitePanelConfig {
 }
 export interface MatchOpeningAnimationConfig {
   startAnimationRule: string;
+  startAnimationRules: string[];
+}
+export interface MatchProgressBarEffectInfo {
+  effectLevel: MatchProgressBarEffectLevel;
+  enigmaEffectLevel: MatchProgressBarEffectLevel;
+  enigmaLeadingAnchorId: string;
+  leadingAnchorId: string;
+}
+export interface MatchProgressBarGiftEffect {
+  displayScope: ProgressBarGiftDisplayScope;
+  effectLevel: ProgressBarGiftEffectLevel;
+  scoreDelta: string;
+  senderAvatarThumb: ImageModel | undefined;
+  targetUserId: string;
 }
 export interface MatchPunishEffectInfo {
   effectToEffectStructMap: {
@@ -350,7 +461,7 @@ export interface MatchPunishExtraInfo {
 export interface MatchThemeDisplayResource {
   matchInvitePanelConfig: MatchInvitePanelConfig | undefined;
   matchOpeningAnimationConfig: MatchOpeningAnimationConfig | undefined;
-  matchTheme: number;
+  matchTheme: MatchTheme;
   matchTitleBarConfig: MatchTitleBarConfig | undefined;
 }
 export interface MatchTitleBarConfig {
@@ -361,14 +472,14 @@ export interface MatchTitleBarDisplayRule {
   trigger: MatchTitleBarTrigger | undefined;
 }
 export interface MatchTitleBarTrigger {
-  type: number;
+  type: MatchTitleBarTriggerType;
 }
 export interface MusicCardInfo {
   awardStartTimeSec: string;
   common: CommonCardInfo | undefined;
   criticalStrikeRateHigh: string;
   criticalStrikeRateLow: string;
-  detectionResult: number;
+  detectionResult: MusicCardDetectionResult;
   multiple: string;
 }
 export interface PlaybookBizExtra {

@@ -2,12 +2,14 @@
 // versions:
 //   protoc-gen-ts_proto  v2.11.6
 //   protoc               v5.27.5
-// source: webcast/chatroom/model/interact_messages.proto
+// source: webcast/chatroom/model/interact/messages.proto
 
 /* eslint-disable */
-import type { ImageModel } from "../../model/base/messages.js";
-import type { CohostABTestType, CoHostPermissoinType, LinkmicPlayType, LinkmicUserStatus, OptPairStatus, TagV2TagClassification } from "../../model/data/messages.js";
-import type { UserInfo } from "../../shared/messages.js";
+import type { BattleInvitationRole, BattleInviteType } from "../../../linkmic/battle_common.js";
+import type { ImageModel } from "../../../model/base/messages.js";
+import type { CohostABTestType, CohostInvitationRoleType, CoHostPermissoinType, LinkmicPlayType, LinkmicShareRevenueSetting, LinkmicUserSettingMultiGuestShareRevenueRatio, LinkmicUserStatus, MatchPreferenceTag, OptPairStatus, RivalExtraInfoInviteBlockReason, TagV2TagClassification } from "../../../model/data/messages.js";
+import type { UserInfo } from "../../../shared/messages.js";
+import type { PreferenceMatchOutcome } from "./audience.js";
 export const protobufPackage = "webcast.chatroom.model.interact";
 export interface ActivityBadgeInfo {
   backgroundColor: string;
@@ -25,12 +27,12 @@ export interface ActivityBadgeInfo_EventTraceEntry {
 export interface BattleGamePlayContent {
   battleId: string;
   groupChannelId: string;
-  inviteType: number;
+  inviteType: BattleInviteType;
   sourceType: string;
   teamMember: TeamUser[];
 }
 export interface BattleGamePlayContentUserInfo {
-  invitationRole: number;
+  invitationRole: BattleInvitationRole;
   roomId: string;
   userId: string;
 }
@@ -133,8 +135,8 @@ export interface LinkmicDisplayTextPieces {
 }
 export interface LinkmicShareRevenueSettingStruct {
   enableSettingRatio: boolean;
-  linkmicShareRevenueSetting: number;
-  linkmicShareRevenueSettingRatio: number;
+  linkmicShareRevenueSetting: LinkmicShareRevenueSetting;
+  linkmicShareRevenueSettingRatio: LinkmicUserSettingMultiGuestShareRevenueRatio;
   shareRevenueSettingVersionCode: string;
 }
 export interface OptPairInfo {
@@ -142,10 +144,13 @@ export interface OptPairInfo {
   mappingId: string;
   optPairStatus: OptPairStatus;
   optPairType: string;
+  playbookId: string;
+  source: number;
+  taskDurationSec: string;
   teamInfo: TeamInfo[];
 }
 export interface RandomMatchContent {
-  matchedPreferenceTag: number;
+  matchedPreferenceTag: MatchPreferenceTag;
   matchId: string;
   pairedGroupList: UserGroup[];
   pairedTime: string;
@@ -153,18 +158,19 @@ export interface RandomMatchContent {
 }
 export interface RandomMatchContentUserInfo {
   avatarThumb: ImageModel | undefined;
-  invitationRoleType: number;
+  invitationRoleType: CohostInvitationRoleType;
   nickname: string;
+  preferenceOutcomes: PreferenceMatchOutcome[];
   roomId: string;
   userId: string;
 }
 export interface RivalOptPairLinkmicStatus {
-  blockReason: number;
+  blockReason: RivalExtraInfoInviteBlockReason;
   isInLinkmic: {
     [key: string]: boolean;
   };
   optPairInfo: OptPairInfo | undefined;
-  playType: number;
+  playType: LinkmicPlayType;
   requestRoomList: string[];
 }
 export interface RivalOptPairLinkmicStatus_IsInLinkmicEntry {

@@ -6,10 +6,10 @@
 
 /* eslint-disable */
 import type { CohostContent, ContentInviteSource, JoinRoomDirectBizContent, KickOutBizContent } from "../../im.js";
-import type { LinkMicUserAdminType } from "../../linkmic/common.js";
+import type { LinkedSubReason, LinkMicUserAdminType } from "../../linkmic/common.js";
 import type { User } from "../../model/base/user_2.js";
-import type { LinkmicShareRevenueSetting, LinkUserType, MultiGuestOutsideRoomInviteSource } from "../../model/data/messages.js";
-import type { LinkmicShareRevenueSettingStruct } from "./interact_messages.js";
+import type { LinkmicShareRevenueSetting, LinkUserType, MGMatchType, MGSourceRole, MultiGuestOutsideRoomInviteSource } from "../../model/data/messages.js";
+import type { LinkmicShareRevenueSettingStruct } from "./interact/messages.js";
 import type { MultiLiveAnchorPanelSettings } from "./multilive.js";
 export const protobufPackage = "webcast.chatroom.model.multiguestv3";
 export interface ApplyBizContent {
@@ -31,7 +31,7 @@ export interface InviteBizContent {
 }
 export interface JoinDirectBizContent {
   isFullPositionPreApproved: boolean;
-  mgSourceRole: number;
+  mgSourceRole: MGSourceRole;
   outsideRoomInviteSource: MultiGuestOutsideRoomInviteSource;
   replyImMsgId: string;
 }
@@ -50,10 +50,10 @@ export interface PermitBizContent {
   isApplyAutoApproved: boolean;
   isFullPositionPreApproved: boolean;
   isQuickCallAutoApproved: boolean;
-  linkedSubReason: number;
+  linkedSubReason: LinkedSubReason;
   linkTypePermission: string;
   linkUserType: LinkUserType;
-  mgMatchType: number;
+  mgMatchType: MGMatchType;
   operatorLinkAdminType: LinkMicUserAdminType;
   operatorUserInfo: User | undefined;
 }

@@ -5,10 +5,10 @@
 // source: webcast/model/live/match_battle_info_response.proto
 
 /* eslint-disable */
-import type { GiftGalleryBadgeInfo } from "../../chatroom/model/interact_messages.js";
+import type { GiftGalleryBadgeInfo } from "../../chatroom/model/interact/messages.js";
 import type { BattleDisplayConfig, BattleResult, BattleUserArmies } from "../message/battle.js";
 import type { BattleSetting } from "../message/battle_setting.js";
-import type { AnchorMatchSettings, BattleABTestSetting, BattleComboInfo, BattleEffectInfos, BattleFeatureFlags, BattleTask, BattleTeamResult, BattleTeamUserArmies, BattleTruthOrDare, BattleUserInfo, EffectingCard, EnigmaBattleExtraInfo, EnigmaBattleSetting, HighScoreControlCfg, IceShowdownInfo, LeagueScoreInfo, MatchThemeDisplayResource, TeamMatchCampaign, VirtualTicketEnvelopeInfoList } from "./match.js";
+import type { AnchorMatchSettings, BattleABTestSetting, BattleComboInfo, BattleEffectInfos, BattleFeatureFlags, BattleTask, BattleTeamResult, BattleTeamUserArmies, BattleTruthOrDare, BattleUserInfo, ChallengeInfo, EffectingCard, EnigmaBattleExtraInfo, EnigmaBattleSetting, HighScoreControlCfg, IceShowdownInfo, LeagueScoreInfo, MatchProgressBarEffectInfo, MatchProgressBarGiftEffect, MatchThemeDisplayResource, TeamMatchCampaign, VirtualTicketEnvelopeInfoList } from "./match.js";
 export const protobufPackage = "webcast.model.live.match";
 export interface BattleInfoResponse {
   abTestSetting: BattleABTestSetting[];
@@ -37,6 +37,7 @@ export interface BattleInfoResponse {
   battleTask: BattleTask | undefined;
   battleTruthOrDare: BattleTruthOrDare | undefined;
   bubbleText: string;
+  challengeInfo: ChallengeInfo | undefined;
   channelId: string;
   channelIdStr: string;
   effectInfos: BattleEffectInfos | undefined;
@@ -51,7 +52,9 @@ export interface BattleInfoResponse {
   leagueScoreInfoMap: {
     [key: string]: LeagueScoreInfo;
   };
+  matchProgressBarEffectInfo: MatchProgressBarEffectInfo | undefined;
   matchThemeDisplayResource: MatchThemeDisplayResource | undefined;
+  progressBarGiftEffect: MatchProgressBarGiftEffect | undefined;
   supportedActions: {
     [key: string]: boolean;
   };

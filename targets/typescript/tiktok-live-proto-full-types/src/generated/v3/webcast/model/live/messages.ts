@@ -5,10 +5,13 @@
 // source: webcast/model/live/messages.proto
 
 /* eslint-disable */
+import type { LayoutState, SpotInfo } from "../../linkmic/common.js";
 import type { VideoMetaInfo } from "../../replay_proto.js";
+import type { OwnRoom } from "../../shared/messages.js";
 import type { ImageModel } from "../base/messages.js";
-import type { FansClubInfo, OwnRoom, SubscribeInfo } from "../base/user.js";
-import type { AILiveSummary, PaidEventPaidType } from "../data/messages.js";
+import type { FansClubInfo, SubscribeInfo } from "../base/user.js";
+import type { ActivityStatus, ActivityType, AgeIntervalEnum, AgeRestrictedSource, AILiveSummary, BattleType, BoardSource, CaptionInfoCaptionLocation, CaptionInfoCaptionShowType, CustomTabTabSchemaType, EcommerceRoomTagEcommerceRoomTagType, GamepadPinStatus, GamepadShowStatus, GamepadTaskType, LandscapeEnlargeView, MsgNotifyComponentType, MsgNotifySubComponentType, NotifyBiz, NotifyComponent, NotifyScene, PaidEventPaidType, PortraitEnlargeView, RoomAuthStatusAnchorLevelPermissionSwitch, ShowStatus, SmartFollowUpContactType, SMBIndustryType, SMBLivePreviewPreviewType, SMBOptInSource, SMBOptInStatus, SMBServiceType, StreamUrlDrmType, SubQueueJoinStatus, SubQueueStatus, TogglePosition, TopFrameBannerType, UpsellMethod, WatchReasonV2ItemType } from "../data/messages.js";
+import type { PerformCountdown } from "../live_interact/competition_model.js";
 import type { RTCExtraInfo } from "../message/linkcore.js";
 export const protobufPackage = "webcast.model.live";
 export interface AIAnchorAboutMeInfo {
@@ -24,41 +27,41 @@ export interface ActivityToggleInfo {
   activityToggleText: string;
 }
 export interface AgeRestricted {
-  ageinterval: number;
+  ageinterval: AgeIntervalEnum;
   restricted: boolean;
-  source: number;
+  source: AgeRestrictedSource;
 }
 export interface AnchorLevelPermission {
-  beauty: number;
-  commentFilter: number;
-  commentSetting: number;
-  customizablePoll: number;
-  donationSticker: number;
-  effects: number;
-  flip: number;
-  fullScreenMode: number;
-  goodyBag: number;
-  hearYourOwnVoice: number;
-  interactionquestion: number;
-  karaoke: number;
-  liveBackground: number;
-  liveCenter: number;
-  liveIntro: number;
-  mirror: number;
-  moderatorSetting: number;
-  pauseLive: number;
-  pictionary: number;
-  pin: number;
-  playTogether: number;
-  poll: number;
-  portal: number;
-  promote: number;
-  share: number;
-  sticker: number;
-  topic: number;
-  treasureBox: number;
-  viewerRankList: number;
-  voiceEffect: number;
+  beauty: RoomAuthStatusAnchorLevelPermissionSwitch;
+  commentFilter: RoomAuthStatusAnchorLevelPermissionSwitch;
+  commentSetting: RoomAuthStatusAnchorLevelPermissionSwitch;
+  customizablePoll: RoomAuthStatusAnchorLevelPermissionSwitch;
+  donationSticker: RoomAuthStatusAnchorLevelPermissionSwitch;
+  effects: RoomAuthStatusAnchorLevelPermissionSwitch;
+  flip: RoomAuthStatusAnchorLevelPermissionSwitch;
+  fullScreenMode: RoomAuthStatusAnchorLevelPermissionSwitch;
+  goodyBag: RoomAuthStatusAnchorLevelPermissionSwitch;
+  hearYourOwnVoice: RoomAuthStatusAnchorLevelPermissionSwitch;
+  interactionquestion: RoomAuthStatusAnchorLevelPermissionSwitch;
+  karaoke: RoomAuthStatusAnchorLevelPermissionSwitch;
+  liveBackground: RoomAuthStatusAnchorLevelPermissionSwitch;
+  liveCenter: RoomAuthStatusAnchorLevelPermissionSwitch;
+  liveIntro: RoomAuthStatusAnchorLevelPermissionSwitch;
+  mirror: RoomAuthStatusAnchorLevelPermissionSwitch;
+  moderatorSetting: RoomAuthStatusAnchorLevelPermissionSwitch;
+  pauseLive: RoomAuthStatusAnchorLevelPermissionSwitch;
+  pictionary: RoomAuthStatusAnchorLevelPermissionSwitch;
+  pin: RoomAuthStatusAnchorLevelPermissionSwitch;
+  playTogether: RoomAuthStatusAnchorLevelPermissionSwitch;
+  poll: RoomAuthStatusAnchorLevelPermissionSwitch;
+  portal: RoomAuthStatusAnchorLevelPermissionSwitch;
+  promote: RoomAuthStatusAnchorLevelPermissionSwitch;
+  share: RoomAuthStatusAnchorLevelPermissionSwitch;
+  sticker: RoomAuthStatusAnchorLevelPermissionSwitch;
+  topic: RoomAuthStatusAnchorLevelPermissionSwitch;
+  treasureBox: RoomAuthStatusAnchorLevelPermissionSwitch;
+  viewerRankList: RoomAuthStatusAnchorLevelPermissionSwitch;
+  voiceEffect: RoomAuthStatusAnchorLevelPermissionSwitch;
 }
 export interface AudienceLinkmicRelation {
   relationMap: {
@@ -77,17 +80,19 @@ export interface BcToggleInfo {
   bcToggleShowInterval: number;
   bcToggleText: string;
   ecomBcToggle: number;
-  position: number;
+  position: TogglePosition;
 }
 export interface BoardUsingInfo {
-  recommendSource: number;
+  recommendSource: BoardSource;
   usingBoard: string;
 }
 export interface CaptionInfo {
   alignStream: boolean;
-  location: number;
+  allTransLanguages: string[];
+  captionScene: string;
+  location: CaptionInfoCaptionLocation;
   open: boolean;
-  showType: number;
+  showType: CaptionInfoCaptionShowType;
   supportLang: string[];
 }
 export interface ChannelInfo {
@@ -133,14 +138,17 @@ export interface CreateLinkmicInfo {
   channelId: string;
   info: RTCExtraInfo | undefined;
   isResume: number;
+  layout: LayoutState | undefined;
+  multiGuestRespExtra: Uint8Array;
   selfLinkMicId: string;
+  spotList: SpotInfo[];
 }
 export interface CustomTab {
   id: string;
   tabBizName: string;
   tabPriority: string;
   tabSchema: string;
-  tabSchemaType: number;
+  tabSchemaType: CustomTabTabSchemaType;
   tabTitle: string;
 }
 export interface CustomTabInfo {
@@ -187,8 +195,8 @@ export interface EPIFeatureValue_StringFeatureEntry {
 export interface EcommerceActivityInfo {
   activityId: string;
   activitySchema: string;
-  activityStatus: number;
-  activityType: number;
+  activityStatus: ActivityStatus;
+  activityType: ActivityType;
   mainTitle: SimpleText | undefined;
   shareSchema: string;
   shareTitle: SimpleText | undefined;
@@ -207,7 +215,7 @@ export interface EcommerceRoomTag {
   tagIconLight: ImageModel | undefined;
   tagName: string;
   tagShowTime: string;
-  tagType: number;
+  tagType: EcommerceRoomTagEcommerceRoomTagType;
 }
 export interface EffectInfo {
   effectId: string;
@@ -218,8 +226,8 @@ export interface EnlargeViewInfo {
   abResult: boolean;
   enablerEnlargeView: boolean;
   inEnlargeBlacklist: boolean;
-  landscapeView: number;
-  portraitView: number;
+  landscapeView: LandscapeEnlargeView;
+  portraitView: PortraitEnlargeView;
 }
 export interface EnterNearByInfo {
   label: string;
@@ -282,6 +290,21 @@ export interface GiftSuspension {
   status: number;
   toast: string;
 }
+export interface GroupLiveAgencyRankListInfo {
+  competitionId: string;
+  competitionIdStr: string;
+  competitionType: BattleType;
+  endTimestamp: string;
+  performCountdown: PerformCountdown | undefined;
+  startTimestamp: string;
+}
+export interface GroupLiveGroupRankListInfo {
+  competitionId: string;
+  competitionIdStr: string;
+  competitionType: BattleType;
+  endTimestamp: string;
+  startTimestamp: string;
+}
 export interface GroupLiveMember {
   avatar: ImageModel | undefined;
   nickname: string;
@@ -291,6 +314,7 @@ export interface GroupLiveSession {
   groupLiveMembers: GroupLiveMember[];
   isGroupLiveSession: boolean;
   lastVisitTime: string;
+  memberScope: string;
 }
 export interface GuestInfo {
   avatarUrl: string;
@@ -301,7 +325,7 @@ export interface HighlightFragmentInfo {
   fragmentList: LiveFragmentDetail[];
 }
 export interface HighlightToolbarComInfo {
-  highlightComTypes: number[];
+  highlightComTypes: MsgNotifySubComponentType[];
   priority: string;
 }
 export interface LikeIconInfo {
@@ -356,21 +380,21 @@ export interface MsgNotifyComponentAvoidRuleV2 {
   avoidScene: string[];
   avoidWatchEarlyMs: string;
   canBeInterrupt: boolean;
-  componentType: number;
+  componentType: MsgNotifyComponentType;
   firstRecoverInfo: MsgNotifyComponentRecoverInfo | undefined;
   interruptRecoverInfo: MsgNotifyComponentRecoverInfo | undefined;
   maxActiveCount: number;
   maxRecoverRemainMs: string;
   priority: string;
   recoverThresholdMs: string;
-  subComponentType: number;
+  subComponentType: MsgNotifySubComponentType;
 }
 export interface MsgNotifyComponentRecoverInfo {
   delayMs: string;
   recover: boolean;
 }
 export interface MsgNotifyQuota {
-  componentType: number;
+  componentType: MsgNotifyComponentType;
   defaultCount: string;
   positionCountMap: {
     [key: string]: string;
@@ -381,12 +405,12 @@ export interface MsgNotifyQuota_PositionCountMapEntry {
   value: string;
 }
 export interface MsgNotifyWatchContinuousQuota {
-  componentType: number;
+  componentType: MsgNotifyComponentType;
   count: string;
   coutinuousRoomCnt: string;
 }
 export interface MsgNotifyWatchEarlyQuota {
-  componentType: number;
+  componentType: MsgNotifyComponentType;
   count: string;
   watchMillSeconds: string;
 }
@@ -397,7 +421,7 @@ export interface MusicInfo {
   coverThumbUrl: MusicUrlStruct | undefined;
   id: string;
   songId: string;
-  status: number;
+  status: ShowStatus;
   title: string;
 }
 export interface MusicUrlStruct {
@@ -412,9 +436,9 @@ export interface NotifyFCConfig {
   quotaList: NotifyQuota[];
 }
 export interface NotifyPublicCommonParams {
-  biz: number;
-  component: number;
-  scene: number;
+  biz: NotifyBiz;
+  component: NotifyComponent;
+  scene: NotifyScene;
   userType: number;
 }
 export interface NotifyQuota {
@@ -451,10 +475,10 @@ export interface ParallelPullStreamInfo {
 }
 export interface PartnershipGameInfo {
   gameId: string;
-  pinStatus: number;
-  showStatus: number;
+  pinStatus: GamepadPinStatus;
+  showStatus: GamepadShowStatus;
   taskId: string;
-  taskType: number;
+  taskType: GamepadTaskType;
 }
 export interface PartnershipInfo {
   gameInfoList: PartnershipGameInfo[];
@@ -463,9 +487,9 @@ export interface PartnershipInfo {
   promotingGameId: string;
   promotingRoom: boolean;
   promotingTaskId: string;
-  promotingTaskType: number;
+  promotingTaskType: GamepadTaskType;
   showTaskId: string;
-  showTaskType: number;
+  showTaskType: GamepadTaskType;
   taskIdList: string[];
 }
 export interface PinInfo {
@@ -494,7 +518,7 @@ export interface PreviewItem {
   content: string;
   iconToken: string;
   title: string;
-  type: number;
+  type: SMBLivePreviewPreviewType;
 }
 export interface PreviewProductCardInfo {
   recommendInfo: string;
@@ -530,15 +554,17 @@ export interface Quality {
   iconType: number;
   level: number;
   name: string;
+  resolution: string;
   sdkKey: string;
+  vCodec: string;
 }
 export interface QueueInfo {
   currentUserId: string;
-  joinStatus: number;
+  joinStatus: SubQueueJoinStatus;
   memberCount: string;
   queueId: string;
   queueTitle: string;
-  status: number;
+  status: SubQueueStatus;
 }
 export interface QuickGift {
   diamondCount: string;
@@ -580,20 +606,22 @@ export interface RoomCreateUserInfo {
 }
 export interface SMBIndustryInfo {
   industryId: string;
-  type: number;
+  type: SMBIndustryType;
 }
 export interface SMBInfo {
   activeSkuCount: string;
-  activeSkuTypeList: number[];
+  activeSkuTypeList: SMBServiceType[];
   allSkuCount: string;
-  allSkuTypeList: number[];
+  allSkuTypeList: SMBServiceType[];
   creatorServicePlusSwitch: boolean;
   creatorSingleSkuSchema: string;
-  optInStatus: number;
+  optInStatus: SMBOptInStatus;
   publicRoomParam: {
     [key: string]: string;
   };
-  smbOptInSource: number;
+  smartFollowupContactType: SmartFollowUpContactType;
+  smartFollowupEnabled: boolean;
+  smbOptInSource: SMBOptInSource;
 }
 export interface SMBInfo_PublicRoomParamEntry {
   key: string;
@@ -620,6 +648,13 @@ export interface SecondaryPageInfo {
   logo: string;
   title: string;
 }
+export interface ShowRoomInfo {
+  introduction: ShowRoomIntroduction | undefined;
+}
+export interface ShowRoomIntroduction {
+  content: string;
+  title: string;
+}
 export interface SimpleText {
   highlightText: string;
   text: string;
@@ -637,6 +672,7 @@ export interface SkinDrawerEntrance {
 }
 export interface SkinHostAccount {
   bgImage: ImageModel | undefined;
+  style: string;
 }
 export interface SrConfig {
   antialiasing: boolean;
@@ -673,7 +709,7 @@ export interface StreamUrl {
   completePushUrls: string[];
   defaultAudioTrackLang: string[];
   defaultResolution: string;
-  drmType: number;
+  drmType: StreamUrlDrmType;
   extra: StreamUrlExtra | undefined;
   flvPullUrl: {
     [key: string]: string;
@@ -706,6 +742,7 @@ export interface StreamUrl {
   streamLanguage: string;
   streamSizeHeight: string;
   streamSizeWidth: string;
+  vrType: number;
 }
 export interface StreamUrl_ResolutionNameEntry {
   key: string;
@@ -744,11 +781,18 @@ export interface StreamUrlExtra {
 }
 export interface SubUpsellInfo {
   schema: string;
-  upsellMethod: number;
+  upsellMethod: UpsellMethod;
+}
+export interface TTLSFeedDefaultInfo {
+  iconType: string;
+  subTitle: string;
+  title: string;
 }
 export interface TTLSRoomInfo {
   cartLink: string;
+  extra: string;
   pinProductId: string;
+  preloadShelf: boolean;
   productCount: number;
 }
 export interface TaxonomyTagInfo {
@@ -761,7 +805,7 @@ export interface ToolbarConfig {
 export interface TopFrameBannerInfo {
   logoList: TopFrameBannerLogo[];
   title: string;
-  type: number;
+  type: TopFrameBannerType;
 }
 export interface TopFrameBannerLogo {
   uri: string;
@@ -773,6 +817,6 @@ export interface WatchReasonV2Item {
   content: string;
   style: number;
   tagIds: number[];
-  type: number;
+  type: WatchReasonV2ItemType;
   watchReasonIds: number[];
 }

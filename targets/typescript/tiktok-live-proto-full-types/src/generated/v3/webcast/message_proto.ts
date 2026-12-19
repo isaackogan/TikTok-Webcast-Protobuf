@@ -7,8 +7,8 @@
 /* eslint-disable */
 import type { ImageModel } from "./model/base/messages.js";
 import type { CreatorScoreProfile } from "./model/base/user.js";
-import type { DisplayControlHorizontalOnclickTriggerType, GrantGroup, ResourceLocation, UserEcommerceEntranceCreatorType, UserEcommerceEntranceEntranceType, UserEcommerceEntranceSellingPointLiveSellingPointType, UserEcommerceEntranceShopEntranceInfoStoreLabelShopIdentityLabelType, UserEcommerceEntranceShopEntranceInfoStoreLabelStoreBrandLabelType, UserEcommerceEntranceViewVersion } from "./model/data/messages.js";
-import type { ShopLabelImage } from "./shared/anchor_info.js";
+import type { DisplayControlHorizontalOnclickTriggerType, GrantGroup, LiveProType, ResourceLocation, ToolBar, UserEcommerceEntranceCreatorType, UserEcommerceEntranceEntranceType, UserEcommerceEntranceSellingPointLiveSellingPointType, UserEcommerceEntranceShopEntranceInfoStoreLabelShopIdentityLabelType, UserEcommerceEntranceShopEntranceInfoStoreLabelStoreBrandLabelType, UserEcommerceEntranceViewVersion } from "./model/data/messages.js";
+import type { FollowInfo, OwnRoom, ShopLabelImage } from "./shared/messages.js";
 export const protobufPackage = "webcast.message.proto";
 export interface AnchorActivityTaskProgress {
   taskIconUrl: string;
@@ -47,7 +47,7 @@ export interface LiveProInfo {
   gamerLabel: ImageModel | undefined;
   isLivePro: boolean;
   label: ImageModel | undefined;
-  liveProType: number;
+  liveProType: LiveProType;
   showBanner: boolean;
 }
 export interface PerceptionFeedbackOption {
@@ -129,7 +129,7 @@ export interface StoreOfficialLabel {
   labelTypeStr: string;
 }
 export interface ToolBarManagement {
-  mergingmorepriority: number[];
+  mergingmorepriority: ToolBar[];
 }
 export interface TopRatedInfo {
   isTopRated: boolean;
@@ -143,4 +143,16 @@ export interface TopRatedStyle {
   overlayTextColor: ShopThemeColor | undefined;
   text: string;
   textColor: ShopThemeColor | undefined;
+}
+export interface UserSummary {
+  avatarLarge: ImageModel | undefined;
+  avatarMedium: ImageModel | undefined;
+  avatarThumb: ImageModel | undefined;
+  displayId: string;
+  followInfo: FollowInfo | undefined;
+  id: string;
+  nickname: string;
+  ownRoom: OwnRoom | undefined;
+  secret: number;
+  secUid: string;
 }

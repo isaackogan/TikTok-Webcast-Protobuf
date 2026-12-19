@@ -7,6 +7,7 @@
 /* eslint-disable */
 import type { ImageModel } from "./base/messages.js";
 import type { GoodyBagBiz, ParticipateMethod, ParticipateThresholdType } from "./data/messages.js";
+import type { ShortTouchTemplateData } from "./messages.js";
 export const protobufPackage = "webcast.model.goody_bag";
 export interface GoodyBagBaseInfo {
   biz: GoodyBagBiz;
@@ -26,6 +27,11 @@ export interface GoodyBagCommonDetail {
   participateMethodContent: string;
   participateThresholdSelected: ParticipateThresholdSelected | undefined;
   winnerHeadcount: number;
+}
+export interface GoodyBagShortTouch {
+  businessType: string;
+  subBusinessType: string;
+  templateData: ShortTouchTemplateData | undefined;
 }
 export interface GoodyBagSkin {
   skinId: string;

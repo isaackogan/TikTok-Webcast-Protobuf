@@ -6,13 +6,13 @@
 
 /* eslint-disable */
 import type { User } from "./base/user_2.js";
-import type { PollEndType, PollKind, PollStatus } from "./data/messages.js";
+import type { PollBusinessScene, PollEndType, PollKind, PollStatus } from "./data/messages.js";
 import type { Gift } from "./merged.js";
 import type { PollOptionInfo } from "./message/messages.js";
 import type { PollVoteLimit, UserVoteInfo } from "./messages.js";
 export const protobufPackage = "webcast.model";
 export interface PollData {
-  businessScene: number;
+  businessScene: PollBusinessScene;
   endTime: string;
   endType: PollEndType;
   gift: Gift | undefined;

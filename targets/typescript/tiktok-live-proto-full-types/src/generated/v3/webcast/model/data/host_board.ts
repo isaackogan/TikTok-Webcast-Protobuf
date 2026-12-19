@@ -32,6 +32,7 @@ export interface ClickAction {
 }
 export interface DisplayPosition {
   alignment: number;
+  displayMode: number;
   marginTop: string;
 }
 export interface HostBoard {
@@ -59,9 +60,12 @@ export interface ImageStyle {
   round: boolean;
 }
 export interface MultiHostBoard {
+  boardStyle: number;
+  curBoardId: string;
   foldable: boolean;
   hostBoardList: HostBoard[];
   position: DisplayPosition | undefined;
+  version: string;
 }
 export interface NavigateToAppRoute {
   route: string;

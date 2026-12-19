@@ -26,6 +26,7 @@ export interface PortalInfo {
 }
 export interface WebcastEnvelopePortalMessage {
   common: CommonMessageData | undefined;
+  hideReason: Uint8Array;
   portalDisplay: number;
   portalInfo: PortalInfo | undefined;
   portalTransTarget: PortalTransTarget | undefined;

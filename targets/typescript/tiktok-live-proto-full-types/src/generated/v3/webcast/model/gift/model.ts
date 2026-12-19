@@ -7,7 +7,7 @@
 /* eslint-disable */
 import type { ImageModel } from "../base/messages.js";
 import type { EnigmaInfo } from "../base/user.js";
-import type { GiftPanelBeaconBubbleType, MatchInfoMultiplierType } from "../data/messages.js";
+import type { DistributionStrategyResourceType, GiftPanelBeaconBubbleType, GoalAuditInfoAuditTaskType, MatchInfoMultiplierType } from "../data/messages.js";
 import type { GoalReward, GoalStats, SubGoalContribution, SubGoalPinInfo } from "../goal.js";
 import type { FaceRecognitionMeta } from "./assets_face_recognition_meta.js";
 export const protobufPackage = "webcast.model.gift.model";
@@ -20,7 +20,7 @@ export interface AssetExtra {
   effectStarlingKey: string;
 }
 export interface AuditInfo {
-  taskType: number;
+  taskType: GoalAuditInfoAuditTaskType;
   violationId: string;
 }
 export interface BEFViewRenderSize {
@@ -29,7 +29,7 @@ export interface BEFViewRenderSize {
 }
 export interface DistributionStrategy {
   assetBase: AssetBase | undefined;
-  resourceType: number;
+  resourceType: DistributionStrategyResourceType;
 }
 export interface DynamicRestriction {
   receivers: ReceiverRestriction[];
@@ -52,6 +52,16 @@ export interface GiftColorInfo {
   giftDescribe: string;
   giftImage: ImageModel | undefined;
   isDefault: boolean;
+}
+export interface GiftEffectAnimaxSpec {
+  slots: {
+    [key: string]: string;
+  };
+  templateAssetId: string;
+}
+export interface GiftEffectAnimaxSpec_SlotsEntry {
+  key: string;
+  value: string;
 }
 export interface GiftEffectCrossScreenStickerSpec {
   actionAssetIds: {
@@ -76,6 +86,10 @@ export interface GiftEffectCrossScreenStickerSpec_ReactionAssetIdsEntry {
   key: string;
   value: number;
 }
+export interface GiftEffectInlineResource {
+  id: string;
+  image: ImageModel | undefined;
+}
 export interface GiftEffectLiveGenSpec {
   faceDetectionAssetId: string;
   fallbackAssetId: string;
@@ -93,6 +107,7 @@ export interface GiftEffectSerialSpec {
   serialAssetIds: string[];
 }
 export interface GiftEffectSpecs {
+  animaxSpec: GiftEffectAnimaxSpec | undefined;
   crossScreenSticker: GiftEffectCrossScreenStickerSpec | undefined;
   liveGenEffectSpec: GiftEffectLiveGenSpec | undefined;
   lynx: GiftEffectLynxSpec | undefined;
@@ -184,6 +199,7 @@ export interface LiveStreamSubGoalGift {
   diamondCount: string;
   icon: ImageModel | undefined;
   name: string;
+  teamUpModeGift: boolean;
   type: number;
 }
 export interface LokiExtraContent {

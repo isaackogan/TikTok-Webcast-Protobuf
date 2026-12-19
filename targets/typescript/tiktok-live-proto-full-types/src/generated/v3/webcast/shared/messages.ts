@@ -5,9 +5,7 @@
 // source: webcast/shared/messages.proto
 
 /* eslint-disable */
-import type { EmoteModel } from "../model/base/emoji.js";
 import type { ImageModel } from "../model/base/messages.js";
-import type { Text } from "../model/message/common.js";
 export const protobufPackage = "webcast.shared";
 export interface AnchorInfo {
   defaultOrder: string;
@@ -25,14 +23,6 @@ export interface DisplayConfig {
   showOnlinePanel: boolean;
   showScore: boolean;
 }
-export interface EmoteListResult {
-  emoteList: EmoteModel[];
-  exist: boolean;
-}
-export interface EmoteWithIndex {
-  emote: EmoteModel | undefined;
-  index: string;
-}
 export interface EnhancementText {
   placeholderInfo: PlaceholderInfo[];
   type: number;
@@ -40,14 +30,43 @@ export interface EnhancementText {
 export interface EnhancementTextInfo {
   enhancementTexts: EnhancementText[];
 }
+export interface FollowInfo {
+  followerCount: string;
+  followingCount: string;
+  followStatus: string;
+  pushStatus: string;
+}
+export interface MessageDisplayInfo {
+  durationType: number;
+  incrDurationMs: string;
+  showDurationMs: string;
+  stayStyle: number;
+}
+export interface OwnRoom {
+  roomIds: string[];
+  roomIdsStr: string[];
+}
 export interface PlaceholderInfo {
   placeholder: string;
   value: string;
 }
-export interface RightLabel {
-  backgroundColor: string;
-  content: Text | undefined;
-  height: string;
+export interface ShopLabelImage {
+  color: string;
+  height: number;
+  minetype: string;
+  thumbUri: string;
+  thumbUriList: string[];
+  uri: string;
+  urlList: string[];
+  width: number;
+}
+export interface TPSize {
+  height: number;
+  width: number;
+}
+export interface TPTuxImage {
+  protocol: string;
+  size: TPSize | undefined;
 }
 export interface UserInfo {
   avatarThumb: ImageModel | undefined;

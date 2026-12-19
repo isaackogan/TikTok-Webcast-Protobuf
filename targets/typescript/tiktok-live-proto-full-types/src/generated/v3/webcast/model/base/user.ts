@@ -6,7 +6,7 @@
 
 /* eslint-disable */
 import type { TimerDetail } from "../../chatroom/api_timer_detail.js";
-import type { BadgeDisplayType, BadgeExhibitionType, BadgePriorityType, BadgeSceneType, BadgeTextPosition, DisplayStatus, HorizontalPaddingRule, Position, SubSplitStatus, UserSubscribeInfoPayStatus, VerticalPaddingRule } from "../data/messages.js";
+import type { BadgeDisplayType, BadgeExhibitionType, BadgePriorityType, BadgeSceneType, BadgeTextPosition, DisplayStatus, HorizontalPaddingRule, Position, SubSplitStatus, UserAvatarHashInfoAvatarHashType, UserCreatorScoreLevelEnum, UserSubscribeInfoPayStatus, VerticalPaddingRule } from "../data/messages.js";
 import type { ImageModel } from "./messages.js";
 export const protobufPackage = "webcast.model.base.user";
 export interface ArrowConfig {
@@ -14,7 +14,7 @@ export interface ArrowConfig {
 }
 export interface AvatarHashInfo {
   avatarHash: string;
-  avatarHashType: number;
+  avatarHashType: UserAvatarHashInfoAvatarHashType;
 }
 export interface BadgeStruct {
   combine: CombineBadgeStruct | undefined;
@@ -70,7 +70,7 @@ export interface ComboBadgeInfo {
 }
 export interface CreatorScoreDisplayInfo {
   ecommerceEntranceLabel: CreatorScoreLabelInfo | undefined;
-  scoreLevel: number;
+  scoreLevel: UserCreatorScoreLevelEnum;
 }
 export interface CreatorScoreLabelInfo {
   labelText: string;
@@ -126,10 +126,6 @@ export interface NumberConfig {
   background: CombineBadgeBackground | undefined;
   fontStyle: FontStyle | undefined;
   number: string;
-}
-export interface OwnRoom {
-  roomIds: string[];
-  roomIdsStr: string[];
 }
 export interface PaddingInfo {
   badgeWidth: number;
