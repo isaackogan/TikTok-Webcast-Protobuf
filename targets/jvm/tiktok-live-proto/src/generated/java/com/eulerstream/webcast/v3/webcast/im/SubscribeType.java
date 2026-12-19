@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum SubscribeType implements WireEnum {
   ONCE(0),
 
+  SUBSCRIBE_TYPE_ONCE(0),
+
   AUTO(1),
 
-  SUBSCRIBE_TYPE_DEFAULT(100);
+  SUBSCRIBE_TYPE_AUTO(1),
+
+  SUBSCRIBE_TYPE_DEFAULT(100),
+
+  SUBSCRIBE_TYPE_DEFAULT_89DE7675(100);
 
   public static final ProtoAdapter<SubscribeType> ADAPTER = new ProtoAdapter_SubscribeType();
 

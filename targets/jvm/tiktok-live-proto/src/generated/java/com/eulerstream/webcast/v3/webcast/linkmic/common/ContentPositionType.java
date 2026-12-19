@@ -15,7 +15,9 @@ public enum ContentPositionType implements WireEnum {
 
   LIVE_STUDIO_STREAM_PORTRAIT(2),
 
-  LIVE_STUDIO_STREAM_LANDSCAPE(3);
+  LIVE_STUDIO_STREAM_LANDSCAPE(3),
+
+  JUST_DANCE(5);
 
   public static final ProtoAdapter<ContentPositionType> ADAPTER = new ProtoAdapter_ContentPositionType();
 
@@ -34,6 +36,7 @@ public enum ContentPositionType implements WireEnum {
       case 1: return STREAM;
       case 2: return LIVE_STUDIO_STREAM_PORTRAIT;
       case 3: return LIVE_STUDIO_STREAM_LANDSCAPE;
+      case 5: return JUST_DANCE;
       default: return null;
     }
   }

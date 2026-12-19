@@ -20,8 +20,11 @@ public enum class AffiliatedInfo_StickerShowScene(
   override val `value`: Int,
 ) : WireEnum {
   NORMAL(0),
+  AFFILIATED_INFO_STICKER_SHOW_SCENE_NORMAL(0),
   SETTLING(1),
+  AFFILIATED_INFO_STICKER_SHOW_SCENE_SETTLING(1),
   SETTLED(2),
+  AFFILIATED_INFO_STICKER_SHOW_SCENE_SETTLED(2),
   ;
 
   public companion object {
@@ -38,8 +41,11 @@ public enum class AffiliatedInfo_StickerShowScene(
     @JvmStatic
     public fun fromValue(`value`: Int): AffiliatedInfo_StickerShowScene? = when (`value`) {
       0 -> NORMAL
+      0 -> AFFILIATED_INFO_STICKER_SHOW_SCENE_NORMAL
       1 -> SETTLING
+      1 -> AFFILIATED_INFO_STICKER_SHOW_SCENE_SETTLING
       2 -> SETTLED
+      2 -> AFFILIATED_INFO_STICKER_SHOW_SCENE_SETTLED
       else -> null
     }
   }

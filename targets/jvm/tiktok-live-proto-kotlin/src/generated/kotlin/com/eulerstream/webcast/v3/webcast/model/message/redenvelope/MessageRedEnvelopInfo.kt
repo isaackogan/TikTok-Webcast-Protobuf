@@ -10,6 +10,7 @@ package com.eulerstream.webcast.v3.webcast.model.message.redenvelope
 import com.eulerstream.webcast.v3.webcast.envelope.model.EnvelopeEnigmaInfo
 import com.eulerstream.webcast.v3.webcast.envelope.model.EnvelopeGift
 import com.eulerstream.webcast.v3.webcast.envelope.model.EnvelopeRewardPool
+import com.eulerstream.webcast.v3.webcast.envelope.model.EnvelopeRushThresholdSelected
 import com.eulerstream.webcast.v3.webcast.model.`data`.EnvelopeBusinessType
 import com.eulerstream.webcast.v3.webcast.model.`data`.EnvelopeFollowShowStatus
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel
@@ -177,6 +178,14 @@ public class MessageRedEnvelopInfo(
   )
   public val reward_pool: EnvelopeRewardPool? = null,
   gift_infos: List<EnvelopeGift> = emptyList(),
+  @field:WireField(
+    tag = 19,
+    adapter = "com.eulerstream.webcast.v3.webcast.envelope.model.EnvelopeRushThresholdSelected#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "rushThreshold",
+    schemaIndex = 18,
+  )
+  public val rush_threshold: EnvelopeRushThresholdSelected? = null,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<MessageRedEnvelopInfo, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
@@ -216,6 +225,7 @@ public class MessageRedEnvelopInfo(
     if (super_fan_count != other.super_fan_count) return false
     if (reward_pool != other.reward_pool) return false
     if (gift_infos != other.gift_infos) return false
+    if (rush_threshold != other.rush_threshold) return false
     return true
   }
 
@@ -241,6 +251,7 @@ public class MessageRedEnvelopInfo(
       result = result * 37 + super_fan_count.hashCode()
       result = result * 37 + (reward_pool?.hashCode() ?: 0)
       result = result * 37 + gift_infos.hashCode()
+      result = result * 37 + (rush_threshold?.hashCode() ?: 0)
       super.hashCode = result
     }
     return result
@@ -266,6 +277,7 @@ public class MessageRedEnvelopInfo(
     result += """super_fan_count=$super_fan_count"""
     if (reward_pool != null) result += """reward_pool=$reward_pool"""
     if (gift_infos.isNotEmpty()) result += """gift_infos=$gift_infos"""
+    if (rush_threshold != null) result += """rush_threshold=$rush_threshold"""
     return result.joinToString(prefix = "MessageRedEnvelopInfo{", separator = ", ", postfix = "}")
   }
 
@@ -288,8 +300,9 @@ public class MessageRedEnvelopInfo(
     super_fan_count: Int = this.super_fan_count,
     reward_pool: EnvelopeRewardPool? = this.reward_pool,
     gift_infos: List<EnvelopeGift> = this.gift_infos,
+    rush_threshold: EnvelopeRushThresholdSelected? = this.rush_threshold,
     unknownFields: ByteString = this.unknownFields,
-  ): MessageRedEnvelopInfo = MessageRedEnvelopInfo(envelope_id, business_type, envelope_idc, send_user_name, diamond_count, people_count, unpack_at, send_user_id, send_user_avatar, create_at, room_id, follow_show_status, skin_id, vote_count, sender_enigma_info, super_fan_count, reward_pool, gift_infos, unknownFields)
+  ): MessageRedEnvelopInfo = MessageRedEnvelopInfo(envelope_id, business_type, envelope_idc, send_user_name, diamond_count, people_count, unpack_at, send_user_id, send_user_avatar, create_at, room_id, follow_show_status, skin_id, vote_count, sender_enigma_info, super_fan_count, reward_pool, gift_infos, rush_threshold, unknownFields)
 
   public companion object {
     @JvmField
@@ -356,6 +369,9 @@ public class MessageRedEnvelopInfo(
           size += EnvelopeRewardPool.ADAPTER.encodedSizeWithTag(17, value.reward_pool)
         }
         size += EnvelopeGift.ADAPTER.asRepeated().encodedSizeWithTag(18, value.gift_infos)
+        if (value.rush_threshold != null) {
+          size += EnvelopeRushThresholdSelected.ADAPTER.encodedSizeWithTag(19, value.rush_threshold)
+        }
         return size
       }
 
@@ -412,11 +428,17 @@ public class MessageRedEnvelopInfo(
           EnvelopeRewardPool.ADAPTER.encodeWithTag(writer, 17, value.reward_pool)
         }
         EnvelopeGift.ADAPTER.asRepeated().encodeWithTag(writer, 18, value.gift_infos)
+        if (value.rush_threshold != null) {
+          EnvelopeRushThresholdSelected.ADAPTER.encodeWithTag(writer, 19, value.rush_threshold)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: MessageRedEnvelopInfo) {
         writer.writeBytes(value.unknownFields)
+        if (value.rush_threshold != null) {
+          EnvelopeRushThresholdSelected.ADAPTER.encodeWithTag(writer, 19, value.rush_threshold)
+        }
         EnvelopeGift.ADAPTER.asRepeated().encodeWithTag(writer, 18, value.gift_infos)
         if (value.reward_pool != null) {
           EnvelopeRewardPool.ADAPTER.encodeWithTag(writer, 17, value.reward_pool)
@@ -490,6 +512,7 @@ public class MessageRedEnvelopInfo(
         var super_fan_count: Int = 0
         var reward_pool: EnvelopeRewardPool? = null
         val gift_infos = mutableListOf<EnvelopeGift>()
+        var rush_threshold: EnvelopeRushThresholdSelected? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> envelope_id = ProtoAdapter.STRING.decode(reader)
@@ -518,6 +541,7 @@ public class MessageRedEnvelopInfo(
             16 -> super_fan_count = ProtoAdapter.INT32.decode(reader)
             17 -> reward_pool = EnvelopeRewardPool.ADAPTER.decode(reader)
             18 -> gift_infos.add(EnvelopeGift.ADAPTER.decode(reader))
+            19 -> rush_threshold = EnvelopeRushThresholdSelected.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -540,6 +564,7 @@ public class MessageRedEnvelopInfo(
           super_fan_count = super_fan_count,
           reward_pool = reward_pool,
           gift_infos = gift_infos,
+          rush_threshold = rush_threshold,
           unknownFields = unknownFields
         )
       }
@@ -549,6 +574,7 @@ public class MessageRedEnvelopInfo(
         sender_enigma_info = value.sender_enigma_info?.let(EnvelopeEnigmaInfo.ADAPTER::redact),
         reward_pool = value.reward_pool?.let(EnvelopeRewardPool.ADAPTER::redact),
         gift_infos = value.gift_infos.redactElements(EnvelopeGift.ADAPTER),
+        rush_threshold = value.rush_threshold?.let(EnvelopeRushThresholdSelected.ADAPTER::redact),
         unknownFields = ByteString.EMPTY
       )
     }

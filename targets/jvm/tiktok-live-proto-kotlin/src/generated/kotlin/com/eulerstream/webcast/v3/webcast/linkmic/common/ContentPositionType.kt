@@ -23,6 +23,7 @@ public enum class ContentPositionType(
   STREAM(1),
   LIVE_STUDIO_STREAM_PORTRAIT(2),
   LIVE_STUDIO_STREAM_LANDSCAPE(3),
+  JUST_DANCE(5),
   ;
 
   public companion object {
@@ -42,6 +43,7 @@ public enum class ContentPositionType(
       1 -> STREAM
       2 -> LIVE_STUDIO_STREAM_PORTRAIT
       3 -> LIVE_STUDIO_STREAM_LANDSCAPE
+      5 -> JUST_DANCE
       else -> null
     }
   }

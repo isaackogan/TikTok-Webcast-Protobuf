@@ -22,6 +22,7 @@ public enum class EmoteScene(
   SUBSCRIPTION(0),
   GAME(1),
   FANS_CLUB(2),
+  SUPER_FAN(3),
   ;
 
   public companion object {
@@ -39,6 +40,7 @@ public enum class EmoteScene(
       0 -> SUBSCRIPTION
       1 -> GAME
       2 -> FANS_CLUB
+      3 -> SUPER_FAN
       else -> null
     }
   }

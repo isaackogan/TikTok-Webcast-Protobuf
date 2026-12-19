@@ -2,8 +2,10 @@
 // Source: webcast.im.PermitJoinGroupBizContent in webcast/im.proto
 package com.eulerstream.webcast.v3.webcast.im;
 
+import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.audience.PreferenceMatchOutcome;
 import com.eulerstream.webcast.v3.webcast.linkmic.common.ReplyStatus;
 import com.eulerstream.webcast.v3.webcast.linkmic.common.SourceType;
+import com.eulerstream.webcast.v3.webcast.model.data.MatchPreferenceTag;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -15,11 +17,11 @@ import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
 import java.lang.Boolean;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.StringBuilder;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import okio.ByteString;
@@ -55,11 +57,11 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
 
   @WireField(
       tag = 4,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.MatchPreferenceTag#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "matchedPreferenceTag"
   )
-  public final int matched_preference_tag;
+  public final MatchPreferenceTag matched_preference_tag;
 
   @WireField(
       tag = 5,
@@ -85,17 +87,26 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
   )
   public final String join_session_id;
 
+  @WireField(
+      tag = 8,
+      adapter = "com.eulerstream.webcast.v3.webcast.chatroom.model.interact.audience.PreferenceMatchOutcome#ADAPTER",
+      label = WireField.Label.REPEATED,
+      jsonName = "preferenceOutcomes"
+  )
+  public final List<PreferenceMatchOutcome> preference_outcomes;
+
   public PermitJoinGroupBizContent(ReplyStatus reply_status, SourceType source_type,
-      boolean skip_cancel_match, int matched_preference_tag,
+      boolean skip_cancel_match, MatchPreferenceTag matched_preference_tag,
       QuickCohostInviteeUserInfo quick_cohost_invitee_user_info, Map<String, String> invitee_trace,
-      String join_session_id) {
-    this(reply_status, source_type, skip_cancel_match, matched_preference_tag, quick_cohost_invitee_user_info, invitee_trace, join_session_id, ByteString.EMPTY);
+      String join_session_id, List<PreferenceMatchOutcome> preference_outcomes) {
+    this(reply_status, source_type, skip_cancel_match, matched_preference_tag, quick_cohost_invitee_user_info, invitee_trace, join_session_id, preference_outcomes, ByteString.EMPTY);
   }
 
   public PermitJoinGroupBizContent(ReplyStatus reply_status, SourceType source_type,
-      boolean skip_cancel_match, int matched_preference_tag,
+      boolean skip_cancel_match, MatchPreferenceTag matched_preference_tag,
       QuickCohostInviteeUserInfo quick_cohost_invitee_user_info, Map<String, String> invitee_trace,
-      String join_session_id, ByteString unknownFields) {
+      String join_session_id, List<PreferenceMatchOutcome> preference_outcomes,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (reply_status == null) {
       throw new IllegalArgumentException("reply_status == null");
@@ -106,6 +117,9 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
     }
     this.source_type = source_type;
     this.skip_cancel_match = skip_cancel_match;
+    if (matched_preference_tag == null) {
+      throw new IllegalArgumentException("matched_preference_tag == null");
+    }
     this.matched_preference_tag = matched_preference_tag;
     this.quick_cohost_invitee_user_info = quick_cohost_invitee_user_info;
     this.invitee_trace = Internal.immutableCopyOf("invitee_trace", invitee_trace);
@@ -113,6 +127,7 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
       throw new IllegalArgumentException("join_session_id == null");
     }
     this.join_session_id = join_session_id;
+    this.preference_outcomes = Internal.immutableCopyOf("preference_outcomes", preference_outcomes);
   }
 
   @Override
@@ -125,6 +140,7 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
     builder.quick_cohost_invitee_user_info = quick_cohost_invitee_user_info;
     builder.invitee_trace = Internal.copyOf(invitee_trace);
     builder.join_session_id = join_session_id;
+    builder.preference_outcomes = Internal.copyOf(preference_outcomes);
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -141,7 +157,8 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
         && Internal.equals(matched_preference_tag, o.matched_preference_tag)
         && Internal.equals(quick_cohost_invitee_user_info, o.quick_cohost_invitee_user_info)
         && invitee_trace.equals(o.invitee_trace)
-        && Internal.equals(join_session_id, o.join_session_id);
+        && Internal.equals(join_session_id, o.join_session_id)
+        && preference_outcomes.equals(o.preference_outcomes);
   }
 
   @Override
@@ -152,10 +169,11 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
       result = result * 37 + (reply_status != null ? reply_status.hashCode() : 0);
       result = result * 37 + (source_type != null ? source_type.hashCode() : 0);
       result = result * 37 + Boolean.hashCode(skip_cancel_match);
-      result = result * 37 + Integer.hashCode(matched_preference_tag);
+      result = result * 37 + (matched_preference_tag != null ? matched_preference_tag.hashCode() : 0);
       result = result * 37 + (quick_cohost_invitee_user_info != null ? quick_cohost_invitee_user_info.hashCode() : 0);
       result = result * 37 + invitee_trace.hashCode();
       result = result * 37 + (join_session_id != null ? join_session_id.hashCode() : 0);
+      result = result * 37 + preference_outcomes.hashCode();
       super.hashCode = result;
     }
     return result;
@@ -167,10 +185,11 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
     if (reply_status != null) builder.append(", reply_status=").append(reply_status);
     if (source_type != null) builder.append(", source_type=").append(source_type);
     builder.append(", skip_cancel_match=").append(skip_cancel_match);
-    builder.append(", matched_preference_tag=").append(matched_preference_tag);
+    if (matched_preference_tag != null) builder.append(", matched_preference_tag=").append(matched_preference_tag);
     if (quick_cohost_invitee_user_info != null) builder.append(", quick_cohost_invitee_user_info=").append(quick_cohost_invitee_user_info);
     if (!invitee_trace.isEmpty()) builder.append(", invitee_trace=").append(invitee_trace);
     if (join_session_id != null) builder.append(", join_session_id=").append(Internal.sanitize(join_session_id));
+    if (!preference_outcomes.isEmpty()) builder.append(", preference_outcomes=").append(preference_outcomes);
     return builder.replace(0, 2, "PermitJoinGroupBizContent{").append('}').toString();
   }
 
@@ -181,7 +200,7 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
 
     public boolean skip_cancel_match;
 
-    public int matched_preference_tag;
+    public MatchPreferenceTag matched_preference_tag;
 
     public QuickCohostInviteeUserInfo quick_cohost_invitee_user_info;
 
@@ -189,13 +208,16 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
 
     public String join_session_id;
 
+    public List<PreferenceMatchOutcome> preference_outcomes;
+
     public Builder() {
       reply_status = ReplyStatus.REPLY_STATUS_UNKNOWN;
       source_type = SourceType.SOURCE_TYPE_UNKNOWN;
       skip_cancel_match = false;
-      matched_preference_tag = 0;
+      matched_preference_tag = MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED;
       invitee_trace = Internal.newMutableMap();
       join_session_id = "";
+      preference_outcomes = Internal.newMutableList();
     }
 
     public Builder reply_status(ReplyStatus reply_status) {
@@ -213,7 +235,7 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
       return this;
     }
 
-    public Builder matched_preference_tag(int matched_preference_tag) {
+    public Builder matched_preference_tag(MatchPreferenceTag matched_preference_tag) {
       this.matched_preference_tag = matched_preference_tag;
       return this;
     }
@@ -235,9 +257,15 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
       return this;
     }
 
+    public Builder preference_outcomes(List<PreferenceMatchOutcome> preference_outcomes) {
+      Internal.checkElementsNotNull(preference_outcomes);
+      this.preference_outcomes = preference_outcomes;
+      return this;
+    }
+
     @Override
     public PermitJoinGroupBizContent build() {
-      return new PermitJoinGroupBizContent(reply_status, source_type, skip_cancel_match, matched_preference_tag, quick_cohost_invitee_user_info, invitee_trace, join_session_id, super.buildUnknownFields());
+      return new PermitJoinGroupBizContent(reply_status, source_type, skip_cancel_match, matched_preference_tag, quick_cohost_invitee_user_info, invitee_trace, join_session_id, preference_outcomes, super.buildUnknownFields());
     }
   }
 
@@ -260,8 +288,8 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
       if (!Objects.equals(value.skip_cancel_match, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(3, value.skip_cancel_match);
       }
-      if (!Objects.equals(value.matched_preference_tag, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(4, value.matched_preference_tag);
+      if (!Objects.equals(value.matched_preference_tag, MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED)) {
+        result += MatchPreferenceTag.ADAPTER.encodedSizeWithTag(4, value.matched_preference_tag);
       }
       if (!Objects.equals(value.quick_cohost_invitee_user_info, null)) {
         result += QuickCohostInviteeUserInfo.ADAPTER.encodedSizeWithTag(5, value.quick_cohost_invitee_user_info);
@@ -270,6 +298,7 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
       if (!Objects.equals(value.join_session_id, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(7, value.join_session_id);
       }
+      result += PreferenceMatchOutcome.ADAPTER.asRepeated().encodedSizeWithTag(8, value.preference_outcomes);
       result += value.unknownFields().size();
       return result;
     }
@@ -279,10 +308,11 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
       if (!Objects.equals(value.reply_status, ReplyStatus.REPLY_STATUS_UNKNOWN)) ReplyStatus.ADAPTER.encodeWithTag(writer, 1, value.reply_status);
       if (!Objects.equals(value.source_type, SourceType.SOURCE_TYPE_UNKNOWN)) SourceType.ADAPTER.encodeWithTag(writer, 2, value.source_type);
       if (!Objects.equals(value.skip_cancel_match, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.skip_cancel_match);
-      if (!Objects.equals(value.matched_preference_tag, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.matched_preference_tag);
+      if (!Objects.equals(value.matched_preference_tag, MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED)) MatchPreferenceTag.ADAPTER.encodeWithTag(writer, 4, value.matched_preference_tag);
       if (!Objects.equals(value.quick_cohost_invitee_user_info, null)) QuickCohostInviteeUserInfo.ADAPTER.encodeWithTag(writer, 5, value.quick_cohost_invitee_user_info);
       invitee_traceAdapter().encodeWithTag(writer, 6, value.invitee_trace);
       if (!Objects.equals(value.join_session_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.join_session_id);
+      PreferenceMatchOutcome.ADAPTER.asRepeated().encodeWithTag(writer, 8, value.preference_outcomes);
       writer.writeBytes(value.unknownFields());
     }
 
@@ -290,10 +320,11 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
     public void encode(ReverseProtoWriter writer, PermitJoinGroupBizContent value) throws
         IOException {
       writer.writeBytes(value.unknownFields());
+      PreferenceMatchOutcome.ADAPTER.asRepeated().encodeWithTag(writer, 8, value.preference_outcomes);
       if (!Objects.equals(value.join_session_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.join_session_id);
       invitee_traceAdapter().encodeWithTag(writer, 6, value.invitee_trace);
       if (!Objects.equals(value.quick_cohost_invitee_user_info, null)) QuickCohostInviteeUserInfo.ADAPTER.encodeWithTag(writer, 5, value.quick_cohost_invitee_user_info);
-      if (!Objects.equals(value.matched_preference_tag, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.matched_preference_tag);
+      if (!Objects.equals(value.matched_preference_tag, MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED)) MatchPreferenceTag.ADAPTER.encodeWithTag(writer, 4, value.matched_preference_tag);
       if (!Objects.equals(value.skip_cancel_match, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.skip_cancel_match);
       if (!Objects.equals(value.source_type, SourceType.SOURCE_TYPE_UNKNOWN)) SourceType.ADAPTER.encodeWithTag(writer, 2, value.source_type);
       if (!Objects.equals(value.reply_status, ReplyStatus.REPLY_STATUS_UNKNOWN)) ReplyStatus.ADAPTER.encodeWithTag(writer, 1, value.reply_status);
@@ -322,10 +353,18 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
             break;
           }
           case 3: builder.skip_cancel_match(ProtoAdapter.BOOL.decode(reader)); break;
-          case 4: builder.matched_preference_tag(ProtoAdapter.INT32.decode(reader)); break;
+          case 4: {
+            try {
+              builder.matched_preference_tag(MatchPreferenceTag.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 5: builder.quick_cohost_invitee_user_info(QuickCohostInviteeUserInfo.ADAPTER.decode(reader)); break;
           case 6: builder.invitee_trace.putAll(invitee_traceAdapter().decode(reader)); break;
           case 7: builder.join_session_id(ProtoAdapter.STRING.decode(reader)); break;
+          case 8: builder.preference_outcomes.add(PreferenceMatchOutcome.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }
@@ -339,6 +378,7 @@ public final class PermitJoinGroupBizContent extends Message<PermitJoinGroupBizC
     public PermitJoinGroupBizContent redact(PermitJoinGroupBizContent value) {
       Builder builder = value.newBuilder();
       if (builder.quick_cohost_invitee_user_info != null) builder.quick_cohost_invitee_user_info = QuickCohostInviteeUserInfo.ADAPTER.redact(builder.quick_cohost_invitee_user_info);
+      Internal.redactElements(builder.preference_outcomes, PreferenceMatchOutcome.ADAPTER);
       builder.clearUnknownFields();
       return builder.build();
     }

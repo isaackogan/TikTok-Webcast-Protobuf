@@ -9,7 +9,7 @@ import com.squareup.wire.WireEnum;
 import java.lang.Override;
 
 public enum LinkmicUserSettingMultiGuestApplyAutoApprove implements WireEnum {
-  NOT_SET(0),
+  LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET(0),
 
   ALL_AUDIENCE(1),
 
@@ -32,7 +32,7 @@ public enum LinkmicUserSettingMultiGuestApplyAutoApprove implements WireEnum {
    */
   public static LinkmicUserSettingMultiGuestApplyAutoApprove fromValue(int value) {
     switch (value) {
-      case 0: return NOT_SET;
+      case 0: return LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET;
       case 1: return ALL_AUDIENCE;
       case 2: return ONLY_FOLLOWER;
       case 3: return ONLY_FRIEND;
@@ -48,7 +48,7 @@ public enum LinkmicUserSettingMultiGuestApplyAutoApprove implements WireEnum {
 
   private static final class ProtoAdapter_LinkmicUserSettingMultiGuestApplyAutoApprove extends EnumAdapter<LinkmicUserSettingMultiGuestApplyAutoApprove> {
     ProtoAdapter_LinkmicUserSettingMultiGuestApplyAutoApprove() {
-      super(LinkmicUserSettingMultiGuestApplyAutoApprove.class, Syntax.PROTO_3, LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET);
+      super(LinkmicUserSettingMultiGuestApplyAutoApprove.class, Syntax.PROTO_3, LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET);
     }
 
     @Override

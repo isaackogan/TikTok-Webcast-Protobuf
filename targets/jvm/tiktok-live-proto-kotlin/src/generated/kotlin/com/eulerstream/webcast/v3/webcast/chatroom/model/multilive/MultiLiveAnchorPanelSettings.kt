@@ -8,8 +8,10 @@
 package com.eulerstream.webcast.v3.webcast.chatroom.model.multilive
 
 import com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicApplierSortSetting
+import com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableGuestOpenCamera
 import com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableVideoLinkmic
 import com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingLayout
+import com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestAllowCohostInvitation
 import com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestApplyAutoApprove
 import com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingShowAction
 import com.squareup.wire.FieldEncoding
@@ -136,7 +138,7 @@ public class MultiLiveAnchorPanelSettings(
     schemaIndex = 11,
   )
   public val disable_video_linkmic:
-      LinkmicUserSettingDisableVideoLinkmic = LinkmicUserSettingDisableVideoLinkmic.UN_SET,
+      LinkmicUserSettingDisableVideoLinkmic = LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET,
   @field:WireField(
     tag = 14,
     adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingMultiGuestApplyAutoApprove#ADAPTER",
@@ -145,7 +147,7 @@ public class MultiLiveAnchorPanelSettings(
     schemaIndex = 12,
   )
   public val multi_guest_apply_auto_approve:
-      LinkmicUserSettingMultiGuestApplyAutoApprove = LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET,
+      LinkmicUserSettingMultiGuestApplyAutoApprove = LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET,
   @field:WireField(
     tag = 15,
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
@@ -156,44 +158,49 @@ public class MultiLiveAnchorPanelSettings(
   public val multi_guest_share_revenue_info_version: Long = 0L,
   @field:WireField(
     tag = 16,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingShowAction#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "showAvailableSpot",
     schemaIndex = 14,
   )
-  public val show_available_spot: Int = 0,
+  public val show_available_spot:
+      LinkmicUserSettingShowAction = LinkmicUserSettingShowAction.CHECKED,
   @field:WireField(
     tag = 17,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingShowAction#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "saveAsDefaultLayout",
     schemaIndex = 15,
   )
-  public val save_as_default_layout: Int = 0,
+  public val save_as_default_layout:
+      LinkmicUserSettingShowAction = LinkmicUserSettingShowAction.CHECKED,
   @field:WireField(
     tag = 18,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingMultiGuestAllowCohostInvitation#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "multiGuestAllowCohostInvitation",
     schemaIndex = 16,
   )
-  public val multi_guest_allow_cohost_invitation: Int = 0,
+  public val multi_guest_allow_cohost_invitation:
+      LinkmicUserSettingMultiGuestAllowCohostInvitation = LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET,
   @field:WireField(
     tag = 19,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingMultiGuestAllowCohostInvitation#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "multiGuestAllowCohostInvitationOnce",
     schemaIndex = 17,
   )
-  public val multi_guest_allow_cohost_invitation_once: Int = 0,
+  public val multi_guest_allow_cohost_invitation_once:
+      LinkmicUserSettingMultiGuestAllowCohostInvitation = LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET,
   @field:WireField(
     tag = 20,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingDisableGuestOpenCamera#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "disableGuestOpenCamera",
     schemaIndex = 18,
   )
-  public val disable_guest_open_camera: Int = 0,
+  public val disable_guest_open_camera:
+      LinkmicUserSettingDisableGuestOpenCamera = LinkmicUserSettingDisableGuestOpenCamera.UN_SET,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<MultiLiveAnchorPanelSettings, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -295,11 +302,11 @@ public class MultiLiveAnchorPanelSettings(
     disable_video_linkmic: LinkmicUserSettingDisableVideoLinkmic = this.disable_video_linkmic,
     multi_guest_apply_auto_approve: LinkmicUserSettingMultiGuestApplyAutoApprove = this.multi_guest_apply_auto_approve,
     multi_guest_share_revenue_info_version: Long = this.multi_guest_share_revenue_info_version,
-    show_available_spot: Int = this.show_available_spot,
-    save_as_default_layout: Int = this.save_as_default_layout,
-    multi_guest_allow_cohost_invitation: Int = this.multi_guest_allow_cohost_invitation,
-    multi_guest_allow_cohost_invitation_once: Int = this.multi_guest_allow_cohost_invitation_once,
-    disable_guest_open_camera: Int = this.disable_guest_open_camera,
+    show_available_spot: LinkmicUserSettingShowAction = this.show_available_spot,
+    save_as_default_layout: LinkmicUserSettingShowAction = this.save_as_default_layout,
+    multi_guest_allow_cohost_invitation: LinkmicUserSettingMultiGuestAllowCohostInvitation = this.multi_guest_allow_cohost_invitation,
+    multi_guest_allow_cohost_invitation_once: LinkmicUserSettingMultiGuestAllowCohostInvitation = this.multi_guest_allow_cohost_invitation_once,
+    disable_guest_open_camera: LinkmicUserSettingDisableGuestOpenCamera = this.disable_guest_open_camera,
     unknownFields: ByteString = this.unknownFields,
   ): MultiLiveAnchorPanelSettings = MultiLiveAnchorPanelSettings(user_id, layout, fix_mic_num, allow_request_from_user, allow_request_from_follower_only, applier_sort_setting, applier_sort_gift_score_threshold, allow_request_from_friends, allow_request_from_followers, allow_request_from_others, enable_show_multi_guest_layout, disable_video_linkmic, multi_guest_apply_auto_approve, multi_guest_share_revenue_info_version, show_available_spot, save_as_default_layout, multi_guest_allow_cohost_invitation, multi_guest_allow_cohost_invitation_once, disable_guest_open_camera, unknownFields)
 
@@ -349,29 +356,29 @@ public class MultiLiveAnchorPanelSettings(
         if (value.enable_show_multi_guest_layout != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingShowAction.CHECKED) {
           size += LinkmicUserSettingShowAction.ADAPTER.encodedSizeWithTag(12, value.enable_show_multi_guest_layout)
         }
-        if (value.disable_video_linkmic != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableVideoLinkmic.UN_SET) {
+        if (value.disable_video_linkmic != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET) {
           size += LinkmicUserSettingDisableVideoLinkmic.ADAPTER.encodedSizeWithTag(13, value.disable_video_linkmic)
         }
-        if (value.multi_guest_apply_auto_approve != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET) {
+        if (value.multi_guest_apply_auto_approve != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET) {
           size += LinkmicUserSettingMultiGuestApplyAutoApprove.ADAPTER.encodedSizeWithTag(14, value.multi_guest_apply_auto_approve)
         }
         if (value.multi_guest_share_revenue_info_version != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(15, value.multi_guest_share_revenue_info_version)
         }
-        if (value.show_available_spot != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(16, value.show_available_spot)
+        if (value.show_available_spot != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingShowAction.CHECKED) {
+          size += LinkmicUserSettingShowAction.ADAPTER.encodedSizeWithTag(16, value.show_available_spot)
         }
-        if (value.save_as_default_layout != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(17, value.save_as_default_layout)
+        if (value.save_as_default_layout != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingShowAction.CHECKED) {
+          size += LinkmicUserSettingShowAction.ADAPTER.encodedSizeWithTag(17, value.save_as_default_layout)
         }
-        if (value.multi_guest_allow_cohost_invitation != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(18, value.multi_guest_allow_cohost_invitation)
+        if (value.multi_guest_allow_cohost_invitation != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET) {
+          size += LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodedSizeWithTag(18, value.multi_guest_allow_cohost_invitation)
         }
-        if (value.multi_guest_allow_cohost_invitation_once != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(19, value.multi_guest_allow_cohost_invitation_once)
+        if (value.multi_guest_allow_cohost_invitation_once != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET) {
+          size += LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodedSizeWithTag(19, value.multi_guest_allow_cohost_invitation_once)
         }
-        if (value.disable_guest_open_camera != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(20, value.disable_guest_open_camera)
+        if (value.disable_guest_open_camera != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableGuestOpenCamera.UN_SET) {
+          size += LinkmicUserSettingDisableGuestOpenCamera.ADAPTER.encodedSizeWithTag(20, value.disable_guest_open_camera)
         }
         return size
       }
@@ -410,57 +417,57 @@ public class MultiLiveAnchorPanelSettings(
         if (value.enable_show_multi_guest_layout != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingShowAction.CHECKED) {
           LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 12, value.enable_show_multi_guest_layout)
         }
-        if (value.disable_video_linkmic != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableVideoLinkmic.UN_SET) {
+        if (value.disable_video_linkmic != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET) {
           LinkmicUserSettingDisableVideoLinkmic.ADAPTER.encodeWithTag(writer, 13, value.disable_video_linkmic)
         }
-        if (value.multi_guest_apply_auto_approve != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET) {
+        if (value.multi_guest_apply_auto_approve != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET) {
           LinkmicUserSettingMultiGuestApplyAutoApprove.ADAPTER.encodeWithTag(writer, 14, value.multi_guest_apply_auto_approve)
         }
         if (value.multi_guest_share_revenue_info_version != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 15, value.multi_guest_share_revenue_info_version)
         }
-        if (value.show_available_spot != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 16, value.show_available_spot)
+        if (value.show_available_spot != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingShowAction.CHECKED) {
+          LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 16, value.show_available_spot)
         }
-        if (value.save_as_default_layout != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 17, value.save_as_default_layout)
+        if (value.save_as_default_layout != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingShowAction.CHECKED) {
+          LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 17, value.save_as_default_layout)
         }
-        if (value.multi_guest_allow_cohost_invitation != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 18, value.multi_guest_allow_cohost_invitation)
+        if (value.multi_guest_allow_cohost_invitation != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET) {
+          LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodeWithTag(writer, 18, value.multi_guest_allow_cohost_invitation)
         }
-        if (value.multi_guest_allow_cohost_invitation_once != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 19, value.multi_guest_allow_cohost_invitation_once)
+        if (value.multi_guest_allow_cohost_invitation_once != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET) {
+          LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodeWithTag(writer, 19, value.multi_guest_allow_cohost_invitation_once)
         }
-        if (value.disable_guest_open_camera != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 20, value.disable_guest_open_camera)
+        if (value.disable_guest_open_camera != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableGuestOpenCamera.UN_SET) {
+          LinkmicUserSettingDisableGuestOpenCamera.ADAPTER.encodeWithTag(writer, 20, value.disable_guest_open_camera)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: MultiLiveAnchorPanelSettings) {
         writer.writeBytes(value.unknownFields)
-        if (value.disable_guest_open_camera != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 20, value.disable_guest_open_camera)
+        if (value.disable_guest_open_camera != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableGuestOpenCamera.UN_SET) {
+          LinkmicUserSettingDisableGuestOpenCamera.ADAPTER.encodeWithTag(writer, 20, value.disable_guest_open_camera)
         }
-        if (value.multi_guest_allow_cohost_invitation_once != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 19, value.multi_guest_allow_cohost_invitation_once)
+        if (value.multi_guest_allow_cohost_invitation_once != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET) {
+          LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodeWithTag(writer, 19, value.multi_guest_allow_cohost_invitation_once)
         }
-        if (value.multi_guest_allow_cohost_invitation != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 18, value.multi_guest_allow_cohost_invitation)
+        if (value.multi_guest_allow_cohost_invitation != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET) {
+          LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodeWithTag(writer, 18, value.multi_guest_allow_cohost_invitation)
         }
-        if (value.save_as_default_layout != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 17, value.save_as_default_layout)
+        if (value.save_as_default_layout != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingShowAction.CHECKED) {
+          LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 17, value.save_as_default_layout)
         }
-        if (value.show_available_spot != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 16, value.show_available_spot)
+        if (value.show_available_spot != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingShowAction.CHECKED) {
+          LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 16, value.show_available_spot)
         }
         if (value.multi_guest_share_revenue_info_version != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 15, value.multi_guest_share_revenue_info_version)
         }
-        if (value.multi_guest_apply_auto_approve != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET) {
+        if (value.multi_guest_apply_auto_approve != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET) {
           LinkmicUserSettingMultiGuestApplyAutoApprove.ADAPTER.encodeWithTag(writer, 14, value.multi_guest_apply_auto_approve)
         }
-        if (value.disable_video_linkmic != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableVideoLinkmic.UN_SET) {
+        if (value.disable_video_linkmic != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET) {
           LinkmicUserSettingDisableVideoLinkmic.ADAPTER.encodeWithTag(writer, 13, value.disable_video_linkmic)
         }
         if (value.enable_show_multi_guest_layout != com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicUserSettingShowAction.CHECKED) {
@@ -510,14 +517,14 @@ public class MultiLiveAnchorPanelSettings(
         var allow_request_from_followers: LinkmicUserSettingShowAction = LinkmicUserSettingShowAction.CHECKED
         var allow_request_from_others: LinkmicUserSettingShowAction = LinkmicUserSettingShowAction.CHECKED
         var enable_show_multi_guest_layout: LinkmicUserSettingShowAction = LinkmicUserSettingShowAction.CHECKED
-        var disable_video_linkmic: LinkmicUserSettingDisableVideoLinkmic = LinkmicUserSettingDisableVideoLinkmic.UN_SET
-        var multi_guest_apply_auto_approve: LinkmicUserSettingMultiGuestApplyAutoApprove = LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET
+        var disable_video_linkmic: LinkmicUserSettingDisableVideoLinkmic = LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET
+        var multi_guest_apply_auto_approve: LinkmicUserSettingMultiGuestApplyAutoApprove = LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET
         var multi_guest_share_revenue_info_version: Long = 0L
-        var show_available_spot: Int = 0
-        var save_as_default_layout: Int = 0
-        var multi_guest_allow_cohost_invitation: Int = 0
-        var multi_guest_allow_cohost_invitation_once: Int = 0
-        var disable_guest_open_camera: Int = 0
+        var show_available_spot: LinkmicUserSettingShowAction = LinkmicUserSettingShowAction.CHECKED
+        var save_as_default_layout: LinkmicUserSettingShowAction = LinkmicUserSettingShowAction.CHECKED
+        var multi_guest_allow_cohost_invitation: LinkmicUserSettingMultiGuestAllowCohostInvitation = LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET
+        var multi_guest_allow_cohost_invitation_once: LinkmicUserSettingMultiGuestAllowCohostInvitation = LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET
+        var disable_guest_open_camera: LinkmicUserSettingDisableGuestOpenCamera = LinkmicUserSettingDisableGuestOpenCamera.UN_SET
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> user_id = ProtoAdapter.INT64.decode(reader)
@@ -578,11 +585,31 @@ public class MultiLiveAnchorPanelSettings(
               reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
             }
             15 -> multi_guest_share_revenue_info_version = ProtoAdapter.INT64.decode(reader)
-            16 -> show_available_spot = ProtoAdapter.INT32.decode(reader)
-            17 -> save_as_default_layout = ProtoAdapter.INT32.decode(reader)
-            18 -> multi_guest_allow_cohost_invitation = ProtoAdapter.INT32.decode(reader)
-            19 -> multi_guest_allow_cohost_invitation_once = ProtoAdapter.INT32.decode(reader)
-            20 -> disable_guest_open_camera = ProtoAdapter.INT32.decode(reader)
+            16 -> try {
+              show_available_spot = LinkmicUserSettingShowAction.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            17 -> try {
+              save_as_default_layout = LinkmicUserSettingShowAction.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            18 -> try {
+              multi_guest_allow_cohost_invitation = LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            19 -> try {
+              multi_guest_allow_cohost_invitation_once = LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            20 -> try {
+              disable_guest_open_camera = LinkmicUserSettingDisableGuestOpenCamera.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

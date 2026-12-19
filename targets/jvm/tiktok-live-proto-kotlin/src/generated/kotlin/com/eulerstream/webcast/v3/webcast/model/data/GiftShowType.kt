@@ -20,7 +20,9 @@ public enum class GiftShowType(
   override val `value`: Int,
 ) : WireEnum {
   GIFT_SHOW_DEFAULT(0),
+  GIFT_SHOW_TYPE_GIFT_SHOW_DEFAULT(0),
   GIFT_SHOW_NAME(1),
+  GIFT_SHOW_TYPE_GIFT_SHOW_NAME(1),
   ;
 
   public companion object {
@@ -36,7 +38,9 @@ public enum class GiftShowType(
     @JvmStatic
     public fun fromValue(`value`: Int): GiftShowType? = when (`value`) {
       0 -> GIFT_SHOW_DEFAULT
+      0 -> GIFT_SHOW_TYPE_GIFT_SHOW_DEFAULT
       1 -> GIFT_SHOW_NAME
+      1 -> GIFT_SHOW_TYPE_GIFT_SHOW_NAME
       else -> null
     }
   }

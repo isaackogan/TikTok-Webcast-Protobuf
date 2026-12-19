@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.live.match
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.MatchTheme
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -31,12 +32,12 @@ import okio.ByteString
 public class MatchThemeDisplayResource(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.MatchTheme#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "matchTheme",
     schemaIndex = 0,
   )
-  public val match_theme: Int = 0,
+  public val match_theme: MatchTheme = MatchTheme.MATCH_THEME_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.MatchOpeningAnimationConfig#ADAPTER",
@@ -103,7 +104,7 @@ public class MatchThemeDisplayResource(
   }
 
   public fun copy(
-    match_theme: Int = this.match_theme,
+    match_theme: MatchTheme = this.match_theme,
     match_opening_animation_config: MatchOpeningAnimationConfig? = this.match_opening_animation_config,
     match_title_bar_config: MatchTitleBarConfig? = this.match_title_bar_config,
     match_invite_panel_config: MatchInvitePanelConfig? = this.match_invite_panel_config,
@@ -123,8 +124,8 @@ public class MatchThemeDisplayResource(
     ) {
       override fun encodedSize(`value`: MatchThemeDisplayResource): Int {
         var size = value.unknownFields.size
-        if (value.match_theme != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.match_theme)
+        if (value.match_theme != com.eulerstream.webcast.v3.webcast.model.`data`.MatchTheme.MATCH_THEME_UNKNOWN) {
+          size += MatchTheme.ADAPTER.encodedSizeWithTag(1, value.match_theme)
         }
         if (value.match_opening_animation_config != null) {
           size += MatchOpeningAnimationConfig.ADAPTER.encodedSizeWithTag(2, value.match_opening_animation_config)
@@ -139,8 +140,8 @@ public class MatchThemeDisplayResource(
       }
 
       override fun encode(writer: ProtoWriter, `value`: MatchThemeDisplayResource) {
-        if (value.match_theme != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.match_theme)
+        if (value.match_theme != com.eulerstream.webcast.v3.webcast.model.`data`.MatchTheme.MATCH_THEME_UNKNOWN) {
+          MatchTheme.ADAPTER.encodeWithTag(writer, 1, value.match_theme)
         }
         if (value.match_opening_animation_config != null) {
           MatchOpeningAnimationConfig.ADAPTER.encodeWithTag(writer, 2, value.match_opening_animation_config)
@@ -165,19 +166,23 @@ public class MatchThemeDisplayResource(
         if (value.match_opening_animation_config != null) {
           MatchOpeningAnimationConfig.ADAPTER.encodeWithTag(writer, 2, value.match_opening_animation_config)
         }
-        if (value.match_theme != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.match_theme)
+        if (value.match_theme != com.eulerstream.webcast.v3.webcast.model.`data`.MatchTheme.MATCH_THEME_UNKNOWN) {
+          MatchTheme.ADAPTER.encodeWithTag(writer, 1, value.match_theme)
         }
       }
 
       override fun decode(reader: ProtoReader): MatchThemeDisplayResource {
-        var match_theme: Int = 0
+        var match_theme: MatchTheme = MatchTheme.MATCH_THEME_UNKNOWN
         var match_opening_animation_config: MatchOpeningAnimationConfig? = null
         var match_title_bar_config: MatchTitleBarConfig? = null
         var match_invite_panel_config: MatchInvitePanelConfig? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> match_theme = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              match_theme = MatchTheme.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> match_opening_animation_config = MatchOpeningAnimationConfig.ADAPTER.decode(reader)
             3 -> match_title_bar_config = MatchTitleBarConfig.ADAPTER.decode(reader)
             4 -> match_invite_panel_config = MatchInvitePanelConfig.ADAPTER.decode(reader)

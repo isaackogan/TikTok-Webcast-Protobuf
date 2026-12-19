@@ -11,11 +11,19 @@ import java.lang.Override;
 public enum SubSplitPeriod implements WireEnum {
   SUB_SPLIT_PERIOD_UNKNOWN(0),
 
+  SUB_SPLIT_PERIOD_UNKNOWN_4C04D002(0),
+
   ANNOUNCEMENT(1),
+
+  SUB_SPLIT_PERIOD_ANNOUNCEMENT(1),
 
   TRANSITION(2),
 
-  OFFICIAL(3);
+  SUB_SPLIT_PERIOD_TRANSITION(2),
+
+  OFFICIAL(3),
+
+  SUB_SPLIT_PERIOD_OFFICIAL(3);
 
   public static final ProtoAdapter<SubSplitPeriod> ADAPTER = new ProtoAdapter_SubSplitPeriod();
 

@@ -71,12 +71,12 @@ public class MultiGuestSpotExtra(
   public val spot_rank: Int = 0,
   @field:WireField(
     tag = 6,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.ContentPositionType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "contentPositionType",
     schemaIndex = 5,
   )
-  public val content_position_type: Int = 0,
+  public val content_position_type: ContentPositionType = ContentPositionType.UNKNOWN,
   @field:WireField(
     tag = 7,
     adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameUserSpotExtra#ADAPTER",
@@ -141,7 +141,7 @@ public class MultiGuestSpotExtra(
     is_double_zoom_enabled: Boolean = this.is_double_zoom_enabled,
     is_switch_spot_enabled: Boolean = this.is_switch_spot_enabled,
     spot_rank: Int = this.spot_rank,
-    content_position_type: Int = this.content_position_type,
+    content_position_type: ContentPositionType = this.content_position_type,
     social_game_user: SocialGameUserSpotExtra? = this.social_game_user,
     unknownFields: ByteString = this.unknownFields,
   ): MultiGuestSpotExtra = MultiGuestSpotExtra(is_enlarged, is_single_zoom_enabled, is_double_zoom_enabled, is_switch_spot_enabled, spot_rank, content_position_type, social_game_user, unknownFields)
@@ -174,8 +174,8 @@ public class MultiGuestSpotExtra(
         if (value.spot_rank != 0) {
           size += ProtoAdapter.INT32.encodedSizeWithTag(5, value.spot_rank)
         }
-        if (value.content_position_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(6, value.content_position_type)
+        if (value.content_position_type != com.eulerstream.webcast.v3.webcast.linkmic.common.ContentPositionType.UNKNOWN) {
+          size += ContentPositionType.ADAPTER.encodedSizeWithTag(6, value.content_position_type)
         }
         if (value.social_game_user != null) {
           size += SocialGameUserSpotExtra.ADAPTER.encodedSizeWithTag(7, value.social_game_user)
@@ -199,8 +199,8 @@ public class MultiGuestSpotExtra(
         if (value.spot_rank != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 5, value.spot_rank)
         }
-        if (value.content_position_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 6, value.content_position_type)
+        if (value.content_position_type != com.eulerstream.webcast.v3.webcast.linkmic.common.ContentPositionType.UNKNOWN) {
+          ContentPositionType.ADAPTER.encodeWithTag(writer, 6, value.content_position_type)
         }
         if (value.social_game_user != null) {
           SocialGameUserSpotExtra.ADAPTER.encodeWithTag(writer, 7, value.social_game_user)
@@ -213,8 +213,8 @@ public class MultiGuestSpotExtra(
         if (value.social_game_user != null) {
           SocialGameUserSpotExtra.ADAPTER.encodeWithTag(writer, 7, value.social_game_user)
         }
-        if (value.content_position_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 6, value.content_position_type)
+        if (value.content_position_type != com.eulerstream.webcast.v3.webcast.linkmic.common.ContentPositionType.UNKNOWN) {
+          ContentPositionType.ADAPTER.encodeWithTag(writer, 6, value.content_position_type)
         }
         if (value.spot_rank != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 5, value.spot_rank)
@@ -239,7 +239,7 @@ public class MultiGuestSpotExtra(
         var is_double_zoom_enabled: Boolean = false
         var is_switch_spot_enabled: Boolean = false
         var spot_rank: Int = 0
-        var content_position_type: Int = 0
+        var content_position_type: ContentPositionType = ContentPositionType.UNKNOWN
         var social_game_user: SocialGameUserSpotExtra? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
@@ -248,7 +248,11 @@ public class MultiGuestSpotExtra(
             3 -> is_double_zoom_enabled = ProtoAdapter.BOOL.decode(reader)
             4 -> is_switch_spot_enabled = ProtoAdapter.BOOL.decode(reader)
             5 -> spot_rank = ProtoAdapter.INT32.decode(reader)
-            6 -> content_position_type = ProtoAdapter.INT32.decode(reader)
+            6 -> try {
+              content_position_type = ContentPositionType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             7 -> social_game_user = SocialGameUserSpotExtra.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }

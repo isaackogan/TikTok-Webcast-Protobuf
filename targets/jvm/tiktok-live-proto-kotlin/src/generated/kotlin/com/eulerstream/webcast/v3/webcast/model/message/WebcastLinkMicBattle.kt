@@ -88,7 +88,7 @@ public class WebcastLinkMicBattle(
     schemaIndex = 3,
   )
   public val action:
-      LinkMicBattle_BattleAction = LinkMicBattle_BattleAction.LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN,
+      LinkMicBattle_BattleAction = LinkMicBattle_BattleAction.LINK_MIC_BATTLE_ACTION_UNKNOWN,
   battle_result: Map<Long, BattleResult> = emptyMap(),
   @field:WireField(
     tag = 6,
@@ -99,11 +99,19 @@ public class WebcastLinkMicBattle(
   )
   public val fuzzy_display_config: BattleDisplayConfig? = null,
   @field:WireField(
+    tag = 7,
+    adapter = "com.squareup.wire.ProtoAdapter#BYTES",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "battleCombo",
+    schemaIndex = 6,
+  )
+  public val battle_combo: ByteString = ByteString.EMPTY,
+  @field:WireField(
     tag = 8,
     adapter = "com.eulerstream.webcast.v3.webcast.model.data.GiftPermissionType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "inviteeGiftPermissionType",
-    schemaIndex = 6,
+    schemaIndex = 7,
   )
   public val invitee_gift_permission_type: GiftPermissionType = GiftPermissionType.UNKNOWN_TYPE,
   armies: List<UserArmiesWrapper> = emptyList(),
@@ -113,7 +121,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "bubbleText",
-    schemaIndex = 9,
+    schemaIndex = 10,
   )
   public val bubble_text: String = "",
   supported_actions: List<SupportedActionsWrapper> = emptyList(),
@@ -125,7 +133,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "actionByUserId",
-    schemaIndex = 14,
+    schemaIndex = 15,
   )
   public val action_by_user_id: Long = 0L,
   team_battle_result: List<BattleTeamResult> = emptyList(),
@@ -136,7 +144,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.TeamMatchCampaign#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "teamMatchCampaign",
-    schemaIndex = 18,
+    schemaIndex = 19,
   )
   public val team_match_campaign: TeamMatchCampaign? = null,
   @field:WireField(
@@ -144,7 +152,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.HighScoreControlCfg#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "fuzzyDisplayConfigV2",
-    schemaIndex = 19,
+    schemaIndex = 20,
   )
   public val fuzzy_display_config_v2: HighScoreControlCfg? = null,
   league_info_map: Map<Long, GiftGalleryBadgeInfo> = emptyMap(),
@@ -154,7 +162,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.MatchPunishExtraInfo#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "matchPunishExtraInfo",
-    schemaIndex = 22,
+    schemaIndex = 23,
   )
   public val match_punish_extra_info: MatchPunishExtraInfo? = null,
   @field:WireField(
@@ -162,7 +170,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.EnigmaBattleSetting#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "enigmaBattleSetting",
-    schemaIndex = 23,
+    schemaIndex = 24,
   )
   public val enigma_battle_setting: EnigmaBattleSetting? = null,
   anchor_match_settings: Map<Long, AnchorMatchSettings> = emptyMap(),
@@ -171,7 +179,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.BattleFeatureFlags#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "battleFeatureFlags",
-    schemaIndex = 25,
+    schemaIndex = 26,
   )
   public val battle_feature_flags: BattleFeatureFlags? = null,
   @field:WireField(
@@ -179,7 +187,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutData#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "crossRoomLayout",
-    schemaIndex = 26,
+    schemaIndex = 27,
   )
   public val cross_room_layout: LayoutData? = null,
   tracking_extra: Map<String, String> = emptyMap(),
@@ -188,7 +196,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.MatchThemeDisplayResource#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "matchThemeDisplayResource",
-    schemaIndex = 28,
+    schemaIndex = 29,
   )
   public val match_theme_display_resource: MatchThemeDisplayResource? = null,
   unknownFields: ByteString = ByteString.EMPTY,
@@ -207,7 +215,7 @@ public class WebcastLinkMicBattle(
     tag = 9,
     adapter = "com.eulerstream.webcast.v3.webcast.model.message.battle.UserArmiesWrapper#ADAPTER",
     label = WireField.Label.REPEATED,
-    schemaIndex = 7,
+    schemaIndex = 8,
   )
   public val armies: List<UserArmiesWrapper> = immutableCopyOf("armies", armies)
 
@@ -216,7 +224,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.message.battle.BattleUserInfoWrapper#ADAPTER",
     label = WireField.Label.REPEATED,
     jsonName = "anchorsInfo",
-    schemaIndex = 8,
+    schemaIndex = 9,
   )
   public val anchors_info: List<BattleUserInfoWrapper> =
       immutableCopyOf("anchors_info", anchors_info)
@@ -226,7 +234,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.message.battle.SupportedActionsWrapper#ADAPTER",
     label = WireField.Label.REPEATED,
     jsonName = "supportedActions",
-    schemaIndex = 10,
+    schemaIndex = 11,
   )
   public val supported_actions: List<SupportedActionsWrapper> =
       immutableCopyOf("supported_actions", supported_actions)
@@ -236,7 +244,7 @@ public class WebcastLinkMicBattle(
     keyAdapter = "com.squareup.wire.ProtoAdapter#INT64",
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.BattleComboInfo#ADAPTER",
     jsonName = "battleComboV2",
-    schemaIndex = 11,
+    schemaIndex = 12,
   )
   public val battle_combo_v2: Map<Long, BattleComboInfo> =
       immutableCopyOf("battle_combo_v2", battle_combo_v2)
@@ -246,7 +254,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.message.TeamUsersInfo#ADAPTER",
     label = WireField.Label.REPEATED,
     jsonName = "teamMember",
-    schemaIndex = 12,
+    schemaIndex = 13,
   )
   public val team_member: List<TeamUsersInfo> = immutableCopyOf("team_member", team_member)
 
@@ -255,7 +263,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.message.BattleInviteeGiftPermission#ADAPTER",
     label = WireField.Label.REPEATED,
     jsonName = "inviteesGiftPermissionType",
-    schemaIndex = 13,
+    schemaIndex = 14,
   )
   public val invitees_gift_permission_type: List<BattleInviteeGiftPermission> =
       immutableCopyOf("invitees_gift_permission_type", invitees_gift_permission_type)
@@ -265,7 +273,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.BattleTeamResult#ADAPTER",
     label = WireField.Label.REPEATED,
     jsonName = "teamBattleResult",
-    schemaIndex = 15,
+    schemaIndex = 16,
   )
   public val team_battle_result: List<BattleTeamResult> =
       immutableCopyOf("team_battle_result", team_battle_result)
@@ -275,7 +283,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.BattleTeamUserArmies#ADAPTER",
     label = WireField.Label.REPEATED,
     jsonName = "teamArmies",
-    schemaIndex = 16,
+    schemaIndex = 17,
   )
   public val team_armies: List<BattleTeamUserArmies> = immutableCopyOf("team_armies", team_armies)
 
@@ -284,7 +292,7 @@ public class WebcastLinkMicBattle(
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.BattleABTestSetting#ADAPTER",
     label = WireField.Label.REPEATED,
     jsonName = "abTestSetting",
-    schemaIndex = 17,
+    schemaIndex = 18,
   )
   public val ab_test_setting: List<BattleABTestSetting> =
       immutableCopyOf("ab_test_setting", ab_test_setting)
@@ -294,7 +302,7 @@ public class WebcastLinkMicBattle(
     keyAdapter = "com.squareup.wire.ProtoAdapter#INT64",
     adapter = "com.eulerstream.webcast.v3.webcast.chatroom.model.interact.GiftGalleryBadgeInfo#ADAPTER",
     jsonName = "leagueInfoMap",
-    schemaIndex = 20,
+    schemaIndex = 21,
   )
   public val league_info_map: Map<Long, GiftGalleryBadgeInfo> =
       immutableCopyOf("league_info_map", league_info_map)
@@ -304,7 +312,7 @@ public class WebcastLinkMicBattle(
     keyAdapter = "com.squareup.wire.ProtoAdapter#INT64",
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.LeagueScoreInfo#ADAPTER",
     jsonName = "leagueScoreInfoMap",
-    schemaIndex = 21,
+    schemaIndex = 22,
   )
   public val league_score_info_map: Map<Long, LeagueScoreInfo> =
       immutableCopyOf("league_score_info_map", league_score_info_map)
@@ -314,7 +322,7 @@ public class WebcastLinkMicBattle(
     keyAdapter = "com.squareup.wire.ProtoAdapter#INT64",
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.AnchorMatchSettings#ADAPTER",
     jsonName = "anchorMatchSettings",
-    schemaIndex = 24,
+    schemaIndex = 25,
   )
   public val anchor_match_settings: Map<Long, AnchorMatchSettings> =
       immutableCopyOf("anchor_match_settings", anchor_match_settings)
@@ -324,7 +332,7 @@ public class WebcastLinkMicBattle(
     keyAdapter = "com.squareup.wire.ProtoAdapter#STRING",
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
     jsonName = "trackingExtra",
-    schemaIndex = 27,
+    schemaIndex = 28,
   )
   public val tracking_extra: Map<String, String> = immutableCopyOf("tracking_extra", tracking_extra)
 
@@ -344,6 +352,7 @@ public class WebcastLinkMicBattle(
     if (action != other.action) return false
     if (battle_result != other.battle_result) return false
     if (fuzzy_display_config != other.fuzzy_display_config) return false
+    if (battle_combo != other.battle_combo) return false
     if (invitee_gift_permission_type != other.invitee_gift_permission_type) return false
     if (armies != other.armies) return false
     if (anchors_info != other.anchors_info) return false
@@ -380,6 +389,7 @@ public class WebcastLinkMicBattle(
       result = result * 37 + action.hashCode()
       result = result * 37 + battle_result.hashCode()
       result = result * 37 + (fuzzy_display_config?.hashCode() ?: 0)
+      result = result * 37 + battle_combo.hashCode()
       result = result * 37 + invitee_gift_permission_type.hashCode()
       result = result * 37 + armies.hashCode()
       result = result * 37 + anchors_info.hashCode()
@@ -416,6 +426,7 @@ public class WebcastLinkMicBattle(
     result += """action=$action"""
     if (battle_result.isNotEmpty()) result += """battle_result=$battle_result"""
     if (fuzzy_display_config != null) result += """fuzzy_display_config=$fuzzy_display_config"""
+    result += """battle_combo=$battle_combo"""
     result += """invitee_gift_permission_type=$invitee_gift_permission_type"""
     if (armies.isNotEmpty()) result += """armies=$armies"""
     if (anchors_info.isNotEmpty()) result += """anchors_info=$anchors_info"""
@@ -449,6 +460,7 @@ public class WebcastLinkMicBattle(
     action: LinkMicBattle_BattleAction = this.action,
     battle_result: Map<Long, BattleResult> = this.battle_result,
     fuzzy_display_config: BattleDisplayConfig? = this.fuzzy_display_config,
+    battle_combo: ByteString = this.battle_combo,
     invitee_gift_permission_type: GiftPermissionType = this.invitee_gift_permission_type,
     armies: List<UserArmiesWrapper> = this.armies,
     anchors_info: List<BattleUserInfoWrapper> = this.anchors_info,
@@ -473,7 +485,7 @@ public class WebcastLinkMicBattle(
     tracking_extra: Map<String, String> = this.tracking_extra,
     match_theme_display_resource: MatchThemeDisplayResource? = this.match_theme_display_resource,
     unknownFields: ByteString = this.unknownFields,
-  ): WebcastLinkMicBattle = WebcastLinkMicBattle(common, battle_id, battle_settings, action, battle_result, fuzzy_display_config, invitee_gift_permission_type, armies, anchors_info, bubble_text, supported_actions, battle_combo_v2, team_member, invitees_gift_permission_type, action_by_user_id, team_battle_result, team_armies, ab_test_setting, team_match_campaign, fuzzy_display_config_v2, league_info_map, league_score_info_map, match_punish_extra_info, enigma_battle_setting, anchor_match_settings, battle_feature_flags, cross_room_layout, tracking_extra, match_theme_display_resource, unknownFields)
+  ): WebcastLinkMicBattle = WebcastLinkMicBattle(common, battle_id, battle_settings, action, battle_result, fuzzy_display_config, battle_combo, invitee_gift_permission_type, armies, anchors_info, bubble_text, supported_actions, battle_combo_v2, team_member, invitees_gift_permission_type, action_by_user_id, team_battle_result, team_armies, ab_test_setting, team_match_campaign, fuzzy_display_config_v2, league_info_map, league_score_info_map, match_punish_extra_info, enigma_battle_setting, anchor_match_settings, battle_feature_flags, cross_room_layout, tracking_extra, match_theme_display_resource, unknownFields)
 
   public companion object {
     @JvmField
@@ -515,12 +527,15 @@ public class WebcastLinkMicBattle(
         if (value.battle_settings != null) {
           size += BattleSetting.ADAPTER.encodedSizeWithTag(3, value.battle_settings)
         }
-        if (value.action != com.eulerstream.webcast.v3.webcast.im.LinkMicBattle_BattleAction.LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN) {
+        if (value.action != com.eulerstream.webcast.v3.webcast.im.LinkMicBattle_BattleAction.LINK_MIC_BATTLE_ACTION_UNKNOWN) {
           size += LinkMicBattle_BattleAction.ADAPTER.encodedSizeWithTag(4, value.action)
         }
         size += battle_resultAdapter.encodedSizeWithTag(5, value.battle_result)
         if (value.fuzzy_display_config != null) {
           size += BattleDisplayConfig.ADAPTER.encodedSizeWithTag(6, value.fuzzy_display_config)
+        }
+        if (value.battle_combo != okio.ByteString.EMPTY) {
+          size += ProtoAdapter.BYTES.encodedSizeWithTag(7, value.battle_combo)
         }
         if (value.invitee_gift_permission_type != com.eulerstream.webcast.v3.webcast.model.`data`.GiftPermissionType.UNKNOWN_TYPE) {
           size += GiftPermissionType.ADAPTER.encodedSizeWithTag(8, value.invitee_gift_permission_type)
@@ -578,12 +593,15 @@ public class WebcastLinkMicBattle(
         if (value.battle_settings != null) {
           BattleSetting.ADAPTER.encodeWithTag(writer, 3, value.battle_settings)
         }
-        if (value.action != com.eulerstream.webcast.v3.webcast.im.LinkMicBattle_BattleAction.LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN) {
+        if (value.action != com.eulerstream.webcast.v3.webcast.im.LinkMicBattle_BattleAction.LINK_MIC_BATTLE_ACTION_UNKNOWN) {
           LinkMicBattle_BattleAction.ADAPTER.encodeWithTag(writer, 4, value.action)
         }
         battle_resultAdapter.encodeWithTag(writer, 5, value.battle_result)
         if (value.fuzzy_display_config != null) {
           BattleDisplayConfig.ADAPTER.encodeWithTag(writer, 6, value.fuzzy_display_config)
+        }
+        if (value.battle_combo != okio.ByteString.EMPTY) {
+          ProtoAdapter.BYTES.encodeWithTag(writer, 7, value.battle_combo)
         }
         if (value.invitee_gift_permission_type != com.eulerstream.webcast.v3.webcast.model.`data`.GiftPermissionType.UNKNOWN_TYPE) {
           GiftPermissionType.ADAPTER.encodeWithTag(writer, 8, value.invitee_gift_permission_type)
@@ -676,11 +694,14 @@ public class WebcastLinkMicBattle(
         if (value.invitee_gift_permission_type != com.eulerstream.webcast.v3.webcast.model.`data`.GiftPermissionType.UNKNOWN_TYPE) {
           GiftPermissionType.ADAPTER.encodeWithTag(writer, 8, value.invitee_gift_permission_type)
         }
+        if (value.battle_combo != okio.ByteString.EMPTY) {
+          ProtoAdapter.BYTES.encodeWithTag(writer, 7, value.battle_combo)
+        }
         if (value.fuzzy_display_config != null) {
           BattleDisplayConfig.ADAPTER.encodeWithTag(writer, 6, value.fuzzy_display_config)
         }
         battle_resultAdapter.encodeWithTag(writer, 5, value.battle_result)
-        if (value.action != com.eulerstream.webcast.v3.webcast.im.LinkMicBattle_BattleAction.LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN) {
+        if (value.action != com.eulerstream.webcast.v3.webcast.im.LinkMicBattle_BattleAction.LINK_MIC_BATTLE_ACTION_UNKNOWN) {
           LinkMicBattle_BattleAction.ADAPTER.encodeWithTag(writer, 4, value.action)
         }
         if (value.battle_settings != null) {
@@ -698,9 +719,10 @@ public class WebcastLinkMicBattle(
         var common: CommonMessageData? = null
         var battle_id: Long = 0L
         var battle_settings: BattleSetting? = null
-        var action: LinkMicBattle_BattleAction = LinkMicBattle_BattleAction.LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN
+        var action: LinkMicBattle_BattleAction = LinkMicBattle_BattleAction.LINK_MIC_BATTLE_ACTION_UNKNOWN
         val battle_result = mutableMapOf<Long, BattleResult>()
         var fuzzy_display_config: BattleDisplayConfig? = null
+        var battle_combo: ByteString = ByteString.EMPTY
         var invitee_gift_permission_type: GiftPermissionType = GiftPermissionType.UNKNOWN_TYPE
         val armies = mutableListOf<UserArmiesWrapper>()
         val anchors_info = mutableListOf<BattleUserInfoWrapper>()
@@ -736,6 +758,7 @@ public class WebcastLinkMicBattle(
             }
             5 -> battle_result.putAll(battle_resultAdapter.decode(reader))
             6 -> fuzzy_display_config = BattleDisplayConfig.ADAPTER.decode(reader)
+            7 -> battle_combo = ProtoAdapter.BYTES.decode(reader)
             8 -> try {
               invitee_gift_permission_type = GiftPermissionType.ADAPTER.decode(reader)
             } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
@@ -773,6 +796,7 @@ public class WebcastLinkMicBattle(
           action = action,
           battle_result = battle_result,
           fuzzy_display_config = fuzzy_display_config,
+          battle_combo = battle_combo,
           invitee_gift_permission_type = invitee_gift_permission_type,
           armies = armies,
           anchors_info = anchors_info,

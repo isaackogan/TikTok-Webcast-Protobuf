@@ -20,7 +20,9 @@ public enum class VerticalPaddingRule(
   override val `value`: Int,
 ) : WireEnum {
   USE_DEFAULT(0),
+  VERTICAL_PADDING_RULE_USE_DEFAULT(0),
   USE_TOP_AND_BOTTOM(1),
+  VERTICAL_PADDING_RULE_USE_TOP_AND_BOTTOM(1),
   ;
 
   public companion object {
@@ -37,7 +39,9 @@ public enum class VerticalPaddingRule(
     @JvmStatic
     public fun fromValue(`value`: Int): VerticalPaddingRule? = when (`value`) {
       0 -> USE_DEFAULT
+      0 -> VERTICAL_PADDING_RULE_USE_DEFAULT
       1 -> USE_TOP_AND_BOTTOM
+      1 -> VERTICAL_PADDING_RULE_USE_TOP_AND_BOTTOM
       else -> null
     }
   }

@@ -2,6 +2,8 @@
 // Source: webcast.model.live.match.EffectingCardQueue in webcast/model/live_match.proto
 package com.eulerstream.webcast.v3.webcast.model.live.match;
 
+import com.eulerstream.webcast.v3.webcast.model.data.BattleItemCardQueueType;
+import com.eulerstream.webcast.v3.webcast.model.data.BattleItemCardType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +14,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -29,19 +30,19 @@ public final class EffectingCardQueue extends Message<EffectingCardQueue, Effect
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.BattleItemCardQueueType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "queueType"
   )
-  public final int queue_type;
+  public final BattleItemCardQueueType queue_type;
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
-      label = WireField.Label.PACKED,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.BattleItemCardType#ADAPTER",
+      label = WireField.Label.REPEATED,
       jsonName = "validCardTypes"
   )
-  public final List<Integer> valid_card_types;
+  public final List<BattleItemCardType> valid_card_types;
 
   @WireField(
       tag = 3,
@@ -59,14 +60,19 @@ public final class EffectingCardQueue extends Message<EffectingCardQueue, Effect
   )
   public final long queue_version;
 
-  public EffectingCardQueue(int queue_type, List<Integer> valid_card_types,
-      List<EffectingCardQueueItem> card_queue, long queue_version) {
+  public EffectingCardQueue(BattleItemCardQueueType queue_type,
+      List<BattleItemCardType> valid_card_types, List<EffectingCardQueueItem> card_queue,
+      long queue_version) {
     this(queue_type, valid_card_types, card_queue, queue_version, ByteString.EMPTY);
   }
 
-  public EffectingCardQueue(int queue_type, List<Integer> valid_card_types,
-      List<EffectingCardQueueItem> card_queue, long queue_version, ByteString unknownFields) {
+  public EffectingCardQueue(BattleItemCardQueueType queue_type,
+      List<BattleItemCardType> valid_card_types, List<EffectingCardQueueItem> card_queue,
+      long queue_version, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (queue_type == null) {
+      throw new IllegalArgumentException("queue_type == null");
+    }
     this.queue_type = queue_type;
     this.valid_card_types = Internal.immutableCopyOf("valid_card_types", valid_card_types);
     this.card_queue = Internal.immutableCopyOf("card_queue", card_queue);
@@ -101,7 +107,7 @@ public final class EffectingCardQueue extends Message<EffectingCardQueue, Effect
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(queue_type);
+      result = result * 37 + (queue_type != null ? queue_type.hashCode() : 0);
       result = result * 37 + valid_card_types.hashCode();
       result = result * 37 + card_queue.hashCode();
       result = result * 37 + Long.hashCode(queue_version);
@@ -113,7 +119,7 @@ public final class EffectingCardQueue extends Message<EffectingCardQueue, Effect
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", queue_type=").append(queue_type);
+    if (queue_type != null) builder.append(", queue_type=").append(queue_type);
     if (!valid_card_types.isEmpty()) builder.append(", valid_card_types=").append(valid_card_types);
     if (!card_queue.isEmpty()) builder.append(", card_queue=").append(card_queue);
     builder.append(", queue_version=").append(queue_version);
@@ -121,27 +127,27 @@ public final class EffectingCardQueue extends Message<EffectingCardQueue, Effect
   }
 
   public static final class Builder extends Message.Builder<EffectingCardQueue, Builder> {
-    public int queue_type;
+    public BattleItemCardQueueType queue_type;
 
-    public List<Integer> valid_card_types;
+    public List<BattleItemCardType> valid_card_types;
 
     public List<EffectingCardQueueItem> card_queue;
 
     public long queue_version;
 
     public Builder() {
-      queue_type = 0;
+      queue_type = BattleItemCardQueueType.BATTLE_ITEM_CARD_QUEUE_UNKNOWN;
       valid_card_types = Internal.newMutableList();
       card_queue = Internal.newMutableList();
       queue_version = 0L;
     }
 
-    public Builder queue_type(int queue_type) {
+    public Builder queue_type(BattleItemCardQueueType queue_type) {
       this.queue_type = queue_type;
       return this;
     }
 
-    public Builder valid_card_types(List<Integer> valid_card_types) {
+    public Builder valid_card_types(List<BattleItemCardType> valid_card_types) {
       Internal.checkElementsNotNull(valid_card_types);
       this.valid_card_types = valid_card_types;
       return this;
@@ -172,10 +178,10 @@ public final class EffectingCardQueue extends Message<EffectingCardQueue, Effect
     @Override
     public int encodedSize(EffectingCardQueue value) {
       int result = 0;
-      if (!Objects.equals(value.queue_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.queue_type);
+      if (!Objects.equals(value.queue_type, BattleItemCardQueueType.BATTLE_ITEM_CARD_QUEUE_UNKNOWN)) {
+        result += BattleItemCardQueueType.ADAPTER.encodedSizeWithTag(1, value.queue_type);
       }
-      result += ProtoAdapter.INT32.asPacked().encodedSizeWithTag(2, value.valid_card_types);
+      result += BattleItemCardType.ADAPTER.asRepeated().encodedSizeWithTag(2, value.valid_card_types);
       result += EffectingCardQueueItem.ADAPTER.asRepeated().encodedSizeWithTag(3, value.card_queue);
       if (!Objects.equals(value.queue_version, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(4, value.queue_version);
@@ -186,8 +192,8 @@ public final class EffectingCardQueue extends Message<EffectingCardQueue, Effect
 
     @Override
     public void encode(ProtoWriter writer, EffectingCardQueue value) throws IOException {
-      if (!Objects.equals(value.queue_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.queue_type);
-      ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.valid_card_types);
+      if (!Objects.equals(value.queue_type, BattleItemCardQueueType.BATTLE_ITEM_CARD_QUEUE_UNKNOWN)) BattleItemCardQueueType.ADAPTER.encodeWithTag(writer, 1, value.queue_type);
+      BattleItemCardType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.valid_card_types);
       EffectingCardQueueItem.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.card_queue);
       if (!Objects.equals(value.queue_version, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.queue_version);
       writer.writeBytes(value.unknownFields());
@@ -198,8 +204,8 @@ public final class EffectingCardQueue extends Message<EffectingCardQueue, Effect
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.queue_version, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.queue_version);
       EffectingCardQueueItem.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.card_queue);
-      ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.valid_card_types);
-      if (!Objects.equals(value.queue_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.queue_type);
+      BattleItemCardType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.valid_card_types);
+      if (!Objects.equals(value.queue_type, BattleItemCardQueueType.BATTLE_ITEM_CARD_QUEUE_UNKNOWN)) BattleItemCardQueueType.ADAPTER.encodeWithTag(writer, 1, value.queue_type);
     }
 
     @Override
@@ -208,8 +214,22 @@ public final class EffectingCardQueue extends Message<EffectingCardQueue, Effect
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.queue_type(ProtoAdapter.INT32.decode(reader)); break;
-          case 2: builder.valid_card_types.add(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.queue_type(BattleItemCardQueueType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 2: {
+            try {
+              builder.valid_card_types.add(BattleItemCardType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 3: builder.card_queue.add(EffectingCardQueueItem.ADAPTER.decode(reader)); break;
           case 4: builder.queue_version(ProtoAdapter.INT64.decode(reader)); break;
           default: {

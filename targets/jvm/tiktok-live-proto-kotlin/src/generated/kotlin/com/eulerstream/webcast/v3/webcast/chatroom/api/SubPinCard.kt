@@ -8,6 +8,7 @@
 package com.eulerstream.webcast.v3.webcast.chatroom.api
 
 import com.eulerstream.webcast.v3.webcast.model.`data`.PinCardType
+import com.eulerstream.webcast.v3.webcast.model.`data`.PinSource
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
@@ -129,12 +130,12 @@ public class SubPinCard(
   icons: List<ImageModel> = emptyList(),
   @field:WireField(
     tag = 14,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.PinSource#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "pinSource",
     schemaIndex = 13,
   )
-  public val pin_source: Int = 0,
+  public val pin_source: PinSource = PinSource.PIN_SOURCE_UNKNOWN,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<SubPinCard, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
@@ -228,7 +229,7 @@ public class SubPinCard(
     extra_info: SubPinCardExtra? = this.extra_info,
     highlight_text_num: Long = this.highlight_text_num,
     icons: List<ImageModel> = this.icons,
-    pin_source: Int = this.pin_source,
+    pin_source: PinSource = this.pin_source,
     unknownFields: ByteString = this.unknownFields,
   ): SubPinCard = SubPinCard(time_to_live, title, desc, image, type, id, template_id, goal_pin_card, action_schema, last_pin_timestamp, extra_info, highlight_text_num, icons, pin_source, unknownFields)
 
@@ -281,8 +282,8 @@ public class SubPinCard(
           size += ProtoAdapter.INT64.encodedSizeWithTag(12, value.highlight_text_num)
         }
         size += ImageModel.ADAPTER.asRepeated().encodedSizeWithTag(13, value.icons)
-        if (value.pin_source != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(14, value.pin_source)
+        if (value.pin_source != com.eulerstream.webcast.v3.webcast.model.`data`.PinSource.PIN_SOURCE_UNKNOWN) {
+          size += PinSource.ADAPTER.encodedSizeWithTag(14, value.pin_source)
         }
         return size
       }
@@ -325,16 +326,16 @@ public class SubPinCard(
           ProtoAdapter.INT64.encodeWithTag(writer, 12, value.highlight_text_num)
         }
         ImageModel.ADAPTER.asRepeated().encodeWithTag(writer, 13, value.icons)
-        if (value.pin_source != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 14, value.pin_source)
+        if (value.pin_source != com.eulerstream.webcast.v3.webcast.model.`data`.PinSource.PIN_SOURCE_UNKNOWN) {
+          PinSource.ADAPTER.encodeWithTag(writer, 14, value.pin_source)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: SubPinCard) {
         writer.writeBytes(value.unknownFields)
-        if (value.pin_source != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 14, value.pin_source)
+        if (value.pin_source != com.eulerstream.webcast.v3.webcast.model.`data`.PinSource.PIN_SOURCE_UNKNOWN) {
+          PinSource.ADAPTER.encodeWithTag(writer, 14, value.pin_source)
         }
         ImageModel.ADAPTER.asRepeated().encodeWithTag(writer, 13, value.icons)
         if (value.highlight_text_num != 0L) {
@@ -389,7 +390,7 @@ public class SubPinCard(
         var extra_info: SubPinCardExtra? = null
         var highlight_text_num: Long = 0L
         val icons = mutableListOf<ImageModel>()
-        var pin_source: Int = 0
+        var pin_source: PinSource = PinSource.PIN_SOURCE_UNKNOWN
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> time_to_live = ProtoAdapter.INT64.decode(reader)
@@ -409,7 +410,11 @@ public class SubPinCard(
             11 -> extra_info = SubPinCardExtra.ADAPTER.decode(reader)
             12 -> highlight_text_num = ProtoAdapter.INT64.decode(reader)
             13 -> icons.add(ImageModel.ADAPTER.decode(reader))
-            14 -> pin_source = ProtoAdapter.INT32.decode(reader)
+            14 -> try {
+              pin_source = PinSource.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

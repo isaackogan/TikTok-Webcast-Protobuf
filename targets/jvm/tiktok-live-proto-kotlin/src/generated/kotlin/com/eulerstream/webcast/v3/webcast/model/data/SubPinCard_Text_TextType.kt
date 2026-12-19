@@ -20,8 +20,11 @@ public enum class SubPinCard_Text_TextType(
   override val `value`: Int,
 ) : WireEnum {
   UNKNOWN_TEXT_TYPE(0),
+  SUB_PIN_CARD_TEXT_TEXT_TYPE_UNKNOWN_TEXT_TYPE(0),
   ORIGINAL_TEXT(1),
+  SUB_PIN_CARD_TEXT_TEXT_TYPE_ORIGINAL_TEXT(1),
   STARLING_KEY(2),
+  SUB_PIN_CARD_TEXT_TEXT_TYPE_STARLING_KEY(2),
   ;
 
   public companion object {
@@ -38,8 +41,11 @@ public enum class SubPinCard_Text_TextType(
     @JvmStatic
     public fun fromValue(`value`: Int): SubPinCard_Text_TextType? = when (`value`) {
       0 -> UNKNOWN_TEXT_TYPE
+      0 -> SUB_PIN_CARD_TEXT_TEXT_TYPE_UNKNOWN_TEXT_TYPE
       1 -> ORIGINAL_TEXT
+      1 -> SUB_PIN_CARD_TEXT_TEXT_TYPE_ORIGINAL_TEXT
       2 -> STARLING_KEY
+      2 -> SUB_PIN_CARD_TEXT_TEXT_TYPE_STARLING_KEY
       else -> null
     }
   }

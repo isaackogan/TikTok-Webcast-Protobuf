@@ -20,10 +20,15 @@ public enum class GiftPermissionType(
   override val `value`: Int,
 ) : WireEnum {
   UNKNOWN_TYPE(0),
+  GIFT_PERMISSION_TYPE_UNKNOWN_TYPE(0),
   NO_GIFT_PERMISSION(1),
+  GIFT_PERMISSION_TYPE_NO_GIFT_PERMISSION(1),
   ANCHOR_CLOSE(2),
+  GIFT_PERMISSION_TYPE_ANCHOR_CLOSE(2),
   HAS_GIFT_PERMISSION(3),
+  GIFT_PERMISSION_TYPE_HAS_GIFT_PERMISSION(3),
   ANCHOR_BANNED(4),
+  GIFT_PERMISSION_TYPE_ANCHOR_BANNED(4),
   ;
 
   public companion object {
@@ -39,10 +44,15 @@ public enum class GiftPermissionType(
     @JvmStatic
     public fun fromValue(`value`: Int): GiftPermissionType? = when (`value`) {
       0 -> UNKNOWN_TYPE
+      0 -> GIFT_PERMISSION_TYPE_UNKNOWN_TYPE
       1 -> NO_GIFT_PERMISSION
+      1 -> GIFT_PERMISSION_TYPE_NO_GIFT_PERMISSION
       2 -> ANCHOR_CLOSE
+      2 -> GIFT_PERMISSION_TYPE_ANCHOR_CLOSE
       3 -> HAS_GIFT_PERMISSION
+      3 -> GIFT_PERMISSION_TYPE_HAS_GIFT_PERMISSION
       4 -> ANCHOR_BANNED
+      4 -> GIFT_PERMISSION_TYPE_ANCHOR_BANNED
       else -> null
     }
   }

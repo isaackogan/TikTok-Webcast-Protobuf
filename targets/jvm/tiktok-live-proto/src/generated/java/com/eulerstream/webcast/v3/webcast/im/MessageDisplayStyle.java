@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum MessageDisplayStyle implements WireEnum {
   MESSAGE_DISPLAY_STYLE_DEFAULT(0),
 
-  POPUP(1);
+  MESSAGE_DISPLAY_STYLE_DEFAULT_7C3093E3(0),
+
+  POPUP(1),
+
+  MESSAGE_DISPLAY_STYLE_POPUP(1);
 
   public static final ProtoAdapter<MessageDisplayStyle> ADAPTER = new ProtoAdapter_MessageDisplayStyle();
 

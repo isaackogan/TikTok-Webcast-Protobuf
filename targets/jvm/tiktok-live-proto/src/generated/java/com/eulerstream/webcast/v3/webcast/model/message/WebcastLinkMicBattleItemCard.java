@@ -2,6 +2,7 @@
 // Source: webcast.model.message.WebcastLinkMicBattleItemCard in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.AwardReason;
 import com.eulerstream.webcast.v3.webcast.im.BattleCardMsgType;
 import com.eulerstream.webcast.v3.webcast.model.live.match.EffectingCardQueue;
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData;
@@ -15,7 +16,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -151,11 +151,11 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
 
   @WireField(
       tag = 16,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.AwardReason#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "awardReason"
   )
-  public final int award_reason;
+  public final AwardReason award_reason;
 
   @WireField(
       tag = 17,
@@ -217,6 +217,9 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
     this.use_top2_card = builder.use_top2_card;
     this.use_top3_card = builder.use_top3_card;
     this.use_vault_glove_card = builder.use_vault_glove_card;
+    if (builder.award_reason == null) {
+      throw new IllegalArgumentException("builder.award_reason == null");
+    }
     this.award_reason = builder.award_reason;
     this.use_music_card = builder.use_music_card;
     this.music_award_notice = builder.music_award_notice;
@@ -302,7 +305,7 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
       result = result * 37 + (use_top2_card != null ? use_top2_card.hashCode() : 0);
       result = result * 37 + (use_top3_card != null ? use_top3_card.hashCode() : 0);
       result = result * 37 + (use_vault_glove_card != null ? use_vault_glove_card.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(award_reason);
+      result = result * 37 + (award_reason != null ? award_reason.hashCode() : 0);
       result = result * 37 + (use_music_card != null ? use_music_card.hashCode() : 0);
       result = result * 37 + (music_award_notice != null ? music_award_notice.hashCode() : 0);
       result = result * 37 + (music_effect_notice != null ? music_effect_notice.hashCode() : 0);
@@ -331,7 +334,7 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
     if (use_top2_card != null) builder.append(", use_top2_card=").append(use_top2_card);
     if (use_top3_card != null) builder.append(", use_top3_card=").append(use_top3_card);
     if (use_vault_glove_card != null) builder.append(", use_vault_glove_card=").append(use_vault_glove_card);
-    builder.append(", award_reason=").append(award_reason);
+    if (award_reason != null) builder.append(", award_reason=").append(award_reason);
     if (use_music_card != null) builder.append(", use_music_card=").append(use_music_card);
     if (music_award_notice != null) builder.append(", music_award_notice=").append(music_award_notice);
     if (music_effect_notice != null) builder.append(", music_effect_notice=").append(music_effect_notice);
@@ -371,7 +374,7 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
 
     public UseVaultGloveCard use_vault_glove_card;
 
-    public int award_reason;
+    public AwardReason award_reason;
 
     public UseMusicCard use_music_card;
 
@@ -386,7 +389,7 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
     public Builder() {
       battle_id = 0L;
       msg_type = BattleCardMsgType.UNKNOWN_CARD_ACTION;
-      award_reason = 0;
+      award_reason = AwardReason.NORMAL;
       card_queue_map = Internal.newMutableMap();
     }
 
@@ -465,7 +468,7 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
       return this;
     }
 
-    public Builder award_reason(int award_reason) {
+    public Builder award_reason(AwardReason award_reason) {
       this.award_reason = award_reason;
       return this;
     }
@@ -558,8 +561,8 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
       if (!Objects.equals(value.use_vault_glove_card, null)) {
         result += UseVaultGloveCard.ADAPTER.encodedSizeWithTag(15, value.use_vault_glove_card);
       }
-      if (!Objects.equals(value.award_reason, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(16, value.award_reason);
+      if (!Objects.equals(value.award_reason, AwardReason.NORMAL)) {
+        result += AwardReason.ADAPTER.encodedSizeWithTag(16, value.award_reason);
       }
       if (!Objects.equals(value.use_music_card, null)) {
         result += UseMusicCard.ADAPTER.encodedSizeWithTag(17, value.use_music_card);
@@ -595,7 +598,7 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
       if (!Objects.equals(value.use_top2_card, null)) UseTop2Card.ADAPTER.encodeWithTag(writer, 13, value.use_top2_card);
       if (!Objects.equals(value.use_top3_card, null)) UseTop3Card.ADAPTER.encodeWithTag(writer, 14, value.use_top3_card);
       if (!Objects.equals(value.use_vault_glove_card, null)) UseVaultGloveCard.ADAPTER.encodeWithTag(writer, 15, value.use_vault_glove_card);
-      if (!Objects.equals(value.award_reason, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 16, value.award_reason);
+      if (!Objects.equals(value.award_reason, AwardReason.NORMAL)) AwardReason.ADAPTER.encodeWithTag(writer, 16, value.award_reason);
       if (!Objects.equals(value.use_music_card, null)) UseMusicCard.ADAPTER.encodeWithTag(writer, 17, value.use_music_card);
       if (!Objects.equals(value.music_award_notice, null)) MusicAwardNotice.ADAPTER.encodeWithTag(writer, 18, value.music_award_notice);
       if (!Objects.equals(value.music_effect_notice, null)) MusicEffectNotice.ADAPTER.encodeWithTag(writer, 19, value.music_effect_notice);
@@ -613,7 +616,7 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
       if (!Objects.equals(value.music_effect_notice, null)) MusicEffectNotice.ADAPTER.encodeWithTag(writer, 19, value.music_effect_notice);
       if (!Objects.equals(value.music_award_notice, null)) MusicAwardNotice.ADAPTER.encodeWithTag(writer, 18, value.music_award_notice);
       if (!Objects.equals(value.use_music_card, null)) UseMusicCard.ADAPTER.encodeWithTag(writer, 17, value.use_music_card);
-      if (!Objects.equals(value.award_reason, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 16, value.award_reason);
+      if (!Objects.equals(value.award_reason, AwardReason.NORMAL)) AwardReason.ADAPTER.encodeWithTag(writer, 16, value.award_reason);
       if (!Objects.equals(value.use_vault_glove_card, null)) UseVaultGloveCard.ADAPTER.encodeWithTag(writer, 15, value.use_vault_glove_card);
       if (!Objects.equals(value.use_top3_card, null)) UseTop3Card.ADAPTER.encodeWithTag(writer, 14, value.use_top3_card);
       if (!Objects.equals(value.use_top2_card, null)) UseTop2Card.ADAPTER.encodeWithTag(writer, 13, value.use_top2_card);
@@ -659,7 +662,14 @@ public final class WebcastLinkMicBattleItemCard extends Message<WebcastLinkMicBa
           case 13: builder.use_top2_card(UseTop2Card.ADAPTER.decode(reader)); break;
           case 14: builder.use_top3_card(UseTop3Card.ADAPTER.decode(reader)); break;
           case 15: builder.use_vault_glove_card(UseVaultGloveCard.ADAPTER.decode(reader)); break;
-          case 16: builder.award_reason(ProtoAdapter.INT32.decode(reader)); break;
+          case 16: {
+            try {
+              builder.award_reason(AwardReason.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 17: builder.use_music_card(UseMusicCard.ADAPTER.decode(reader)); break;
           case 18: builder.music_award_notice(MusicAwardNotice.ADAPTER.decode(reader)); break;
           case 19: builder.music_effect_notice(MusicEffectNotice.ADAPTER.decode(reader)); break;

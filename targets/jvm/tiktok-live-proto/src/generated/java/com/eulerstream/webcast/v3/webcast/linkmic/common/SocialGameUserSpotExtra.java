@@ -13,7 +13,7 @@ import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
 import java.lang.Boolean;
-import java.lang.Integer;
+import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -28,11 +28,11 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameJustDanceUserStatus#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "gameJustDanceUserStatus"
   )
-  public final int game_just_dance_user_status;
+  public final SocialGameJustDanceUserStatus game_just_dance_user_status;
 
   @WireField(
       tag = 2,
@@ -50,17 +50,43 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
   )
   public final boolean is_main_content;
 
-  public SocialGameUserSpotExtra(int game_just_dance_user_status, boolean is_enlarged,
-      boolean is_main_content) {
-    this(game_just_dance_user_status, is_enlarged, is_main_content, ByteString.EMPTY);
+  @WireField(
+      tag = 4,
+      adapter = "com.squareup.wire.ProtoAdapter#INT64",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "renderType"
+  )
+  public final long render_type;
+
+  @WireField(
+      tag = 5,
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameUserStatus#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "gameUserStatus"
+  )
+  public final SocialGameUserStatus game_user_status;
+
+  public SocialGameUserSpotExtra(SocialGameJustDanceUserStatus game_just_dance_user_status,
+      boolean is_enlarged, boolean is_main_content, long render_type,
+      SocialGameUserStatus game_user_status) {
+    this(game_just_dance_user_status, is_enlarged, is_main_content, render_type, game_user_status, ByteString.EMPTY);
   }
 
-  public SocialGameUserSpotExtra(int game_just_dance_user_status, boolean is_enlarged,
-      boolean is_main_content, ByteString unknownFields) {
+  public SocialGameUserSpotExtra(SocialGameJustDanceUserStatus game_just_dance_user_status,
+      boolean is_enlarged, boolean is_main_content, long render_type,
+      SocialGameUserStatus game_user_status, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (game_just_dance_user_status == null) {
+      throw new IllegalArgumentException("game_just_dance_user_status == null");
+    }
     this.game_just_dance_user_status = game_just_dance_user_status;
     this.is_enlarged = is_enlarged;
     this.is_main_content = is_main_content;
+    this.render_type = render_type;
+    if (game_user_status == null) {
+      throw new IllegalArgumentException("game_user_status == null");
+    }
+    this.game_user_status = game_user_status;
   }
 
   @Override
@@ -69,6 +95,8 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
     builder.game_just_dance_user_status = game_just_dance_user_status;
     builder.is_enlarged = is_enlarged;
     builder.is_main_content = is_main_content;
+    builder.render_type = render_type;
+    builder.game_user_status = game_user_status;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -81,7 +109,9 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
     return unknownFields().equals(o.unknownFields())
         && Internal.equals(game_just_dance_user_status, o.game_just_dance_user_status)
         && Internal.equals(is_enlarged, o.is_enlarged)
-        && Internal.equals(is_main_content, o.is_main_content);
+        && Internal.equals(is_main_content, o.is_main_content)
+        && Internal.equals(render_type, o.render_type)
+        && Internal.equals(game_user_status, o.game_user_status);
   }
 
   @Override
@@ -89,9 +119,11 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(game_just_dance_user_status);
+      result = result * 37 + (game_just_dance_user_status != null ? game_just_dance_user_status.hashCode() : 0);
       result = result * 37 + Boolean.hashCode(is_enlarged);
       result = result * 37 + Boolean.hashCode(is_main_content);
+      result = result * 37 + Long.hashCode(render_type);
+      result = result * 37 + (game_user_status != null ? game_user_status.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -100,26 +132,35 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", game_just_dance_user_status=").append(game_just_dance_user_status);
+    if (game_just_dance_user_status != null) builder.append(", game_just_dance_user_status=").append(game_just_dance_user_status);
     builder.append(", is_enlarged=").append(is_enlarged);
     builder.append(", is_main_content=").append(is_main_content);
+    builder.append(", render_type=").append(render_type);
+    if (game_user_status != null) builder.append(", game_user_status=").append(game_user_status);
     return builder.replace(0, 2, "SocialGameUserSpotExtra{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<SocialGameUserSpotExtra, Builder> {
-    public int game_just_dance_user_status;
+    public SocialGameJustDanceUserStatus game_just_dance_user_status;
 
     public boolean is_enlarged;
 
     public boolean is_main_content;
 
+    public long render_type;
+
+    public SocialGameUserStatus game_user_status;
+
     public Builder() {
-      game_just_dance_user_status = 0;
+      game_just_dance_user_status = SocialGameJustDanceUserStatus.SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE;
       is_enlarged = false;
       is_main_content = false;
+      render_type = 0L;
+      game_user_status = SocialGameUserStatus.SOCIAL_GAME_USER_STATUS_NONE;
     }
 
-    public Builder game_just_dance_user_status(int game_just_dance_user_status) {
+    public Builder game_just_dance_user_status(
+        SocialGameJustDanceUserStatus game_just_dance_user_status) {
       this.game_just_dance_user_status = game_just_dance_user_status;
       return this;
     }
@@ -134,9 +175,19 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
       return this;
     }
 
+    public Builder render_type(long render_type) {
+      this.render_type = render_type;
+      return this;
+    }
+
+    public Builder game_user_status(SocialGameUserStatus game_user_status) {
+      this.game_user_status = game_user_status;
+      return this;
+    }
+
     @Override
     public SocialGameUserSpotExtra build() {
-      return new SocialGameUserSpotExtra(game_just_dance_user_status, is_enlarged, is_main_content, super.buildUnknownFields());
+      return new SocialGameUserSpotExtra(game_just_dance_user_status, is_enlarged, is_main_content, render_type, game_user_status, super.buildUnknownFields());
     }
   }
 
@@ -148,8 +199,8 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
     @Override
     public int encodedSize(SocialGameUserSpotExtra value) {
       int result = 0;
-      if (!Objects.equals(value.game_just_dance_user_status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.game_just_dance_user_status);
+      if (!Objects.equals(value.game_just_dance_user_status, SocialGameJustDanceUserStatus.SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE)) {
+        result += SocialGameJustDanceUserStatus.ADAPTER.encodedSizeWithTag(1, value.game_just_dance_user_status);
       }
       if (!Objects.equals(value.is_enlarged, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(2, value.is_enlarged);
@@ -157,15 +208,23 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
       if (!Objects.equals(value.is_main_content, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(3, value.is_main_content);
       }
+      if (!Objects.equals(value.render_type, 0L)) {
+        result += ProtoAdapter.INT64.encodedSizeWithTag(4, value.render_type);
+      }
+      if (!Objects.equals(value.game_user_status, SocialGameUserStatus.SOCIAL_GAME_USER_STATUS_NONE)) {
+        result += SocialGameUserStatus.ADAPTER.encodedSizeWithTag(5, value.game_user_status);
+      }
       result += value.unknownFields().size();
       return result;
     }
 
     @Override
     public void encode(ProtoWriter writer, SocialGameUserSpotExtra value) throws IOException {
-      if (!Objects.equals(value.game_just_dance_user_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_just_dance_user_status);
+      if (!Objects.equals(value.game_just_dance_user_status, SocialGameJustDanceUserStatus.SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE)) SocialGameJustDanceUserStatus.ADAPTER.encodeWithTag(writer, 1, value.game_just_dance_user_status);
       if (!Objects.equals(value.is_enlarged, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.is_enlarged);
       if (!Objects.equals(value.is_main_content, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.is_main_content);
+      if (!Objects.equals(value.render_type, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.render_type);
+      if (!Objects.equals(value.game_user_status, SocialGameUserStatus.SOCIAL_GAME_USER_STATUS_NONE)) SocialGameUserStatus.ADAPTER.encodeWithTag(writer, 5, value.game_user_status);
       writer.writeBytes(value.unknownFields());
     }
 
@@ -173,9 +232,11 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
     public void encode(ReverseProtoWriter writer, SocialGameUserSpotExtra value) throws
         IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.game_user_status, SocialGameUserStatus.SOCIAL_GAME_USER_STATUS_NONE)) SocialGameUserStatus.ADAPTER.encodeWithTag(writer, 5, value.game_user_status);
+      if (!Objects.equals(value.render_type, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.render_type);
       if (!Objects.equals(value.is_main_content, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.is_main_content);
       if (!Objects.equals(value.is_enlarged, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.is_enlarged);
-      if (!Objects.equals(value.game_just_dance_user_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_just_dance_user_status);
+      if (!Objects.equals(value.game_just_dance_user_status, SocialGameJustDanceUserStatus.SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE)) SocialGameJustDanceUserStatus.ADAPTER.encodeWithTag(writer, 1, value.game_just_dance_user_status);
     }
 
     @Override
@@ -184,9 +245,25 @@ public final class SocialGameUserSpotExtra extends Message<SocialGameUserSpotExt
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.game_just_dance_user_status(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.game_just_dance_user_status(SocialGameJustDanceUserStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.is_enlarged(ProtoAdapter.BOOL.decode(reader)); break;
           case 3: builder.is_main_content(ProtoAdapter.BOOL.decode(reader)); break;
+          case 4: builder.render_type(ProtoAdapter.INT64.decode(reader)); break;
+          case 5: {
+            try {
+              builder.game_user_status(SocialGameUserStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

@@ -19,6 +19,7 @@ import com.squareup.wire.WireField
 import com.squareup.wire.`internal`.JvmField
 import com.squareup.wire.`internal`.immutableCopyOf
 import com.squareup.wire.`internal`.redactElements
+import com.squareup.wire.`internal`.sanitize
 import kotlin.Any
 import kotlin.AssertionError
 import kotlin.Boolean
@@ -80,6 +81,30 @@ public class WebcastCaptionMessage(
     schemaIndex = 6,
   )
   public val definite: Boolean = false,
+  @field:WireField(
+    tag = 8,
+    adapter = "com.squareup.wire.ProtoAdapter#INT64",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "speakerUserId",
+    schemaIndex = 7,
+  )
+  public val speaker_user_id: Long = 0L,
+  @field:WireField(
+    tag = 9,
+    adapter = "com.squareup.wire.ProtoAdapter#STRING",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "speakerUserName",
+    schemaIndex = 8,
+  )
+  public val speaker_user_name: String = "",
+  @field:WireField(
+    tag = 10,
+    adapter = "com.squareup.wire.ProtoAdapter#INT64",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "roundId",
+    schemaIndex = 9,
+  )
+  public val round_id: Long = 0L,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<WebcastCaptionMessage, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
@@ -107,6 +132,9 @@ public class WebcastCaptionMessage(
     if (sentence_id != other.sentence_id) return false
     if (sequence_id != other.sequence_id) return false
     if (definite != other.definite) return false
+    if (speaker_user_id != other.speaker_user_id) return false
+    if (speaker_user_name != other.speaker_user_name) return false
+    if (round_id != other.round_id) return false
     return true
   }
 
@@ -121,6 +149,9 @@ public class WebcastCaptionMessage(
       result = result * 37 + sentence_id.hashCode()
       result = result * 37 + sequence_id.hashCode()
       result = result * 37 + definite.hashCode()
+      result = result * 37 + speaker_user_id.hashCode()
+      result = result * 37 + speaker_user_name.hashCode()
+      result = result * 37 + round_id.hashCode()
       super.hashCode = result
     }
     return result
@@ -135,6 +166,9 @@ public class WebcastCaptionMessage(
     result += """sentence_id=$sentence_id"""
     result += """sequence_id=$sequence_id"""
     result += """definite=$definite"""
+    result += """speaker_user_id=$speaker_user_id"""
+    result += """speaker_user_name=${sanitize(speaker_user_name)}"""
+    result += """round_id=$round_id"""
     return result.joinToString(prefix = "WebcastCaptionMessage{", separator = ", ", postfix = "}")
   }
 
@@ -146,8 +180,11 @@ public class WebcastCaptionMessage(
     sentence_id: Long = this.sentence_id,
     sequence_id: Long = this.sequence_id,
     definite: Boolean = this.definite,
+    speaker_user_id: Long = this.speaker_user_id,
+    speaker_user_name: String = this.speaker_user_name,
+    round_id: Long = this.round_id,
     unknownFields: ByteString = this.unknownFields,
-  ): WebcastCaptionMessage = WebcastCaptionMessage(common, timestamp_ms, duration_ms, content, sentence_id, sequence_id, definite, unknownFields)
+  ): WebcastCaptionMessage = WebcastCaptionMessage(common, timestamp_ms, duration_ms, content, sentence_id, sequence_id, definite, speaker_user_id, speaker_user_name, round_id, unknownFields)
 
   public companion object {
     @JvmField
@@ -181,6 +218,15 @@ public class WebcastCaptionMessage(
         if (value.definite != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(7, value.definite)
         }
+        if (value.speaker_user_id != 0L) {
+          size += ProtoAdapter.INT64.encodedSizeWithTag(8, value.speaker_user_id)
+        }
+        if (value.speaker_user_name != "") {
+          size += ProtoAdapter.STRING.encodedSizeWithTag(9, value.speaker_user_name)
+        }
+        if (value.round_id != 0L) {
+          size += ProtoAdapter.INT64.encodedSizeWithTag(10, value.round_id)
+        }
         return size
       }
 
@@ -204,11 +250,29 @@ public class WebcastCaptionMessage(
         if (value.definite != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 7, value.definite)
         }
+        if (value.speaker_user_id != 0L) {
+          ProtoAdapter.INT64.encodeWithTag(writer, 8, value.speaker_user_id)
+        }
+        if (value.speaker_user_name != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 9, value.speaker_user_name)
+        }
+        if (value.round_id != 0L) {
+          ProtoAdapter.INT64.encodeWithTag(writer, 10, value.round_id)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: WebcastCaptionMessage) {
         writer.writeBytes(value.unknownFields)
+        if (value.round_id != 0L) {
+          ProtoAdapter.INT64.encodeWithTag(writer, 10, value.round_id)
+        }
+        if (value.speaker_user_name != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 9, value.speaker_user_name)
+        }
+        if (value.speaker_user_id != 0L) {
+          ProtoAdapter.INT64.encodeWithTag(writer, 8, value.speaker_user_id)
+        }
         if (value.definite != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 7, value.definite)
         }
@@ -238,6 +302,9 @@ public class WebcastCaptionMessage(
         var sentence_id: Long = 0L
         var sequence_id: Long = 0L
         var definite: Boolean = false
+        var speaker_user_id: Long = 0L
+        var speaker_user_name: String = ""
+        var round_id: Long = 0L
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> common = CommonMessageData.ADAPTER.decode(reader)
@@ -247,6 +314,9 @@ public class WebcastCaptionMessage(
             5 -> sentence_id = ProtoAdapter.INT64.decode(reader)
             6 -> sequence_id = ProtoAdapter.INT64.decode(reader)
             7 -> definite = ProtoAdapter.BOOL.decode(reader)
+            8 -> speaker_user_id = ProtoAdapter.INT64.decode(reader)
+            9 -> speaker_user_name = ProtoAdapter.STRING.decode(reader)
+            10 -> round_id = ProtoAdapter.INT64.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -258,6 +328,9 @@ public class WebcastCaptionMessage(
           sentence_id = sentence_id,
           sequence_id = sequence_id,
           definite = definite,
+          speaker_user_id = speaker_user_id,
+          speaker_user_name = speaker_user_name,
+          round_id = round_id,
           unknownFields = unknownFields
         )
       }

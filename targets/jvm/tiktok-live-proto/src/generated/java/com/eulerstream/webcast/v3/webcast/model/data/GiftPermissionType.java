@@ -11,13 +11,23 @@ import java.lang.Override;
 public enum GiftPermissionType implements WireEnum {
   UNKNOWN_TYPE(0),
 
+  GIFT_PERMISSION_TYPE_UNKNOWN_TYPE(0),
+
   NO_GIFT_PERMISSION(1),
+
+  GIFT_PERMISSION_TYPE_NO_GIFT_PERMISSION(1),
 
   ANCHOR_CLOSE(2),
 
+  GIFT_PERMISSION_TYPE_ANCHOR_CLOSE(2),
+
   HAS_GIFT_PERMISSION(3),
 
-  ANCHOR_BANNED(4);
+  GIFT_PERMISSION_TYPE_HAS_GIFT_PERMISSION(3),
+
+  ANCHOR_BANNED(4),
+
+  GIFT_PERMISSION_TYPE_ANCHOR_BANNED(4);
 
   public static final ProtoAdapter<GiftPermissionType> ADAPTER = new ProtoAdapter_GiftPermissionType();
 

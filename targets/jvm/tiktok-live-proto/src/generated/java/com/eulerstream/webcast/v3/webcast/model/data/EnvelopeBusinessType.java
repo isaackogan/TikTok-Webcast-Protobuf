@@ -37,7 +37,11 @@ public enum EnvelopeBusinessType implements WireEnum {
 
   BUSINESS_TYPE_MOY_GT_M_POPULARITY_TICKET(14),
 
-  SUPER_FAN_BOX(19);
+  BUSINESS_TYPE_SUPER_FAN(19),
+
+  BUSINESS_TYPE_BATTLE_MATCH_VIRTUAL_TICKET(20),
+
+  BUSINESS_TYPE_USER_GIFT(21);
 
   public static final ProtoAdapter<EnvelopeBusinessType> ADAPTER = new ProtoAdapter_EnvelopeBusinessType();
 
@@ -66,7 +70,9 @@ public enum EnvelopeBusinessType implements WireEnum {
       case 12: return BUSINESS_TYPE_EO_YG_TM_GAME_DIAMOND;
       case 13: return BUSINESS_TYPE_CREATOR_LEAGUE_PROMOTION_GT_M;
       case 14: return BUSINESS_TYPE_MOY_GT_M_POPULARITY_TICKET;
-      case 19: return SUPER_FAN_BOX;
+      case 19: return BUSINESS_TYPE_SUPER_FAN;
+      case 20: return BUSINESS_TYPE_BATTLE_MATCH_VIRTUAL_TICKET;
+      case 21: return BUSINESS_TYPE_USER_GIFT;
       default: return null;
     }
   }

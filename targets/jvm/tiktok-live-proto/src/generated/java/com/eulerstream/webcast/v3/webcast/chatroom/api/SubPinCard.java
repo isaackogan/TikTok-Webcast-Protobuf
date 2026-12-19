@@ -4,6 +4,7 @@ package com.eulerstream.webcast.v3.webcast.chatroom.api;
 
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel;
 import com.eulerstream.webcast.v3.webcast.model.data.PinCardType;
+import com.eulerstream.webcast.v3.webcast.model.data.PinSource;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -14,7 +15,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -129,23 +129,23 @@ public final class SubPinCard extends Message<SubPinCard, SubPinCard.Builder> {
 
   @WireField(
       tag = 14,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.PinSource#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "pinSource"
   )
-  public final int pin_source;
+  public final PinSource pin_source;
 
   public SubPinCard(long time_to_live, Text title, Text desc, ImageModel image, PinCardType type,
       long id, long template_id, SubGoalPinCard goal_pin_card, String action_schema,
       long last_pin_timestamp, SubPinCardExtra extra_info, long highlight_text_num,
-      List<ImageModel> icons, int pin_source) {
+      List<ImageModel> icons, PinSource pin_source) {
     this(time_to_live, title, desc, image, type, id, template_id, goal_pin_card, action_schema, last_pin_timestamp, extra_info, highlight_text_num, icons, pin_source, ByteString.EMPTY);
   }
 
   public SubPinCard(long time_to_live, Text title, Text desc, ImageModel image, PinCardType type,
       long id, long template_id, SubGoalPinCard goal_pin_card, String action_schema,
       long last_pin_timestamp, SubPinCardExtra extra_info, long highlight_text_num,
-      List<ImageModel> icons, int pin_source, ByteString unknownFields) {
+      List<ImageModel> icons, PinSource pin_source, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.time_to_live = time_to_live;
     this.title = title;
@@ -166,6 +166,9 @@ public final class SubPinCard extends Message<SubPinCard, SubPinCard.Builder> {
     this.extra_info = extra_info;
     this.highlight_text_num = highlight_text_num;
     this.icons = Internal.immutableCopyOf("icons", icons);
+    if (pin_source == null) {
+      throw new IllegalArgumentException("pin_source == null");
+    }
     this.pin_source = pin_source;
   }
 
@@ -230,7 +233,7 @@ public final class SubPinCard extends Message<SubPinCard, SubPinCard.Builder> {
       result = result * 37 + (extra_info != null ? extra_info.hashCode() : 0);
       result = result * 37 + Long.hashCode(highlight_text_num);
       result = result * 37 + icons.hashCode();
-      result = result * 37 + Integer.hashCode(pin_source);
+      result = result * 37 + (pin_source != null ? pin_source.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -252,7 +255,7 @@ public final class SubPinCard extends Message<SubPinCard, SubPinCard.Builder> {
     if (extra_info != null) builder.append(", extra_info=").append(extra_info);
     builder.append(", highlight_text_num=").append(highlight_text_num);
     if (!icons.isEmpty()) builder.append(", icons=").append(icons);
-    builder.append(", pin_source=").append(pin_source);
+    if (pin_source != null) builder.append(", pin_source=").append(pin_source);
     return builder.replace(0, 2, "SubPinCard{").append('}').toString();
   }
 
@@ -283,7 +286,7 @@ public final class SubPinCard extends Message<SubPinCard, SubPinCard.Builder> {
 
     public List<ImageModel> icons;
 
-    public int pin_source;
+    public PinSource pin_source;
 
     public Builder() {
       time_to_live = 0L;
@@ -294,7 +297,7 @@ public final class SubPinCard extends Message<SubPinCard, SubPinCard.Builder> {
       last_pin_timestamp = 0L;
       highlight_text_num = 0L;
       icons = Internal.newMutableList();
-      pin_source = 0;
+      pin_source = PinSource.PIN_SOURCE_UNKNOWN;
     }
 
     public Builder time_to_live(long time_to_live) {
@@ -363,7 +366,7 @@ public final class SubPinCard extends Message<SubPinCard, SubPinCard.Builder> {
       return this;
     }
 
-    public Builder pin_source(int pin_source) {
+    public Builder pin_source(PinSource pin_source) {
       this.pin_source = pin_source;
       return this;
     }
@@ -419,8 +422,8 @@ public final class SubPinCard extends Message<SubPinCard, SubPinCard.Builder> {
         result += ProtoAdapter.INT64.encodedSizeWithTag(12, value.highlight_text_num);
       }
       result += ImageModel.ADAPTER.asRepeated().encodedSizeWithTag(13, value.icons);
-      if (!Objects.equals(value.pin_source, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(14, value.pin_source);
+      if (!Objects.equals(value.pin_source, PinSource.PIN_SOURCE_UNKNOWN)) {
+        result += PinSource.ADAPTER.encodedSizeWithTag(14, value.pin_source);
       }
       result += value.unknownFields().size();
       return result;
@@ -441,14 +444,14 @@ public final class SubPinCard extends Message<SubPinCard, SubPinCard.Builder> {
       if (!Objects.equals(value.extra_info, null)) SubPinCardExtra.ADAPTER.encodeWithTag(writer, 11, value.extra_info);
       if (!Objects.equals(value.highlight_text_num, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 12, value.highlight_text_num);
       ImageModel.ADAPTER.asRepeated().encodeWithTag(writer, 13, value.icons);
-      if (!Objects.equals(value.pin_source, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 14, value.pin_source);
+      if (!Objects.equals(value.pin_source, PinSource.PIN_SOURCE_UNKNOWN)) PinSource.ADAPTER.encodeWithTag(writer, 14, value.pin_source);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, SubPinCard value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.pin_source, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 14, value.pin_source);
+      if (!Objects.equals(value.pin_source, PinSource.PIN_SOURCE_UNKNOWN)) PinSource.ADAPTER.encodeWithTag(writer, 14, value.pin_source);
       ImageModel.ADAPTER.asRepeated().encodeWithTag(writer, 13, value.icons);
       if (!Objects.equals(value.highlight_text_num, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 12, value.highlight_text_num);
       if (!Objects.equals(value.extra_info, null)) SubPinCardExtra.ADAPTER.encodeWithTag(writer, 11, value.extra_info);
@@ -490,7 +493,14 @@ public final class SubPinCard extends Message<SubPinCard, SubPinCard.Builder> {
           case 11: builder.extra_info(SubPinCardExtra.ADAPTER.decode(reader)); break;
           case 12: builder.highlight_text_num(ProtoAdapter.INT64.decode(reader)); break;
           case 13: builder.icons.add(ImageModel.ADAPTER.decode(reader)); break;
-          case 14: builder.pin_source(ProtoAdapter.INT32.decode(reader)); break;
+          case 14: {
+            try {
+              builder.pin_source(PinSource.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

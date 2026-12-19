@@ -31,12 +31,13 @@ import okio.ByteString
 public class SocialGameUserSpotExtra(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameJustDanceUserStatus#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "gameJustDanceUserStatus",
     schemaIndex = 0,
   )
-  public val game_just_dance_user_status: Int = 0,
+  public val game_just_dance_user_status:
+      SocialGameJustDanceUserStatus = SocialGameJustDanceUserStatus.SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#BOOL",
@@ -53,6 +54,23 @@ public class SocialGameUserSpotExtra(
     schemaIndex = 2,
   )
   public val is_main_content: Boolean = false,
+  @field:WireField(
+    tag = 4,
+    adapter = "com.squareup.wire.ProtoAdapter#INT64",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "renderType",
+    schemaIndex = 3,
+  )
+  public val render_type: Long = 0L,
+  @field:WireField(
+    tag = 5,
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameUserStatus#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "gameUserStatus",
+    schemaIndex = 4,
+  )
+  public val game_user_status:
+      SocialGameUserStatus = SocialGameUserStatus.SOCIAL_GAME_USER_STATUS_NONE,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<SocialGameUserSpotExtra, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -68,6 +86,8 @@ public class SocialGameUserSpotExtra(
     if (game_just_dance_user_status != other.game_just_dance_user_status) return false
     if (is_enlarged != other.is_enlarged) return false
     if (is_main_content != other.is_main_content) return false
+    if (render_type != other.render_type) return false
+    if (game_user_status != other.game_user_status) return false
     return true
   }
 
@@ -78,6 +98,8 @@ public class SocialGameUserSpotExtra(
       result = result * 37 + game_just_dance_user_status.hashCode()
       result = result * 37 + is_enlarged.hashCode()
       result = result * 37 + is_main_content.hashCode()
+      result = result * 37 + render_type.hashCode()
+      result = result * 37 + game_user_status.hashCode()
       super.hashCode = result
     }
     return result
@@ -88,15 +110,19 @@ public class SocialGameUserSpotExtra(
     result += """game_just_dance_user_status=$game_just_dance_user_status"""
     result += """is_enlarged=$is_enlarged"""
     result += """is_main_content=$is_main_content"""
+    result += """render_type=$render_type"""
+    result += """game_user_status=$game_user_status"""
     return result.joinToString(prefix = "SocialGameUserSpotExtra{", separator = ", ", postfix = "}")
   }
 
   public fun copy(
-    game_just_dance_user_status: Int = this.game_just_dance_user_status,
+    game_just_dance_user_status: SocialGameJustDanceUserStatus = this.game_just_dance_user_status,
     is_enlarged: Boolean = this.is_enlarged,
     is_main_content: Boolean = this.is_main_content,
+    render_type: Long = this.render_type,
+    game_user_status: SocialGameUserStatus = this.game_user_status,
     unknownFields: ByteString = this.unknownFields,
-  ): SocialGameUserSpotExtra = SocialGameUserSpotExtra(game_just_dance_user_status, is_enlarged, is_main_content, unknownFields)
+  ): SocialGameUserSpotExtra = SocialGameUserSpotExtra(game_just_dance_user_status, is_enlarged, is_main_content, render_type, game_user_status, unknownFields)
 
   public companion object {
     @JvmField
@@ -111,8 +137,8 @@ public class SocialGameUserSpotExtra(
     ) {
       override fun encodedSize(`value`: SocialGameUserSpotExtra): Int {
         var size = value.unknownFields.size
-        if (value.game_just_dance_user_status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.game_just_dance_user_status)
+        if (value.game_just_dance_user_status != com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameJustDanceUserStatus.SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE) {
+          size += SocialGameJustDanceUserStatus.ADAPTER.encodedSizeWithTag(1, value.game_just_dance_user_status)
         }
         if (value.is_enlarged != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(2, value.is_enlarged)
@@ -120,44 +146,74 @@ public class SocialGameUserSpotExtra(
         if (value.is_main_content != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(3, value.is_main_content)
         }
+        if (value.render_type != 0L) {
+          size += ProtoAdapter.INT64.encodedSizeWithTag(4, value.render_type)
+        }
+        if (value.game_user_status != com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameUserStatus.SOCIAL_GAME_USER_STATUS_NONE) {
+          size += SocialGameUserStatus.ADAPTER.encodedSizeWithTag(5, value.game_user_status)
+        }
         return size
       }
 
       override fun encode(writer: ProtoWriter, `value`: SocialGameUserSpotExtra) {
-        if (value.game_just_dance_user_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_just_dance_user_status)
+        if (value.game_just_dance_user_status != com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameJustDanceUserStatus.SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE) {
+          SocialGameJustDanceUserStatus.ADAPTER.encodeWithTag(writer, 1, value.game_just_dance_user_status)
         }
         if (value.is_enlarged != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.is_enlarged)
         }
         if (value.is_main_content != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.is_main_content)
+        }
+        if (value.render_type != 0L) {
+          ProtoAdapter.INT64.encodeWithTag(writer, 4, value.render_type)
+        }
+        if (value.game_user_status != com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameUserStatus.SOCIAL_GAME_USER_STATUS_NONE) {
+          SocialGameUserStatus.ADAPTER.encodeWithTag(writer, 5, value.game_user_status)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: SocialGameUserSpotExtra) {
         writer.writeBytes(value.unknownFields)
+        if (value.game_user_status != com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameUserStatus.SOCIAL_GAME_USER_STATUS_NONE) {
+          SocialGameUserStatus.ADAPTER.encodeWithTag(writer, 5, value.game_user_status)
+        }
+        if (value.render_type != 0L) {
+          ProtoAdapter.INT64.encodeWithTag(writer, 4, value.render_type)
+        }
         if (value.is_main_content != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.is_main_content)
         }
         if (value.is_enlarged != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.is_enlarged)
         }
-        if (value.game_just_dance_user_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_just_dance_user_status)
+        if (value.game_just_dance_user_status != com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameJustDanceUserStatus.SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE) {
+          SocialGameJustDanceUserStatus.ADAPTER.encodeWithTag(writer, 1, value.game_just_dance_user_status)
         }
       }
 
       override fun decode(reader: ProtoReader): SocialGameUserSpotExtra {
-        var game_just_dance_user_status: Int = 0
+        var game_just_dance_user_status: SocialGameJustDanceUserStatus = SocialGameJustDanceUserStatus.SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE
         var is_enlarged: Boolean = false
         var is_main_content: Boolean = false
+        var render_type: Long = 0L
+        var game_user_status: SocialGameUserStatus = SocialGameUserStatus.SOCIAL_GAME_USER_STATUS_NONE
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> game_just_dance_user_status = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              game_just_dance_user_status = SocialGameJustDanceUserStatus.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> is_enlarged = ProtoAdapter.BOOL.decode(reader)
             3 -> is_main_content = ProtoAdapter.BOOL.decode(reader)
+            4 -> render_type = ProtoAdapter.INT64.decode(reader)
+            5 -> try {
+              game_user_status = SocialGameUserStatus.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }
@@ -165,6 +221,8 @@ public class SocialGameUserSpotExtra(
           game_just_dance_user_status = game_just_dance_user_status,
           is_enlarged = is_enlarged,
           is_main_content = is_main_content,
+          render_type = render_type,
+          game_user_status = game_user_status,
           unknownFields = unknownFields
         )
       }

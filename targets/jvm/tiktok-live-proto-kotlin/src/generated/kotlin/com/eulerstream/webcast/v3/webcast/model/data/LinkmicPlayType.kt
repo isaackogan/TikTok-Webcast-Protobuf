@@ -24,6 +24,7 @@ public enum class LinkmicPlayType(
   PLAY_TYPE_RESERVE(2),
   PLAY_TYPE_OFF_LIVE(3),
   PLAY_TYPE_OFFLINE(4),
+  PLAY_TYPE_DIRECT_BATTLE(5),
   ;
 
   public companion object {
@@ -43,6 +44,7 @@ public enum class LinkmicPlayType(
       2 -> PLAY_TYPE_RESERVE
       3 -> PLAY_TYPE_OFF_LIVE
       4 -> PLAY_TYPE_OFFLINE
+      5 -> PLAY_TYPE_DIRECT_BATTLE
       else -> null
     }
   }

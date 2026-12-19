@@ -20,7 +20,9 @@ public enum class MessageDisplayStyle(
   override val `value`: Int,
 ) : WireEnum {
   MESSAGE_DISPLAY_STYLE_DEFAULT(0),
+  MESSAGE_DISPLAY_STYLE_DEFAULT_7C3093E3(0),
   POPUP(1),
+  MESSAGE_DISPLAY_STYLE_POPUP(1),
   ;
 
   public companion object {
@@ -37,7 +39,9 @@ public enum class MessageDisplayStyle(
     @JvmStatic
     public fun fromValue(`value`: Int): MessageDisplayStyle? = when (`value`) {
       0 -> MESSAGE_DISPLAY_STYLE_DEFAULT
+      0 -> MESSAGE_DISPLAY_STYLE_DEFAULT_7C3093E3
       1 -> POPUP
+      1 -> MESSAGE_DISPLAY_STYLE_POPUP
       else -> null
     }
   }

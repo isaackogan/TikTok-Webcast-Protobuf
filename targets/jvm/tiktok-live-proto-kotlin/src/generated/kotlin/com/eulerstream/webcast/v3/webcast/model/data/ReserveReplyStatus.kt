@@ -20,7 +20,9 @@ public enum class ReserveReplyStatus(
   override val `value`: Int,
 ) : WireEnum {
   RESERVE_REPLY_STATUS_UNKNOWN(0),
+  RESERVE_REPLY_STATUS_UNKNOWN_947A4C87(0),
   WAIT_FORME(1),
+  WAIT_FOR_ME(1),
   ;
 
   public companion object {
@@ -36,7 +38,9 @@ public enum class ReserveReplyStatus(
     @JvmStatic
     public fun fromValue(`value`: Int): ReserveReplyStatus? = when (`value`) {
       0 -> RESERVE_REPLY_STATUS_UNKNOWN
+      0 -> RESERVE_REPLY_STATUS_UNKNOWN_947A4C87
       1 -> WAIT_FORME
+      1 -> WAIT_FOR_ME
       else -> null
     }
   }

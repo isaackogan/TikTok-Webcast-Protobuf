@@ -11,13 +11,23 @@ import java.lang.Override;
 public enum OldSubscribeStatus implements WireEnum {
   FIRST(0),
 
+  OLD_SUBSCRIBE_STATUS_FIRST(0),
+
   RESUB(1),
+
+  OLD_SUBSCRIBE_STATUS_RESUB(1),
 
   SUB_IN_GRACE_PERIOD(2),
 
+  OLD_SUBSCRIBE_STATUS_SUB_IN_GRACE_PERIOD(2),
+
   SUB_NOT_IN_GRACE_PERIOD(3),
 
-  OLD_SUBSCRIBE_STATUS_DEFAULT(100);
+  OLD_SUBSCRIBE_STATUS_SUB_NOT_IN_GRACE_PERIOD(3),
+
+  OLD_SUBSCRIBE_STATUS_DEFAULT(100),
+
+  OLD_SUBSCRIBE_STATUS_DEFAULT_6B38B276(100);
 
   public static final ProtoAdapter<OldSubscribeStatus> ADAPTER = new ProtoAdapter_OldSubscribeStatus();
 

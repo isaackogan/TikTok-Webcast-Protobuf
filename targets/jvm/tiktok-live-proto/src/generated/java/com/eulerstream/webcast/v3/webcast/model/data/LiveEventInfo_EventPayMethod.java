@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum LiveEventInfo_EventPayMethod implements WireEnum {
   EVENT_PAY_METHOD_INVALID(0),
 
+  LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_INVALID(0),
+
   EVENT_PAY_METHOD_COINS(1),
 
-  EVENT_PAY_METHOD_CASH(2);
+  LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_COINS(1),
+
+  EVENT_PAY_METHOD_CASH(2),
+
+  LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_CASH(2);
 
   public static final ProtoAdapter<LiveEventInfo_EventPayMethod> ADAPTER = new ProtoAdapter_LiveEventInfo_EventPayMethod();
 

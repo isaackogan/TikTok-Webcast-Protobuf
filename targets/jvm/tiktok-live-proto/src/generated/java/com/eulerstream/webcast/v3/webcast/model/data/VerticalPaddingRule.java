@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum VerticalPaddingRule implements WireEnum {
   USE_DEFAULT(0),
 
-  USE_TOP_AND_BOTTOM(1);
+  VERTICAL_PADDING_RULE_USE_DEFAULT(0),
+
+  USE_TOP_AND_BOTTOM(1),
+
+  VERTICAL_PADDING_RULE_USE_TOP_AND_BOTTOM(1);
 
   public static final ProtoAdapter<VerticalPaddingRule> ADAPTER = new ProtoAdapter_VerticalPaddingRule();
 

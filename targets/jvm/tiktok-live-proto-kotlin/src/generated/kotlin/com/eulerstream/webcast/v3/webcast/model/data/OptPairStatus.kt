@@ -21,7 +21,7 @@ public enum class OptPairStatus(
 ) : WireEnum {
   OPT_PAIR_STATUS_UNKNOWN(0),
   OFFLINE(1),
-  FINISHED(2),
+  OPT_PAIR_STATUS_FINISHED(2),
   ;
 
   public companion object {
@@ -38,7 +38,7 @@ public enum class OptPairStatus(
     public fun fromValue(`value`: Int): OptPairStatus? = when (`value`) {
       0 -> OPT_PAIR_STATUS_UNKNOWN
       1 -> OFFLINE
-      2 -> FINISHED
+      2 -> OPT_PAIR_STATUS_FINISHED
       else -> null
     }
   }

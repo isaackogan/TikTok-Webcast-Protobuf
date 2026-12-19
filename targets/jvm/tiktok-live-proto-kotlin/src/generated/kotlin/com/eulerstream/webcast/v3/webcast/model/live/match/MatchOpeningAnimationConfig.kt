@@ -16,6 +16,7 @@ import com.squareup.wire.ReverseProtoWriter
 import com.squareup.wire.Syntax.PROTO_3
 import com.squareup.wire.WireField
 import com.squareup.wire.`internal`.JvmField
+import com.squareup.wire.`internal`.immutableCopyOf
 import com.squareup.wire.`internal`.sanitize
 import kotlin.Any
 import kotlin.AssertionError
@@ -27,6 +28,7 @@ import kotlin.Long
 import kotlin.Nothing
 import kotlin.String
 import kotlin.Suppress
+import kotlin.collections.List
 import okio.ByteString
 
 public class MatchOpeningAnimationConfig(
@@ -38,8 +40,19 @@ public class MatchOpeningAnimationConfig(
     schemaIndex = 0,
   )
   public val start_animation_rule: String = "",
+  start_animation_rules: List<String> = emptyList(),
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<MatchOpeningAnimationConfig, Nothing>(ADAPTER, unknownFields) {
+  @field:WireField(
+    tag = 2,
+    adapter = "com.squareup.wire.ProtoAdapter#STRING",
+    label = WireField.Label.REPEATED,
+    jsonName = "startAnimationRules",
+    schemaIndex = 1,
+  )
+  public val start_animation_rules: List<String> =
+      immutableCopyOf("start_animation_rules", start_animation_rules)
+
   @Deprecated(
     message = "Shouldn't be used in Kotlin",
     level = DeprecationLevel.HIDDEN,
@@ -51,6 +64,7 @@ public class MatchOpeningAnimationConfig(
     if (other !is MatchOpeningAnimationConfig) return false
     if (unknownFields != other.unknownFields) return false
     if (start_animation_rule != other.start_animation_rule) return false
+    if (start_animation_rules != other.start_animation_rules) return false
     return true
   }
 
@@ -59,6 +73,7 @@ public class MatchOpeningAnimationConfig(
     if (result == 0) {
       result = unknownFields.hashCode()
       result = result * 37 + start_animation_rule.hashCode()
+      result = result * 37 + start_animation_rules.hashCode()
       super.hashCode = result
     }
     return result
@@ -67,10 +82,15 @@ public class MatchOpeningAnimationConfig(
   override fun toString(): String {
     val result = mutableListOf<String>()
     result += """start_animation_rule=${sanitize(start_animation_rule)}"""
+    if (start_animation_rules.isNotEmpty()) result += """start_animation_rules=${sanitize(start_animation_rules)}"""
     return result.joinToString(prefix = "MatchOpeningAnimationConfig{", separator = ", ", postfix = "}")
   }
 
-  public fun copy(start_animation_rule: String = this.start_animation_rule, unknownFields: ByteString = this.unknownFields): MatchOpeningAnimationConfig = MatchOpeningAnimationConfig(start_animation_rule, unknownFields)
+  public fun copy(
+    start_animation_rule: String = this.start_animation_rule,
+    start_animation_rules: List<String> = this.start_animation_rules,
+    unknownFields: ByteString = this.unknownFields,
+  ): MatchOpeningAnimationConfig = MatchOpeningAnimationConfig(start_animation_rule, start_animation_rules, unknownFields)
 
   public companion object {
     @JvmField
@@ -88,6 +108,7 @@ public class MatchOpeningAnimationConfig(
         if (value.start_animation_rule != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(1, value.start_animation_rule)
         }
+        size += ProtoAdapter.STRING.asRepeated().encodedSizeWithTag(2, value.start_animation_rules)
         return size
       }
 
@@ -95,11 +116,13 @@ public class MatchOpeningAnimationConfig(
         if (value.start_animation_rule != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 1, value.start_animation_rule)
         }
+        ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 2, value.start_animation_rules)
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: MatchOpeningAnimationConfig) {
         writer.writeBytes(value.unknownFields)
+        ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 2, value.start_animation_rules)
         if (value.start_animation_rule != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 1, value.start_animation_rule)
         }
@@ -107,14 +130,17 @@ public class MatchOpeningAnimationConfig(
 
       override fun decode(reader: ProtoReader): MatchOpeningAnimationConfig {
         var start_animation_rule: String = ""
+        val start_animation_rules = mutableListOf<String>()
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> start_animation_rule = ProtoAdapter.STRING.decode(reader)
+            2 -> start_animation_rules.add(ProtoAdapter.STRING.decode(reader))
             else -> reader.readUnknownField(tag)
           }
         }
         return MatchOpeningAnimationConfig(
           start_animation_rule = start_animation_rule,
+          start_animation_rules = start_animation_rules,
           unknownFields = unknownFields
         )
       }

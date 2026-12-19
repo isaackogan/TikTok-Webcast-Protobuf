@@ -15,7 +15,9 @@ public enum GameActionType implements WireEnum {
 
   FOLLOW(2),
 
-  COMMENT(3);
+  COMMENT(3),
+
+  SWITCH(4);
 
   public static final ProtoAdapter<GameActionType> ADAPTER = new ProtoAdapter_GameActionType();
 
@@ -34,6 +36,7 @@ public enum GameActionType implements WireEnum {
       case 1: return JUMP;
       case 2: return FOLLOW;
       case 3: return COMMENT;
+      case 4: return SWITCH;
       default: return null;
     }
   }

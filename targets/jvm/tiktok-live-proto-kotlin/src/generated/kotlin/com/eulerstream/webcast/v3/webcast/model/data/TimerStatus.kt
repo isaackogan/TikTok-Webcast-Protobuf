@@ -20,10 +20,15 @@ public enum class TimerStatus(
   override val `value`: Int,
 ) : WireEnum {
   NOT_STARTED(0),
+  TIMER_STATUS_NOT_STARTED(0),
   RUNNING(1),
+  TIMER_STATUS_RUNNING(1),
   PAUSED(2),
+  TIMER_STATUS_PAUSED(2),
   CANCELLED(3),
+  TIMER_STATUS_CANCELLED(3),
   TIMER_STATUS_FINISHED(4),
+  TIMER_STATUS_FINISHED_C5637E2A(4),
   ;
 
   public companion object {
@@ -39,10 +44,15 @@ public enum class TimerStatus(
     @JvmStatic
     public fun fromValue(`value`: Int): TimerStatus? = when (`value`) {
       0 -> NOT_STARTED
+      0 -> TIMER_STATUS_NOT_STARTED
       1 -> RUNNING
+      1 -> TIMER_STATUS_RUNNING
       2 -> PAUSED
+      2 -> TIMER_STATUS_PAUSED
       3 -> CANCELLED
+      3 -> TIMER_STATUS_CANCELLED
       4 -> TIMER_STATUS_FINISHED
+      4 -> TIMER_STATUS_FINISHED_C5637E2A
       else -> null
     }
   }

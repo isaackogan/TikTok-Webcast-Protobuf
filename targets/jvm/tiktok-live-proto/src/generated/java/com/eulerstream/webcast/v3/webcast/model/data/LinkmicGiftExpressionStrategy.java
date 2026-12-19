@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum LinkmicGiftExpressionStrategy implements WireEnum {
   CONTROL_V1(0),
 
+  LINKMIC_GIFT_EXPRESSION_STRATEGY_CONTROL_V1(0),
+
   EXPERIMENT_V1(1),
 
-  EXPERIMENT_V2(2);
+  LINKMIC_GIFT_EXPRESSION_STRATEGY_EXPERIMENT_V1(1),
+
+  EXPERIMENT_V2(2),
+
+  LINKMIC_GIFT_EXPRESSION_STRATEGY_EXPERIMENT_V2(2);
 
   public static final ProtoAdapter<LinkmicGiftExpressionStrategy> ADAPTER = new ProtoAdapter_LinkmicGiftExpressionStrategy();
 

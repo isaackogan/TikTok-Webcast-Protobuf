@@ -72,19 +72,28 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
   )
   public final CohostTypeLayoutNonSeiExtra cohost_layout_non_sei_extra;
 
+  @WireField(
+      tag = 7,
+      adapter = "com.squareup.wire.ProtoAdapter#STRING",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "fromSource"
+  )
+  public final String from_source;
+
   public LayoutState(String layout_id, String layout_key,
       MultiGuestLayoutExtra multi_guest_layout_extra,
       MultiGuestLayoutNonSeiExtra multi_guest_layout_non_sei_extra,
       CohostTypeLayoutExtra cohost_layout_extra,
-      CohostTypeLayoutNonSeiExtra cohost_layout_non_sei_extra) {
-    this(layout_id, layout_key, multi_guest_layout_extra, multi_guest_layout_non_sei_extra, cohost_layout_extra, cohost_layout_non_sei_extra, ByteString.EMPTY);
+      CohostTypeLayoutNonSeiExtra cohost_layout_non_sei_extra, String from_source) {
+    this(layout_id, layout_key, multi_guest_layout_extra, multi_guest_layout_non_sei_extra, cohost_layout_extra, cohost_layout_non_sei_extra, from_source, ByteString.EMPTY);
   }
 
   public LayoutState(String layout_id, String layout_key,
       MultiGuestLayoutExtra multi_guest_layout_extra,
       MultiGuestLayoutNonSeiExtra multi_guest_layout_non_sei_extra,
       CohostTypeLayoutExtra cohost_layout_extra,
-      CohostTypeLayoutNonSeiExtra cohost_layout_non_sei_extra, ByteString unknownFields) {
+      CohostTypeLayoutNonSeiExtra cohost_layout_non_sei_extra, String from_source,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (layout_id == null) {
       throw new IllegalArgumentException("layout_id == null");
@@ -98,6 +107,10 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
     this.multi_guest_layout_non_sei_extra = multi_guest_layout_non_sei_extra;
     this.cohost_layout_extra = cohost_layout_extra;
     this.cohost_layout_non_sei_extra = cohost_layout_non_sei_extra;
+    if (from_source == null) {
+      throw new IllegalArgumentException("from_source == null");
+    }
+    this.from_source = from_source;
   }
 
   @Override
@@ -109,6 +122,7 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
     builder.multi_guest_layout_non_sei_extra = multi_guest_layout_non_sei_extra;
     builder.cohost_layout_extra = cohost_layout_extra;
     builder.cohost_layout_non_sei_extra = cohost_layout_non_sei_extra;
+    builder.from_source = from_source;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -124,7 +138,8 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
         && Internal.equals(multi_guest_layout_extra, o.multi_guest_layout_extra)
         && Internal.equals(multi_guest_layout_non_sei_extra, o.multi_guest_layout_non_sei_extra)
         && Internal.equals(cohost_layout_extra, o.cohost_layout_extra)
-        && Internal.equals(cohost_layout_non_sei_extra, o.cohost_layout_non_sei_extra);
+        && Internal.equals(cohost_layout_non_sei_extra, o.cohost_layout_non_sei_extra)
+        && Internal.equals(from_source, o.from_source);
   }
 
   @Override
@@ -138,6 +153,7 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
       result = result * 37 + (multi_guest_layout_non_sei_extra != null ? multi_guest_layout_non_sei_extra.hashCode() : 0);
       result = result * 37 + (cohost_layout_extra != null ? cohost_layout_extra.hashCode() : 0);
       result = result * 37 + (cohost_layout_non_sei_extra != null ? cohost_layout_non_sei_extra.hashCode() : 0);
+      result = result * 37 + (from_source != null ? from_source.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -152,6 +168,7 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
     if (multi_guest_layout_non_sei_extra != null) builder.append(", multi_guest_layout_non_sei_extra=").append(multi_guest_layout_non_sei_extra);
     if (cohost_layout_extra != null) builder.append(", cohost_layout_extra=").append(cohost_layout_extra);
     if (cohost_layout_non_sei_extra != null) builder.append(", cohost_layout_non_sei_extra=").append(cohost_layout_non_sei_extra);
+    if (from_source != null) builder.append(", from_source=").append(Internal.sanitize(from_source));
     return builder.replace(0, 2, "LayoutState{").append('}').toString();
   }
 
@@ -168,9 +185,12 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
 
     public CohostTypeLayoutNonSeiExtra cohost_layout_non_sei_extra;
 
+    public String from_source;
+
     public Builder() {
       layout_id = "";
       layout_key = "";
+      from_source = "";
     }
 
     public Builder layout_id(String layout_id) {
@@ -205,9 +225,14 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
       return this;
     }
 
+    public Builder from_source(String from_source) {
+      this.from_source = from_source;
+      return this;
+    }
+
     @Override
     public LayoutState build() {
-      return new LayoutState(layout_id, layout_key, multi_guest_layout_extra, multi_guest_layout_non_sei_extra, cohost_layout_extra, cohost_layout_non_sei_extra, super.buildUnknownFields());
+      return new LayoutState(layout_id, layout_key, multi_guest_layout_extra, multi_guest_layout_non_sei_extra, cohost_layout_extra, cohost_layout_non_sei_extra, from_source, super.buildUnknownFields());
     }
   }
 
@@ -237,6 +262,9 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
       if (!Objects.equals(value.cohost_layout_non_sei_extra, null)) {
         result += CohostTypeLayoutNonSeiExtra.ADAPTER.encodedSizeWithTag(6, value.cohost_layout_non_sei_extra);
       }
+      if (!Objects.equals(value.from_source, "")) {
+        result += ProtoAdapter.STRING.encodedSizeWithTag(7, value.from_source);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -249,12 +277,14 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
       if (!Objects.equals(value.multi_guest_layout_non_sei_extra, null)) MultiGuestLayoutNonSeiExtra.ADAPTER.encodeWithTag(writer, 4, value.multi_guest_layout_non_sei_extra);
       if (!Objects.equals(value.cohost_layout_extra, null)) CohostTypeLayoutExtra.ADAPTER.encodeWithTag(writer, 5, value.cohost_layout_extra);
       if (!Objects.equals(value.cohost_layout_non_sei_extra, null)) CohostTypeLayoutNonSeiExtra.ADAPTER.encodeWithTag(writer, 6, value.cohost_layout_non_sei_extra);
+      if (!Objects.equals(value.from_source, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.from_source);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, LayoutState value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.from_source, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.from_source);
       if (!Objects.equals(value.cohost_layout_non_sei_extra, null)) CohostTypeLayoutNonSeiExtra.ADAPTER.encodeWithTag(writer, 6, value.cohost_layout_non_sei_extra);
       if (!Objects.equals(value.cohost_layout_extra, null)) CohostTypeLayoutExtra.ADAPTER.encodeWithTag(writer, 5, value.cohost_layout_extra);
       if (!Objects.equals(value.multi_guest_layout_non_sei_extra, null)) MultiGuestLayoutNonSeiExtra.ADAPTER.encodeWithTag(writer, 4, value.multi_guest_layout_non_sei_extra);
@@ -275,6 +305,7 @@ public final class LayoutState extends Message<LayoutState, LayoutState.Builder>
           case 4: builder.multi_guest_layout_non_sei_extra(MultiGuestLayoutNonSeiExtra.ADAPTER.decode(reader)); break;
           case 5: builder.cohost_layout_extra(CohostTypeLayoutExtra.ADAPTER.decode(reader)); break;
           case 6: builder.cohost_layout_non_sei_extra(CohostTypeLayoutNonSeiExtra.ADAPTER.decode(reader)); break;
+          case 7: builder.from_source(ProtoAdapter.STRING.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }

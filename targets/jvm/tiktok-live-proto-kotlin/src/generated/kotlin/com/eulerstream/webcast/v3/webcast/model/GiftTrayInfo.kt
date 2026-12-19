@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.GiftTrayBackgroundAnimationStyle
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text
 import com.squareup.wire.FieldEncoding
@@ -117,6 +118,47 @@ public class GiftTrayInfo(
     schemaIndex = 12,
   )
   public val gift_tray_jump_schema: String = "",
+  @field:WireField(
+    tag = 14,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.base.ImageModel#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "trayTextureImg",
+    schemaIndex = 13,
+  )
+  public val tray_texture_img: ImageModel? = null,
+  @field:WireField(
+    tag = 15,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.base.ImageModel#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "trayEntranceAnimation",
+    schemaIndex = 14,
+  )
+  public val tray_entrance_animation: ImageModel? = null,
+  @field:WireField(
+    tag = 16,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.GiftTrayBackgroundAnimationStyle#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "backgroundAnimationStyle",
+    schemaIndex = 15,
+  )
+  public val background_animation_style:
+      GiftTrayBackgroundAnimationStyle = GiftTrayBackgroundAnimationStyle.GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE,
+  @field:WireField(
+    tag = 17,
+    adapter = "com.squareup.wire.ProtoAdapter#STRING",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "trayScene",
+    schemaIndex = 16,
+  )
+  public val tray_scene: String = "",
+  @field:WireField(
+    tag = 18,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.base.ImageModel#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "postAnimation",
+    schemaIndex = 17,
+  )
+  public val post_animation: ImageModel? = null,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<GiftTrayInfo, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
@@ -172,6 +214,11 @@ public class GiftTrayInfo(
     if (tray_desc_text_color != other.tray_desc_text_color) return false
     if (right_tag_jump_schema != other.right_tag_jump_schema) return false
     if (gift_tray_jump_schema != other.gift_tray_jump_schema) return false
+    if (tray_texture_img != other.tray_texture_img) return false
+    if (tray_entrance_animation != other.tray_entrance_animation) return false
+    if (background_animation_style != other.background_animation_style) return false
+    if (tray_scene != other.tray_scene) return false
+    if (post_animation != other.post_animation) return false
     return true
   }
 
@@ -192,6 +239,11 @@ public class GiftTrayInfo(
       result = result * 37 + tray_desc_text_color.hashCode()
       result = result * 37 + right_tag_jump_schema.hashCode()
       result = result * 37 + gift_tray_jump_schema.hashCode()
+      result = result * 37 + (tray_texture_img?.hashCode() ?: 0)
+      result = result * 37 + (tray_entrance_animation?.hashCode() ?: 0)
+      result = result * 37 + background_animation_style.hashCode()
+      result = result * 37 + tray_scene.hashCode()
+      result = result * 37 + (post_animation?.hashCode() ?: 0)
       super.hashCode = result
     }
     return result
@@ -212,6 +264,11 @@ public class GiftTrayInfo(
     result += """tray_desc_text_color=${sanitize(tray_desc_text_color)}"""
     result += """right_tag_jump_schema=${sanitize(right_tag_jump_schema)}"""
     result += """gift_tray_jump_schema=${sanitize(gift_tray_jump_schema)}"""
+    if (tray_texture_img != null) result += """tray_texture_img=$tray_texture_img"""
+    if (tray_entrance_animation != null) result += """tray_entrance_animation=$tray_entrance_animation"""
+    result += """background_animation_style=$background_animation_style"""
+    result += """tray_scene=${sanitize(tray_scene)}"""
+    if (post_animation != null) result += """post_animation=$post_animation"""
     return result.joinToString(prefix = "GiftTrayInfo{", separator = ", ", postfix = "}")
   }
 
@@ -229,8 +286,13 @@ public class GiftTrayInfo(
     tray_desc_text_color: String = this.tray_desc_text_color,
     right_tag_jump_schema: String = this.right_tag_jump_schema,
     gift_tray_jump_schema: String = this.gift_tray_jump_schema,
+    tray_texture_img: ImageModel? = this.tray_texture_img,
+    tray_entrance_animation: ImageModel? = this.tray_entrance_animation,
+    background_animation_style: GiftTrayBackgroundAnimationStyle = this.background_animation_style,
+    tray_scene: String = this.tray_scene,
+    post_animation: ImageModel? = this.post_animation,
     unknownFields: ByteString = this.unknownFields,
-  ): GiftTrayInfo = GiftTrayInfo(tray_dynamic_img, can_mirror, tray_normal_bg_img, tray_normal_bg_color, tray_small_bg_img, tray_small_bg_color, right_tag_text, right_tag_bg_img, right_tag_bg_color, tray_name_text_color, tray_desc_text_color, right_tag_jump_schema, gift_tray_jump_schema, unknownFields)
+  ): GiftTrayInfo = GiftTrayInfo(tray_dynamic_img, can_mirror, tray_normal_bg_img, tray_normal_bg_color, tray_small_bg_img, tray_small_bg_color, right_tag_text, right_tag_bg_img, right_tag_bg_color, tray_name_text_color, tray_desc_text_color, right_tag_jump_schema, gift_tray_jump_schema, tray_texture_img, tray_entrance_animation, background_animation_style, tray_scene, post_animation, unknownFields)
 
   public companion object {
     @JvmField
@@ -277,6 +339,21 @@ public class GiftTrayInfo(
         if (value.gift_tray_jump_schema != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(13, value.gift_tray_jump_schema)
         }
+        if (value.tray_texture_img != null) {
+          size += ImageModel.ADAPTER.encodedSizeWithTag(14, value.tray_texture_img)
+        }
+        if (value.tray_entrance_animation != null) {
+          size += ImageModel.ADAPTER.encodedSizeWithTag(15, value.tray_entrance_animation)
+        }
+        if (value.background_animation_style != com.eulerstream.webcast.v3.webcast.model.`data`.GiftTrayBackgroundAnimationStyle.GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE) {
+          size += GiftTrayBackgroundAnimationStyle.ADAPTER.encodedSizeWithTag(16, value.background_animation_style)
+        }
+        if (value.tray_scene != "") {
+          size += ProtoAdapter.STRING.encodedSizeWithTag(17, value.tray_scene)
+        }
+        if (value.post_animation != null) {
+          size += ImageModel.ADAPTER.encodedSizeWithTag(18, value.post_animation)
+        }
         return size
       }
 
@@ -314,11 +391,41 @@ public class GiftTrayInfo(
         if (value.gift_tray_jump_schema != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 13, value.gift_tray_jump_schema)
         }
+        if (value.tray_texture_img != null) {
+          ImageModel.ADAPTER.encodeWithTag(writer, 14, value.tray_texture_img)
+        }
+        if (value.tray_entrance_animation != null) {
+          ImageModel.ADAPTER.encodeWithTag(writer, 15, value.tray_entrance_animation)
+        }
+        if (value.background_animation_style != com.eulerstream.webcast.v3.webcast.model.`data`.GiftTrayBackgroundAnimationStyle.GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE) {
+          GiftTrayBackgroundAnimationStyle.ADAPTER.encodeWithTag(writer, 16, value.background_animation_style)
+        }
+        if (value.tray_scene != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 17, value.tray_scene)
+        }
+        if (value.post_animation != null) {
+          ImageModel.ADAPTER.encodeWithTag(writer, 18, value.post_animation)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: GiftTrayInfo) {
         writer.writeBytes(value.unknownFields)
+        if (value.post_animation != null) {
+          ImageModel.ADAPTER.encodeWithTag(writer, 18, value.post_animation)
+        }
+        if (value.tray_scene != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 17, value.tray_scene)
+        }
+        if (value.background_animation_style != com.eulerstream.webcast.v3.webcast.model.`data`.GiftTrayBackgroundAnimationStyle.GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE) {
+          GiftTrayBackgroundAnimationStyle.ADAPTER.encodeWithTag(writer, 16, value.background_animation_style)
+        }
+        if (value.tray_entrance_animation != null) {
+          ImageModel.ADAPTER.encodeWithTag(writer, 15, value.tray_entrance_animation)
+        }
+        if (value.tray_texture_img != null) {
+          ImageModel.ADAPTER.encodeWithTag(writer, 14, value.tray_texture_img)
+        }
         if (value.gift_tray_jump_schema != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 13, value.gift_tray_jump_schema)
         }
@@ -368,6 +475,11 @@ public class GiftTrayInfo(
         var tray_desc_text_color: String = ""
         var right_tag_jump_schema: String = ""
         var gift_tray_jump_schema: String = ""
+        var tray_texture_img: ImageModel? = null
+        var tray_entrance_animation: ImageModel? = null
+        var background_animation_style: GiftTrayBackgroundAnimationStyle = GiftTrayBackgroundAnimationStyle.GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE
+        var tray_scene: String = ""
+        var post_animation: ImageModel? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> tray_dynamic_img = ImageModel.ADAPTER.decode(reader)
@@ -383,6 +495,15 @@ public class GiftTrayInfo(
             11 -> tray_desc_text_color = ProtoAdapter.STRING.decode(reader)
             12 -> right_tag_jump_schema = ProtoAdapter.STRING.decode(reader)
             13 -> gift_tray_jump_schema = ProtoAdapter.STRING.decode(reader)
+            14 -> tray_texture_img = ImageModel.ADAPTER.decode(reader)
+            15 -> tray_entrance_animation = ImageModel.ADAPTER.decode(reader)
+            16 -> try {
+              background_animation_style = GiftTrayBackgroundAnimationStyle.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            17 -> tray_scene = ProtoAdapter.STRING.decode(reader)
+            18 -> post_animation = ImageModel.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -400,6 +521,11 @@ public class GiftTrayInfo(
           tray_desc_text_color = tray_desc_text_color,
           right_tag_jump_schema = right_tag_jump_schema,
           gift_tray_jump_schema = gift_tray_jump_schema,
+          tray_texture_img = tray_texture_img,
+          tray_entrance_animation = tray_entrance_animation,
+          background_animation_style = background_animation_style,
+          tray_scene = tray_scene,
+          post_animation = post_animation,
           unknownFields = unknownFields
         )
       }
@@ -410,6 +536,9 @@ public class GiftTrayInfo(
         tray_small_bg_img = value.tray_small_bg_img?.let(ImageModel.ADAPTER::redact),
         right_tag_text = value.right_tag_text?.let(Text.ADAPTER::redact),
         right_tag_bg_img = value.right_tag_bg_img?.let(ImageModel.ADAPTER::redact),
+        tray_texture_img = value.tray_texture_img?.let(ImageModel.ADAPTER::redact),
+        tray_entrance_animation = value.tray_entrance_animation?.let(ImageModel.ADAPTER::redact),
+        post_animation = value.post_animation?.let(ImageModel.ADAPTER::redact),
         unknownFields = ByteString.EMPTY
       )
     }

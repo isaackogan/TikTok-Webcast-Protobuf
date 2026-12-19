@@ -53,6 +53,14 @@ public class MigrationDetails(
     schemaIndex = 2,
   )
   public val target_group_channel_id: Long = 0L,
+  @field:WireField(
+    tag = 4,
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.MigrateType#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "migrateType",
+    schemaIndex = 3,
+  )
+  public val migrate_type: MigrateType = MigrateType.DEFAULT,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<MigrationDetails, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -68,6 +76,7 @@ public class MigrationDetails(
     if (is_migrate != other.is_migrate) return false
     if (source_group_channel_id != other.source_group_channel_id) return false
     if (target_group_channel_id != other.target_group_channel_id) return false
+    if (migrate_type != other.migrate_type) return false
     return true
   }
 
@@ -78,6 +87,7 @@ public class MigrationDetails(
       result = result * 37 + is_migrate.hashCode()
       result = result * 37 + source_group_channel_id.hashCode()
       result = result * 37 + target_group_channel_id.hashCode()
+      result = result * 37 + migrate_type.hashCode()
       super.hashCode = result
     }
     return result
@@ -88,6 +98,7 @@ public class MigrationDetails(
     result += """is_migrate=$is_migrate"""
     result += """source_group_channel_id=$source_group_channel_id"""
     result += """target_group_channel_id=$target_group_channel_id"""
+    result += """migrate_type=$migrate_type"""
     return result.joinToString(prefix = "MigrationDetails{", separator = ", ", postfix = "}")
   }
 
@@ -95,8 +106,9 @@ public class MigrationDetails(
     is_migrate: Boolean = this.is_migrate,
     source_group_channel_id: Long = this.source_group_channel_id,
     target_group_channel_id: Long = this.target_group_channel_id,
+    migrate_type: MigrateType = this.migrate_type,
     unknownFields: ByteString = this.unknownFields,
-  ): MigrationDetails = MigrationDetails(is_migrate, source_group_channel_id, target_group_channel_id, unknownFields)
+  ): MigrationDetails = MigrationDetails(is_migrate, source_group_channel_id, target_group_channel_id, migrate_type, unknownFields)
 
   public companion object {
     @JvmField
@@ -119,6 +131,9 @@ public class MigrationDetails(
         if (value.target_group_channel_id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(3, value.target_group_channel_id)
         }
+        if (value.migrate_type != com.eulerstream.webcast.v3.webcast.linkmic.common.MigrateType.DEFAULT) {
+          size += MigrateType.ADAPTER.encodedSizeWithTag(4, value.migrate_type)
+        }
         return size
       }
 
@@ -132,11 +147,17 @@ public class MigrationDetails(
         if (value.target_group_channel_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 3, value.target_group_channel_id)
         }
+        if (value.migrate_type != com.eulerstream.webcast.v3.webcast.linkmic.common.MigrateType.DEFAULT) {
+          MigrateType.ADAPTER.encodeWithTag(writer, 4, value.migrate_type)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: MigrationDetails) {
         writer.writeBytes(value.unknownFields)
+        if (value.migrate_type != com.eulerstream.webcast.v3.webcast.linkmic.common.MigrateType.DEFAULT) {
+          MigrateType.ADAPTER.encodeWithTag(writer, 4, value.migrate_type)
+        }
         if (value.target_group_channel_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 3, value.target_group_channel_id)
         }
@@ -152,11 +173,17 @@ public class MigrationDetails(
         var is_migrate: Boolean = false
         var source_group_channel_id: Long = 0L
         var target_group_channel_id: Long = 0L
+        var migrate_type: MigrateType = MigrateType.DEFAULT
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> is_migrate = ProtoAdapter.BOOL.decode(reader)
             2 -> source_group_channel_id = ProtoAdapter.INT64.decode(reader)
             3 -> target_group_channel_id = ProtoAdapter.INT64.decode(reader)
+            4 -> try {
+              migrate_type = MigrateType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }
@@ -164,6 +191,7 @@ public class MigrationDetails(
           is_migrate = is_migrate,
           source_group_channel_id = source_group_channel_id,
           target_group_channel_id = target_group_channel_id,
+          migrate_type = migrate_type,
           unknownFields = unknownFields
         )
       }

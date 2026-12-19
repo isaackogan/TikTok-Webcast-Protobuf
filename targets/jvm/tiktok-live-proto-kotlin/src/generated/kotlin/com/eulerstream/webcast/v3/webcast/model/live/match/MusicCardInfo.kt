@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.live.match
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.MusicCardDetectionResult
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -69,12 +70,12 @@ public class MusicCardInfo(
   public val critical_strike_rate_high: Long = 0L,
   @field:WireField(
     tag = 6,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.MusicCardDetectionResult#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "detectionResult",
     schemaIndex = 5,
   )
-  public val detection_result: Int = 0,
+  public val detection_result: MusicCardDetectionResult = MusicCardDetectionResult.DETECTING,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<MusicCardInfo, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -128,7 +129,7 @@ public class MusicCardInfo(
     multiple: Long = this.multiple,
     critical_strike_rate_low: Long = this.critical_strike_rate_low,
     critical_strike_rate_high: Long = this.critical_strike_rate_high,
-    detection_result: Int = this.detection_result,
+    detection_result: MusicCardDetectionResult = this.detection_result,
     unknownFields: ByteString = this.unknownFields,
   ): MusicCardInfo = MusicCardInfo(common, award_start_time_sec, multiple, critical_strike_rate_low, critical_strike_rate_high, detection_result, unknownFields)
 
@@ -159,8 +160,8 @@ public class MusicCardInfo(
         if (value.critical_strike_rate_high != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(5, value.critical_strike_rate_high)
         }
-        if (value.detection_result != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(6, value.detection_result)
+        if (value.detection_result != com.eulerstream.webcast.v3.webcast.model.`data`.MusicCardDetectionResult.DETECTING) {
+          size += MusicCardDetectionResult.ADAPTER.encodedSizeWithTag(6, value.detection_result)
         }
         return size
       }
@@ -181,16 +182,16 @@ public class MusicCardInfo(
         if (value.critical_strike_rate_high != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 5, value.critical_strike_rate_high)
         }
-        if (value.detection_result != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 6, value.detection_result)
+        if (value.detection_result != com.eulerstream.webcast.v3.webcast.model.`data`.MusicCardDetectionResult.DETECTING) {
+          MusicCardDetectionResult.ADAPTER.encodeWithTag(writer, 6, value.detection_result)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: MusicCardInfo) {
         writer.writeBytes(value.unknownFields)
-        if (value.detection_result != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 6, value.detection_result)
+        if (value.detection_result != com.eulerstream.webcast.v3.webcast.model.`data`.MusicCardDetectionResult.DETECTING) {
+          MusicCardDetectionResult.ADAPTER.encodeWithTag(writer, 6, value.detection_result)
         }
         if (value.critical_strike_rate_high != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 5, value.critical_strike_rate_high)
@@ -215,7 +216,7 @@ public class MusicCardInfo(
         var multiple: Long = 0L
         var critical_strike_rate_low: Long = 0L
         var critical_strike_rate_high: Long = 0L
-        var detection_result: Int = 0
+        var detection_result: MusicCardDetectionResult = MusicCardDetectionResult.DETECTING
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> common = CommonCardInfo.ADAPTER.decode(reader)
@@ -223,7 +224,11 @@ public class MusicCardInfo(
             3 -> multiple = ProtoAdapter.INT64.decode(reader)
             4 -> critical_strike_rate_low = ProtoAdapter.INT64.decode(reader)
             5 -> critical_strike_rate_high = ProtoAdapter.INT64.decode(reader)
-            6 -> detection_result = ProtoAdapter.INT32.decode(reader)
+            6 -> try {
+              detection_result = MusicCardDetectionResult.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

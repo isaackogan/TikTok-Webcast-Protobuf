@@ -20,8 +20,11 @@ public enum class SubscribeType(
   override val `value`: Int,
 ) : WireEnum {
   ONCE(0),
+  SUBSCRIBE_TYPE_ONCE(0),
   AUTO(1),
+  SUBSCRIBE_TYPE_AUTO(1),
   SUBSCRIBE_TYPE_DEFAULT(100),
+  SUBSCRIBE_TYPE_DEFAULT_89DE7675(100),
   ;
 
   public companion object {
@@ -37,8 +40,11 @@ public enum class SubscribeType(
     @JvmStatic
     public fun fromValue(`value`: Int): SubscribeType? = when (`value`) {
       0 -> ONCE
+      0 -> SUBSCRIBE_TYPE_ONCE
       1 -> AUTO
+      1 -> SUBSCRIBE_TYPE_AUTO
       100 -> SUBSCRIBE_TYPE_DEFAULT
+      100 -> SUBSCRIBE_TYPE_DEFAULT_89DE7675
       else -> null
     }
   }

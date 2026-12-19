@@ -32,6 +32,11 @@ public enum class PlayScene(
   NOTICE_BOARD(10),
   PLAY_BOOK(11),
   GUEST_SHOWDOWN(12),
+  TOP_GUEST(13),
+  ENLARGE_GUEST(14),
+  TEXT_HEADER(15),
+  VI_BING_SHOW(16),
+  JUST_DANCE(1_000),
   ;
 
   public companion object {
@@ -59,6 +64,11 @@ public enum class PlayScene(
       10 -> NOTICE_BOARD
       11 -> PLAY_BOOK
       12 -> GUEST_SHOWDOWN
+      13 -> TOP_GUEST
+      14 -> ENLARGE_GUEST
+      15 -> TEXT_HEADER
+      16 -> VI_BING_SHOW
+      1_000 -> JUST_DANCE
       else -> null
     }
   }

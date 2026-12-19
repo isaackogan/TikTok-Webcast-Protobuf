@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.chatroom.model.multiguestv3
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.MGSourceRole
 import com.eulerstream.webcast.v3.webcast.model.`data`.MultiGuestOutsideRoomInviteSource
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
@@ -57,12 +58,12 @@ public class JoinDirectBizContent(
   public val is_full_position_pre_approved: Boolean = false,
   @field:WireField(
     tag = 4,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.MGSourceRole#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "mgSourceRole",
     schemaIndex = 3,
   )
-  public val mg_source_role: Int = 0,
+  public val mg_source_role: MGSourceRole = MGSourceRole.MG_SOURCE_ROLE_ANCHOR,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<JoinDirectBizContent, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -108,7 +109,7 @@ public class JoinDirectBizContent(
     reply_im_msg_id: Long = this.reply_im_msg_id,
     outside_room_invite_source: MultiGuestOutsideRoomInviteSource = this.outside_room_invite_source,
     is_full_position_pre_approved: Boolean = this.is_full_position_pre_approved,
-    mg_source_role: Int = this.mg_source_role,
+    mg_source_role: MGSourceRole = this.mg_source_role,
     unknownFields: ByteString = this.unknownFields,
   ): JoinDirectBizContent = JoinDirectBizContent(reply_im_msg_id, outside_room_invite_source, is_full_position_pre_approved, mg_source_role, unknownFields)
 
@@ -134,8 +135,8 @@ public class JoinDirectBizContent(
         if (value.is_full_position_pre_approved != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(3, value.is_full_position_pre_approved)
         }
-        if (value.mg_source_role != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(4, value.mg_source_role)
+        if (value.mg_source_role != com.eulerstream.webcast.v3.webcast.model.`data`.MGSourceRole.MG_SOURCE_ROLE_ANCHOR) {
+          size += MGSourceRole.ADAPTER.encodedSizeWithTag(4, value.mg_source_role)
         }
         return size
       }
@@ -150,16 +151,16 @@ public class JoinDirectBizContent(
         if (value.is_full_position_pre_approved != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.is_full_position_pre_approved)
         }
-        if (value.mg_source_role != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.mg_source_role)
+        if (value.mg_source_role != com.eulerstream.webcast.v3.webcast.model.`data`.MGSourceRole.MG_SOURCE_ROLE_ANCHOR) {
+          MGSourceRole.ADAPTER.encodeWithTag(writer, 4, value.mg_source_role)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: JoinDirectBizContent) {
         writer.writeBytes(value.unknownFields)
-        if (value.mg_source_role != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.mg_source_role)
+        if (value.mg_source_role != com.eulerstream.webcast.v3.webcast.model.`data`.MGSourceRole.MG_SOURCE_ROLE_ANCHOR) {
+          MGSourceRole.ADAPTER.encodeWithTag(writer, 4, value.mg_source_role)
         }
         if (value.is_full_position_pre_approved != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.is_full_position_pre_approved)
@@ -176,7 +177,7 @@ public class JoinDirectBizContent(
         var reply_im_msg_id: Long = 0L
         var outside_room_invite_source: MultiGuestOutsideRoomInviteSource = MultiGuestOutsideRoomInviteSource.OUTSIDE_ROOM_INVITE_SOURCE_UNKNOWN
         var is_full_position_pre_approved: Boolean = false
-        var mg_source_role: Int = 0
+        var mg_source_role: MGSourceRole = MGSourceRole.MG_SOURCE_ROLE_ANCHOR
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> reply_im_msg_id = ProtoAdapter.INT64.decode(reader)
@@ -186,7 +187,11 @@ public class JoinDirectBizContent(
               reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
             }
             3 -> is_full_position_pre_approved = ProtoAdapter.BOOL.decode(reader)
-            4 -> mg_source_role = ProtoAdapter.INT32.decode(reader)
+            4 -> try {
+              mg_source_role = MGSourceRole.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

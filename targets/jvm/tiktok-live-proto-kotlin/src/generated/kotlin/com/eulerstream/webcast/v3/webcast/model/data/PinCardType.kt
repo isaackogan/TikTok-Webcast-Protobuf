@@ -20,12 +20,24 @@ public enum class PinCardType(
   override val `value`: Int,
 ) : WireEnum {
   UNKNOWN_PIN_CARD_TYPE(0),
+  PIN_CARD_TYPE_UNKNOWN_PIN_CARD_TYPE(0),
   CUSTOMIZED_BENEFIT_E_NUM(1),
+  CUSTOMIZED_BENEFIT_ENUM(1),
   SUB_GOAL_E_NUM(2),
+  SUB_GOAL_ENUM(2),
   UP_SELL_DM(3),
+  UPSELL_DM(3),
   UP_SELL_LEAD_SGEN(4),
+  UPSELL_LEADS_GEN(4),
   SMB_SUB_PLAN(5),
+  PIN_CARD_TYPE_SMB_SUB_PLAN(5),
   SMB_COURSE(6),
+  SERVICE_PLUS_BIO_PAGE(7),
+  PIN_CARD_TYPE_SERVICE_PLUS_BIO_PAGE(7),
+  CALENDLY(8),
+  PIN_CARD_TYPE_CALENDLY(8),
+  THIRD_PARTY_LINK(9),
+  PIN_CARD_TYPE_THIRD_PARTY_LINK(9),
   ;
 
   public companion object {
@@ -41,12 +53,24 @@ public enum class PinCardType(
     @JvmStatic
     public fun fromValue(`value`: Int): PinCardType? = when (`value`) {
       0 -> UNKNOWN_PIN_CARD_TYPE
+      0 -> PIN_CARD_TYPE_UNKNOWN_PIN_CARD_TYPE
       1 -> CUSTOMIZED_BENEFIT_E_NUM
+      1 -> CUSTOMIZED_BENEFIT_ENUM
       2 -> SUB_GOAL_E_NUM
+      2 -> SUB_GOAL_ENUM
       3 -> UP_SELL_DM
+      3 -> UPSELL_DM
       4 -> UP_SELL_LEAD_SGEN
+      4 -> UPSELL_LEADS_GEN
       5 -> SMB_SUB_PLAN
+      5 -> PIN_CARD_TYPE_SMB_SUB_PLAN
       6 -> SMB_COURSE
+      7 -> SERVICE_PLUS_BIO_PAGE
+      7 -> PIN_CARD_TYPE_SERVICE_PLUS_BIO_PAGE
+      8 -> CALENDLY
+      8 -> PIN_CARD_TYPE_CALENDLY
+      9 -> THIRD_PARTY_LINK
+      9 -> PIN_CARD_TYPE_THIRD_PARTY_LINK
       else -> null
     }
   }

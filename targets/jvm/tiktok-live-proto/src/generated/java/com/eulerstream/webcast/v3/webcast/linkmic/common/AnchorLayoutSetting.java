@@ -118,7 +118,7 @@ public final class AnchorLayoutSetting extends Message<AnchorLayoutSetting, Anch
     public List<AnchorPanelLayoutTypeSetting> panel_layout_type_setting;
 
     public Builder() {
-      latest_layout_style = LayoutStyle.UNDEFINED;
+      latest_layout_style = LayoutStyle.LAYOUT_STYLE_UNDEFINED;
       layout_style_settings = Internal.newMutableList();
       panel_layout_type_setting = Internal.newMutableList();
     }
@@ -155,7 +155,7 @@ public final class AnchorLayoutSetting extends Message<AnchorLayoutSetting, Anch
     @Override
     public int encodedSize(AnchorLayoutSetting value) {
       int result = 0;
-      if (!Objects.equals(value.latest_layout_style, LayoutStyle.UNDEFINED)) {
+      if (!Objects.equals(value.latest_layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) {
         result += LayoutStyle.ADAPTER.encodedSizeWithTag(1, value.latest_layout_style);
       }
       result += AnchorLayoutStyleSetting.ADAPTER.asRepeated().encodedSizeWithTag(2, value.layout_style_settings);
@@ -166,7 +166,7 @@ public final class AnchorLayoutSetting extends Message<AnchorLayoutSetting, Anch
 
     @Override
     public void encode(ProtoWriter writer, AnchorLayoutSetting value) throws IOException {
-      if (!Objects.equals(value.latest_layout_style, LayoutStyle.UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.latest_layout_style);
+      if (!Objects.equals(value.latest_layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.latest_layout_style);
       AnchorLayoutStyleSetting.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.layout_style_settings);
       AnchorPanelLayoutTypeSetting.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.panel_layout_type_setting);
       writer.writeBytes(value.unknownFields());
@@ -177,7 +177,7 @@ public final class AnchorLayoutSetting extends Message<AnchorLayoutSetting, Anch
       writer.writeBytes(value.unknownFields());
       AnchorPanelLayoutTypeSetting.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.panel_layout_type_setting);
       AnchorLayoutStyleSetting.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.layout_style_settings);
-      if (!Objects.equals(value.latest_layout_style, LayoutStyle.UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.latest_layout_style);
+      if (!Objects.equals(value.latest_layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.latest_layout_style);
     }
 
     @Override

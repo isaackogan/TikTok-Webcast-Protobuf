@@ -17,7 +17,9 @@ public enum MatchInfo_MultiplierType implements WireEnum {
 
   TOP_3(3),
 
-  VAULT_GLOVE(4);
+  VAULT_GLOVE(4),
+
+  MUSIC(5);
 
   public static final ProtoAdapter<MatchInfo_MultiplierType> ADAPTER = new ProtoAdapter_MatchInfo_MultiplierType();
 
@@ -37,6 +39,7 @@ public enum MatchInfo_MultiplierType implements WireEnum {
       case 2: return TOP_2;
       case 3: return TOP_3;
       case 4: return VAULT_GLOVE;
+      case 5: return MUSIC;
       default: return null;
     }
   }

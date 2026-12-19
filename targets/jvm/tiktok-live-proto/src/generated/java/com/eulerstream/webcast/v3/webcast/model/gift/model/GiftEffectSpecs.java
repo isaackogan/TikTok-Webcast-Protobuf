@@ -70,16 +70,25 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
   )
   public final GiftEffectLiveGenSpec live_gen_effect_spec;
 
+  @WireField(
+      tag = 7,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.gift.model.GiftEffectAnimaxSpec#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "animaxSpec"
+  )
+  public final GiftEffectAnimaxSpec animax_spec;
+
   public GiftEffectSpecs(GiftEffectCrossScreenStickerSpec cross_screen_sticker,
       GiftEffectLynxSpec lynx, GiftEffectPrefabSpec prefab, GiftEffectSerialSpec serial_spec,
-      GiftEffectStreamSpec stream_effect_spec, GiftEffectLiveGenSpec live_gen_effect_spec) {
-    this(cross_screen_sticker, lynx, prefab, serial_spec, stream_effect_spec, live_gen_effect_spec, ByteString.EMPTY);
+      GiftEffectStreamSpec stream_effect_spec, GiftEffectLiveGenSpec live_gen_effect_spec,
+      GiftEffectAnimaxSpec animax_spec) {
+    this(cross_screen_sticker, lynx, prefab, serial_spec, stream_effect_spec, live_gen_effect_spec, animax_spec, ByteString.EMPTY);
   }
 
   public GiftEffectSpecs(GiftEffectCrossScreenStickerSpec cross_screen_sticker,
       GiftEffectLynxSpec lynx, GiftEffectPrefabSpec prefab, GiftEffectSerialSpec serial_spec,
       GiftEffectStreamSpec stream_effect_spec, GiftEffectLiveGenSpec live_gen_effect_spec,
-      ByteString unknownFields) {
+      GiftEffectAnimaxSpec animax_spec, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.cross_screen_sticker = cross_screen_sticker;
     this.lynx = lynx;
@@ -87,6 +96,7 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
     this.serial_spec = serial_spec;
     this.stream_effect_spec = stream_effect_spec;
     this.live_gen_effect_spec = live_gen_effect_spec;
+    this.animax_spec = animax_spec;
   }
 
   @Override
@@ -98,6 +108,7 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
     builder.serial_spec = serial_spec;
     builder.stream_effect_spec = stream_effect_spec;
     builder.live_gen_effect_spec = live_gen_effect_spec;
+    builder.animax_spec = animax_spec;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -113,7 +124,8 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
         && Internal.equals(prefab, o.prefab)
         && Internal.equals(serial_spec, o.serial_spec)
         && Internal.equals(stream_effect_spec, o.stream_effect_spec)
-        && Internal.equals(live_gen_effect_spec, o.live_gen_effect_spec);
+        && Internal.equals(live_gen_effect_spec, o.live_gen_effect_spec)
+        && Internal.equals(animax_spec, o.animax_spec);
   }
 
   @Override
@@ -127,6 +139,7 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
       result = result * 37 + (serial_spec != null ? serial_spec.hashCode() : 0);
       result = result * 37 + (stream_effect_spec != null ? stream_effect_spec.hashCode() : 0);
       result = result * 37 + (live_gen_effect_spec != null ? live_gen_effect_spec.hashCode() : 0);
+      result = result * 37 + (animax_spec != null ? animax_spec.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -141,6 +154,7 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
     if (serial_spec != null) builder.append(", serial_spec=").append(serial_spec);
     if (stream_effect_spec != null) builder.append(", stream_effect_spec=").append(stream_effect_spec);
     if (live_gen_effect_spec != null) builder.append(", live_gen_effect_spec=").append(live_gen_effect_spec);
+    if (animax_spec != null) builder.append(", animax_spec=").append(animax_spec);
     return builder.replace(0, 2, "GiftEffectSpecs{").append('}').toString();
   }
 
@@ -156,6 +170,8 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
     public GiftEffectStreamSpec stream_effect_spec;
 
     public GiftEffectLiveGenSpec live_gen_effect_spec;
+
+    public GiftEffectAnimaxSpec animax_spec;
 
     public Builder() {
     }
@@ -190,9 +206,14 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
       return this;
     }
 
+    public Builder animax_spec(GiftEffectAnimaxSpec animax_spec) {
+      this.animax_spec = animax_spec;
+      return this;
+    }
+
     @Override
     public GiftEffectSpecs build() {
-      return new GiftEffectSpecs(cross_screen_sticker, lynx, prefab, serial_spec, stream_effect_spec, live_gen_effect_spec, super.buildUnknownFields());
+      return new GiftEffectSpecs(cross_screen_sticker, lynx, prefab, serial_spec, stream_effect_spec, live_gen_effect_spec, animax_spec, super.buildUnknownFields());
     }
   }
 
@@ -222,6 +243,9 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
       if (!Objects.equals(value.live_gen_effect_spec, null)) {
         result += GiftEffectLiveGenSpec.ADAPTER.encodedSizeWithTag(6, value.live_gen_effect_spec);
       }
+      if (!Objects.equals(value.animax_spec, null)) {
+        result += GiftEffectAnimaxSpec.ADAPTER.encodedSizeWithTag(7, value.animax_spec);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -234,12 +258,14 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
       if (!Objects.equals(value.serial_spec, null)) GiftEffectSerialSpec.ADAPTER.encodeWithTag(writer, 4, value.serial_spec);
       if (!Objects.equals(value.stream_effect_spec, null)) GiftEffectStreamSpec.ADAPTER.encodeWithTag(writer, 5, value.stream_effect_spec);
       if (!Objects.equals(value.live_gen_effect_spec, null)) GiftEffectLiveGenSpec.ADAPTER.encodeWithTag(writer, 6, value.live_gen_effect_spec);
+      if (!Objects.equals(value.animax_spec, null)) GiftEffectAnimaxSpec.ADAPTER.encodeWithTag(writer, 7, value.animax_spec);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, GiftEffectSpecs value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.animax_spec, null)) GiftEffectAnimaxSpec.ADAPTER.encodeWithTag(writer, 7, value.animax_spec);
       if (!Objects.equals(value.live_gen_effect_spec, null)) GiftEffectLiveGenSpec.ADAPTER.encodeWithTag(writer, 6, value.live_gen_effect_spec);
       if (!Objects.equals(value.stream_effect_spec, null)) GiftEffectStreamSpec.ADAPTER.encodeWithTag(writer, 5, value.stream_effect_spec);
       if (!Objects.equals(value.serial_spec, null)) GiftEffectSerialSpec.ADAPTER.encodeWithTag(writer, 4, value.serial_spec);
@@ -260,6 +286,7 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
           case 4: builder.serial_spec(GiftEffectSerialSpec.ADAPTER.decode(reader)); break;
           case 5: builder.stream_effect_spec(GiftEffectStreamSpec.ADAPTER.decode(reader)); break;
           case 6: builder.live_gen_effect_spec(GiftEffectLiveGenSpec.ADAPTER.decode(reader)); break;
+          case 7: builder.animax_spec(GiftEffectAnimaxSpec.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }
@@ -278,6 +305,7 @@ public final class GiftEffectSpecs extends Message<GiftEffectSpecs, GiftEffectSp
       if (builder.serial_spec != null) builder.serial_spec = GiftEffectSerialSpec.ADAPTER.redact(builder.serial_spec);
       if (builder.stream_effect_spec != null) builder.stream_effect_spec = GiftEffectStreamSpec.ADAPTER.redact(builder.stream_effect_spec);
       if (builder.live_gen_effect_spec != null) builder.live_gen_effect_spec = GiftEffectLiveGenSpec.ADAPTER.redact(builder.live_gen_effect_spec);
+      if (builder.animax_spec != null) builder.animax_spec = GiftEffectAnimaxSpec.ADAPTER.redact(builder.animax_spec);
       builder.clearUnknownFields();
       return builder.build();
     }

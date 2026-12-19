@@ -38,6 +38,9 @@ public enum class LinkLayerMessageType(
   LINKER_LEAVE_GROUP(16),
   LINKER_P_2_P_GROUP_CHANGE(17),
   LINKER_GROUP_CHANGE(18),
+  LINKER_JOIN_GROUP_DIRECT(19),
+  LINKER_JOIN_ROOM_DIRECT(20),
+  LINKER_ENVELOPE_NOTIFY(21),
   ;
 
   public companion object {
@@ -72,6 +75,9 @@ public enum class LinkLayerMessageType(
       16 -> LINKER_LEAVE_GROUP
       17 -> LINKER_P_2_P_GROUP_CHANGE
       18 -> LINKER_GROUP_CHANGE
+      19 -> LINKER_JOIN_GROUP_DIRECT
+      20 -> LINKER_JOIN_ROOM_DIRECT
+      21 -> LINKER_ENVELOPE_NOTIFY
       else -> null
     }
   }

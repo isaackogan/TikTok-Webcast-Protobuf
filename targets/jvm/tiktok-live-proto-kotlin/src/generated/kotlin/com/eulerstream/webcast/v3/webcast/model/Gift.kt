@@ -400,11 +400,35 @@ public class Gift(
   )
   public val gift_bottom_right_label_icon: ImageModel? = null,
   @field:WireField(
+    tag = 142,
+    adapter = "com.squareup.wire.ProtoAdapter#STRING",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "galleryGiftType",
+    schemaIndex = 53,
+  )
+  public val gallery_gift_type: String = "",
+  @field:WireField(
+    tag = 143,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.GiftPickerInfo#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "giftPickerInfo",
+    schemaIndex = 54,
+  )
+  public val gift_picker_info: GiftPickerInfo? = null,
+  @field:WireField(
+    tag = 144,
+    adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "isGalleryTeamUpGift",
+    schemaIndex = 55,
+  )
+  public val is_gallery_team_up_gift: Boolean = false,
+  @field:WireField(
     tag = 201,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "strategyEvent",
-    schemaIndex = 53,
+    schemaIndex = 56,
   )
   public val strategy_event: String = "",
   unknownFields: ByteString = ByteString.EMPTY,
@@ -547,6 +571,9 @@ public class Gift(
     if (color_picker_info != other.color_picker_info) return false
     if (music_info != other.music_info) return false
     if (gift_bottom_right_label_icon != other.gift_bottom_right_label_icon) return false
+    if (gallery_gift_type != other.gallery_gift_type) return false
+    if (gift_picker_info != other.gift_picker_info) return false
+    if (is_gallery_team_up_gift != other.is_gallery_team_up_gift) return false
     if (strategy_event != other.strategy_event) return false
     return true
   }
@@ -608,6 +635,9 @@ public class Gift(
       result = result * 37 + (color_picker_info?.hashCode() ?: 0)
       result = result * 37 + (music_info?.hashCode() ?: 0)
       result = result * 37 + (gift_bottom_right_label_icon?.hashCode() ?: 0)
+      result = result * 37 + gallery_gift_type.hashCode()
+      result = result * 37 + (gift_picker_info?.hashCode() ?: 0)
+      result = result * 37 + is_gallery_team_up_gift.hashCode()
       result = result * 37 + strategy_event.hashCode()
       super.hashCode = result
     }
@@ -669,6 +699,9 @@ public class Gift(
     if (color_picker_info != null) result += """color_picker_info=$color_picker_info"""
     if (music_info != null) result += """music_info=$music_info"""
     if (gift_bottom_right_label_icon != null) result += """gift_bottom_right_label_icon=$gift_bottom_right_label_icon"""
+    result += """gallery_gift_type=${sanitize(gallery_gift_type)}"""
+    if (gift_picker_info != null) result += """gift_picker_info=$gift_picker_info"""
+    result += """is_gallery_team_up_gift=$is_gallery_team_up_gift"""
     result += """strategy_event=${sanitize(strategy_event)}"""
     return result.joinToString(prefix = "Gift{", separator = ", ", postfix = "}")
   }
@@ -727,9 +760,12 @@ public class Gift(
     color_picker_info: ColorPickerInfo? = this.color_picker_info,
     music_info: MusicGiftInfo? = this.music_info,
     gift_bottom_right_label_icon: ImageModel? = this.gift_bottom_right_label_icon,
+    gallery_gift_type: String = this.gallery_gift_type,
+    gift_picker_info: GiftPickerInfo? = this.gift_picker_info,
+    is_gallery_team_up_gift: Boolean = this.is_gallery_team_up_gift,
     strategy_event: String = this.strategy_event,
     unknownFields: ByteString = this.unknownFields,
-  ): Gift = Gift(image, describe, duration, id, for_linkmic, combo, type, diamond_count, is_displayed_on_panel, primary_effect_id, gift_label_icon, name, icon, gold_effect, preview_image, gift_panel_banner, is_broadcast_gift, is_effect_befview, is_random_gift, is_box_gift, can_put_in_gift_box, gift_box_info, tracker_params, lock_info, color_infos, gift_rank_recommend_info, random_effect_info, gift_sub_type, gift_vertical_scenarios, group_in_tab, is_gallery_gift, gift_sponsor_info, gift_skins, gift_label_type, gift_texts, gift_skin_to_gift_texts_infos, expiration_timestamp, batch_gift_info, is_global_gift, disable_gallery_banner, ug_gift_info, cross_screen_effect_info, beacon_bubble, gift_resources, resource_id, biz_extra, lynx_cross_screen_effect_info, gift_struct_hash, scheme_info, series_info, color_picker_info, music_info, gift_bottom_right_label_icon, strategy_event, unknownFields)
+  ): Gift = Gift(image, describe, duration, id, for_linkmic, combo, type, diamond_count, is_displayed_on_panel, primary_effect_id, gift_label_icon, name, icon, gold_effect, preview_image, gift_panel_banner, is_broadcast_gift, is_effect_befview, is_random_gift, is_box_gift, can_put_in_gift_box, gift_box_info, tracker_params, lock_info, color_infos, gift_rank_recommend_info, random_effect_info, gift_sub_type, gift_vertical_scenarios, group_in_tab, is_gallery_gift, gift_sponsor_info, gift_skins, gift_label_type, gift_texts, gift_skin_to_gift_texts_infos, expiration_timestamp, batch_gift_info, is_global_gift, disable_gallery_banner, ug_gift_info, cross_screen_effect_info, beacon_bubble, gift_resources, resource_id, biz_extra, lynx_cross_screen_effect_info, gift_struct_hash, scheme_info, series_info, color_picker_info, music_info, gift_bottom_right_label_icon, gallery_gift_type, gift_picker_info, is_gallery_team_up_gift, strategy_event, unknownFields)
 
   public companion object {
     @JvmField
@@ -895,6 +931,15 @@ public class Gift(
         if (value.gift_bottom_right_label_icon != null) {
           size += ImageModel.ADAPTER.encodedSizeWithTag(141, value.gift_bottom_right_label_icon)
         }
+        if (value.gallery_gift_type != "") {
+          size += ProtoAdapter.STRING.encodedSizeWithTag(142, value.gallery_gift_type)
+        }
+        if (value.gift_picker_info != null) {
+          size += GiftPickerInfo.ADAPTER.encodedSizeWithTag(143, value.gift_picker_info)
+        }
+        if (value.is_gallery_team_up_gift != false) {
+          size += ProtoAdapter.BOOL.encodedSizeWithTag(144, value.is_gallery_team_up_gift)
+        }
         if (value.strategy_event != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(201, value.strategy_event)
         }
@@ -1045,6 +1090,15 @@ public class Gift(
         if (value.gift_bottom_right_label_icon != null) {
           ImageModel.ADAPTER.encodeWithTag(writer, 141, value.gift_bottom_right_label_icon)
         }
+        if (value.gallery_gift_type != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 142, value.gallery_gift_type)
+        }
+        if (value.gift_picker_info != null) {
+          GiftPickerInfo.ADAPTER.encodeWithTag(writer, 143, value.gift_picker_info)
+        }
+        if (value.is_gallery_team_up_gift != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 144, value.is_gallery_team_up_gift)
+        }
         if (value.strategy_event != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 201, value.strategy_event)
         }
@@ -1055,6 +1109,15 @@ public class Gift(
         writer.writeBytes(value.unknownFields)
         if (value.strategy_event != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 201, value.strategy_event)
+        }
+        if (value.is_gallery_team_up_gift != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 144, value.is_gallery_team_up_gift)
+        }
+        if (value.gift_picker_info != null) {
+          GiftPickerInfo.ADAPTER.encodeWithTag(writer, 143, value.gift_picker_info)
+        }
+        if (value.gallery_gift_type != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 142, value.gallery_gift_type)
         }
         if (value.gift_bottom_right_label_icon != null) {
           ImageModel.ADAPTER.encodeWithTag(writer, 141, value.gift_bottom_right_label_icon)
@@ -1255,6 +1318,9 @@ public class Gift(
         var color_picker_info: ColorPickerInfo? = null
         var music_info: MusicGiftInfo? = null
         var gift_bottom_right_label_icon: ImageModel? = null
+        var gallery_gift_type: String = ""
+        var gift_picker_info: GiftPickerInfo? = null
+        var is_gallery_team_up_gift: Boolean = false
         var strategy_event: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
@@ -1320,6 +1386,9 @@ public class Gift(
             128 -> color_picker_info = ColorPickerInfo.ADAPTER.decode(reader)
             140 -> music_info = MusicGiftInfo.ADAPTER.decode(reader)
             141 -> gift_bottom_right_label_icon = ImageModel.ADAPTER.decode(reader)
+            142 -> gallery_gift_type = ProtoAdapter.STRING.decode(reader)
+            143 -> gift_picker_info = GiftPickerInfo.ADAPTER.decode(reader)
+            144 -> is_gallery_team_up_gift = ProtoAdapter.BOOL.decode(reader)
             201 -> strategy_event = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)
           }
@@ -1378,6 +1447,9 @@ public class Gift(
           color_picker_info = color_picker_info,
           music_info = music_info,
           gift_bottom_right_label_icon = gift_bottom_right_label_icon,
+          gallery_gift_type = gallery_gift_type,
+          gift_picker_info = gift_picker_info,
+          is_gallery_team_up_gift = is_gallery_team_up_gift,
           strategy_event = strategy_event,
           unknownFields = unknownFields
         )
@@ -1408,6 +1480,7 @@ public class Gift(
         color_picker_info = value.color_picker_info?.let(ColorPickerInfo.ADAPTER::redact),
         music_info = value.music_info?.let(MusicGiftInfo.ADAPTER::redact),
         gift_bottom_right_label_icon = value.gift_bottom_right_label_icon?.let(ImageModel.ADAPTER::redact),
+        gift_picker_info = value.gift_picker_info?.let(GiftPickerInfo.ADAPTER::redact),
         unknownFields = ByteString.EMPTY
       )
     }

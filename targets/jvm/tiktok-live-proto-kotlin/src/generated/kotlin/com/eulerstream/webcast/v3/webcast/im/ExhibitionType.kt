@@ -20,8 +20,11 @@ public enum class ExhibitionType(
   override val `value`: Int,
 ) : WireEnum {
   EXHIBITION_TYPE_DEFAULT(0),
+  EXHIBITION_TYPE_DEFAULT_5DB7DDBE(0),
   FOLD(1),
+  EXHIBITION_TYPE_FOLD(1),
   PUBLIC_SCREEN(2),
+  EXHIBITION_TYPE_PUBLIC_SCREEN(2),
   ;
 
   public companion object {
@@ -37,8 +40,11 @@ public enum class ExhibitionType(
     @JvmStatic
     public fun fromValue(`value`: Int): ExhibitionType? = when (`value`) {
       0 -> EXHIBITION_TYPE_DEFAULT
+      0 -> EXHIBITION_TYPE_DEFAULT_5DB7DDBE
       1 -> FOLD
+      1 -> EXHIBITION_TYPE_FOLD
       2 -> PUBLIC_SCREEN
+      2 -> EXHIBITION_TYPE_PUBLIC_SCREEN
       else -> null
     }
   }

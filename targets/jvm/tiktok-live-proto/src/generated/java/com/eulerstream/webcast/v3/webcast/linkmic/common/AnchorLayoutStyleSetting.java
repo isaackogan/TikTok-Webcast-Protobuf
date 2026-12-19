@@ -100,7 +100,7 @@ public final class AnchorLayoutStyleSetting extends Message<AnchorLayoutStyleSet
     public int max_position;
 
     public Builder() {
-      layout_style = LayoutStyle.UNDEFINED;
+      layout_style = LayoutStyle.LAYOUT_STYLE_UNDEFINED;
       max_position = 0;
     }
 
@@ -128,7 +128,7 @@ public final class AnchorLayoutStyleSetting extends Message<AnchorLayoutStyleSet
     @Override
     public int encodedSize(AnchorLayoutStyleSetting value) {
       int result = 0;
-      if (!Objects.equals(value.layout_style, LayoutStyle.UNDEFINED)) {
+      if (!Objects.equals(value.layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) {
         result += LayoutStyle.ADAPTER.encodedSizeWithTag(1, value.layout_style);
       }
       if (!Objects.equals(value.max_position, 0)) {
@@ -140,7 +140,7 @@ public final class AnchorLayoutStyleSetting extends Message<AnchorLayoutStyleSet
 
     @Override
     public void encode(ProtoWriter writer, AnchorLayoutStyleSetting value) throws IOException {
-      if (!Objects.equals(value.layout_style, LayoutStyle.UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.layout_style);
+      if (!Objects.equals(value.layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.layout_style);
       if (!Objects.equals(value.max_position, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.max_position);
       writer.writeBytes(value.unknownFields());
     }
@@ -150,7 +150,7 @@ public final class AnchorLayoutStyleSetting extends Message<AnchorLayoutStyleSet
         IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.max_position, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.max_position);
-      if (!Objects.equals(value.layout_style, LayoutStyle.UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.layout_style);
+      if (!Objects.equals(value.layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.layout_style);
     }
 
     @Override

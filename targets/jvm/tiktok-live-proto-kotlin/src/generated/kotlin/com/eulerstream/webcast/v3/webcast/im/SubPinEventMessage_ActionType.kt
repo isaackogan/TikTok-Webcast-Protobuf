@@ -20,8 +20,13 @@ public enum class SubPinEventMessage_ActionType(
   override val `value`: Int,
 ) : WireEnum {
   SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN(0),
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN_EC68018A(0),
   SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN(1),
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN_D8170675(1),
   UNPIN(2),
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNPIN(2),
+  UPDATE(3),
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UPDATE(3),
   ;
 
   public companion object {
@@ -38,8 +43,13 @@ public enum class SubPinEventMessage_ActionType(
     @JvmStatic
     public fun fromValue(`value`: Int): SubPinEventMessage_ActionType? = when (`value`) {
       0 -> SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN
+      0 -> SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN_EC68018A
       1 -> SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN
+      1 -> SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN_D8170675
       2 -> UNPIN
+      2 -> SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNPIN
+      3 -> UPDATE
+      3 -> SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UPDATE
       else -> null
     }
   }

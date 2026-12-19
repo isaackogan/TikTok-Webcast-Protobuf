@@ -16,6 +16,7 @@ import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.StringBuilder;
+import java.util.List;
 import java.util.Objects;
 import okio.ByteString;
 
@@ -32,22 +33,34 @@ public final class MatchOpeningAnimationConfig extends Message<MatchOpeningAnima
   )
   public final String start_animation_rule;
 
-  public MatchOpeningAnimationConfig(String start_animation_rule) {
-    this(start_animation_rule, ByteString.EMPTY);
+  @WireField(
+      tag = 2,
+      adapter = "com.squareup.wire.ProtoAdapter#STRING",
+      label = WireField.Label.REPEATED,
+      jsonName = "startAnimationRules"
+  )
+  public final List<String> start_animation_rules;
+
+  public MatchOpeningAnimationConfig(String start_animation_rule,
+      List<String> start_animation_rules) {
+    this(start_animation_rule, start_animation_rules, ByteString.EMPTY);
   }
 
-  public MatchOpeningAnimationConfig(String start_animation_rule, ByteString unknownFields) {
+  public MatchOpeningAnimationConfig(String start_animation_rule,
+      List<String> start_animation_rules, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (start_animation_rule == null) {
       throw new IllegalArgumentException("start_animation_rule == null");
     }
     this.start_animation_rule = start_animation_rule;
+    this.start_animation_rules = Internal.immutableCopyOf("start_animation_rules", start_animation_rules);
   }
 
   @Override
   public Builder newBuilder() {
     Builder builder = new Builder();
     builder.start_animation_rule = start_animation_rule;
+    builder.start_animation_rules = Internal.copyOf(start_animation_rules);
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -58,7 +71,8 @@ public final class MatchOpeningAnimationConfig extends Message<MatchOpeningAnima
     if (!(other instanceof MatchOpeningAnimationConfig)) return false;
     MatchOpeningAnimationConfig o = (MatchOpeningAnimationConfig) other;
     return unknownFields().equals(o.unknownFields())
-        && Internal.equals(start_animation_rule, o.start_animation_rule);
+        && Internal.equals(start_animation_rule, o.start_animation_rule)
+        && start_animation_rules.equals(o.start_animation_rules);
   }
 
   @Override
@@ -67,6 +81,7 @@ public final class MatchOpeningAnimationConfig extends Message<MatchOpeningAnima
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + (start_animation_rule != null ? start_animation_rule.hashCode() : 0);
+      result = result * 37 + start_animation_rules.hashCode();
       super.hashCode = result;
     }
     return result;
@@ -76,14 +91,18 @@ public final class MatchOpeningAnimationConfig extends Message<MatchOpeningAnima
   public String toString() {
     StringBuilder builder = new StringBuilder();
     if (start_animation_rule != null) builder.append(", start_animation_rule=").append(Internal.sanitize(start_animation_rule));
+    if (!start_animation_rules.isEmpty()) builder.append(", start_animation_rules=").append(Internal.sanitize(start_animation_rules));
     return builder.replace(0, 2, "MatchOpeningAnimationConfig{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<MatchOpeningAnimationConfig, Builder> {
     public String start_animation_rule;
 
+    public List<String> start_animation_rules;
+
     public Builder() {
       start_animation_rule = "";
+      start_animation_rules = Internal.newMutableList();
     }
 
     public Builder start_animation_rule(String start_animation_rule) {
@@ -91,9 +110,15 @@ public final class MatchOpeningAnimationConfig extends Message<MatchOpeningAnima
       return this;
     }
 
+    public Builder start_animation_rules(List<String> start_animation_rules) {
+      Internal.checkElementsNotNull(start_animation_rules);
+      this.start_animation_rules = start_animation_rules;
+      return this;
+    }
+
     @Override
     public MatchOpeningAnimationConfig build() {
-      return new MatchOpeningAnimationConfig(start_animation_rule, super.buildUnknownFields());
+      return new MatchOpeningAnimationConfig(start_animation_rule, start_animation_rules, super.buildUnknownFields());
     }
   }
 
@@ -108,6 +133,7 @@ public final class MatchOpeningAnimationConfig extends Message<MatchOpeningAnima
       if (!Objects.equals(value.start_animation_rule, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(1, value.start_animation_rule);
       }
+      result += ProtoAdapter.STRING.asRepeated().encodedSizeWithTag(2, value.start_animation_rules);
       result += value.unknownFields().size();
       return result;
     }
@@ -115,6 +141,7 @@ public final class MatchOpeningAnimationConfig extends Message<MatchOpeningAnima
     @Override
     public void encode(ProtoWriter writer, MatchOpeningAnimationConfig value) throws IOException {
       if (!Objects.equals(value.start_animation_rule, "")) ProtoAdapter.STRING.encodeWithTag(writer, 1, value.start_animation_rule);
+      ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 2, value.start_animation_rules);
       writer.writeBytes(value.unknownFields());
     }
 
@@ -122,6 +149,7 @@ public final class MatchOpeningAnimationConfig extends Message<MatchOpeningAnima
     public void encode(ReverseProtoWriter writer, MatchOpeningAnimationConfig value) throws
         IOException {
       writer.writeBytes(value.unknownFields());
+      ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 2, value.start_animation_rules);
       if (!Objects.equals(value.start_animation_rule, "")) ProtoAdapter.STRING.encodeWithTag(writer, 1, value.start_animation_rule);
     }
 
@@ -132,6 +160,7 @@ public final class MatchOpeningAnimationConfig extends Message<MatchOpeningAnima
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.start_animation_rule(ProtoAdapter.STRING.decode(reader)); break;
+          case 2: builder.start_animation_rules.add(ProtoAdapter.STRING.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }

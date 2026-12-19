@@ -20,8 +20,11 @@ public enum class LiveEventInfo_EventPayMethod(
   override val `value`: Int,
 ) : WireEnum {
   EVENT_PAY_METHOD_INVALID(0),
+  LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_INVALID(0),
   EVENT_PAY_METHOD_COINS(1),
+  LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_COINS(1),
   EVENT_PAY_METHOD_CASH(2),
+  LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_CASH(2),
   ;
 
   public companion object {
@@ -38,8 +41,11 @@ public enum class LiveEventInfo_EventPayMethod(
     @JvmStatic
     public fun fromValue(`value`: Int): LiveEventInfo_EventPayMethod? = when (`value`) {
       0 -> EVENT_PAY_METHOD_INVALID
+      0 -> LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_INVALID
       1 -> EVENT_PAY_METHOD_COINS
+      1 -> LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_COINS
       2 -> EVENT_PAY_METHOD_CASH
+      2 -> LIVE_EVENT_INFO_EVENT_PAY_METHOD_EVENT_PAY_METHOD_CASH
       else -> null
     }
   }

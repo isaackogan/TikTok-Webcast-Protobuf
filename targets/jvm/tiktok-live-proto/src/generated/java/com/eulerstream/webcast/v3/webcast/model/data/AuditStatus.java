@@ -11,13 +11,23 @@ import java.lang.Override;
 public enum AuditStatus implements WireEnum {
   AUDIT_STATUS_UNKNOWN(0),
 
+  AUDIT_STATUS_UNKNOWN_8EEE67F7(0),
+
   PASS(1),
+
+  AUDIT_STATUS_PASS(1),
 
   FAILED(2),
 
+  AUDIT_STATUS_FAILED(2),
+
   REVIEWING(3),
 
-  FORBIDDEN(4);
+  AUDIT_STATUS_REVIEWING(3),
+
+  FORBIDDEN(4),
+
+  AUDIT_STATUS_FORBIDDEN(4);
 
   public static final ProtoAdapter<AuditStatus> ADAPTER = new ProtoAdapter_AuditStatus();
 

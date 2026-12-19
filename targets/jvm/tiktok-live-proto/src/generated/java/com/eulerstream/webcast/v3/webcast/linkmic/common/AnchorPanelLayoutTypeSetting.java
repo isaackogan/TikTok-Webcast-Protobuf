@@ -27,11 +27,11 @@ public final class AnchorPanelLayoutTypeSetting extends Message<AnchorPanelLayou
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.PanelLayoutType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "panelLayoutType"
   )
-  public final int panel_layout_type;
+  public final PanelLayoutType panel_layout_type;
 
   @WireField(
       tag = 2,
@@ -41,13 +41,16 @@ public final class AnchorPanelLayoutTypeSetting extends Message<AnchorPanelLayou
   )
   public final int max_position;
 
-  public AnchorPanelLayoutTypeSetting(int panel_layout_type, int max_position) {
+  public AnchorPanelLayoutTypeSetting(PanelLayoutType panel_layout_type, int max_position) {
     this(panel_layout_type, max_position, ByteString.EMPTY);
   }
 
-  public AnchorPanelLayoutTypeSetting(int panel_layout_type, int max_position,
+  public AnchorPanelLayoutTypeSetting(PanelLayoutType panel_layout_type, int max_position,
       ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (panel_layout_type == null) {
+      throw new IllegalArgumentException("panel_layout_type == null");
+    }
     this.panel_layout_type = panel_layout_type;
     this.max_position = max_position;
   }
@@ -76,7 +79,7 @@ public final class AnchorPanelLayoutTypeSetting extends Message<AnchorPanelLayou
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(panel_layout_type);
+      result = result * 37 + (panel_layout_type != null ? panel_layout_type.hashCode() : 0);
       result = result * 37 + Integer.hashCode(max_position);
       super.hashCode = result;
     }
@@ -86,22 +89,22 @@ public final class AnchorPanelLayoutTypeSetting extends Message<AnchorPanelLayou
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", panel_layout_type=").append(panel_layout_type);
+    if (panel_layout_type != null) builder.append(", panel_layout_type=").append(panel_layout_type);
     builder.append(", max_position=").append(max_position);
     return builder.replace(0, 2, "AnchorPanelLayoutTypeSetting{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<AnchorPanelLayoutTypeSetting, Builder> {
-    public int panel_layout_type;
+    public PanelLayoutType panel_layout_type;
 
     public int max_position;
 
     public Builder() {
-      panel_layout_type = 0;
+      panel_layout_type = PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED;
       max_position = 0;
     }
 
-    public Builder panel_layout_type(int panel_layout_type) {
+    public Builder panel_layout_type(PanelLayoutType panel_layout_type) {
       this.panel_layout_type = panel_layout_type;
       return this;
     }
@@ -125,8 +128,8 @@ public final class AnchorPanelLayoutTypeSetting extends Message<AnchorPanelLayou
     @Override
     public int encodedSize(AnchorPanelLayoutTypeSetting value) {
       int result = 0;
-      if (!Objects.equals(value.panel_layout_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.panel_layout_type);
+      if (!Objects.equals(value.panel_layout_type, PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED)) {
+        result += PanelLayoutType.ADAPTER.encodedSizeWithTag(1, value.panel_layout_type);
       }
       if (!Objects.equals(value.max_position, 0)) {
         result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.max_position);
@@ -137,7 +140,7 @@ public final class AnchorPanelLayoutTypeSetting extends Message<AnchorPanelLayou
 
     @Override
     public void encode(ProtoWriter writer, AnchorPanelLayoutTypeSetting value) throws IOException {
-      if (!Objects.equals(value.panel_layout_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.panel_layout_type);
+      if (!Objects.equals(value.panel_layout_type, PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED)) PanelLayoutType.ADAPTER.encodeWithTag(writer, 1, value.panel_layout_type);
       if (!Objects.equals(value.max_position, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.max_position);
       writer.writeBytes(value.unknownFields());
     }
@@ -147,7 +150,7 @@ public final class AnchorPanelLayoutTypeSetting extends Message<AnchorPanelLayou
         IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.max_position, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.max_position);
-      if (!Objects.equals(value.panel_layout_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.panel_layout_type);
+      if (!Objects.equals(value.panel_layout_type, PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED)) PanelLayoutType.ADAPTER.encodeWithTag(writer, 1, value.panel_layout_type);
     }
 
     @Override
@@ -156,7 +159,14 @@ public final class AnchorPanelLayoutTypeSetting extends Message<AnchorPanelLayou
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.panel_layout_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.panel_layout_type(PanelLayoutType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.max_position(ProtoAdapter.INT32.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

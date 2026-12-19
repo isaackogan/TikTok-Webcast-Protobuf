@@ -2,6 +2,7 @@
 // Source: webcast.model.live.match.MatchTitleBarTrigger in webcast/model/live_match.proto
 package com.eulerstream.webcast.v3.webcast.model.live.match;
 
+import com.eulerstream.webcast.v3.webcast.model.data.MatchTitleBarTriggerType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,17 +27,20 @@ public final class MatchTitleBarTrigger extends Message<MatchTitleBarTrigger, Ma
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.MatchTitleBarTriggerType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int type;
+  public final MatchTitleBarTriggerType type;
 
-  public MatchTitleBarTrigger(int type) {
+  public MatchTitleBarTrigger(MatchTitleBarTriggerType type) {
     this(type, ByteString.EMPTY);
   }
 
-  public MatchTitleBarTrigger(int type, ByteString unknownFields) {
+  public MatchTitleBarTrigger(MatchTitleBarTriggerType type, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (type == null) {
+      throw new IllegalArgumentException("type == null");
+    }
     this.type = type;
   }
 
@@ -63,7 +66,7 @@ public final class MatchTitleBarTrigger extends Message<MatchTitleBarTrigger, Ma
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(type);
+      result = result * 37 + (type != null ? type.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -72,18 +75,18 @@ public final class MatchTitleBarTrigger extends Message<MatchTitleBarTrigger, Ma
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", type=").append(type);
+    if (type != null) builder.append(", type=").append(type);
     return builder.replace(0, 2, "MatchTitleBarTrigger{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<MatchTitleBarTrigger, Builder> {
-    public int type;
+    public MatchTitleBarTriggerType type;
 
     public Builder() {
-      type = 0;
+      type = MatchTitleBarTriggerType.INVALID;
     }
 
-    public Builder type(int type) {
+    public Builder type(MatchTitleBarTriggerType type) {
       this.type = type;
       return this;
     }
@@ -102,8 +105,8 @@ public final class MatchTitleBarTrigger extends Message<MatchTitleBarTrigger, Ma
     @Override
     public int encodedSize(MatchTitleBarTrigger value) {
       int result = 0;
-      if (!Objects.equals(value.type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.type);
+      if (!Objects.equals(value.type, MatchTitleBarTriggerType.INVALID)) {
+        result += MatchTitleBarTriggerType.ADAPTER.encodedSizeWithTag(1, value.type);
       }
       result += value.unknownFields().size();
       return result;
@@ -111,14 +114,14 @@ public final class MatchTitleBarTrigger extends Message<MatchTitleBarTrigger, Ma
 
     @Override
     public void encode(ProtoWriter writer, MatchTitleBarTrigger value) throws IOException {
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type);
+      if (!Objects.equals(value.type, MatchTitleBarTriggerType.INVALID)) MatchTitleBarTriggerType.ADAPTER.encodeWithTag(writer, 1, value.type);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, MatchTitleBarTrigger value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type);
+      if (!Objects.equals(value.type, MatchTitleBarTriggerType.INVALID)) MatchTitleBarTriggerType.ADAPTER.encodeWithTag(writer, 1, value.type);
     }
 
     @Override
@@ -127,7 +130,14 @@ public final class MatchTitleBarTrigger extends Message<MatchTitleBarTrigger, Ma
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.type(MatchTitleBarTriggerType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

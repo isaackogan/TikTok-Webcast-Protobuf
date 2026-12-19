@@ -13,7 +13,9 @@ public enum EnvelopeDisplay implements WireEnum {
 
   NEW(1),
 
-  HIDE(2);
+  HIDE(2),
+
+  ENVELOPE_PUBLIC_SCREEN_NOTICE(3);
 
   public static final ProtoAdapter<EnvelopeDisplay> ADAPTER = new ProtoAdapter_EnvelopeDisplay();
 
@@ -31,6 +33,7 @@ public enum EnvelopeDisplay implements WireEnum {
       case 0: return ENVELOPE_DISPLAY_UNKNOWN;
       case 1: return NEW;
       case 2: return HIDE;
+      case 3: return ENVELOPE_PUBLIC_SCREEN_NOTICE;
       default: return null;
     }
   }

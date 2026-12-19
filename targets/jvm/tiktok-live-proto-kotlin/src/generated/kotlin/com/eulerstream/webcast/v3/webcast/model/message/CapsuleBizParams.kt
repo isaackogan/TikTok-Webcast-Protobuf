@@ -124,6 +124,14 @@ public class CapsuleBizParams(
     schemaIndex = 11,
   )
   public val ecom: CapsuleBizParamsEcom? = null,
+  @field:WireField(
+    tag = 14,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.message.CapsuleBizParamsActivity#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "activityInfo",
+    schemaIndex = 12,
+  )
+  public val activity_info: CapsuleBizParamsActivity? = null,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<CapsuleBizParams, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -148,6 +156,7 @@ public class CapsuleBizParams(
     if (moderator_guide_info != other.moderator_guide_info) return false
     if (multi_guest_apply_guide != other.multi_guest_apply_guide) return false
     if (ecom != other.ecom) return false
+    if (activity_info != other.activity_info) return false
     return true
   }
 
@@ -167,6 +176,7 @@ public class CapsuleBizParams(
       result = result * 37 + (moderator_guide_info?.hashCode() ?: 0)
       result = result * 37 + (multi_guest_apply_guide?.hashCode() ?: 0)
       result = result * 37 + (ecom?.hashCode() ?: 0)
+      result = result * 37 + (activity_info?.hashCode() ?: 0)
       super.hashCode = result
     }
     return result
@@ -186,6 +196,7 @@ public class CapsuleBizParams(
     if (moderator_guide_info != null) result += """moderator_guide_info=$moderator_guide_info"""
     if (multi_guest_apply_guide != null) result += """multi_guest_apply_guide=$multi_guest_apply_guide"""
     if (ecom != null) result += """ecom=$ecom"""
+    if (activity_info != null) result += """activity_info=$activity_info"""
     return result.joinToString(prefix = "CapsuleBizParams{", separator = ", ", postfix = "}")
   }
 
@@ -202,8 +213,9 @@ public class CapsuleBizParams(
     moderator_guide_info: CapsuleBizParamsModeratorGuide? = this.moderator_guide_info,
     multi_guest_apply_guide: CapsuleBizParamsMultiGuestApplyGuide? = this.multi_guest_apply_guide,
     ecom: CapsuleBizParamsEcom? = this.ecom,
+    activity_info: CapsuleBizParamsActivity? = this.activity_info,
     unknownFields: ByteString = this.unknownFields,
-  ): CapsuleBizParams = CapsuleBizParams(cohost, random_gift, effect_params, comment_flagged_prompt, multi_guest_invite_guide, anchor_pin_perk, gaming_moderators_comment_guide, comment_mute_rule_prompt, comment_flagged_prompt_for_new_user, moderator_guide_info, multi_guest_apply_guide, ecom, unknownFields)
+  ): CapsuleBizParams = CapsuleBizParams(cohost, random_gift, effect_params, comment_flagged_prompt, multi_guest_invite_guide, anchor_pin_perk, gaming_moderators_comment_guide, comment_mute_rule_prompt, comment_flagged_prompt_for_new_user, moderator_guide_info, multi_guest_apply_guide, ecom, activity_info, unknownFields)
 
   public companion object {
     @JvmField
@@ -253,6 +265,9 @@ public class CapsuleBizParams(
         if (value.ecom != null) {
           size += CapsuleBizParamsEcom.ADAPTER.encodedSizeWithTag(13, value.ecom)
         }
+        if (value.activity_info != null) {
+          size += CapsuleBizParamsActivity.ADAPTER.encodedSizeWithTag(14, value.activity_info)
+        }
         return size
       }
 
@@ -293,11 +308,17 @@ public class CapsuleBizParams(
         if (value.ecom != null) {
           CapsuleBizParamsEcom.ADAPTER.encodeWithTag(writer, 13, value.ecom)
         }
+        if (value.activity_info != null) {
+          CapsuleBizParamsActivity.ADAPTER.encodeWithTag(writer, 14, value.activity_info)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: CapsuleBizParams) {
         writer.writeBytes(value.unknownFields)
+        if (value.activity_info != null) {
+          CapsuleBizParamsActivity.ADAPTER.encodeWithTag(writer, 14, value.activity_info)
+        }
         if (value.ecom != null) {
           CapsuleBizParamsEcom.ADAPTER.encodeWithTag(writer, 13, value.ecom)
         }
@@ -349,6 +370,7 @@ public class CapsuleBizParams(
         var moderator_guide_info: CapsuleBizParamsModeratorGuide? = null
         var multi_guest_apply_guide: CapsuleBizParamsMultiGuestApplyGuide? = null
         var ecom: CapsuleBizParamsEcom? = null
+        var activity_info: CapsuleBizParamsActivity? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> cohost = CapsuleBizParamsCohost.ADAPTER.decode(reader)
@@ -363,6 +385,7 @@ public class CapsuleBizParams(
             11 -> moderator_guide_info = CapsuleBizParamsModeratorGuide.ADAPTER.decode(reader)
             12 -> multi_guest_apply_guide = CapsuleBizParamsMultiGuestApplyGuide.ADAPTER.decode(reader)
             13 -> ecom = CapsuleBizParamsEcom.ADAPTER.decode(reader)
+            14 -> activity_info = CapsuleBizParamsActivity.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -379,6 +402,7 @@ public class CapsuleBizParams(
           moderator_guide_info = moderator_guide_info,
           multi_guest_apply_guide = multi_guest_apply_guide,
           ecom = ecom,
+          activity_info = activity_info,
           unknownFields = unknownFields
         )
       }
@@ -396,6 +420,7 @@ public class CapsuleBizParams(
         moderator_guide_info = value.moderator_guide_info?.let(CapsuleBizParamsModeratorGuide.ADAPTER::redact),
         multi_guest_apply_guide = value.multi_guest_apply_guide?.let(CapsuleBizParamsMultiGuestApplyGuide.ADAPTER::redact),
         ecom = value.ecom?.let(CapsuleBizParamsEcom.ADAPTER::redact),
+        activity_info = value.activity_info?.let(CapsuleBizParamsActivity.ADAPTER::redact),
         unknownFields = ByteString.EMPTY
       )
     }

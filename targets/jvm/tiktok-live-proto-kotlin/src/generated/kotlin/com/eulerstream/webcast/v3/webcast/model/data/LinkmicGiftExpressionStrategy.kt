@@ -20,8 +20,11 @@ public enum class LinkmicGiftExpressionStrategy(
   override val `value`: Int,
 ) : WireEnum {
   CONTROL_V1(0),
+  LINKMIC_GIFT_EXPRESSION_STRATEGY_CONTROL_V1(0),
   EXPERIMENT_V1(1),
+  LINKMIC_GIFT_EXPRESSION_STRATEGY_EXPERIMENT_V1(1),
   EXPERIMENT_V2(2),
+  LINKMIC_GIFT_EXPRESSION_STRATEGY_EXPERIMENT_V2(2),
   ;
 
   public companion object {
@@ -38,8 +41,11 @@ public enum class LinkmicGiftExpressionStrategy(
     @JvmStatic
     public fun fromValue(`value`: Int): LinkmicGiftExpressionStrategy? = when (`value`) {
       0 -> CONTROL_V1
+      0 -> LINKMIC_GIFT_EXPRESSION_STRATEGY_CONTROL_V1
       1 -> EXPERIMENT_V1
+      1 -> LINKMIC_GIFT_EXPRESSION_STRATEGY_EXPERIMENT_V1
       2 -> EXPERIMENT_V2
+      2 -> LINKMIC_GIFT_EXPRESSION_STRATEGY_EXPERIMENT_V2
       else -> null
     }
   }

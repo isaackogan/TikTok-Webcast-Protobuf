@@ -11,6 +11,7 @@ import com.eulerstream.webcast.v3.webcast.linkmic.common.BackGroundImageState
 import com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutState
 import com.eulerstream.webcast.v3.webcast.linkmic.common.LinkStateMultiGuestBizExtra
 import com.eulerstream.webcast.v3.webcast.linkmic.common.LinkUserState
+import com.eulerstream.webcast.v3.webcast.linkmic.common.LinkerMode
 import com.eulerstream.webcast.v3.webcast.linkmic.common.PosIdentity
 import com.eulerstream.webcast.v3.webcast.linkmic.common.Scene
 import com.eulerstream.webcast.v3.webcast.linkmic.common.SpotInfo
@@ -123,12 +124,12 @@ public class WebcastLinkStateMessage(
   audio_muted_remote_channels: List<Long> = emptyList(),
   @field:WireField(
     tag = 16,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.LinkerMode#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "linkerMode",
     schemaIndex = 14,
   )
-  public val linker_mode: Int = 0,
+  public val linker_mode: LinkerMode = LinkerMode.LINKER_MODE_UNKNOWN,
   @field:WireField(
     tag = 17,
     adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.LinkStateMultiGuestBizExtra#ADAPTER",
@@ -266,7 +267,7 @@ public class WebcastLinkStateMessage(
     ui_pos: List<PosIdentity> = this.ui_pos,
     spot_list: List<SpotInfo> = this.spot_list,
     audio_muted_remote_channels: List<Long> = this.audio_muted_remote_channels,
-    linker_mode: Int = this.linker_mode,
+    linker_mode: LinkerMode = this.linker_mode,
     multi_guest_biz_info: LinkStateMultiGuestBizExtra? = this.multi_guest_biz_info,
     unknownFields: ByteString = this.unknownFields,
   ): WebcastLinkStateMessage = WebcastLinkStateMessage(common, channel_id, scene, version, need_ack, layout, user_states, client_send_time, state_type, background, wallpaper_url, ui_pos, spot_list, audio_muted_remote_channels, linker_mode, multi_guest_biz_info, unknownFields)
@@ -318,8 +319,8 @@ public class WebcastLinkStateMessage(
         size += PosIdentity.ADAPTER.asRepeated().encodedSizeWithTag(13, value.ui_pos)
         size += SpotInfo.ADAPTER.asRepeated().encodedSizeWithTag(14, value.spot_list)
         size += ProtoAdapter.INT64.asPacked().encodedSizeWithTag(15, value.audio_muted_remote_channels)
-        if (value.linker_mode != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(16, value.linker_mode)
+        if (value.linker_mode != com.eulerstream.webcast.v3.webcast.linkmic.common.LinkerMode.LINKER_MODE_UNKNOWN) {
+          size += LinkerMode.ADAPTER.encodedSizeWithTag(16, value.linker_mode)
         }
         if (value.multi_guest_biz_info != null) {
           size += LinkStateMultiGuestBizExtra.ADAPTER.encodedSizeWithTag(17, value.multi_guest_biz_info)
@@ -362,8 +363,8 @@ public class WebcastLinkStateMessage(
         PosIdentity.ADAPTER.asRepeated().encodeWithTag(writer, 13, value.ui_pos)
         SpotInfo.ADAPTER.asRepeated().encodeWithTag(writer, 14, value.spot_list)
         ProtoAdapter.INT64.asPacked().encodeWithTag(writer, 15, value.audio_muted_remote_channels)
-        if (value.linker_mode != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 16, value.linker_mode)
+        if (value.linker_mode != com.eulerstream.webcast.v3.webcast.linkmic.common.LinkerMode.LINKER_MODE_UNKNOWN) {
+          LinkerMode.ADAPTER.encodeWithTag(writer, 16, value.linker_mode)
         }
         if (value.multi_guest_biz_info != null) {
           LinkStateMultiGuestBizExtra.ADAPTER.encodeWithTag(writer, 17, value.multi_guest_biz_info)
@@ -376,8 +377,8 @@ public class WebcastLinkStateMessage(
         if (value.multi_guest_biz_info != null) {
           LinkStateMultiGuestBizExtra.ADAPTER.encodeWithTag(writer, 17, value.multi_guest_biz_info)
         }
-        if (value.linker_mode != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 16, value.linker_mode)
+        if (value.linker_mode != com.eulerstream.webcast.v3.webcast.linkmic.common.LinkerMode.LINKER_MODE_UNKNOWN) {
+          LinkerMode.ADAPTER.encodeWithTag(writer, 16, value.linker_mode)
         }
         ProtoAdapter.INT64.asPacked().encodeWithTag(writer, 15, value.audio_muted_remote_channels)
         SpotInfo.ADAPTER.asRepeated().encodeWithTag(writer, 14, value.spot_list)
@@ -430,7 +431,7 @@ public class WebcastLinkStateMessage(
         val ui_pos = mutableListOf<PosIdentity>()
         val spot_list = mutableListOf<SpotInfo>()
         var audio_muted_remote_channels: MutableList<Long>? = null
-        var linker_mode: Int = 0
+        var linker_mode: LinkerMode = LinkerMode.LINKER_MODE_UNKNOWN
         var multi_guest_biz_info: LinkStateMultiGuestBizExtra? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
@@ -465,7 +466,11 @@ public class WebcastLinkStateMessage(
               }
               audio_muted_remote_channels!!.add(ProtoAdapter.INT64.decode(reader))
             }
-            16 -> linker_mode = ProtoAdapter.INT32.decode(reader)
+            16 -> try {
+              linker_mode = LinkerMode.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             17 -> multi_guest_biz_info = LinkStateMultiGuestBizExtra.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }

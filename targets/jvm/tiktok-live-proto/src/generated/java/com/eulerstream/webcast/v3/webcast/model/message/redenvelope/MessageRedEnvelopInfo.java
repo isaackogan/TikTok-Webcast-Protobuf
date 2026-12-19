@@ -5,6 +5,7 @@ package com.eulerstream.webcast.v3.webcast.model.message.redenvelope;
 import com.eulerstream.webcast.v3.webcast.envelope.model.EnvelopeEnigmaInfo;
 import com.eulerstream.webcast.v3.webcast.envelope.model.EnvelopeGift;
 import com.eulerstream.webcast.v3.webcast.envelope.model.EnvelopeRewardPool;
+import com.eulerstream.webcast.v3.webcast.envelope.model.EnvelopeRushThresholdSelected;
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel;
 import com.eulerstream.webcast.v3.webcast.model.data.EnvelopeBusinessType;
 import com.eulerstream.webcast.v3.webcast.model.data.EnvelopeFollowShowStatus;
@@ -176,6 +177,14 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
   )
   public final List<EnvelopeGift> gift_infos;
 
+  @WireField(
+      tag = 19,
+      adapter = "com.eulerstream.webcast.v3.webcast.envelope.model.EnvelopeRushThresholdSelected#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "rushThreshold"
+  )
+  public final EnvelopeRushThresholdSelected rush_threshold;
+
   public MessageRedEnvelopInfo(Builder builder, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (builder.envelope_id == null) {
@@ -220,6 +229,7 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
     this.super_fan_count = builder.super_fan_count;
     this.reward_pool = builder.reward_pool;
     this.gift_infos = Internal.immutableCopyOf("gift_infos", builder.gift_infos);
+    this.rush_threshold = builder.rush_threshold;
   }
 
   @Override
@@ -243,6 +253,7 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
     builder.super_fan_count = super_fan_count;
     builder.reward_pool = reward_pool;
     builder.gift_infos = Internal.copyOf(gift_infos);
+    builder.rush_threshold = rush_threshold;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -270,7 +281,8 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
         && Internal.equals(sender_enigma_info, o.sender_enigma_info)
         && Internal.equals(super_fan_count, o.super_fan_count)
         && Internal.equals(reward_pool, o.reward_pool)
-        && gift_infos.equals(o.gift_infos);
+        && gift_infos.equals(o.gift_infos)
+        && Internal.equals(rush_threshold, o.rush_threshold);
   }
 
   @Override
@@ -296,6 +308,7 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
       result = result * 37 + Integer.hashCode(super_fan_count);
       result = result * 37 + (reward_pool != null ? reward_pool.hashCode() : 0);
       result = result * 37 + gift_infos.hashCode();
+      result = result * 37 + (rush_threshold != null ? rush_threshold.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -322,6 +335,7 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
     builder.append(", super_fan_count=").append(super_fan_count);
     if (reward_pool != null) builder.append(", reward_pool=").append(reward_pool);
     if (!gift_infos.isEmpty()) builder.append(", gift_infos=").append(gift_infos);
+    if (rush_threshold != null) builder.append(", rush_threshold=").append(rush_threshold);
     return builder.replace(0, 2, "MessageRedEnvelopInfo{").append('}').toString();
   }
 
@@ -361,6 +375,8 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
     public EnvelopeRewardPool reward_pool;
 
     public List<EnvelopeGift> gift_infos;
+
+    public EnvelopeRushThresholdSelected rush_threshold;
 
     public Builder() {
       envelope_id = "";
@@ -471,6 +487,11 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
       return this;
     }
 
+    public Builder rush_threshold(EnvelopeRushThresholdSelected rush_threshold) {
+      this.rush_threshold = rush_threshold;
+      return this;
+    }
+
     @Override
     public MessageRedEnvelopInfo build() {
       return new MessageRedEnvelopInfo(this, super.buildUnknownFields());
@@ -537,6 +558,9 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
         result += EnvelopeRewardPool.ADAPTER.encodedSizeWithTag(17, value.reward_pool);
       }
       result += EnvelopeGift.ADAPTER.asRepeated().encodedSizeWithTag(18, value.gift_infos);
+      if (!Objects.equals(value.rush_threshold, null)) {
+        result += EnvelopeRushThresholdSelected.ADAPTER.encodedSizeWithTag(19, value.rush_threshold);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -561,12 +585,14 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
       if (!Objects.equals(value.super_fan_count, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 16, value.super_fan_count);
       if (!Objects.equals(value.reward_pool, null)) EnvelopeRewardPool.ADAPTER.encodeWithTag(writer, 17, value.reward_pool);
       EnvelopeGift.ADAPTER.asRepeated().encodeWithTag(writer, 18, value.gift_infos);
+      if (!Objects.equals(value.rush_threshold, null)) EnvelopeRushThresholdSelected.ADAPTER.encodeWithTag(writer, 19, value.rush_threshold);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, MessageRedEnvelopInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.rush_threshold, null)) EnvelopeRushThresholdSelected.ADAPTER.encodeWithTag(writer, 19, value.rush_threshold);
       EnvelopeGift.ADAPTER.asRepeated().encodeWithTag(writer, 18, value.gift_infos);
       if (!Objects.equals(value.reward_pool, null)) EnvelopeRewardPool.ADAPTER.encodeWithTag(writer, 17, value.reward_pool);
       if (!Objects.equals(value.super_fan_count, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 16, value.super_fan_count);
@@ -625,6 +651,7 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
           case 16: builder.super_fan_count(ProtoAdapter.INT32.decode(reader)); break;
           case 17: builder.reward_pool(EnvelopeRewardPool.ADAPTER.decode(reader)); break;
           case 18: builder.gift_infos.add(EnvelopeGift.ADAPTER.decode(reader)); break;
+          case 19: builder.rush_threshold(EnvelopeRushThresholdSelected.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }
@@ -641,6 +668,7 @@ public final class MessageRedEnvelopInfo extends Message<MessageRedEnvelopInfo, 
       if (builder.sender_enigma_info != null) builder.sender_enigma_info = EnvelopeEnigmaInfo.ADAPTER.redact(builder.sender_enigma_info);
       if (builder.reward_pool != null) builder.reward_pool = EnvelopeRewardPool.ADAPTER.redact(builder.reward_pool);
       Internal.redactElements(builder.gift_infos, EnvelopeGift.ADAPTER);
+      if (builder.rush_threshold != null) builder.rush_threshold = EnvelopeRushThresholdSelected.ADAPTER.redact(builder.rush_threshold);
       builder.clearUnknownFields();
       return builder.build();
     }

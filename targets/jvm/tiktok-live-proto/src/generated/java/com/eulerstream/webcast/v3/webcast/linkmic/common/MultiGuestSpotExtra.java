@@ -68,11 +68,11 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
 
   @WireField(
       tag = 6,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.ContentPositionType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "contentPositionType"
   )
-  public final int content_position_type;
+  public final ContentPositionType content_position_type;
 
   @WireField(
       tag = 7,
@@ -84,13 +84,13 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
 
   public MultiGuestSpotExtra(boolean is_enlarged, boolean is_single_zoom_enabled,
       boolean is_double_zoom_enabled, boolean is_switch_spot_enabled, int spot_rank,
-      int content_position_type, SocialGameUserSpotExtra social_game_user) {
+      ContentPositionType content_position_type, SocialGameUserSpotExtra social_game_user) {
     this(is_enlarged, is_single_zoom_enabled, is_double_zoom_enabled, is_switch_spot_enabled, spot_rank, content_position_type, social_game_user, ByteString.EMPTY);
   }
 
   public MultiGuestSpotExtra(boolean is_enlarged, boolean is_single_zoom_enabled,
       boolean is_double_zoom_enabled, boolean is_switch_spot_enabled, int spot_rank,
-      int content_position_type, SocialGameUserSpotExtra social_game_user,
+      ContentPositionType content_position_type, SocialGameUserSpotExtra social_game_user,
       ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.is_enlarged = is_enlarged;
@@ -98,6 +98,9 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
     this.is_double_zoom_enabled = is_double_zoom_enabled;
     this.is_switch_spot_enabled = is_switch_spot_enabled;
     this.spot_rank = spot_rank;
+    if (content_position_type == null) {
+      throw new IllegalArgumentException("content_position_type == null");
+    }
     this.content_position_type = content_position_type;
     this.social_game_user = social_game_user;
   }
@@ -141,7 +144,7 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
       result = result * 37 + Boolean.hashCode(is_double_zoom_enabled);
       result = result * 37 + Boolean.hashCode(is_switch_spot_enabled);
       result = result * 37 + Integer.hashCode(spot_rank);
-      result = result * 37 + Integer.hashCode(content_position_type);
+      result = result * 37 + (content_position_type != null ? content_position_type.hashCode() : 0);
       result = result * 37 + (social_game_user != null ? social_game_user.hashCode() : 0);
       super.hashCode = result;
     }
@@ -156,7 +159,7 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
     builder.append(", is_double_zoom_enabled=").append(is_double_zoom_enabled);
     builder.append(", is_switch_spot_enabled=").append(is_switch_spot_enabled);
     builder.append(", spot_rank=").append(spot_rank);
-    builder.append(", content_position_type=").append(content_position_type);
+    if (content_position_type != null) builder.append(", content_position_type=").append(content_position_type);
     if (social_game_user != null) builder.append(", social_game_user=").append(social_game_user);
     return builder.replace(0, 2, "MultiGuestSpotExtra{").append('}').toString();
   }
@@ -172,7 +175,7 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
 
     public int spot_rank;
 
-    public int content_position_type;
+    public ContentPositionType content_position_type;
 
     public SocialGameUserSpotExtra social_game_user;
 
@@ -182,7 +185,7 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
       is_double_zoom_enabled = false;
       is_switch_spot_enabled = false;
       spot_rank = 0;
-      content_position_type = 0;
+      content_position_type = ContentPositionType.UNKNOWN;
     }
 
     public Builder is_enlarged(boolean is_enlarged) {
@@ -210,7 +213,7 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
       return this;
     }
 
-    public Builder content_position_type(int content_position_type) {
+    public Builder content_position_type(ContentPositionType content_position_type) {
       this.content_position_type = content_position_type;
       return this;
     }
@@ -249,8 +252,8 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
       if (!Objects.equals(value.spot_rank, 0)) {
         result += ProtoAdapter.INT32.encodedSizeWithTag(5, value.spot_rank);
       }
-      if (!Objects.equals(value.content_position_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(6, value.content_position_type);
+      if (!Objects.equals(value.content_position_type, ContentPositionType.UNKNOWN)) {
+        result += ContentPositionType.ADAPTER.encodedSizeWithTag(6, value.content_position_type);
       }
       if (!Objects.equals(value.social_game_user, null)) {
         result += SocialGameUserSpotExtra.ADAPTER.encodedSizeWithTag(7, value.social_game_user);
@@ -266,7 +269,7 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
       if (!Objects.equals(value.is_double_zoom_enabled, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.is_double_zoom_enabled);
       if (!Objects.equals(value.is_switch_spot_enabled, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 4, value.is_switch_spot_enabled);
       if (!Objects.equals(value.spot_rank, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.spot_rank);
-      if (!Objects.equals(value.content_position_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.content_position_type);
+      if (!Objects.equals(value.content_position_type, ContentPositionType.UNKNOWN)) ContentPositionType.ADAPTER.encodeWithTag(writer, 6, value.content_position_type);
       if (!Objects.equals(value.social_game_user, null)) SocialGameUserSpotExtra.ADAPTER.encodeWithTag(writer, 7, value.social_game_user);
       writer.writeBytes(value.unknownFields());
     }
@@ -275,7 +278,7 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
     public void encode(ReverseProtoWriter writer, MultiGuestSpotExtra value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.social_game_user, null)) SocialGameUserSpotExtra.ADAPTER.encodeWithTag(writer, 7, value.social_game_user);
-      if (!Objects.equals(value.content_position_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.content_position_type);
+      if (!Objects.equals(value.content_position_type, ContentPositionType.UNKNOWN)) ContentPositionType.ADAPTER.encodeWithTag(writer, 6, value.content_position_type);
       if (!Objects.equals(value.spot_rank, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.spot_rank);
       if (!Objects.equals(value.is_switch_spot_enabled, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 4, value.is_switch_spot_enabled);
       if (!Objects.equals(value.is_double_zoom_enabled, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.is_double_zoom_enabled);
@@ -294,7 +297,14 @@ public final class MultiGuestSpotExtra extends Message<MultiGuestSpotExtra, Mult
           case 3: builder.is_double_zoom_enabled(ProtoAdapter.BOOL.decode(reader)); break;
           case 4: builder.is_switch_spot_enabled(ProtoAdapter.BOOL.decode(reader)); break;
           case 5: builder.spot_rank(ProtoAdapter.INT32.decode(reader)); break;
-          case 6: builder.content_position_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 6: {
+            try {
+              builder.content_position_type(ContentPositionType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 7: builder.social_game_user(SocialGameUserSpotExtra.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

@@ -20,7 +20,9 @@ public enum class DisplayStatus(
   override val `value`: Int,
 ) : WireEnum {
   DISPLAY_STATUS_NORMAL(0),
+  DISPLAY_STATUS_NORMAL_3B12A223(0),
   SHADOW(1),
+  DISPLAY_STATUS_SHADOW(1),
   ;
 
   public companion object {
@@ -36,7 +38,9 @@ public enum class DisplayStatus(
     @JvmStatic
     public fun fromValue(`value`: Int): DisplayStatus? = when (`value`) {
       0 -> DISPLAY_STATUS_NORMAL
+      0 -> DISPLAY_STATUS_NORMAL_3B12A223
       1 -> SHADOW
+      1 -> DISPLAY_STATUS_SHADOW
       else -> null
     }
   }

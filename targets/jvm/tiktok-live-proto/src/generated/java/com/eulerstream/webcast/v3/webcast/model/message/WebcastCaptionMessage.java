@@ -81,14 +81,39 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
   )
   public final boolean definite;
 
+  @WireField(
+      tag = 8,
+      adapter = "com.squareup.wire.ProtoAdapter#INT64",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "speakerUserId"
+  )
+  public final long speaker_user_id;
+
+  @WireField(
+      tag = 9,
+      adapter = "com.squareup.wire.ProtoAdapter#STRING",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "speakerUserName"
+  )
+  public final String speaker_user_name;
+
+  @WireField(
+      tag = 10,
+      adapter = "com.squareup.wire.ProtoAdapter#INT64",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "roundId"
+  )
+  public final long round_id;
+
   public WebcastCaptionMessage(CommonMessageData common, long timestamp_ms, long duration_ms,
-      List<CaptionContent> content, long sentence_id, long sequence_id, boolean definite) {
-    this(common, timestamp_ms, duration_ms, content, sentence_id, sequence_id, definite, ByteString.EMPTY);
+      List<CaptionContent> content, long sentence_id, long sequence_id, boolean definite,
+      long speaker_user_id, String speaker_user_name, long round_id) {
+    this(common, timestamp_ms, duration_ms, content, sentence_id, sequence_id, definite, speaker_user_id, speaker_user_name, round_id, ByteString.EMPTY);
   }
 
   public WebcastCaptionMessage(CommonMessageData common, long timestamp_ms, long duration_ms,
       List<CaptionContent> content, long sentence_id, long sequence_id, boolean definite,
-      ByteString unknownFields) {
+      long speaker_user_id, String speaker_user_name, long round_id, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.common = common;
     this.timestamp_ms = timestamp_ms;
@@ -97,6 +122,12 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
     this.sentence_id = sentence_id;
     this.sequence_id = sequence_id;
     this.definite = definite;
+    this.speaker_user_id = speaker_user_id;
+    if (speaker_user_name == null) {
+      throw new IllegalArgumentException("speaker_user_name == null");
+    }
+    this.speaker_user_name = speaker_user_name;
+    this.round_id = round_id;
   }
 
   @Override
@@ -109,6 +140,9 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
     builder.sentence_id = sentence_id;
     builder.sequence_id = sequence_id;
     builder.definite = definite;
+    builder.speaker_user_id = speaker_user_id;
+    builder.speaker_user_name = speaker_user_name;
+    builder.round_id = round_id;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -125,7 +159,10 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
         && content.equals(o.content)
         && Internal.equals(sentence_id, o.sentence_id)
         && Internal.equals(sequence_id, o.sequence_id)
-        && Internal.equals(definite, o.definite);
+        && Internal.equals(definite, o.definite)
+        && Internal.equals(speaker_user_id, o.speaker_user_id)
+        && Internal.equals(speaker_user_name, o.speaker_user_name)
+        && Internal.equals(round_id, o.round_id);
   }
 
   @Override
@@ -140,6 +177,9 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
       result = result * 37 + Long.hashCode(sentence_id);
       result = result * 37 + Long.hashCode(sequence_id);
       result = result * 37 + Boolean.hashCode(definite);
+      result = result * 37 + Long.hashCode(speaker_user_id);
+      result = result * 37 + (speaker_user_name != null ? speaker_user_name.hashCode() : 0);
+      result = result * 37 + Long.hashCode(round_id);
       super.hashCode = result;
     }
     return result;
@@ -155,6 +195,9 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
     builder.append(", sentence_id=").append(sentence_id);
     builder.append(", sequence_id=").append(sequence_id);
     builder.append(", definite=").append(definite);
+    builder.append(", speaker_user_id=").append(speaker_user_id);
+    if (speaker_user_name != null) builder.append(", speaker_user_name=").append(Internal.sanitize(speaker_user_name));
+    builder.append(", round_id=").append(round_id);
     return builder.replace(0, 2, "WebcastCaptionMessage{").append('}').toString();
   }
 
@@ -173,6 +216,12 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
 
     public boolean definite;
 
+    public long speaker_user_id;
+
+    public String speaker_user_name;
+
+    public long round_id;
+
     public Builder() {
       timestamp_ms = 0L;
       duration_ms = 0L;
@@ -180,6 +229,9 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
       sentence_id = 0L;
       sequence_id = 0L;
       definite = false;
+      speaker_user_id = 0L;
+      speaker_user_name = "";
+      round_id = 0L;
     }
 
     public Builder common(CommonMessageData common) {
@@ -218,9 +270,24 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
       return this;
     }
 
+    public Builder speaker_user_id(long speaker_user_id) {
+      this.speaker_user_id = speaker_user_id;
+      return this;
+    }
+
+    public Builder speaker_user_name(String speaker_user_name) {
+      this.speaker_user_name = speaker_user_name;
+      return this;
+    }
+
+    public Builder round_id(long round_id) {
+      this.round_id = round_id;
+      return this;
+    }
+
     @Override
     public WebcastCaptionMessage build() {
-      return new WebcastCaptionMessage(common, timestamp_ms, duration_ms, content, sentence_id, sequence_id, definite, super.buildUnknownFields());
+      return new WebcastCaptionMessage(common, timestamp_ms, duration_ms, content, sentence_id, sequence_id, definite, speaker_user_id, speaker_user_name, round_id, super.buildUnknownFields());
     }
   }
 
@@ -251,6 +318,15 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
       if (!Objects.equals(value.definite, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(7, value.definite);
       }
+      if (!Objects.equals(value.speaker_user_id, 0L)) {
+        result += ProtoAdapter.INT64.encodedSizeWithTag(8, value.speaker_user_id);
+      }
+      if (!Objects.equals(value.speaker_user_name, "")) {
+        result += ProtoAdapter.STRING.encodedSizeWithTag(9, value.speaker_user_name);
+      }
+      if (!Objects.equals(value.round_id, 0L)) {
+        result += ProtoAdapter.INT64.encodedSizeWithTag(10, value.round_id);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -264,12 +340,18 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
       if (!Objects.equals(value.sentence_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.sentence_id);
       if (!Objects.equals(value.sequence_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 6, value.sequence_id);
       if (!Objects.equals(value.definite, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 7, value.definite);
+      if (!Objects.equals(value.speaker_user_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 8, value.speaker_user_id);
+      if (!Objects.equals(value.speaker_user_name, "")) ProtoAdapter.STRING.encodeWithTag(writer, 9, value.speaker_user_name);
+      if (!Objects.equals(value.round_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 10, value.round_id);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, WebcastCaptionMessage value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.round_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 10, value.round_id);
+      if (!Objects.equals(value.speaker_user_name, "")) ProtoAdapter.STRING.encodeWithTag(writer, 9, value.speaker_user_name);
+      if (!Objects.equals(value.speaker_user_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 8, value.speaker_user_id);
       if (!Objects.equals(value.definite, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 7, value.definite);
       if (!Objects.equals(value.sequence_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 6, value.sequence_id);
       if (!Objects.equals(value.sentence_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.sentence_id);
@@ -292,6 +374,9 @@ public final class WebcastCaptionMessage extends Message<WebcastCaptionMessage, 
           case 5: builder.sentence_id(ProtoAdapter.INT64.decode(reader)); break;
           case 6: builder.sequence_id(ProtoAdapter.INT64.decode(reader)); break;
           case 7: builder.definite(ProtoAdapter.BOOL.decode(reader)); break;
+          case 8: builder.speaker_user_id(ProtoAdapter.INT64.decode(reader)); break;
+          case 9: builder.speaker_user_name(ProtoAdapter.STRING.decode(reader)); break;
+          case 10: builder.round_id(ProtoAdapter.INT64.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }

@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation
 import com.eulerstream.webcast.v3.webcast.model.`data`.TagType
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text
 import com.squareup.wire.FieldEncoding
@@ -61,12 +62,13 @@ public class TagItem(
   public val tag_value: Long = 0L,
   @field:WireField(
     tag = 4,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "displayLocation",
     schemaIndex = 3,
   )
-  public val display_location: Int = 0,
+  public val display_location:
+      PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation = PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN,
   event_tracking_fields: Map<String, String> = emptyMap(),
   @field:WireField(
     tag = 6,
@@ -159,7 +161,7 @@ public class TagItem(
     tag_type: TagType = this.tag_type,
     tag_text: Text? = this.tag_text,
     tag_value: Long = this.tag_value,
-    display_location: Int = this.display_location,
+    display_location: PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation = this.display_location,
     event_tracking_fields: Map<String, String> = this.event_tracking_fields,
     biz_name: String = this.biz_name,
     disable_count_frequency_control: Boolean = this.disable_count_frequency_control,
@@ -191,8 +193,8 @@ public class TagItem(
         if (value.tag_value != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(3, value.tag_value)
         }
-        if (value.display_location != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(4, value.display_location)
+        if (value.display_location != com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN) {
+          size += PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.ADAPTER.encodedSizeWithTag(4, value.display_location)
         }
         size += event_tracking_fieldsAdapter.encodedSizeWithTag(5, value.event_tracking_fields)
         if (value.biz_name != "") {
@@ -217,8 +219,8 @@ public class TagItem(
         if (value.tag_value != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 3, value.tag_value)
         }
-        if (value.display_location != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.display_location)
+        if (value.display_location != com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN) {
+          PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.ADAPTER.encodeWithTag(writer, 4, value.display_location)
         }
         event_tracking_fieldsAdapter.encodeWithTag(writer, 5, value.event_tracking_fields)
         if (value.biz_name != "") {
@@ -245,8 +247,8 @@ public class TagItem(
           ProtoAdapter.STRING.encodeWithTag(writer, 6, value.biz_name)
         }
         event_tracking_fieldsAdapter.encodeWithTag(writer, 5, value.event_tracking_fields)
-        if (value.display_location != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.display_location)
+        if (value.display_location != com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN) {
+          PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.ADAPTER.encodeWithTag(writer, 4, value.display_location)
         }
         if (value.tag_value != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 3, value.tag_value)
@@ -263,7 +265,7 @@ public class TagItem(
         var tag_type: TagType = TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN
         var tag_text: Text? = null
         var tag_value: Long = 0L
-        var display_location: Int = 0
+        var display_location: PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation = PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN
         val event_tracking_fields = mutableMapOf<String, String>()
         var biz_name: String = ""
         var disable_count_frequency_control: Boolean = false
@@ -277,7 +279,11 @@ public class TagItem(
             }
             2 -> tag_text = Text.ADAPTER.decode(reader)
             3 -> tag_value = ProtoAdapter.INT64.decode(reader)
-            4 -> display_location = ProtoAdapter.INT32.decode(reader)
+            4 -> try {
+              display_location = PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             5 -> event_tracking_fields.putAll(event_tracking_fieldsAdapter.decode(reader))
             6 -> biz_name = ProtoAdapter.STRING.decode(reader)
             10 -> disable_count_frequency_control = ProtoAdapter.BOOL.decode(reader)

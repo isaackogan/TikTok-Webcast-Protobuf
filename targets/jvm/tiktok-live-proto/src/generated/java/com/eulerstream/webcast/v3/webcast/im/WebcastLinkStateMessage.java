@@ -6,6 +6,7 @@ import com.eulerstream.webcast.v3.webcast.linkmic.common.BackGroundImageState;
 import com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutState;
 import com.eulerstream.webcast.v3.webcast.linkmic.common.LinkStateMultiGuestBizExtra;
 import com.eulerstream.webcast.v3.webcast.linkmic.common.LinkUserState;
+import com.eulerstream.webcast.v3.webcast.linkmic.common.LinkerMode;
 import com.eulerstream.webcast.v3.webcast.linkmic.common.PosIdentity;
 import com.eulerstream.webcast.v3.webcast.linkmic.common.Scene;
 import com.eulerstream.webcast.v3.webcast.linkmic.common.SpotInfo;
@@ -145,11 +146,11 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
 
   @WireField(
       tag = 16,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.LinkerMode#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "linkerMode"
   )
-  public final int linker_mode;
+  public final LinkerMode linker_mode;
 
   @WireField(
       tag = 17,
@@ -184,6 +185,9 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
     this.ui_pos = Internal.immutableCopyOf("ui_pos", builder.ui_pos);
     this.spot_list = Internal.immutableCopyOf("spot_list", builder.spot_list);
     this.audio_muted_remote_channels = Internal.immutableCopyOf("audio_muted_remote_channels", builder.audio_muted_remote_channels);
+    if (builder.linker_mode == null) {
+      throw new IllegalArgumentException("builder.linker_mode == null");
+    }
     this.linker_mode = builder.linker_mode;
     this.multi_guest_biz_info = builder.multi_guest_biz_info;
   }
@@ -254,7 +258,7 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
       result = result * 37 + ui_pos.hashCode();
       result = result * 37 + spot_list.hashCode();
       result = result * 37 + audio_muted_remote_channels.hashCode();
-      result = result * 37 + Integer.hashCode(linker_mode);
+      result = result * 37 + (linker_mode != null ? linker_mode.hashCode() : 0);
       result = result * 37 + (multi_guest_biz_info != null ? multi_guest_biz_info.hashCode() : 0);
       super.hashCode = result;
     }
@@ -278,7 +282,7 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
     if (!ui_pos.isEmpty()) builder.append(", ui_pos=").append(ui_pos);
     if (!spot_list.isEmpty()) builder.append(", spot_list=").append(spot_list);
     if (!audio_muted_remote_channels.isEmpty()) builder.append(", audio_muted_remote_channels=").append(audio_muted_remote_channels);
-    builder.append(", linker_mode=").append(linker_mode);
+    if (linker_mode != null) builder.append(", linker_mode=").append(linker_mode);
     if (multi_guest_biz_info != null) builder.append(", multi_guest_biz_info=").append(multi_guest_biz_info);
     return builder.replace(0, 2, "WebcastLinkStateMessage{").append('}').toString();
   }
@@ -312,7 +316,7 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
 
     public List<Long> audio_muted_remote_channels;
 
-    public int linker_mode;
+    public LinkerMode linker_mode;
 
     public LinkStateMultiGuestBizExtra multi_guest_biz_info;
 
@@ -328,7 +332,7 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
       ui_pos = Internal.newMutableList();
       spot_list = Internal.newMutableList();
       audio_muted_remote_channels = Internal.newMutableList();
-      linker_mode = 0;
+      linker_mode = LinkerMode.LINKER_MODE_UNKNOWN;
     }
 
     public Builder common(CommonMessageData common) {
@@ -405,7 +409,7 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
       return this;
     }
 
-    public Builder linker_mode(int linker_mode) {
+    public Builder linker_mode(LinkerMode linker_mode) {
       this.linker_mode = linker_mode;
       return this;
     }
@@ -463,8 +467,8 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
       result += PosIdentity.ADAPTER.asRepeated().encodedSizeWithTag(13, value.ui_pos);
       result += SpotInfo.ADAPTER.asRepeated().encodedSizeWithTag(14, value.spot_list);
       result += ProtoAdapter.INT64.asPacked().encodedSizeWithTag(15, value.audio_muted_remote_channels);
-      if (!Objects.equals(value.linker_mode, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(16, value.linker_mode);
+      if (!Objects.equals(value.linker_mode, LinkerMode.LINKER_MODE_UNKNOWN)) {
+        result += LinkerMode.ADAPTER.encodedSizeWithTag(16, value.linker_mode);
       }
       if (!Objects.equals(value.multi_guest_biz_info, null)) {
         result += LinkStateMultiGuestBizExtra.ADAPTER.encodedSizeWithTag(17, value.multi_guest_biz_info);
@@ -489,7 +493,7 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
       PosIdentity.ADAPTER.asRepeated().encodeWithTag(writer, 13, value.ui_pos);
       SpotInfo.ADAPTER.asRepeated().encodeWithTag(writer, 14, value.spot_list);
       ProtoAdapter.INT64.asPacked().encodeWithTag(writer, 15, value.audio_muted_remote_channels);
-      if (!Objects.equals(value.linker_mode, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 16, value.linker_mode);
+      if (!Objects.equals(value.linker_mode, LinkerMode.LINKER_MODE_UNKNOWN)) LinkerMode.ADAPTER.encodeWithTag(writer, 16, value.linker_mode);
       if (!Objects.equals(value.multi_guest_biz_info, null)) LinkStateMultiGuestBizExtra.ADAPTER.encodeWithTag(writer, 17, value.multi_guest_biz_info);
       writer.writeBytes(value.unknownFields());
     }
@@ -499,7 +503,7 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
         IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.multi_guest_biz_info, null)) LinkStateMultiGuestBizExtra.ADAPTER.encodeWithTag(writer, 17, value.multi_guest_biz_info);
-      if (!Objects.equals(value.linker_mode, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 16, value.linker_mode);
+      if (!Objects.equals(value.linker_mode, LinkerMode.LINKER_MODE_UNKNOWN)) LinkerMode.ADAPTER.encodeWithTag(writer, 16, value.linker_mode);
       ProtoAdapter.INT64.asPacked().encodeWithTag(writer, 15, value.audio_muted_remote_channels);
       SpotInfo.ADAPTER.asRepeated().encodeWithTag(writer, 14, value.spot_list);
       PosIdentity.ADAPTER.asRepeated().encodeWithTag(writer, 13, value.ui_pos);
@@ -550,7 +554,14 @@ public final class WebcastLinkStateMessage extends Message<WebcastLinkStateMessa
           case 13: builder.ui_pos.add(PosIdentity.ADAPTER.decode(reader)); break;
           case 14: builder.spot_list.add(SpotInfo.ADAPTER.decode(reader)); break;
           case 15: builder.audio_muted_remote_channels.add(ProtoAdapter.INT64.decode(reader)); break;
-          case 16: builder.linker_mode(ProtoAdapter.INT32.decode(reader)); break;
+          case 16: {
+            try {
+              builder.linker_mode(LinkerMode.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 17: builder.multi_guest_biz_info(LinkStateMultiGuestBizExtra.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

@@ -17,7 +17,9 @@ public enum GuestMicCameraChangeScene implements WireEnum {
 
   LIVE_SHOW_BY_SHOW_END(3),
 
-  COHOST_WITH_GUEST(4);
+  COHOST_WITH_GUEST(4),
+
+  ANCHOR_DISABLE_GUEST_OPEN_CAMERA(5);
 
   public static final ProtoAdapter<GuestMicCameraChangeScene> ADAPTER = new ProtoAdapter_GuestMicCameraChangeScene();
 
@@ -37,6 +39,7 @@ public enum GuestMicCameraChangeScene implements WireEnum {
       case 2: return LIVE_SHOW_BY_SERVER_NORMAL;
       case 3: return LIVE_SHOW_BY_SHOW_END;
       case 4: return COHOST_WITH_GUEST;
+      case 5: return ANCHOR_DISABLE_GUEST_OPEN_CAMERA;
       default: return null;
     }
   }

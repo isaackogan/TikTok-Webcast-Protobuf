@@ -3,8 +3,10 @@
 package com.eulerstream.webcast.v3.webcast.chatroom.model.multilive;
 
 import com.eulerstream.webcast.v3.webcast.model.data.LinkmicApplierSortSetting;
+import com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingDisableGuestOpenCamera;
 import com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingDisableVideoLinkmic;
 import com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingLayout;
+import com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingMultiGuestAllowCohostInvitation;
 import com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingMultiGuestApplyAutoApprove;
 import com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingShowAction;
 import com.squareup.wire.FieldEncoding;
@@ -17,7 +19,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -144,43 +145,43 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
 
   @WireField(
       tag = 16,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingShowAction#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "showAvailableSpot"
   )
-  public final int show_available_spot;
+  public final LinkmicUserSettingShowAction show_available_spot;
 
   @WireField(
       tag = 17,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingShowAction#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "saveAsDefaultLayout"
   )
-  public final int save_as_default_layout;
+  public final LinkmicUserSettingShowAction save_as_default_layout;
 
   @WireField(
       tag = 18,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingMultiGuestAllowCohostInvitation#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "multiGuestAllowCohostInvitation"
   )
-  public final int multi_guest_allow_cohost_invitation;
+  public final LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation;
 
   @WireField(
       tag = 19,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingMultiGuestAllowCohostInvitation#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "multiGuestAllowCohostInvitationOnce"
   )
-  public final int multi_guest_allow_cohost_invitation_once;
+  public final LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation_once;
 
   @WireField(
       tag = 20,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.LinkmicUserSettingDisableGuestOpenCamera#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "disableGuestOpenCamera"
   )
-  public final int disable_guest_open_camera;
+  public final LinkmicUserSettingDisableGuestOpenCamera disable_guest_open_camera;
 
   public MultiLiveAnchorPanelSettings(Builder builder, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
@@ -231,10 +232,25 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
     }
     this.multi_guest_apply_auto_approve = builder.multi_guest_apply_auto_approve;
     this.multi_guest_share_revenue_info_version = builder.multi_guest_share_revenue_info_version;
+    if (builder.show_available_spot == null) {
+      throw new IllegalArgumentException("builder.show_available_spot == null");
+    }
     this.show_available_spot = builder.show_available_spot;
+    if (builder.save_as_default_layout == null) {
+      throw new IllegalArgumentException("builder.save_as_default_layout == null");
+    }
     this.save_as_default_layout = builder.save_as_default_layout;
+    if (builder.multi_guest_allow_cohost_invitation == null) {
+      throw new IllegalArgumentException("builder.multi_guest_allow_cohost_invitation == null");
+    }
     this.multi_guest_allow_cohost_invitation = builder.multi_guest_allow_cohost_invitation;
+    if (builder.multi_guest_allow_cohost_invitation_once == null) {
+      throw new IllegalArgumentException("builder.multi_guest_allow_cohost_invitation_once == null");
+    }
     this.multi_guest_allow_cohost_invitation_once = builder.multi_guest_allow_cohost_invitation_once;
+    if (builder.disable_guest_open_camera == null) {
+      throw new IllegalArgumentException("builder.disable_guest_open_camera == null");
+    }
     this.disable_guest_open_camera = builder.disable_guest_open_camera;
   }
 
@@ -310,11 +326,11 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
       result = result * 37 + (disable_video_linkmic != null ? disable_video_linkmic.hashCode() : 0);
       result = result * 37 + (multi_guest_apply_auto_approve != null ? multi_guest_apply_auto_approve.hashCode() : 0);
       result = result * 37 + Long.hashCode(multi_guest_share_revenue_info_version);
-      result = result * 37 + Integer.hashCode(show_available_spot);
-      result = result * 37 + Integer.hashCode(save_as_default_layout);
-      result = result * 37 + Integer.hashCode(multi_guest_allow_cohost_invitation);
-      result = result * 37 + Integer.hashCode(multi_guest_allow_cohost_invitation_once);
-      result = result * 37 + Integer.hashCode(disable_guest_open_camera);
+      result = result * 37 + (show_available_spot != null ? show_available_spot.hashCode() : 0);
+      result = result * 37 + (save_as_default_layout != null ? save_as_default_layout.hashCode() : 0);
+      result = result * 37 + (multi_guest_allow_cohost_invitation != null ? multi_guest_allow_cohost_invitation.hashCode() : 0);
+      result = result * 37 + (multi_guest_allow_cohost_invitation_once != null ? multi_guest_allow_cohost_invitation_once.hashCode() : 0);
+      result = result * 37 + (disable_guest_open_camera != null ? disable_guest_open_camera.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -337,11 +353,11 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
     if (disable_video_linkmic != null) builder.append(", disable_video_linkmic=").append(disable_video_linkmic);
     if (multi_guest_apply_auto_approve != null) builder.append(", multi_guest_apply_auto_approve=").append(multi_guest_apply_auto_approve);
     builder.append(", multi_guest_share_revenue_info_version=").append(multi_guest_share_revenue_info_version);
-    builder.append(", show_available_spot=").append(show_available_spot);
-    builder.append(", save_as_default_layout=").append(save_as_default_layout);
-    builder.append(", multi_guest_allow_cohost_invitation=").append(multi_guest_allow_cohost_invitation);
-    builder.append(", multi_guest_allow_cohost_invitation_once=").append(multi_guest_allow_cohost_invitation_once);
-    builder.append(", disable_guest_open_camera=").append(disable_guest_open_camera);
+    if (show_available_spot != null) builder.append(", show_available_spot=").append(show_available_spot);
+    if (save_as_default_layout != null) builder.append(", save_as_default_layout=").append(save_as_default_layout);
+    if (multi_guest_allow_cohost_invitation != null) builder.append(", multi_guest_allow_cohost_invitation=").append(multi_guest_allow_cohost_invitation);
+    if (multi_guest_allow_cohost_invitation_once != null) builder.append(", multi_guest_allow_cohost_invitation_once=").append(multi_guest_allow_cohost_invitation_once);
+    if (disable_guest_open_camera != null) builder.append(", disable_guest_open_camera=").append(disable_guest_open_camera);
     return builder.replace(0, 2, "MultiLiveAnchorPanelSettings{").append('}').toString();
   }
 
@@ -374,15 +390,15 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
 
     public long multi_guest_share_revenue_info_version;
 
-    public int show_available_spot;
+    public LinkmicUserSettingShowAction show_available_spot;
 
-    public int save_as_default_layout;
+    public LinkmicUserSettingShowAction save_as_default_layout;
 
-    public int multi_guest_allow_cohost_invitation;
+    public LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation;
 
-    public int multi_guest_allow_cohost_invitation_once;
+    public LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation_once;
 
-    public int disable_guest_open_camera;
+    public LinkmicUserSettingDisableGuestOpenCamera disable_guest_open_camera;
 
     public Builder() {
       user_id = 0L;
@@ -396,14 +412,14 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
       allow_request_from_followers = LinkmicUserSettingShowAction.CHECKED;
       allow_request_from_others = LinkmicUserSettingShowAction.CHECKED;
       enable_show_multi_guest_layout = LinkmicUserSettingShowAction.CHECKED;
-      disable_video_linkmic = LinkmicUserSettingDisableVideoLinkmic.UN_SET;
-      multi_guest_apply_auto_approve = LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET;
+      disable_video_linkmic = LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET;
+      multi_guest_apply_auto_approve = LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET;
       multi_guest_share_revenue_info_version = 0L;
-      show_available_spot = 0;
-      save_as_default_layout = 0;
-      multi_guest_allow_cohost_invitation = 0;
-      multi_guest_allow_cohost_invitation_once = 0;
-      disable_guest_open_camera = 0;
+      show_available_spot = LinkmicUserSettingShowAction.CHECKED;
+      save_as_default_layout = LinkmicUserSettingShowAction.CHECKED;
+      multi_guest_allow_cohost_invitation = LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET;
+      multi_guest_allow_cohost_invitation_once = LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET;
+      disable_guest_open_camera = LinkmicUserSettingDisableGuestOpenCamera.UN_SET;
     }
 
     public Builder user_id(long user_id) {
@@ -484,28 +500,30 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
       return this;
     }
 
-    public Builder show_available_spot(int show_available_spot) {
+    public Builder show_available_spot(LinkmicUserSettingShowAction show_available_spot) {
       this.show_available_spot = show_available_spot;
       return this;
     }
 
-    public Builder save_as_default_layout(int save_as_default_layout) {
+    public Builder save_as_default_layout(LinkmicUserSettingShowAction save_as_default_layout) {
       this.save_as_default_layout = save_as_default_layout;
       return this;
     }
 
-    public Builder multi_guest_allow_cohost_invitation(int multi_guest_allow_cohost_invitation) {
+    public Builder multi_guest_allow_cohost_invitation(
+        LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation) {
       this.multi_guest_allow_cohost_invitation = multi_guest_allow_cohost_invitation;
       return this;
     }
 
     public Builder multi_guest_allow_cohost_invitation_once(
-        int multi_guest_allow_cohost_invitation_once) {
+        LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation_once) {
       this.multi_guest_allow_cohost_invitation_once = multi_guest_allow_cohost_invitation_once;
       return this;
     }
 
-    public Builder disable_guest_open_camera(int disable_guest_open_camera) {
+    public Builder disable_guest_open_camera(
+        LinkmicUserSettingDisableGuestOpenCamera disable_guest_open_camera) {
       this.disable_guest_open_camera = disable_guest_open_camera;
       return this;
     }
@@ -557,29 +575,29 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
       if (!Objects.equals(value.enable_show_multi_guest_layout, LinkmicUserSettingShowAction.CHECKED)) {
         result += LinkmicUserSettingShowAction.ADAPTER.encodedSizeWithTag(12, value.enable_show_multi_guest_layout);
       }
-      if (!Objects.equals(value.disable_video_linkmic, LinkmicUserSettingDisableVideoLinkmic.UN_SET)) {
+      if (!Objects.equals(value.disable_video_linkmic, LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET)) {
         result += LinkmicUserSettingDisableVideoLinkmic.ADAPTER.encodedSizeWithTag(13, value.disable_video_linkmic);
       }
-      if (!Objects.equals(value.multi_guest_apply_auto_approve, LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET)) {
+      if (!Objects.equals(value.multi_guest_apply_auto_approve, LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET)) {
         result += LinkmicUserSettingMultiGuestApplyAutoApprove.ADAPTER.encodedSizeWithTag(14, value.multi_guest_apply_auto_approve);
       }
       if (!Objects.equals(value.multi_guest_share_revenue_info_version, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(15, value.multi_guest_share_revenue_info_version);
       }
-      if (!Objects.equals(value.show_available_spot, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(16, value.show_available_spot);
+      if (!Objects.equals(value.show_available_spot, LinkmicUserSettingShowAction.CHECKED)) {
+        result += LinkmicUserSettingShowAction.ADAPTER.encodedSizeWithTag(16, value.show_available_spot);
       }
-      if (!Objects.equals(value.save_as_default_layout, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(17, value.save_as_default_layout);
+      if (!Objects.equals(value.save_as_default_layout, LinkmicUserSettingShowAction.CHECKED)) {
+        result += LinkmicUserSettingShowAction.ADAPTER.encodedSizeWithTag(17, value.save_as_default_layout);
       }
-      if (!Objects.equals(value.multi_guest_allow_cohost_invitation, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(18, value.multi_guest_allow_cohost_invitation);
+      if (!Objects.equals(value.multi_guest_allow_cohost_invitation, LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET)) {
+        result += LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodedSizeWithTag(18, value.multi_guest_allow_cohost_invitation);
       }
-      if (!Objects.equals(value.multi_guest_allow_cohost_invitation_once, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(19, value.multi_guest_allow_cohost_invitation_once);
+      if (!Objects.equals(value.multi_guest_allow_cohost_invitation_once, LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET)) {
+        result += LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodedSizeWithTag(19, value.multi_guest_allow_cohost_invitation_once);
       }
-      if (!Objects.equals(value.disable_guest_open_camera, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(20, value.disable_guest_open_camera);
+      if (!Objects.equals(value.disable_guest_open_camera, LinkmicUserSettingDisableGuestOpenCamera.UN_SET)) {
+        result += LinkmicUserSettingDisableGuestOpenCamera.ADAPTER.encodedSizeWithTag(20, value.disable_guest_open_camera);
       }
       result += value.unknownFields().size();
       return result;
@@ -598,14 +616,14 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
       if (!Objects.equals(value.allow_request_from_followers, LinkmicUserSettingShowAction.CHECKED)) LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 10, value.allow_request_from_followers);
       if (!Objects.equals(value.allow_request_from_others, LinkmicUserSettingShowAction.CHECKED)) LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 11, value.allow_request_from_others);
       if (!Objects.equals(value.enable_show_multi_guest_layout, LinkmicUserSettingShowAction.CHECKED)) LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 12, value.enable_show_multi_guest_layout);
-      if (!Objects.equals(value.disable_video_linkmic, LinkmicUserSettingDisableVideoLinkmic.UN_SET)) LinkmicUserSettingDisableVideoLinkmic.ADAPTER.encodeWithTag(writer, 13, value.disable_video_linkmic);
-      if (!Objects.equals(value.multi_guest_apply_auto_approve, LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET)) LinkmicUserSettingMultiGuestApplyAutoApprove.ADAPTER.encodeWithTag(writer, 14, value.multi_guest_apply_auto_approve);
+      if (!Objects.equals(value.disable_video_linkmic, LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET)) LinkmicUserSettingDisableVideoLinkmic.ADAPTER.encodeWithTag(writer, 13, value.disable_video_linkmic);
+      if (!Objects.equals(value.multi_guest_apply_auto_approve, LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET)) LinkmicUserSettingMultiGuestApplyAutoApprove.ADAPTER.encodeWithTag(writer, 14, value.multi_guest_apply_auto_approve);
       if (!Objects.equals(value.multi_guest_share_revenue_info_version, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 15, value.multi_guest_share_revenue_info_version);
-      if (!Objects.equals(value.show_available_spot, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 16, value.show_available_spot);
-      if (!Objects.equals(value.save_as_default_layout, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 17, value.save_as_default_layout);
-      if (!Objects.equals(value.multi_guest_allow_cohost_invitation, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 18, value.multi_guest_allow_cohost_invitation);
-      if (!Objects.equals(value.multi_guest_allow_cohost_invitation_once, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 19, value.multi_guest_allow_cohost_invitation_once);
-      if (!Objects.equals(value.disable_guest_open_camera, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 20, value.disable_guest_open_camera);
+      if (!Objects.equals(value.show_available_spot, LinkmicUserSettingShowAction.CHECKED)) LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 16, value.show_available_spot);
+      if (!Objects.equals(value.save_as_default_layout, LinkmicUserSettingShowAction.CHECKED)) LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 17, value.save_as_default_layout);
+      if (!Objects.equals(value.multi_guest_allow_cohost_invitation, LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET)) LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodeWithTag(writer, 18, value.multi_guest_allow_cohost_invitation);
+      if (!Objects.equals(value.multi_guest_allow_cohost_invitation_once, LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET)) LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodeWithTag(writer, 19, value.multi_guest_allow_cohost_invitation_once);
+      if (!Objects.equals(value.disable_guest_open_camera, LinkmicUserSettingDisableGuestOpenCamera.UN_SET)) LinkmicUserSettingDisableGuestOpenCamera.ADAPTER.encodeWithTag(writer, 20, value.disable_guest_open_camera);
       writer.writeBytes(value.unknownFields());
     }
 
@@ -613,14 +631,14 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
     public void encode(ReverseProtoWriter writer, MultiLiveAnchorPanelSettings value) throws
         IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.disable_guest_open_camera, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 20, value.disable_guest_open_camera);
-      if (!Objects.equals(value.multi_guest_allow_cohost_invitation_once, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 19, value.multi_guest_allow_cohost_invitation_once);
-      if (!Objects.equals(value.multi_guest_allow_cohost_invitation, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 18, value.multi_guest_allow_cohost_invitation);
-      if (!Objects.equals(value.save_as_default_layout, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 17, value.save_as_default_layout);
-      if (!Objects.equals(value.show_available_spot, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 16, value.show_available_spot);
+      if (!Objects.equals(value.disable_guest_open_camera, LinkmicUserSettingDisableGuestOpenCamera.UN_SET)) LinkmicUserSettingDisableGuestOpenCamera.ADAPTER.encodeWithTag(writer, 20, value.disable_guest_open_camera);
+      if (!Objects.equals(value.multi_guest_allow_cohost_invitation_once, LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET)) LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodeWithTag(writer, 19, value.multi_guest_allow_cohost_invitation_once);
+      if (!Objects.equals(value.multi_guest_allow_cohost_invitation, LinkmicUserSettingMultiGuestAllowCohostInvitation.NOT_SET)) LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.encodeWithTag(writer, 18, value.multi_guest_allow_cohost_invitation);
+      if (!Objects.equals(value.save_as_default_layout, LinkmicUserSettingShowAction.CHECKED)) LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 17, value.save_as_default_layout);
+      if (!Objects.equals(value.show_available_spot, LinkmicUserSettingShowAction.CHECKED)) LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 16, value.show_available_spot);
       if (!Objects.equals(value.multi_guest_share_revenue_info_version, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 15, value.multi_guest_share_revenue_info_version);
-      if (!Objects.equals(value.multi_guest_apply_auto_approve, LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET)) LinkmicUserSettingMultiGuestApplyAutoApprove.ADAPTER.encodeWithTag(writer, 14, value.multi_guest_apply_auto_approve);
-      if (!Objects.equals(value.disable_video_linkmic, LinkmicUserSettingDisableVideoLinkmic.UN_SET)) LinkmicUserSettingDisableVideoLinkmic.ADAPTER.encodeWithTag(writer, 13, value.disable_video_linkmic);
+      if (!Objects.equals(value.multi_guest_apply_auto_approve, LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET)) LinkmicUserSettingMultiGuestApplyAutoApprove.ADAPTER.encodeWithTag(writer, 14, value.multi_guest_apply_auto_approve);
+      if (!Objects.equals(value.disable_video_linkmic, LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET)) LinkmicUserSettingDisableVideoLinkmic.ADAPTER.encodeWithTag(writer, 13, value.disable_video_linkmic);
       if (!Objects.equals(value.enable_show_multi_guest_layout, LinkmicUserSettingShowAction.CHECKED)) LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 12, value.enable_show_multi_guest_layout);
       if (!Objects.equals(value.allow_request_from_others, LinkmicUserSettingShowAction.CHECKED)) LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 11, value.allow_request_from_others);
       if (!Objects.equals(value.allow_request_from_followers, LinkmicUserSettingShowAction.CHECKED)) LinkmicUserSettingShowAction.ADAPTER.encodeWithTag(writer, 10, value.allow_request_from_followers);
@@ -731,11 +749,46 @@ public final class MultiLiveAnchorPanelSettings extends Message<MultiLiveAnchorP
             break;
           }
           case 15: builder.multi_guest_share_revenue_info_version(ProtoAdapter.INT64.decode(reader)); break;
-          case 16: builder.show_available_spot(ProtoAdapter.INT32.decode(reader)); break;
-          case 17: builder.save_as_default_layout(ProtoAdapter.INT32.decode(reader)); break;
-          case 18: builder.multi_guest_allow_cohost_invitation(ProtoAdapter.INT32.decode(reader)); break;
-          case 19: builder.multi_guest_allow_cohost_invitation_once(ProtoAdapter.INT32.decode(reader)); break;
-          case 20: builder.disable_guest_open_camera(ProtoAdapter.INT32.decode(reader)); break;
+          case 16: {
+            try {
+              builder.show_available_spot(LinkmicUserSettingShowAction.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 17: {
+            try {
+              builder.save_as_default_layout(LinkmicUserSettingShowAction.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 18: {
+            try {
+              builder.multi_guest_allow_cohost_invitation(LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 19: {
+            try {
+              builder.multi_guest_allow_cohost_invitation_once(LinkmicUserSettingMultiGuestAllowCohostInvitation.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 20: {
+            try {
+              builder.disable_guest_open_camera(LinkmicUserSettingDisableGuestOpenCamera.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

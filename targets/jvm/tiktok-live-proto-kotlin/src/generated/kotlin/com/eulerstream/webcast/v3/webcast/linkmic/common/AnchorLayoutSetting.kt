@@ -39,7 +39,7 @@ public class AnchorLayoutSetting(
     jsonName = "latestLayoutStyle",
     schemaIndex = 0,
   )
-  public val latest_layout_style: LayoutStyle = LayoutStyle.UNDEFINED,
+  public val latest_layout_style: LayoutStyle = LayoutStyle.LAYOUT_STYLE_UNDEFINED,
   layout_style_settings: List<AnchorLayoutStyleSetting> = emptyList(),
   panel_layout_type_setting: List<AnchorPanelLayoutTypeSetting> = emptyList(),
   unknownFields: ByteString = ByteString.EMPTY,
@@ -120,7 +120,7 @@ public class AnchorLayoutSetting(
     ) {
       override fun encodedSize(`value`: AnchorLayoutSetting): Int {
         var size = value.unknownFields.size
-        if (value.latest_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.latest_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           size += LayoutStyle.ADAPTER.encodedSizeWithTag(1, value.latest_layout_style)
         }
         size += AnchorLayoutStyleSetting.ADAPTER.asRepeated().encodedSizeWithTag(2, value.layout_style_settings)
@@ -129,7 +129,7 @@ public class AnchorLayoutSetting(
       }
 
       override fun encode(writer: ProtoWriter, `value`: AnchorLayoutSetting) {
-        if (value.latest_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.latest_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.latest_layout_style)
         }
         AnchorLayoutStyleSetting.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.layout_style_settings)
@@ -141,13 +141,13 @@ public class AnchorLayoutSetting(
         writer.writeBytes(value.unknownFields)
         AnchorPanelLayoutTypeSetting.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.panel_layout_type_setting)
         AnchorLayoutStyleSetting.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.layout_style_settings)
-        if (value.latest_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.latest_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.latest_layout_style)
         }
       }
 
       override fun decode(reader: ProtoReader): AnchorLayoutSetting {
-        var latest_layout_style: LayoutStyle = LayoutStyle.UNDEFINED
+        var latest_layout_style: LayoutStyle = LayoutStyle.LAYOUT_STYLE_UNDEFINED
         val layout_style_settings = mutableListOf<AnchorLayoutStyleSetting>()
         val panel_layout_type_setting = mutableListOf<AnchorPanelLayoutTypeSetting>()
         val unknownFields = reader.forEachTag { tag ->

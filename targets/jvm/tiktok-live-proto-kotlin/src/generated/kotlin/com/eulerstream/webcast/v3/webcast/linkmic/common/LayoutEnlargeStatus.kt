@@ -19,7 +19,7 @@ import kotlin.Suppress
 public enum class LayoutEnlargeStatus(
   override val `value`: Int,
 ) : WireEnum {
-  NONE(0),
+  LAYOUT_ENLARGE_STATUS_NONE(0),
   SINGLE_ENLARGED(1),
   DOUBLE_ENLARGED(2),
   ;
@@ -30,14 +30,14 @@ public enum class LayoutEnlargeStatus(
         object : EnumAdapter<LayoutEnlargeStatus>(
       LayoutEnlargeStatus::class, 
       PROTO_3, 
-      LayoutEnlargeStatus.NONE
+      LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE
     ) {
       override fun fromValue(`value`: Int): LayoutEnlargeStatus? = LayoutEnlargeStatus.fromValue(`value`)
     }
 
     @JvmStatic
     public fun fromValue(`value`: Int): LayoutEnlargeStatus? = when (`value`) {
-      0 -> NONE
+      0 -> LAYOUT_ENLARGE_STATUS_NONE
       1 -> SINGLE_ENLARGED
       2 -> DOUBLE_ENLARGED
       else -> null

@@ -13,7 +13,9 @@ public enum EmoteScene implements WireEnum {
 
   GAME(1),
 
-  FANS_CLUB(2);
+  FANS_CLUB(2),
+
+  SUPER_FAN(3);
 
   public static final ProtoAdapter<EmoteScene> ADAPTER = new ProtoAdapter_EmoteScene();
 
@@ -31,6 +33,7 @@ public enum EmoteScene implements WireEnum {
       case 0: return SUBSCRIPTION;
       case 1: return GAME;
       case 2: return FANS_CLUB;
+      case 3: return SUPER_FAN;
       default: return null;
     }
   }

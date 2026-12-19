@@ -9,7 +9,9 @@ package com.eulerstream.webcast.v3.webcast.chatroom.model.multiguestv3
 
 import com.eulerstream.webcast.v3.webcast.chatroom.model.multilive.MultiLiveAnchorPanelSettings
 import com.eulerstream.webcast.v3.webcast.linkmic.common.LinkMicUserAdminType
+import com.eulerstream.webcast.v3.webcast.linkmic.common.LinkedSubReason
 import com.eulerstream.webcast.v3.webcast.model.`data`.LinkUserType
+import com.eulerstream.webcast.v3.webcast.model.`data`.MGMatchType
 import com.eulerstream.webcast.v3.webcast.model.base.user.User
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
@@ -107,20 +109,20 @@ public class PermitBizContent(
   public val is_quick_call_auto_approved: Boolean = false,
   @field:WireField(
     tag = 10,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.MGMatchType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "mgMatchType",
     schemaIndex = 9,
   )
-  public val mg_match_type: Int = 0,
+  public val mg_match_type: MGMatchType = MGMatchType.MG_MATCH_TYPE_DEFAULT,
   @field:WireField(
     tag = 11,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.LinkedSubReason#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "linkedSubReason",
     schemaIndex = 10,
   )
-  public val linked_sub_reason: Int = 0,
+  public val linked_sub_reason: LinkedSubReason = LinkedSubReason.LINKED_SUB_REASON_UNKNOWN,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<PermitBizContent, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -193,8 +195,8 @@ public class PermitBizContent(
     link_type_permission: Long = this.link_type_permission,
     is_full_position_pre_approved: Boolean = this.is_full_position_pre_approved,
     is_quick_call_auto_approved: Boolean = this.is_quick_call_auto_approved,
-    mg_match_type: Int = this.mg_match_type,
-    linked_sub_reason: Int = this.linked_sub_reason,
+    mg_match_type: MGMatchType = this.mg_match_type,
+    linked_sub_reason: LinkedSubReason = this.linked_sub_reason,
     unknownFields: ByteString = this.unknownFields,
   ): PermitBizContent = PermitBizContent(anchor_setting_info, expire_timestamp, operator_user_info, operator_link_admin_type, link_user_type, is_apply_auto_approved, link_type_permission, is_full_position_pre_approved, is_quick_call_auto_approved, mg_match_type, linked_sub_reason, unknownFields)
 
@@ -237,11 +239,11 @@ public class PermitBizContent(
         if (value.is_quick_call_auto_approved != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(9, value.is_quick_call_auto_approved)
         }
-        if (value.mg_match_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(10, value.mg_match_type)
+        if (value.mg_match_type != com.eulerstream.webcast.v3.webcast.model.`data`.MGMatchType.MG_MATCH_TYPE_DEFAULT) {
+          size += MGMatchType.ADAPTER.encodedSizeWithTag(10, value.mg_match_type)
         }
-        if (value.linked_sub_reason != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(11, value.linked_sub_reason)
+        if (value.linked_sub_reason != com.eulerstream.webcast.v3.webcast.linkmic.common.LinkedSubReason.LINKED_SUB_REASON_UNKNOWN) {
+          size += LinkedSubReason.ADAPTER.encodedSizeWithTag(11, value.linked_sub_reason)
         }
         return size
       }
@@ -274,22 +276,22 @@ public class PermitBizContent(
         if (value.is_quick_call_auto_approved != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 9, value.is_quick_call_auto_approved)
         }
-        if (value.mg_match_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 10, value.mg_match_type)
+        if (value.mg_match_type != com.eulerstream.webcast.v3.webcast.model.`data`.MGMatchType.MG_MATCH_TYPE_DEFAULT) {
+          MGMatchType.ADAPTER.encodeWithTag(writer, 10, value.mg_match_type)
         }
-        if (value.linked_sub_reason != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 11, value.linked_sub_reason)
+        if (value.linked_sub_reason != com.eulerstream.webcast.v3.webcast.linkmic.common.LinkedSubReason.LINKED_SUB_REASON_UNKNOWN) {
+          LinkedSubReason.ADAPTER.encodeWithTag(writer, 11, value.linked_sub_reason)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: PermitBizContent) {
         writer.writeBytes(value.unknownFields)
-        if (value.linked_sub_reason != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 11, value.linked_sub_reason)
+        if (value.linked_sub_reason != com.eulerstream.webcast.v3.webcast.linkmic.common.LinkedSubReason.LINKED_SUB_REASON_UNKNOWN) {
+          LinkedSubReason.ADAPTER.encodeWithTag(writer, 11, value.linked_sub_reason)
         }
-        if (value.mg_match_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 10, value.mg_match_type)
+        if (value.mg_match_type != com.eulerstream.webcast.v3.webcast.model.`data`.MGMatchType.MG_MATCH_TYPE_DEFAULT) {
+          MGMatchType.ADAPTER.encodeWithTag(writer, 10, value.mg_match_type)
         }
         if (value.is_quick_call_auto_approved != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 9, value.is_quick_call_auto_approved)
@@ -330,8 +332,8 @@ public class PermitBizContent(
         var link_type_permission: Long = 0L
         var is_full_position_pre_approved: Boolean = false
         var is_quick_call_auto_approved: Boolean = false
-        var mg_match_type: Int = 0
-        var linked_sub_reason: Int = 0
+        var mg_match_type: MGMatchType = MGMatchType.MG_MATCH_TYPE_DEFAULT
+        var linked_sub_reason: LinkedSubReason = LinkedSubReason.LINKED_SUB_REASON_UNKNOWN
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> anchor_setting_info = MultiLiveAnchorPanelSettings.ADAPTER.decode(reader)
@@ -351,8 +353,16 @@ public class PermitBizContent(
             7 -> link_type_permission = ProtoAdapter.INT64.decode(reader)
             8 -> is_full_position_pre_approved = ProtoAdapter.BOOL.decode(reader)
             9 -> is_quick_call_auto_approved = ProtoAdapter.BOOL.decode(reader)
-            10 -> mg_match_type = ProtoAdapter.INT32.decode(reader)
-            11 -> linked_sub_reason = ProtoAdapter.INT32.decode(reader)
+            10 -> try {
+              mg_match_type = MGMatchType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            11 -> try {
+              linked_sub_reason = LinkedSubReason.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

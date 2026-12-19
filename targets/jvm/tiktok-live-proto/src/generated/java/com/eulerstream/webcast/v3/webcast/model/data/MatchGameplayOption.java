@@ -13,7 +13,9 @@ public enum MatchGameplayOption implements WireEnum {
 
   MATCH_OPTION_SPECIFIC_GIFT(1),
 
-  MATCH_OPTION_ICE_SHOWDOWN(2);
+  MATCH_OPTION_ICE_SHOWDOWN(2),
+
+  MATCH_OPTION_GOOFY_EFFECT(5);
 
   public static final ProtoAdapter<MatchGameplayOption> ADAPTER = new ProtoAdapter_MatchGameplayOption();
 
@@ -31,6 +33,7 @@ public enum MatchGameplayOption implements WireEnum {
       case 0: return MATCH_OPTION_UNKNOWN;
       case 1: return MATCH_OPTION_SPECIFIC_GIFT;
       case 2: return MATCH_OPTION_ICE_SHOWDOWN;
+      case 5: return MATCH_OPTION_GOOFY_EFFECT;
       default: return null;
     }
   }

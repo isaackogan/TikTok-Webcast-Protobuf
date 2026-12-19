@@ -20,10 +20,15 @@ public enum class AuditStatus(
   override val `value`: Int,
 ) : WireEnum {
   AUDIT_STATUS_UNKNOWN(0),
+  AUDIT_STATUS_UNKNOWN_8EEE67F7(0),
   PASS(1),
+  AUDIT_STATUS_PASS(1),
   FAILED(2),
+  AUDIT_STATUS_FAILED(2),
   REVIEWING(3),
+  AUDIT_STATUS_REVIEWING(3),
   FORBIDDEN(4),
+  AUDIT_STATUS_FORBIDDEN(4),
   ;
 
   public companion object {
@@ -39,10 +44,15 @@ public enum class AuditStatus(
     @JvmStatic
     public fun fromValue(`value`: Int): AuditStatus? = when (`value`) {
       0 -> AUDIT_STATUS_UNKNOWN
+      0 -> AUDIT_STATUS_UNKNOWN_8EEE67F7
       1 -> PASS
+      1 -> AUDIT_STATUS_PASS
       2 -> FAILED
+      2 -> AUDIT_STATUS_FAILED
       3 -> REVIEWING
+      3 -> AUDIT_STATUS_REVIEWING
       4 -> FORBIDDEN
+      4 -> AUDIT_STATUS_FORBIDDEN
       else -> null
     }
   }

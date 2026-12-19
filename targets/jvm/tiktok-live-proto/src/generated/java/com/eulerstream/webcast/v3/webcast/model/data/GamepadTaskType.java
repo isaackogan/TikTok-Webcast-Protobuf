@@ -15,7 +15,13 @@ public enum GamepadTaskType implements WireEnum {
 
   EVENT(2),
 
-  ORG(3);
+  ORG(3),
+
+  CREATOR_CODE(4),
+
+  EXTERNAL_GAMEPAD(5),
+
+  INTERACTIVE_GAME(6);
 
   public static final ProtoAdapter<GamepadTaskType> ADAPTER = new ProtoAdapter_GamepadTaskType();
 
@@ -34,6 +40,9 @@ public enum GamepadTaskType implements WireEnum {
       case 1: return PUBLISHER;
       case 2: return EVENT;
       case 3: return ORG;
+      case 4: return CREATOR_CODE;
+      case 5: return EXTERNAL_GAMEPAD;
+      case 6: return INTERACTIVE_GAME;
       default: return null;
     }
   }

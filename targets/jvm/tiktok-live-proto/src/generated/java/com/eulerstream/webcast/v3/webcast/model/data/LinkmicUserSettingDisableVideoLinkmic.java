@@ -9,7 +9,7 @@ import com.squareup.wire.WireEnum;
 import java.lang.Override;
 
 public enum LinkmicUserSettingDisableVideoLinkmic implements WireEnum {
-  UN_SET(0),
+  LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET(0),
 
   OPEN_AND_SHOW(1),
 
@@ -32,7 +32,7 @@ public enum LinkmicUserSettingDisableVideoLinkmic implements WireEnum {
    */
   public static LinkmicUserSettingDisableVideoLinkmic fromValue(int value) {
     switch (value) {
-      case 0: return UN_SET;
+      case 0: return LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET;
       case 1: return OPEN_AND_SHOW;
       case 2: return CLOSE_AND_SHOW;
       case 3: return OPEN_AND_HIDE;
@@ -48,7 +48,7 @@ public enum LinkmicUserSettingDisableVideoLinkmic implements WireEnum {
 
   private static final class ProtoAdapter_LinkmicUserSettingDisableVideoLinkmic extends EnumAdapter<LinkmicUserSettingDisableVideoLinkmic> {
     ProtoAdapter_LinkmicUserSettingDisableVideoLinkmic() {
-      super(LinkmicUserSettingDisableVideoLinkmic.class, Syntax.PROTO_3, LinkmicUserSettingDisableVideoLinkmic.UN_SET);
+      super(LinkmicUserSettingDisableVideoLinkmic.class, Syntax.PROTO_3, LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET);
     }
 
     @Override

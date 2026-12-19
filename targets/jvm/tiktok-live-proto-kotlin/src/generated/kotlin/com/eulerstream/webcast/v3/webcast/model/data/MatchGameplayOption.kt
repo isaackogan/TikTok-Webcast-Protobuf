@@ -22,6 +22,7 @@ public enum class MatchGameplayOption(
   MATCH_OPTION_UNKNOWN(0),
   MATCH_OPTION_SPECIFIC_GIFT(1),
   MATCH_OPTION_ICE_SHOWDOWN(2),
+  MATCH_OPTION_GOOFY_EFFECT(5),
   ;
 
   public companion object {
@@ -40,6 +41,7 @@ public enum class MatchGameplayOption(
       0 -> MATCH_OPTION_UNKNOWN
       1 -> MATCH_OPTION_SPECIFIC_GIFT
       2 -> MATCH_OPTION_ICE_SHOWDOWN
+      5 -> MATCH_OPTION_GOOFY_EFFECT
       else -> null
     }
   }

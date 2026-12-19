@@ -7,6 +7,8 @@
 
 package com.eulerstream.webcast.v3.webcast.model.live.match
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.BattleItemCardQueueType
+import com.eulerstream.webcast.v3.webcast.model.`data`.BattleItemCardType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -34,13 +36,14 @@ import okio.ByteString
 public class EffectingCardQueue(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.BattleItemCardQueueType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "queueType",
     schemaIndex = 0,
   )
-  public val queue_type: Int = 0,
-  valid_card_types: List<Int> = emptyList(),
+  public val queue_type:
+      BattleItemCardQueueType = BattleItemCardQueueType.BATTLE_ITEM_CARD_QUEUE_UNKNOWN,
+  valid_card_types: List<BattleItemCardType> = emptyList(),
   card_queue: List<EffectingCardQueueItem> = emptyList(),
   @field:WireField(
     tag = 4,
@@ -54,12 +57,13 @@ public class EffectingCardQueue(
 ) : Message<EffectingCardQueue, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
-    label = WireField.Label.PACKED,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.BattleItemCardType#ADAPTER",
+    label = WireField.Label.REPEATED,
     jsonName = "validCardTypes",
     schemaIndex = 1,
   )
-  public val valid_card_types: List<Int> = immutableCopyOf("valid_card_types", valid_card_types)
+  public val valid_card_types: List<BattleItemCardType> =
+      immutableCopyOf("valid_card_types", valid_card_types)
 
   @field:WireField(
     tag = 3,
@@ -110,8 +114,8 @@ public class EffectingCardQueue(
   }
 
   public fun copy(
-    queue_type: Int = this.queue_type,
-    valid_card_types: List<Int> = this.valid_card_types,
+    queue_type: BattleItemCardQueueType = this.queue_type,
+    valid_card_types: List<BattleItemCardType> = this.valid_card_types,
     card_queue: List<EffectingCardQueueItem> = this.card_queue,
     queue_version: Long = this.queue_version,
     unknownFields: ByteString = this.unknownFields,
@@ -130,10 +134,10 @@ public class EffectingCardQueue(
     ) {
       override fun encodedSize(`value`: EffectingCardQueue): Int {
         var size = value.unknownFields.size
-        if (value.queue_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.queue_type)
+        if (value.queue_type != com.eulerstream.webcast.v3.webcast.model.`data`.BattleItemCardQueueType.BATTLE_ITEM_CARD_QUEUE_UNKNOWN) {
+          size += BattleItemCardQueueType.ADAPTER.encodedSizeWithTag(1, value.queue_type)
         }
-        size += ProtoAdapter.INT32.asPacked().encodedSizeWithTag(2, value.valid_card_types)
+        size += BattleItemCardType.ADAPTER.asRepeated().encodedSizeWithTag(2, value.valid_card_types)
         size += EffectingCardQueueItem.ADAPTER.asRepeated().encodedSizeWithTag(3, value.card_queue)
         if (value.queue_version != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(4, value.queue_version)
@@ -142,10 +146,10 @@ public class EffectingCardQueue(
       }
 
       override fun encode(writer: ProtoWriter, `value`: EffectingCardQueue) {
-        if (value.queue_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.queue_type)
+        if (value.queue_type != com.eulerstream.webcast.v3.webcast.model.`data`.BattleItemCardQueueType.BATTLE_ITEM_CARD_QUEUE_UNKNOWN) {
+          BattleItemCardQueueType.ADAPTER.encodeWithTag(writer, 1, value.queue_type)
         }
-        ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.valid_card_types)
+        BattleItemCardType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.valid_card_types)
         EffectingCardQueueItem.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.card_queue)
         if (value.queue_version != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 4, value.queue_version)
@@ -159,29 +163,28 @@ public class EffectingCardQueue(
           ProtoAdapter.INT64.encodeWithTag(writer, 4, value.queue_version)
         }
         EffectingCardQueueItem.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.card_queue)
-        ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.valid_card_types)
-        if (value.queue_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.queue_type)
+        BattleItemCardType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.valid_card_types)
+        if (value.queue_type != com.eulerstream.webcast.v3.webcast.model.`data`.BattleItemCardQueueType.BATTLE_ITEM_CARD_QUEUE_UNKNOWN) {
+          BattleItemCardQueueType.ADAPTER.encodeWithTag(writer, 1, value.queue_type)
         }
       }
 
       override fun decode(reader: ProtoReader): EffectingCardQueue {
-        var queue_type: Int = 0
-        var valid_card_types: MutableList<Int>? = null
+        var queue_type: BattleItemCardQueueType = BattleItemCardQueueType.BATTLE_ITEM_CARD_QUEUE_UNKNOWN
+        val valid_card_types = mutableListOf<BattleItemCardType>()
         val card_queue = mutableListOf<EffectingCardQueueItem>()
         var queue_version: Long = 0L
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> queue_type = ProtoAdapter.INT32.decode(reader)
-            2 -> {
-              if (valid_card_types == null) {
-                val minimumByteSize = 1
-                val initialCapacity = (reader.nextFieldMinLengthInBytes() / minimumByteSize)
-                  .coerceAtMost(Int.MAX_VALUE.toLong())
-                  .toInt()
-                valid_card_types = ArrayList(initialCapacity)
-              }
-              valid_card_types!!.add(ProtoAdapter.INT32.decode(reader))
+            1 -> try {
+              queue_type = BattleItemCardQueueType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            2 -> try {
+              BattleItemCardType.ADAPTER.tryDecode(reader, valid_card_types)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
             }
             3 -> card_queue.add(EffectingCardQueueItem.ADAPTER.decode(reader))
             4 -> queue_version = ProtoAdapter.INT64.decode(reader)
@@ -190,7 +193,7 @@ public class EffectingCardQueue(
         }
         return EffectingCardQueue(
           queue_type = queue_type,
-          valid_card_types = valid_card_types ?: listOf(),
+          valid_card_types = valid_card_types,
           card_queue = card_queue,
           queue_version = queue_version,
           unknownFields = unknownFields

@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum ReserveReplyStatus implements WireEnum {
   RESERVE_REPLY_STATUS_UNKNOWN(0),
 
-  WAIT_FORME(1);
+  RESERVE_REPLY_STATUS_UNKNOWN_947A4C87(0),
+
+  WAIT_FORME(1),
+
+  WAIT_FOR_ME(1);
 
   public static final ProtoAdapter<ReserveReplyStatus> ADAPTER = new ProtoAdapter_ReserveReplyStatus();
 

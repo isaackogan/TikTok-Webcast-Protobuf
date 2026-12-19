@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum BadgeExhibitionType implements WireEnum {
   BADGE(0),
 
-  IDENTITY_LABEL(1);
+  BADGE_EXHIBITION_TYPE_BADGE(0),
+
+  IDENTITY_LABEL(1),
+
+  BADGE_EXHIBITION_TYPE_IDENTITY_LABEL(1);
 
   public static final ProtoAdapter<BadgeExhibitionType> ADAPTER = new ProtoAdapter_BadgeExhibitionType();
 

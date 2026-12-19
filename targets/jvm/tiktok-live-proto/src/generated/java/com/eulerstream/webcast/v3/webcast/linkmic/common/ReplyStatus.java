@@ -71,7 +71,11 @@ public enum ReplyStatus implements WireEnum {
 
   REFUSE_IN_VIEWER_WISHES_PROCESSING(30),
 
-  REFUSE_IN_COHOST_WITH_GUEST(31);
+  REFUSE_IN_COHOST_WITH_GUEST(31),
+
+  REFUSE_SERVER_IN_COHOST_WITH_GUEST(33),
+
+  REFUSE_SERVER_EXCEPTION(34);
 
   public static final ProtoAdapter<ReplyStatus> ADAPTER = new ProtoAdapter_ReplyStatus();
 
@@ -118,6 +122,8 @@ public enum ReplyStatus implements WireEnum {
       case 29: return REFUSE_IN_CATCH_BEANS_PROCESSING;
       case 30: return REFUSE_IN_VIEWER_WISHES_PROCESSING;
       case 31: return REFUSE_IN_COHOST_WITH_GUEST;
+      case 33: return REFUSE_SERVER_IN_COHOST_WITH_GUEST;
+      case 34: return REFUSE_SERVER_EXCEPTION;
       default: return null;
     }
   }

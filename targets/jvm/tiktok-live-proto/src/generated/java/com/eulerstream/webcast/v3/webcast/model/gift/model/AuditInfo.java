@@ -2,6 +2,7 @@
 // Source: webcast.model.gift.model.AuditInfo in webcast/model/gift/model.proto
 package com.eulerstream.webcast.v3.webcast.model.gift.model;
 
+import com.eulerstream.webcast.v3.webcast.model.data.Goal_AuditInfo_AuditTaskType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -36,19 +36,23 @@ public final class AuditInfo extends Message<AuditInfo, AuditInfo.Builder> {
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.Goal_AuditInfo_AuditTaskType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "taskType"
   )
-  public final int task_type;
+  public final Goal_AuditInfo_AuditTaskType task_type;
 
-  public AuditInfo(long violation_id, int task_type) {
+  public AuditInfo(long violation_id, Goal_AuditInfo_AuditTaskType task_type) {
     this(violation_id, task_type, ByteString.EMPTY);
   }
 
-  public AuditInfo(long violation_id, int task_type, ByteString unknownFields) {
+  public AuditInfo(long violation_id, Goal_AuditInfo_AuditTaskType task_type,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.violation_id = violation_id;
+    if (task_type == null) {
+      throw new IllegalArgumentException("task_type == null");
+    }
     this.task_type = task_type;
   }
 
@@ -77,7 +81,7 @@ public final class AuditInfo extends Message<AuditInfo, AuditInfo.Builder> {
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + Long.hashCode(violation_id);
-      result = result * 37 + Integer.hashCode(task_type);
+      result = result * 37 + (task_type != null ? task_type.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -87,18 +91,18 @@ public final class AuditInfo extends Message<AuditInfo, AuditInfo.Builder> {
   public String toString() {
     StringBuilder builder = new StringBuilder();
     builder.append(", violation_id=").append(violation_id);
-    builder.append(", task_type=").append(task_type);
+    if (task_type != null) builder.append(", task_type=").append(task_type);
     return builder.replace(0, 2, "AuditInfo{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<AuditInfo, Builder> {
     public long violation_id;
 
-    public int task_type;
+    public Goal_AuditInfo_AuditTaskType task_type;
 
     public Builder() {
       violation_id = 0L;
-      task_type = 0;
+      task_type = Goal_AuditInfo_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT;
     }
 
     public Builder violation_id(long violation_id) {
@@ -106,7 +110,7 @@ public final class AuditInfo extends Message<AuditInfo, AuditInfo.Builder> {
       return this;
     }
 
-    public Builder task_type(int task_type) {
+    public Builder task_type(Goal_AuditInfo_AuditTaskType task_type) {
       this.task_type = task_type;
       return this;
     }
@@ -128,8 +132,8 @@ public final class AuditInfo extends Message<AuditInfo, AuditInfo.Builder> {
       if (!Objects.equals(value.violation_id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(1, value.violation_id);
       }
-      if (!Objects.equals(value.task_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.task_type);
+      if (!Objects.equals(value.task_type, Goal_AuditInfo_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT)) {
+        result += Goal_AuditInfo_AuditTaskType.ADAPTER.encodedSizeWithTag(2, value.task_type);
       }
       result += value.unknownFields().size();
       return result;
@@ -138,14 +142,14 @@ public final class AuditInfo extends Message<AuditInfo, AuditInfo.Builder> {
     @Override
     public void encode(ProtoWriter writer, AuditInfo value) throws IOException {
       if (!Objects.equals(value.violation_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.violation_id);
-      if (!Objects.equals(value.task_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.task_type);
+      if (!Objects.equals(value.task_type, Goal_AuditInfo_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT)) Goal_AuditInfo_AuditTaskType.ADAPTER.encodeWithTag(writer, 2, value.task_type);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, AuditInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.task_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.task_type);
+      if (!Objects.equals(value.task_type, Goal_AuditInfo_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT)) Goal_AuditInfo_AuditTaskType.ADAPTER.encodeWithTag(writer, 2, value.task_type);
       if (!Objects.equals(value.violation_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.violation_id);
     }
 
@@ -156,7 +160,14 @@ public final class AuditInfo extends Message<AuditInfo, AuditInfo.Builder> {
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.violation_id(ProtoAdapter.INT64.decode(reader)); break;
-          case 2: builder.task_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 2: {
+            try {
+              builder.task_type(Goal_AuditInfo_AuditTaskType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

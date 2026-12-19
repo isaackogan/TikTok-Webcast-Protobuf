@@ -20,11 +20,17 @@ public enum class PollKind(
   override val `value`: Int,
 ) : WireEnum {
   POLL_KIND_NORMAL(0),
+  POLL_KIND_NORMAL_388068FE(0),
   POLL_KIND_GIFT(1),
+  POLL_KIND_GIFT_2E57A2C8(1),
   CUSTOMIZABLE(2),
+  POLL_KIND_CUSTOMIZABLE(2),
   CUSTOMIZABLE_GIFT(3),
+  POLL_KIND_CUSTOMIZABLE_GIFT(3),
   QUICK_GIFT(4),
+  POLL_KIND_QUICK_GIFT(4),
   EMOTE(5),
+  POLL_KIND_EMOTE(5),
   ;
 
   public companion object {
@@ -40,11 +46,17 @@ public enum class PollKind(
     @JvmStatic
     public fun fromValue(`value`: Int): PollKind? = when (`value`) {
       0 -> POLL_KIND_NORMAL
+      0 -> POLL_KIND_NORMAL_388068FE
       1 -> POLL_KIND_GIFT
+      1 -> POLL_KIND_GIFT_2E57A2C8
       2 -> CUSTOMIZABLE
+      2 -> POLL_KIND_CUSTOMIZABLE
       3 -> CUSTOMIZABLE_GIFT
+      3 -> POLL_KIND_CUSTOMIZABLE_GIFT
       4 -> QUICK_GIFT
+      4 -> POLL_KIND_QUICK_GIFT
       5 -> EMOTE
+      5 -> POLL_KIND_EMOTE
       else -> null
     }
   }

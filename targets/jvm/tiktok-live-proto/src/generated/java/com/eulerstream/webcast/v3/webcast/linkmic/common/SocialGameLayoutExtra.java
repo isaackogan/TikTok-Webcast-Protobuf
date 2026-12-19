@@ -12,7 +12,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -28,19 +27,19 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameID#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "gameId"
   )
-  public final int game_id;
+  public final SocialGameID game_id;
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameJustDanceStatus#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "gameJustDanceStatus"
   )
-  public final int game_just_dance_status;
+  public final SocialGameJustDanceStatus game_just_dance_status;
 
   @WireField(
       tag = 3,
@@ -90,34 +89,115 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
   )
   public final String optional_loki_resource_id;
 
-  public SocialGameLayoutExtra(int game_id, int game_just_dance_status, long game_session_id,
-      long game_start_play_ms, long game_option_id, String loki_panel_name,
-      String required_loki_resource_id, String optional_loki_resource_id) {
-    this(game_id, game_just_dance_status, game_session_id, game_start_play_ms, game_option_id, loki_panel_name, required_loki_resource_id, optional_loki_resource_id, ByteString.EMPTY);
-  }
+  @WireField(
+      tag = 9,
+      adapter = "com.squareup.wire.ProtoAdapter#INT64",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "lokiUpdateTs"
+  )
+  public final long loki_update_ts;
 
-  public SocialGameLayoutExtra(int game_id, int game_just_dance_status, long game_session_id,
-      long game_start_play_ms, long game_option_id, String loki_panel_name,
-      String required_loki_resource_id, String optional_loki_resource_id,
-      ByteString unknownFields) {
+  @WireField(
+      tag = 10,
+      adapter = "com.squareup.wire.ProtoAdapter#STRING",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "externalRoomId"
+  )
+  public final String external_room_id;
+
+  @WireField(
+      tag = 11,
+      adapter = "com.squareup.wire.ProtoAdapter#STRING",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "externalRoundId"
+  )
+  public final String external_round_id;
+
+  @WireField(
+      tag = 12,
+      adapter = "com.squareup.wire.ProtoAdapter#INT64",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "socialGameId"
+  )
+  public final long social_game_id;
+
+  @WireField(
+      tag = 13,
+      adapter = "com.squareup.wire.ProtoAdapter#INT64",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "gameProviderId"
+  )
+  public final long game_provider_id;
+
+  @WireField(
+      tag = 14,
+      adapter = "com.squareup.wire.ProtoAdapter#INT64",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "externalGameId"
+  )
+  public final long external_game_id;
+
+  @WireField(
+      tag = 15,
+      adapter = "com.squareup.wire.ProtoAdapter#STRING",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "streamId"
+  )
+  public final String stream_id;
+
+  @WireField(
+      tag = 16,
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameStatus#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "gameStatus"
+  )
+  public final SocialGameStatus game_status;
+
+  public SocialGameLayoutExtra(Builder builder, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
-    this.game_id = game_id;
-    this.game_just_dance_status = game_just_dance_status;
-    this.game_session_id = game_session_id;
-    this.game_start_play_ms = game_start_play_ms;
-    this.game_option_id = game_option_id;
-    if (loki_panel_name == null) {
-      throw new IllegalArgumentException("loki_panel_name == null");
+    if (builder.game_id == null) {
+      throw new IllegalArgumentException("builder.game_id == null");
     }
-    this.loki_panel_name = loki_panel_name;
-    if (required_loki_resource_id == null) {
-      throw new IllegalArgumentException("required_loki_resource_id == null");
+    this.game_id = builder.game_id;
+    if (builder.game_just_dance_status == null) {
+      throw new IllegalArgumentException("builder.game_just_dance_status == null");
     }
-    this.required_loki_resource_id = required_loki_resource_id;
-    if (optional_loki_resource_id == null) {
-      throw new IllegalArgumentException("optional_loki_resource_id == null");
+    this.game_just_dance_status = builder.game_just_dance_status;
+    this.game_session_id = builder.game_session_id;
+    this.game_start_play_ms = builder.game_start_play_ms;
+    this.game_option_id = builder.game_option_id;
+    if (builder.loki_panel_name == null) {
+      throw new IllegalArgumentException("builder.loki_panel_name == null");
     }
-    this.optional_loki_resource_id = optional_loki_resource_id;
+    this.loki_panel_name = builder.loki_panel_name;
+    if (builder.required_loki_resource_id == null) {
+      throw new IllegalArgumentException("builder.required_loki_resource_id == null");
+    }
+    this.required_loki_resource_id = builder.required_loki_resource_id;
+    if (builder.optional_loki_resource_id == null) {
+      throw new IllegalArgumentException("builder.optional_loki_resource_id == null");
+    }
+    this.optional_loki_resource_id = builder.optional_loki_resource_id;
+    this.loki_update_ts = builder.loki_update_ts;
+    if (builder.external_room_id == null) {
+      throw new IllegalArgumentException("builder.external_room_id == null");
+    }
+    this.external_room_id = builder.external_room_id;
+    if (builder.external_round_id == null) {
+      throw new IllegalArgumentException("builder.external_round_id == null");
+    }
+    this.external_round_id = builder.external_round_id;
+    this.social_game_id = builder.social_game_id;
+    this.game_provider_id = builder.game_provider_id;
+    this.external_game_id = builder.external_game_id;
+    if (builder.stream_id == null) {
+      throw new IllegalArgumentException("builder.stream_id == null");
+    }
+    this.stream_id = builder.stream_id;
+    if (builder.game_status == null) {
+      throw new IllegalArgumentException("builder.game_status == null");
+    }
+    this.game_status = builder.game_status;
   }
 
   @Override
@@ -131,6 +211,14 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
     builder.loki_panel_name = loki_panel_name;
     builder.required_loki_resource_id = required_loki_resource_id;
     builder.optional_loki_resource_id = optional_loki_resource_id;
+    builder.loki_update_ts = loki_update_ts;
+    builder.external_room_id = external_room_id;
+    builder.external_round_id = external_round_id;
+    builder.social_game_id = social_game_id;
+    builder.game_provider_id = game_provider_id;
+    builder.external_game_id = external_game_id;
+    builder.stream_id = stream_id;
+    builder.game_status = game_status;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -148,7 +236,15 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
         && Internal.equals(game_option_id, o.game_option_id)
         && Internal.equals(loki_panel_name, o.loki_panel_name)
         && Internal.equals(required_loki_resource_id, o.required_loki_resource_id)
-        && Internal.equals(optional_loki_resource_id, o.optional_loki_resource_id);
+        && Internal.equals(optional_loki_resource_id, o.optional_loki_resource_id)
+        && Internal.equals(loki_update_ts, o.loki_update_ts)
+        && Internal.equals(external_room_id, o.external_room_id)
+        && Internal.equals(external_round_id, o.external_round_id)
+        && Internal.equals(social_game_id, o.social_game_id)
+        && Internal.equals(game_provider_id, o.game_provider_id)
+        && Internal.equals(external_game_id, o.external_game_id)
+        && Internal.equals(stream_id, o.stream_id)
+        && Internal.equals(game_status, o.game_status);
   }
 
   @Override
@@ -156,14 +252,22 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(game_id);
-      result = result * 37 + Integer.hashCode(game_just_dance_status);
+      result = result * 37 + (game_id != null ? game_id.hashCode() : 0);
+      result = result * 37 + (game_just_dance_status != null ? game_just_dance_status.hashCode() : 0);
       result = result * 37 + Long.hashCode(game_session_id);
       result = result * 37 + Long.hashCode(game_start_play_ms);
       result = result * 37 + Long.hashCode(game_option_id);
       result = result * 37 + (loki_panel_name != null ? loki_panel_name.hashCode() : 0);
       result = result * 37 + (required_loki_resource_id != null ? required_loki_resource_id.hashCode() : 0);
       result = result * 37 + (optional_loki_resource_id != null ? optional_loki_resource_id.hashCode() : 0);
+      result = result * 37 + Long.hashCode(loki_update_ts);
+      result = result * 37 + (external_room_id != null ? external_room_id.hashCode() : 0);
+      result = result * 37 + (external_round_id != null ? external_round_id.hashCode() : 0);
+      result = result * 37 + Long.hashCode(social_game_id);
+      result = result * 37 + Long.hashCode(game_provider_id);
+      result = result * 37 + Long.hashCode(external_game_id);
+      result = result * 37 + (stream_id != null ? stream_id.hashCode() : 0);
+      result = result * 37 + (game_status != null ? game_status.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -172,21 +276,29 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", game_id=").append(game_id);
-    builder.append(", game_just_dance_status=").append(game_just_dance_status);
+    if (game_id != null) builder.append(", game_id=").append(game_id);
+    if (game_just_dance_status != null) builder.append(", game_just_dance_status=").append(game_just_dance_status);
     builder.append(", game_session_id=").append(game_session_id);
     builder.append(", game_start_play_ms=").append(game_start_play_ms);
     builder.append(", game_option_id=").append(game_option_id);
     if (loki_panel_name != null) builder.append(", loki_panel_name=").append(Internal.sanitize(loki_panel_name));
     if (required_loki_resource_id != null) builder.append(", required_loki_resource_id=").append(Internal.sanitize(required_loki_resource_id));
     if (optional_loki_resource_id != null) builder.append(", optional_loki_resource_id=").append(Internal.sanitize(optional_loki_resource_id));
+    builder.append(", loki_update_ts=").append(loki_update_ts);
+    if (external_room_id != null) builder.append(", external_room_id=").append(Internal.sanitize(external_room_id));
+    if (external_round_id != null) builder.append(", external_round_id=").append(Internal.sanitize(external_round_id));
+    builder.append(", social_game_id=").append(social_game_id);
+    builder.append(", game_provider_id=").append(game_provider_id);
+    builder.append(", external_game_id=").append(external_game_id);
+    if (stream_id != null) builder.append(", stream_id=").append(Internal.sanitize(stream_id));
+    if (game_status != null) builder.append(", game_status=").append(game_status);
     return builder.replace(0, 2, "SocialGameLayoutExtra{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<SocialGameLayoutExtra, Builder> {
-    public int game_id;
+    public SocialGameID game_id;
 
-    public int game_just_dance_status;
+    public SocialGameJustDanceStatus game_just_dance_status;
 
     public long game_session_id;
 
@@ -200,23 +312,47 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
 
     public String optional_loki_resource_id;
 
+    public long loki_update_ts;
+
+    public String external_room_id;
+
+    public String external_round_id;
+
+    public long social_game_id;
+
+    public long game_provider_id;
+
+    public long external_game_id;
+
+    public String stream_id;
+
+    public SocialGameStatus game_status;
+
     public Builder() {
-      game_id = 0;
-      game_just_dance_status = 0;
+      game_id = SocialGameID.SOCIAL_GAME_ID_NONE;
+      game_just_dance_status = SocialGameJustDanceStatus.SOCIAL_GAME_JUST_DANCE_STATUS_NONE;
       game_session_id = 0L;
       game_start_play_ms = 0L;
       game_option_id = 0L;
       loki_panel_name = "";
       required_loki_resource_id = "";
       optional_loki_resource_id = "";
+      loki_update_ts = 0L;
+      external_room_id = "";
+      external_round_id = "";
+      social_game_id = 0L;
+      game_provider_id = 0L;
+      external_game_id = 0L;
+      stream_id = "";
+      game_status = SocialGameStatus.SOCIAL_GAME_STATUS_NONE;
     }
 
-    public Builder game_id(int game_id) {
+    public Builder game_id(SocialGameID game_id) {
       this.game_id = game_id;
       return this;
     }
 
-    public Builder game_just_dance_status(int game_just_dance_status) {
+    public Builder game_just_dance_status(SocialGameJustDanceStatus game_just_dance_status) {
       this.game_just_dance_status = game_just_dance_status;
       return this;
     }
@@ -251,9 +387,49 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
       return this;
     }
 
+    public Builder loki_update_ts(long loki_update_ts) {
+      this.loki_update_ts = loki_update_ts;
+      return this;
+    }
+
+    public Builder external_room_id(String external_room_id) {
+      this.external_room_id = external_room_id;
+      return this;
+    }
+
+    public Builder external_round_id(String external_round_id) {
+      this.external_round_id = external_round_id;
+      return this;
+    }
+
+    public Builder social_game_id(long social_game_id) {
+      this.social_game_id = social_game_id;
+      return this;
+    }
+
+    public Builder game_provider_id(long game_provider_id) {
+      this.game_provider_id = game_provider_id;
+      return this;
+    }
+
+    public Builder external_game_id(long external_game_id) {
+      this.external_game_id = external_game_id;
+      return this;
+    }
+
+    public Builder stream_id(String stream_id) {
+      this.stream_id = stream_id;
+      return this;
+    }
+
+    public Builder game_status(SocialGameStatus game_status) {
+      this.game_status = game_status;
+      return this;
+    }
+
     @Override
     public SocialGameLayoutExtra build() {
-      return new SocialGameLayoutExtra(game_id, game_just_dance_status, game_session_id, game_start_play_ms, game_option_id, loki_panel_name, required_loki_resource_id, optional_loki_resource_id, super.buildUnknownFields());
+      return new SocialGameLayoutExtra(this, super.buildUnknownFields());
     }
   }
 
@@ -265,11 +441,11 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
     @Override
     public int encodedSize(SocialGameLayoutExtra value) {
       int result = 0;
-      if (!Objects.equals(value.game_id, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.game_id);
+      if (!Objects.equals(value.game_id, SocialGameID.SOCIAL_GAME_ID_NONE)) {
+        result += SocialGameID.ADAPTER.encodedSizeWithTag(1, value.game_id);
       }
-      if (!Objects.equals(value.game_just_dance_status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.game_just_dance_status);
+      if (!Objects.equals(value.game_just_dance_status, SocialGameJustDanceStatus.SOCIAL_GAME_JUST_DANCE_STATUS_NONE)) {
+        result += SocialGameJustDanceStatus.ADAPTER.encodedSizeWithTag(2, value.game_just_dance_status);
       }
       if (!Objects.equals(value.game_session_id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(3, value.game_session_id);
@@ -289,34 +465,74 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
       if (!Objects.equals(value.optional_loki_resource_id, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(8, value.optional_loki_resource_id);
       }
+      if (!Objects.equals(value.loki_update_ts, 0L)) {
+        result += ProtoAdapter.INT64.encodedSizeWithTag(9, value.loki_update_ts);
+      }
+      if (!Objects.equals(value.external_room_id, "")) {
+        result += ProtoAdapter.STRING.encodedSizeWithTag(10, value.external_room_id);
+      }
+      if (!Objects.equals(value.external_round_id, "")) {
+        result += ProtoAdapter.STRING.encodedSizeWithTag(11, value.external_round_id);
+      }
+      if (!Objects.equals(value.social_game_id, 0L)) {
+        result += ProtoAdapter.INT64.encodedSizeWithTag(12, value.social_game_id);
+      }
+      if (!Objects.equals(value.game_provider_id, 0L)) {
+        result += ProtoAdapter.INT64.encodedSizeWithTag(13, value.game_provider_id);
+      }
+      if (!Objects.equals(value.external_game_id, 0L)) {
+        result += ProtoAdapter.INT64.encodedSizeWithTag(14, value.external_game_id);
+      }
+      if (!Objects.equals(value.stream_id, "")) {
+        result += ProtoAdapter.STRING.encodedSizeWithTag(15, value.stream_id);
+      }
+      if (!Objects.equals(value.game_status, SocialGameStatus.SOCIAL_GAME_STATUS_NONE)) {
+        result += SocialGameStatus.ADAPTER.encodedSizeWithTag(16, value.game_status);
+      }
       result += value.unknownFields().size();
       return result;
     }
 
     @Override
     public void encode(ProtoWriter writer, SocialGameLayoutExtra value) throws IOException {
-      if (!Objects.equals(value.game_id, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_id);
-      if (!Objects.equals(value.game_just_dance_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.game_just_dance_status);
+      if (!Objects.equals(value.game_id, SocialGameID.SOCIAL_GAME_ID_NONE)) SocialGameID.ADAPTER.encodeWithTag(writer, 1, value.game_id);
+      if (!Objects.equals(value.game_just_dance_status, SocialGameJustDanceStatus.SOCIAL_GAME_JUST_DANCE_STATUS_NONE)) SocialGameJustDanceStatus.ADAPTER.encodeWithTag(writer, 2, value.game_just_dance_status);
       if (!Objects.equals(value.game_session_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.game_session_id);
       if (!Objects.equals(value.game_start_play_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.game_start_play_ms);
       if (!Objects.equals(value.game_option_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.game_option_id);
       if (!Objects.equals(value.loki_panel_name, "")) ProtoAdapter.STRING.encodeWithTag(writer, 6, value.loki_panel_name);
       if (!Objects.equals(value.required_loki_resource_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.required_loki_resource_id);
       if (!Objects.equals(value.optional_loki_resource_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 8, value.optional_loki_resource_id);
+      if (!Objects.equals(value.loki_update_ts, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 9, value.loki_update_ts);
+      if (!Objects.equals(value.external_room_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 10, value.external_room_id);
+      if (!Objects.equals(value.external_round_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 11, value.external_round_id);
+      if (!Objects.equals(value.social_game_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 12, value.social_game_id);
+      if (!Objects.equals(value.game_provider_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 13, value.game_provider_id);
+      if (!Objects.equals(value.external_game_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 14, value.external_game_id);
+      if (!Objects.equals(value.stream_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 15, value.stream_id);
+      if (!Objects.equals(value.game_status, SocialGameStatus.SOCIAL_GAME_STATUS_NONE)) SocialGameStatus.ADAPTER.encodeWithTag(writer, 16, value.game_status);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, SocialGameLayoutExtra value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.game_status, SocialGameStatus.SOCIAL_GAME_STATUS_NONE)) SocialGameStatus.ADAPTER.encodeWithTag(writer, 16, value.game_status);
+      if (!Objects.equals(value.stream_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 15, value.stream_id);
+      if (!Objects.equals(value.external_game_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 14, value.external_game_id);
+      if (!Objects.equals(value.game_provider_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 13, value.game_provider_id);
+      if (!Objects.equals(value.social_game_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 12, value.social_game_id);
+      if (!Objects.equals(value.external_round_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 11, value.external_round_id);
+      if (!Objects.equals(value.external_room_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 10, value.external_room_id);
+      if (!Objects.equals(value.loki_update_ts, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 9, value.loki_update_ts);
       if (!Objects.equals(value.optional_loki_resource_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 8, value.optional_loki_resource_id);
       if (!Objects.equals(value.required_loki_resource_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.required_loki_resource_id);
       if (!Objects.equals(value.loki_panel_name, "")) ProtoAdapter.STRING.encodeWithTag(writer, 6, value.loki_panel_name);
       if (!Objects.equals(value.game_option_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.game_option_id);
       if (!Objects.equals(value.game_start_play_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.game_start_play_ms);
       if (!Objects.equals(value.game_session_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.game_session_id);
-      if (!Objects.equals(value.game_just_dance_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.game_just_dance_status);
-      if (!Objects.equals(value.game_id, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_id);
+      if (!Objects.equals(value.game_just_dance_status, SocialGameJustDanceStatus.SOCIAL_GAME_JUST_DANCE_STATUS_NONE)) SocialGameJustDanceStatus.ADAPTER.encodeWithTag(writer, 2, value.game_just_dance_status);
+      if (!Objects.equals(value.game_id, SocialGameID.SOCIAL_GAME_ID_NONE)) SocialGameID.ADAPTER.encodeWithTag(writer, 1, value.game_id);
     }
 
     @Override
@@ -325,14 +541,43 @@ public final class SocialGameLayoutExtra extends Message<SocialGameLayoutExtra, 
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.game_id(ProtoAdapter.INT32.decode(reader)); break;
-          case 2: builder.game_just_dance_status(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.game_id(SocialGameID.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 2: {
+            try {
+              builder.game_just_dance_status(SocialGameJustDanceStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 3: builder.game_session_id(ProtoAdapter.INT64.decode(reader)); break;
           case 4: builder.game_start_play_ms(ProtoAdapter.INT64.decode(reader)); break;
           case 5: builder.game_option_id(ProtoAdapter.INT64.decode(reader)); break;
           case 6: builder.loki_panel_name(ProtoAdapter.STRING.decode(reader)); break;
           case 7: builder.required_loki_resource_id(ProtoAdapter.STRING.decode(reader)); break;
           case 8: builder.optional_loki_resource_id(ProtoAdapter.STRING.decode(reader)); break;
+          case 9: builder.loki_update_ts(ProtoAdapter.INT64.decode(reader)); break;
+          case 10: builder.external_room_id(ProtoAdapter.STRING.decode(reader)); break;
+          case 11: builder.external_round_id(ProtoAdapter.STRING.decode(reader)); break;
+          case 12: builder.social_game_id(ProtoAdapter.INT64.decode(reader)); break;
+          case 13: builder.game_provider_id(ProtoAdapter.INT64.decode(reader)); break;
+          case 14: builder.external_game_id(ProtoAdapter.INT64.decode(reader)); break;
+          case 15: builder.stream_id(ProtoAdapter.STRING.decode(reader)); break;
+          case 16: {
+            try {
+              builder.game_status(SocialGameStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

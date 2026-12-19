@@ -19,7 +19,7 @@ import kotlin.Suppress
 public enum class LayoutStyle(
   override val `value`: Int,
 ) : WireEnum {
-  UNDEFINED(0),
+  LAYOUT_STYLE_UNDEFINED(0),
   OVERLAPPING_FLOW(1),
   OVERLAPPING_FIXED(2),
   GRID_FLOW(3),
@@ -31,14 +31,14 @@ public enum class LayoutStyle(
     public val ADAPTER: ProtoAdapter<LayoutStyle> = object : EnumAdapter<LayoutStyle>(
       LayoutStyle::class, 
       PROTO_3, 
-      LayoutStyle.UNDEFINED
+      LayoutStyle.LAYOUT_STYLE_UNDEFINED
     ) {
       override fun fromValue(`value`: Int): LayoutStyle? = LayoutStyle.fromValue(`value`)
     }
 
     @JvmStatic
     public fun fromValue(`value`: Int): LayoutStyle? = when (`value`) {
-      0 -> UNDEFINED
+      0 -> LAYOUT_STYLE_UNDEFINED
       1 -> OVERLAPPING_FLOW
       2 -> OVERLAPPING_FIXED
       3 -> GRID_FLOW

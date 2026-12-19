@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum TimerDetail_AntidirtStatus implements WireEnum {
   TIMER_DETAIL_ANTIDIRT_STATUS_PASS(0),
 
-  TIMER_DETAIL_ANTIDIRT_STATUS_FAILED(1);
+  TIMER_DETAIL_ANTIDIRT_STATUS_PASS_470402BD(0),
+
+  TIMER_DETAIL_ANTIDIRT_STATUS_FAILED(1),
+
+  TIMER_DETAIL_ANTIDIRT_STATUS_FAILED_ECA56917(1);
 
   public static final ProtoAdapter<TimerDetail_AntidirtStatus> ADAPTER = new ProtoAdapter_TimerDetail_AntidirtStatus();
 

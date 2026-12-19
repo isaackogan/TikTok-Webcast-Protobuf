@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum RivalExtraInfo_AnchorLayer implements WireEnum {
   ANCHOR_LAYER_UNKNOWN(0),
 
+  RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_UNKNOWN(0),
+
   ANCHOR_LAYER_TOP(1),
 
-  ANCHOR_LAYER_SMALL(2);
+  RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_TOP(1),
+
+  ANCHOR_LAYER_SMALL(2),
+
+  RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_SMALL(2);
 
   public static final ProtoAdapter<RivalExtraInfo_AnchorLayer> ADAPTER = new ProtoAdapter_RivalExtraInfo_AnchorLayer();
 

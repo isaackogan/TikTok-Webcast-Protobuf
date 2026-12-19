@@ -46,6 +46,15 @@ public enum class JumpPage(
   PK_GTE_3(24),
   GIFT_LIST(25),
   RANK_STICKER_SETTING(26),
+  AI_SCRIPT_SETTING(27),
+  GAME_PRANK(28),
+  REF_REVENUE_SCHEMA(29),
+  INTERACTIVE_GAME_PLAY(30),
+  AI_CUE_SETTING(31),
+  LIVE_GOAL_REWARD(32),
+  LIVE_GOAL_PIN(33),
+  INTERACTIVE_GAME_DETAIL(34),
+  GAME_HIGHLIGHT_HYPE(35),
   ;
 
   public companion object {
@@ -87,6 +96,15 @@ public enum class JumpPage(
       24 -> PK_GTE_3
       25 -> GIFT_LIST
       26 -> RANK_STICKER_SETTING
+      27 -> AI_SCRIPT_SETTING
+      28 -> GAME_PRANK
+      29 -> REF_REVENUE_SCHEMA
+      30 -> INTERACTIVE_GAME_PLAY
+      31 -> AI_CUE_SETTING
+      32 -> LIVE_GOAL_REWARD
+      33 -> LIVE_GOAL_PIN
+      34 -> INTERACTIVE_GAME_DETAIL
+      35 -> GAME_HIGHLIGHT_HYPE
       else -> null
     }
   }

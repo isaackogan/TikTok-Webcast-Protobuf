@@ -36,11 +36,11 @@ public final class CohostTypeSpotExtra extends Message<CohostTypeSpotExtra, Coho
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.ContentPositionType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "contentType"
   )
-  public final int content_type;
+  public final ContentPositionType content_type;
 
   @WireField(
       tag = 3,
@@ -50,14 +50,18 @@ public final class CohostTypeSpotExtra extends Message<CohostTypeSpotExtra, Coho
   )
   public final int pre_enlarge_spot_id;
 
-  public CohostTypeSpotExtra(boolean is_enlarged, int content_type, int pre_enlarge_spot_id) {
+  public CohostTypeSpotExtra(boolean is_enlarged, ContentPositionType content_type,
+      int pre_enlarge_spot_id) {
     this(is_enlarged, content_type, pre_enlarge_spot_id, ByteString.EMPTY);
   }
 
-  public CohostTypeSpotExtra(boolean is_enlarged, int content_type, int pre_enlarge_spot_id,
-      ByteString unknownFields) {
+  public CohostTypeSpotExtra(boolean is_enlarged, ContentPositionType content_type,
+      int pre_enlarge_spot_id, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.is_enlarged = is_enlarged;
+    if (content_type == null) {
+      throw new IllegalArgumentException("content_type == null");
+    }
     this.content_type = content_type;
     this.pre_enlarge_spot_id = pre_enlarge_spot_id;
   }
@@ -89,7 +93,7 @@ public final class CohostTypeSpotExtra extends Message<CohostTypeSpotExtra, Coho
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + Boolean.hashCode(is_enlarged);
-      result = result * 37 + Integer.hashCode(content_type);
+      result = result * 37 + (content_type != null ? content_type.hashCode() : 0);
       result = result * 37 + Integer.hashCode(pre_enlarge_spot_id);
       super.hashCode = result;
     }
@@ -100,7 +104,7 @@ public final class CohostTypeSpotExtra extends Message<CohostTypeSpotExtra, Coho
   public String toString() {
     StringBuilder builder = new StringBuilder();
     builder.append(", is_enlarged=").append(is_enlarged);
-    builder.append(", content_type=").append(content_type);
+    if (content_type != null) builder.append(", content_type=").append(content_type);
     builder.append(", pre_enlarge_spot_id=").append(pre_enlarge_spot_id);
     return builder.replace(0, 2, "CohostTypeSpotExtra{").append('}').toString();
   }
@@ -108,13 +112,13 @@ public final class CohostTypeSpotExtra extends Message<CohostTypeSpotExtra, Coho
   public static final class Builder extends Message.Builder<CohostTypeSpotExtra, Builder> {
     public boolean is_enlarged;
 
-    public int content_type;
+    public ContentPositionType content_type;
 
     public int pre_enlarge_spot_id;
 
     public Builder() {
       is_enlarged = false;
-      content_type = 0;
+      content_type = ContentPositionType.UNKNOWN;
       pre_enlarge_spot_id = 0;
     }
 
@@ -123,7 +127,7 @@ public final class CohostTypeSpotExtra extends Message<CohostTypeSpotExtra, Coho
       return this;
     }
 
-    public Builder content_type(int content_type) {
+    public Builder content_type(ContentPositionType content_type) {
       this.content_type = content_type;
       return this;
     }
@@ -150,8 +154,8 @@ public final class CohostTypeSpotExtra extends Message<CohostTypeSpotExtra, Coho
       if (!Objects.equals(value.is_enlarged, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(1, value.is_enlarged);
       }
-      if (!Objects.equals(value.content_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.content_type);
+      if (!Objects.equals(value.content_type, ContentPositionType.UNKNOWN)) {
+        result += ContentPositionType.ADAPTER.encodedSizeWithTag(2, value.content_type);
       }
       if (!Objects.equals(value.pre_enlarge_spot_id, 0)) {
         result += ProtoAdapter.INT32.encodedSizeWithTag(3, value.pre_enlarge_spot_id);
@@ -163,7 +167,7 @@ public final class CohostTypeSpotExtra extends Message<CohostTypeSpotExtra, Coho
     @Override
     public void encode(ProtoWriter writer, CohostTypeSpotExtra value) throws IOException {
       if (!Objects.equals(value.is_enlarged, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 1, value.is_enlarged);
-      if (!Objects.equals(value.content_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.content_type);
+      if (!Objects.equals(value.content_type, ContentPositionType.UNKNOWN)) ContentPositionType.ADAPTER.encodeWithTag(writer, 2, value.content_type);
       if (!Objects.equals(value.pre_enlarge_spot_id, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.pre_enlarge_spot_id);
       writer.writeBytes(value.unknownFields());
     }
@@ -172,7 +176,7 @@ public final class CohostTypeSpotExtra extends Message<CohostTypeSpotExtra, Coho
     public void encode(ReverseProtoWriter writer, CohostTypeSpotExtra value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.pre_enlarge_spot_id, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.pre_enlarge_spot_id);
-      if (!Objects.equals(value.content_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.content_type);
+      if (!Objects.equals(value.content_type, ContentPositionType.UNKNOWN)) ContentPositionType.ADAPTER.encodeWithTag(writer, 2, value.content_type);
       if (!Objects.equals(value.is_enlarged, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 1, value.is_enlarged);
     }
 
@@ -183,7 +187,14 @@ public final class CohostTypeSpotExtra extends Message<CohostTypeSpotExtra, Coho
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.is_enlarged(ProtoAdapter.BOOL.decode(reader)); break;
-          case 2: builder.content_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 2: {
+            try {
+              builder.content_type(ContentPositionType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 3: builder.pre_enlarge_spot_id(ProtoAdapter.INT32.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

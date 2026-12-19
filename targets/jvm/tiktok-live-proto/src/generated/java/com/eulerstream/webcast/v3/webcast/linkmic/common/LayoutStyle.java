@@ -9,7 +9,7 @@ import com.squareup.wire.WireEnum;
 import java.lang.Override;
 
 public enum LayoutStyle implements WireEnum {
-  UNDEFINED(0),
+  LAYOUT_STYLE_UNDEFINED(0),
 
   OVERLAPPING_FLOW(1),
 
@@ -32,7 +32,7 @@ public enum LayoutStyle implements WireEnum {
    */
   public static LayoutStyle fromValue(int value) {
     switch (value) {
-      case 0: return UNDEFINED;
+      case 0: return LAYOUT_STYLE_UNDEFINED;
       case 1: return OVERLAPPING_FLOW;
       case 2: return OVERLAPPING_FIXED;
       case 3: return GRID_FLOW;
@@ -48,7 +48,7 @@ public enum LayoutStyle implements WireEnum {
 
   private static final class ProtoAdapter_LayoutStyle extends EnumAdapter<LayoutStyle> {
     ProtoAdapter_LayoutStyle() {
-      super(LayoutStyle.class, Syntax.PROTO_3, LayoutStyle.UNDEFINED);
+      super(LayoutStyle.class, Syntax.PROTO_3, LayoutStyle.LAYOUT_STYLE_UNDEFINED);
     }
 
     @Override

@@ -13,7 +13,7 @@ public enum OptPairStatus implements WireEnum {
 
   OFFLINE(1),
 
-  FINISHED(2);
+  OPT_PAIR_STATUS_FINISHED(2);
 
   public static final ProtoAdapter<OptPairStatus> ADAPTER = new ProtoAdapter_OptPairStatus();
 
@@ -30,7 +30,7 @@ public enum OptPairStatus implements WireEnum {
     switch (value) {
       case 0: return OPT_PAIR_STATUS_UNKNOWN;
       case 1: return OFFLINE;
-      case 2: return FINISHED;
+      case 2: return OPT_PAIR_STATUS_FINISHED;
       default: return null;
     }
   }

@@ -7,12 +7,13 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message.battle
 
-import com.eulerstream.webcast.v3.webcast.model.`data`.BattleInviteType
+import com.eulerstream.webcast.v3.webcast.linkmic.battle_common.BattleInviteType
 import com.eulerstream.webcast.v3.webcast.model.`data`.BattleScene
 import com.eulerstream.webcast.v3.webcast.model.`data`.BattleSettings_BattleStatus
 import com.eulerstream.webcast.v3.webcast.model.`data`.BattleType
 import com.eulerstream.webcast.v3.webcast.model.`data`.IceShowdownSetting
 import com.eulerstream.webcast.v3.webcast.model.`data`.MatchGameplayOption
+import com.eulerstream.webcast.v3.webcast.model.live.match.BattleSeriesContext
 import com.eulerstream.webcast.v3.webcast.model.live.match.GiftModeMeta
 import com.eulerstream.webcast.v3.webcast.model.live.match.GiftModeMetaV2
 import com.eulerstream.webcast.v3.webcast.model.live.match.GoofyEffectInfo
@@ -78,12 +79,12 @@ public class BattleSetting(
   public val status: BattleSettings_BattleStatus = BattleSettings_BattleStatus.BATTLE_NOT_STARTED,
   @field:WireField(
     tag = 6,
-    adapter = "com.eulerstream.webcast.v3.webcast.model.data.BattleInviteType#ADAPTER",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.battle_common.BattleInviteType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "inviteType",
     schemaIndex = 5,
   )
-  public val invite_type: BattleInviteType = BattleInviteType.BATTLE_INVITE_TYPE_NORMAL,
+  public val invite_type: BattleInviteType = BattleInviteType.NORMAL,
   @field:WireField(
     tag = 7,
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.GiftModeMeta#ADAPTER",
@@ -163,6 +164,22 @@ public class BattleSetting(
     schemaIndex = 15,
   )
   public val goofy_effect_info: GoofyEffectInfo? = null,
+  @field:WireField(
+    tag = 17,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.BattleSeriesContext#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "seriesContext",
+    schemaIndex = 16,
+  )
+  public val series_context: BattleSeriesContext? = null,
+  @field:WireField(
+    tag = 18,
+    adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "isNextRoundAccepted",
+    schemaIndex = 17,
+  )
+  public val is_next_round_accepted: Boolean = false,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<BattleSetting, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -191,6 +208,8 @@ public class BattleSetting(
     if (gameplay_option != other.gameplay_option) return false
     if (gift_mode_meta_v2 != other.gift_mode_meta_v2) return false
     if (goofy_effect_info != other.goofy_effect_info) return false
+    if (series_context != other.series_context) return false
+    if (is_next_round_accepted != other.is_next_round_accepted) return false
     return true
   }
 
@@ -214,6 +233,8 @@ public class BattleSetting(
       result = result * 37 + gameplay_option.hashCode()
       result = result * 37 + (gift_mode_meta_v2?.hashCode() ?: 0)
       result = result * 37 + (goofy_effect_info?.hashCode() ?: 0)
+      result = result * 37 + (series_context?.hashCode() ?: 0)
+      result = result * 37 + is_next_round_accepted.hashCode()
       super.hashCode = result
     }
     return result
@@ -237,6 +258,8 @@ public class BattleSetting(
     result += """gameplay_option=$gameplay_option"""
     if (gift_mode_meta_v2 != null) result += """gift_mode_meta_v2=$gift_mode_meta_v2"""
     if (goofy_effect_info != null) result += """goofy_effect_info=$goofy_effect_info"""
+    if (series_context != null) result += """series_context=$series_context"""
+    result += """is_next_round_accepted=$is_next_round_accepted"""
     return result.joinToString(prefix = "BattleSetting{", separator = ", ", postfix = "}")
   }
 
@@ -257,8 +280,10 @@ public class BattleSetting(
     gameplay_option: MatchGameplayOption = this.gameplay_option,
     gift_mode_meta_v2: GiftModeMetaV2? = this.gift_mode_meta_v2,
     goofy_effect_info: GoofyEffectInfo? = this.goofy_effect_info,
+    series_context: BattleSeriesContext? = this.series_context,
+    is_next_round_accepted: Boolean = this.is_next_round_accepted,
     unknownFields: ByteString = this.unknownFields,
-  ): BattleSetting = BattleSetting(battle_id, start_time_ms, duration, channel_id, status, invite_type, gift_mode_meta, battle_type, extra_duration_second, end_time_ms, scene, source_type, ice_showdown_setting, gameplay_option, gift_mode_meta_v2, goofy_effect_info, unknownFields)
+  ): BattleSetting = BattleSetting(battle_id, start_time_ms, duration, channel_id, status, invite_type, gift_mode_meta, battle_type, extra_duration_second, end_time_ms, scene, source_type, ice_showdown_setting, gameplay_option, gift_mode_meta_v2, goofy_effect_info, series_context, is_next_round_accepted, unknownFields)
 
   public companion object {
     @JvmField
@@ -287,7 +312,7 @@ public class BattleSetting(
         if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.BattleSettings_BattleStatus.BATTLE_NOT_STARTED) {
           size += BattleSettings_BattleStatus.ADAPTER.encodedSizeWithTag(5, value.status)
         }
-        if (value.invite_type != com.eulerstream.webcast.v3.webcast.model.`data`.BattleInviteType.BATTLE_INVITE_TYPE_NORMAL) {
+        if (value.invite_type != com.eulerstream.webcast.v3.webcast.linkmic.battle_common.BattleInviteType.NORMAL) {
           size += BattleInviteType.ADAPTER.encodedSizeWithTag(6, value.invite_type)
         }
         if (value.gift_mode_meta != null) {
@@ -320,6 +345,12 @@ public class BattleSetting(
         if (value.goofy_effect_info != null) {
           size += GoofyEffectInfo.ADAPTER.encodedSizeWithTag(16, value.goofy_effect_info)
         }
+        if (value.series_context != null) {
+          size += BattleSeriesContext.ADAPTER.encodedSizeWithTag(17, value.series_context)
+        }
+        if (value.is_next_round_accepted != false) {
+          size += ProtoAdapter.BOOL.encodedSizeWithTag(18, value.is_next_round_accepted)
+        }
         return size
       }
 
@@ -339,7 +370,7 @@ public class BattleSetting(
         if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.BattleSettings_BattleStatus.BATTLE_NOT_STARTED) {
           BattleSettings_BattleStatus.ADAPTER.encodeWithTag(writer, 5, value.status)
         }
-        if (value.invite_type != com.eulerstream.webcast.v3.webcast.model.`data`.BattleInviteType.BATTLE_INVITE_TYPE_NORMAL) {
+        if (value.invite_type != com.eulerstream.webcast.v3.webcast.linkmic.battle_common.BattleInviteType.NORMAL) {
           BattleInviteType.ADAPTER.encodeWithTag(writer, 6, value.invite_type)
         }
         if (value.gift_mode_meta != null) {
@@ -372,11 +403,23 @@ public class BattleSetting(
         if (value.goofy_effect_info != null) {
           GoofyEffectInfo.ADAPTER.encodeWithTag(writer, 16, value.goofy_effect_info)
         }
+        if (value.series_context != null) {
+          BattleSeriesContext.ADAPTER.encodeWithTag(writer, 17, value.series_context)
+        }
+        if (value.is_next_round_accepted != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 18, value.is_next_round_accepted)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: BattleSetting) {
         writer.writeBytes(value.unknownFields)
+        if (value.is_next_round_accepted != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 18, value.is_next_round_accepted)
+        }
+        if (value.series_context != null) {
+          BattleSeriesContext.ADAPTER.encodeWithTag(writer, 17, value.series_context)
+        }
         if (value.goofy_effect_info != null) {
           GoofyEffectInfo.ADAPTER.encodeWithTag(writer, 16, value.goofy_effect_info)
         }
@@ -407,7 +450,7 @@ public class BattleSetting(
         if (value.gift_mode_meta != null) {
           GiftModeMeta.ADAPTER.encodeWithTag(writer, 7, value.gift_mode_meta)
         }
-        if (value.invite_type != com.eulerstream.webcast.v3.webcast.model.`data`.BattleInviteType.BATTLE_INVITE_TYPE_NORMAL) {
+        if (value.invite_type != com.eulerstream.webcast.v3.webcast.linkmic.battle_common.BattleInviteType.NORMAL) {
           BattleInviteType.ADAPTER.encodeWithTag(writer, 6, value.invite_type)
         }
         if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.BattleSettings_BattleStatus.BATTLE_NOT_STARTED) {
@@ -433,7 +476,7 @@ public class BattleSetting(
         var duration: Int = 0
         var channel_id: Long = 0L
         var status: BattleSettings_BattleStatus = BattleSettings_BattleStatus.BATTLE_NOT_STARTED
-        var invite_type: BattleInviteType = BattleInviteType.BATTLE_INVITE_TYPE_NORMAL
+        var invite_type: BattleInviteType = BattleInviteType.NORMAL
         var gift_mode_meta: GiftModeMeta? = null
         var battle_type: BattleType = BattleType.UNKNOWN_BATTLE_TYPE
         var extra_duration_second: Long = 0L
@@ -444,6 +487,8 @@ public class BattleSetting(
         var gameplay_option: MatchGameplayOption = MatchGameplayOption.MATCH_OPTION_UNKNOWN
         var gift_mode_meta_v2: GiftModeMetaV2? = null
         var goofy_effect_info: GoofyEffectInfo? = null
+        var series_context: BattleSeriesContext? = null
+        var is_next_round_accepted: Boolean = false
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> battle_id = ProtoAdapter.INT64.decode(reader)
@@ -486,6 +531,8 @@ public class BattleSetting(
             }
             15 -> gift_mode_meta_v2 = GiftModeMetaV2.ADAPTER.decode(reader)
             16 -> goofy_effect_info = GoofyEffectInfo.ADAPTER.decode(reader)
+            17 -> series_context = BattleSeriesContext.ADAPTER.decode(reader)
+            18 -> is_next_round_accepted = ProtoAdapter.BOOL.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -506,6 +553,8 @@ public class BattleSetting(
           gameplay_option = gameplay_option,
           gift_mode_meta_v2 = gift_mode_meta_v2,
           goofy_effect_info = goofy_effect_info,
+          series_context = series_context,
+          is_next_round_accepted = is_next_round_accepted,
           unknownFields = unknownFields
         )
       }
@@ -514,6 +563,7 @@ public class BattleSetting(
         gift_mode_meta = value.gift_mode_meta?.let(GiftModeMeta.ADAPTER::redact),
         gift_mode_meta_v2 = value.gift_mode_meta_v2?.let(GiftModeMetaV2.ADAPTER::redact),
         goofy_effect_info = value.goofy_effect_info?.let(GoofyEffectInfo.ADAPTER::redact),
+        series_context = value.series_context?.let(BattleSeriesContext.ADAPTER::redact),
         unknownFields = ByteString.EMPTY
       )
     }

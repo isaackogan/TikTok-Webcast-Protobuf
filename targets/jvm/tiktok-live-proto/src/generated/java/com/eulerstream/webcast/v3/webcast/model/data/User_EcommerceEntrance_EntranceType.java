@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum User_EcommerceEntrance_EntranceType implements WireEnum {
   PROFILE(0),
 
+  USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_PROFILE(0),
+
   SHOWCASE(1),
 
-  SHOP(2);
+  USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_SHOWCASE(1),
+
+  SHOP(2),
+
+  USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_SHOP(2);
 
   public static final ProtoAdapter<User_EcommerceEntrance_EntranceType> ADAPTER = new ProtoAdapter_User_EcommerceEntrance_EntranceType();
 

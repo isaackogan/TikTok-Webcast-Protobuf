@@ -2,6 +2,7 @@
 // Source: webcast.model.message.SpecialEffectNotice in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.SpecialEffectType;
 import com.eulerstream.webcast.v3.webcast.model.live.match.CommunityHeartMeInfo;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
@@ -13,7 +14,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -61,11 +61,11 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
 
   @WireField(
       tag = 5,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.SpecialEffectType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "effectType"
   )
-  public final int effect_type;
+  public final SpecialEffectType effect_type;
 
   @WireField(
       tag = 6,
@@ -84,13 +84,13 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
   public final String community_heart_me_info_str;
 
   public SpecialEffectNotice(long score, long from_user_id, long to_anchor_id,
-      List<AnchorPair> affected_anchor_pairs, int effect_type,
+      List<AnchorPair> affected_anchor_pairs, SpecialEffectType effect_type,
       CommunityHeartMeInfo community_heart_me_info, String community_heart_me_info_str) {
     this(score, from_user_id, to_anchor_id, affected_anchor_pairs, effect_type, community_heart_me_info, community_heart_me_info_str, ByteString.EMPTY);
   }
 
   public SpecialEffectNotice(long score, long from_user_id, long to_anchor_id,
-      List<AnchorPair> affected_anchor_pairs, int effect_type,
+      List<AnchorPair> affected_anchor_pairs, SpecialEffectType effect_type,
       CommunityHeartMeInfo community_heart_me_info, String community_heart_me_info_str,
       ByteString unknownFields) {
     super(ADAPTER, unknownFields);
@@ -98,6 +98,9 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
     this.from_user_id = from_user_id;
     this.to_anchor_id = to_anchor_id;
     this.affected_anchor_pairs = Internal.immutableCopyOf("affected_anchor_pairs", affected_anchor_pairs);
+    if (effect_type == null) {
+      throw new IllegalArgumentException("effect_type == null");
+    }
     this.effect_type = effect_type;
     this.community_heart_me_info = community_heart_me_info;
     if (community_heart_me_info_str == null) {
@@ -144,7 +147,7 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
       result = result * 37 + Long.hashCode(from_user_id);
       result = result * 37 + Long.hashCode(to_anchor_id);
       result = result * 37 + affected_anchor_pairs.hashCode();
-      result = result * 37 + Integer.hashCode(effect_type);
+      result = result * 37 + (effect_type != null ? effect_type.hashCode() : 0);
       result = result * 37 + (community_heart_me_info != null ? community_heart_me_info.hashCode() : 0);
       result = result * 37 + (community_heart_me_info_str != null ? community_heart_me_info_str.hashCode() : 0);
       super.hashCode = result;
@@ -159,7 +162,7 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
     builder.append(", from_user_id=").append(from_user_id);
     builder.append(", to_anchor_id=").append(to_anchor_id);
     if (!affected_anchor_pairs.isEmpty()) builder.append(", affected_anchor_pairs=").append(affected_anchor_pairs);
-    builder.append(", effect_type=").append(effect_type);
+    if (effect_type != null) builder.append(", effect_type=").append(effect_type);
     if (community_heart_me_info != null) builder.append(", community_heart_me_info=").append(community_heart_me_info);
     if (community_heart_me_info_str != null) builder.append(", community_heart_me_info_str=").append(Internal.sanitize(community_heart_me_info_str));
     return builder.replace(0, 2, "SpecialEffectNotice{").append('}').toString();
@@ -174,7 +177,7 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
 
     public List<AnchorPair> affected_anchor_pairs;
 
-    public int effect_type;
+    public SpecialEffectType effect_type;
 
     public CommunityHeartMeInfo community_heart_me_info;
 
@@ -185,7 +188,7 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
       from_user_id = 0L;
       to_anchor_id = 0L;
       affected_anchor_pairs = Internal.newMutableList();
-      effect_type = 0;
+      effect_type = SpecialEffectType.SPECIAL_EFFECT_DEFAULT_STUN_HAMMER;
       community_heart_me_info_str = "";
     }
 
@@ -210,7 +213,7 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
       return this;
     }
 
-    public Builder effect_type(int effect_type) {
+    public Builder effect_type(SpecialEffectType effect_type) {
       this.effect_type = effect_type;
       return this;
     }
@@ -249,8 +252,8 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
         result += ProtoAdapter.INT64.encodedSizeWithTag(3, value.to_anchor_id);
       }
       result += AnchorPair.ADAPTER.asRepeated().encodedSizeWithTag(4, value.affected_anchor_pairs);
-      if (!Objects.equals(value.effect_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(5, value.effect_type);
+      if (!Objects.equals(value.effect_type, SpecialEffectType.SPECIAL_EFFECT_DEFAULT_STUN_HAMMER)) {
+        result += SpecialEffectType.ADAPTER.encodedSizeWithTag(5, value.effect_type);
       }
       if (!Objects.equals(value.community_heart_me_info, null)) {
         result += CommunityHeartMeInfo.ADAPTER.encodedSizeWithTag(6, value.community_heart_me_info);
@@ -268,7 +271,7 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
       if (!Objects.equals(value.from_user_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.from_user_id);
       if (!Objects.equals(value.to_anchor_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.to_anchor_id);
       AnchorPair.ADAPTER.asRepeated().encodeWithTag(writer, 4, value.affected_anchor_pairs);
-      if (!Objects.equals(value.effect_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.effect_type);
+      if (!Objects.equals(value.effect_type, SpecialEffectType.SPECIAL_EFFECT_DEFAULT_STUN_HAMMER)) SpecialEffectType.ADAPTER.encodeWithTag(writer, 5, value.effect_type);
       if (!Objects.equals(value.community_heart_me_info, null)) CommunityHeartMeInfo.ADAPTER.encodeWithTag(writer, 6, value.community_heart_me_info);
       if (!Objects.equals(value.community_heart_me_info_str, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.community_heart_me_info_str);
       writer.writeBytes(value.unknownFields());
@@ -279,7 +282,7 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.community_heart_me_info_str, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.community_heart_me_info_str);
       if (!Objects.equals(value.community_heart_me_info, null)) CommunityHeartMeInfo.ADAPTER.encodeWithTag(writer, 6, value.community_heart_me_info);
-      if (!Objects.equals(value.effect_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.effect_type);
+      if (!Objects.equals(value.effect_type, SpecialEffectType.SPECIAL_EFFECT_DEFAULT_STUN_HAMMER)) SpecialEffectType.ADAPTER.encodeWithTag(writer, 5, value.effect_type);
       AnchorPair.ADAPTER.asRepeated().encodeWithTag(writer, 4, value.affected_anchor_pairs);
       if (!Objects.equals(value.to_anchor_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.to_anchor_id);
       if (!Objects.equals(value.from_user_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.from_user_id);
@@ -296,7 +299,14 @@ public final class SpecialEffectNotice extends Message<SpecialEffectNotice, Spec
           case 2: builder.from_user_id(ProtoAdapter.INT64.decode(reader)); break;
           case 3: builder.to_anchor_id(ProtoAdapter.INT64.decode(reader)); break;
           case 4: builder.affected_anchor_pairs.add(AnchorPair.ADAPTER.decode(reader)); break;
-          case 5: builder.effect_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 5: {
+            try {
+              builder.effect_type(SpecialEffectType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 6: builder.community_heart_me_info(CommunityHeartMeInfo.ADAPTER.decode(reader)); break;
           case 7: builder.community_heart_me_info_str(ProtoAdapter.STRING.decode(reader)); break;
           default: {

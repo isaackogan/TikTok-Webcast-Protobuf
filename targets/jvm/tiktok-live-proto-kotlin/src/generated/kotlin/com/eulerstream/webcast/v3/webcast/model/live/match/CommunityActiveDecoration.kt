@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.live.match
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.CommunitySlotType
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
@@ -44,12 +45,12 @@ public class CommunityActiveDecoration(
   public val decoration_id: Long = 0L,
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.CommunitySlotType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "slotType",
     schemaIndex = 1,
   )
-  public val slot_type: Int = 0,
+  public val slot_type: CommunitySlotType = CommunitySlotType.SLOT_UNKNOWN,
   images: Map<Int, ImageModel> = emptyMap(),
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<CommunityActiveDecoration, Nothing>(ADAPTER, unknownFields) {
@@ -99,7 +100,7 @@ public class CommunityActiveDecoration(
 
   public fun copy(
     decoration_id: Long = this.decoration_id,
-    slot_type: Int = this.slot_type,
+    slot_type: CommunitySlotType = this.slot_type,
     images: Map<Int, ImageModel> = this.images,
     unknownFields: ByteString = this.unknownFields,
   ): CommunityActiveDecoration = CommunityActiveDecoration(decoration_id, slot_type, images, unknownFields)
@@ -123,8 +124,8 @@ public class CommunityActiveDecoration(
         if (value.decoration_id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(1, value.decoration_id)
         }
-        if (value.slot_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.slot_type)
+        if (value.slot_type != com.eulerstream.webcast.v3.webcast.model.`data`.CommunitySlotType.SLOT_UNKNOWN) {
+          size += CommunitySlotType.ADAPTER.encodedSizeWithTag(2, value.slot_type)
         }
         size += imagesAdapter.encodedSizeWithTag(3, value.images)
         return size
@@ -134,8 +135,8 @@ public class CommunityActiveDecoration(
         if (value.decoration_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 1, value.decoration_id)
         }
-        if (value.slot_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.slot_type)
+        if (value.slot_type != com.eulerstream.webcast.v3.webcast.model.`data`.CommunitySlotType.SLOT_UNKNOWN) {
+          CommunitySlotType.ADAPTER.encodeWithTag(writer, 2, value.slot_type)
         }
         imagesAdapter.encodeWithTag(writer, 3, value.images)
         writer.writeBytes(value.unknownFields)
@@ -144,8 +145,8 @@ public class CommunityActiveDecoration(
       override fun encode(writer: ReverseProtoWriter, `value`: CommunityActiveDecoration) {
         writer.writeBytes(value.unknownFields)
         imagesAdapter.encodeWithTag(writer, 3, value.images)
-        if (value.slot_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.slot_type)
+        if (value.slot_type != com.eulerstream.webcast.v3.webcast.model.`data`.CommunitySlotType.SLOT_UNKNOWN) {
+          CommunitySlotType.ADAPTER.encodeWithTag(writer, 2, value.slot_type)
         }
         if (value.decoration_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 1, value.decoration_id)
@@ -154,12 +155,16 @@ public class CommunityActiveDecoration(
 
       override fun decode(reader: ProtoReader): CommunityActiveDecoration {
         var decoration_id: Long = 0L
-        var slot_type: Int = 0
+        var slot_type: CommunitySlotType = CommunitySlotType.SLOT_UNKNOWN
         val images = mutableMapOf<Int, ImageModel>()
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> decoration_id = ProtoAdapter.INT64.decode(reader)
-            2 -> slot_type = ProtoAdapter.INT32.decode(reader)
+            2 -> try {
+              slot_type = CommunitySlotType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             3 -> images.putAll(imagesAdapter.decode(reader))
             else -> reader.readUnknownField(tag)
           }

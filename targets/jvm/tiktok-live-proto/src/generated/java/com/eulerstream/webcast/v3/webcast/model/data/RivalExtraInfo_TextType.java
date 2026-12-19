@@ -11,13 +11,23 @@ import java.lang.Override;
 public enum RivalExtraInfo_TextType implements WireEnum {
   TEXT_TYPE_UNKNOWN(0),
 
+  RIVAL_EXTRA_INFO_TEXT_TYPE_TEXT_TYPE_UNKNOWN(0),
+
   CURRO_OMF_AN_TICKET(1),
+
+  CUR_ROOM_FAN_TICKET(1),
 
   TOTAL_DIAMOND_COUNT(2),
 
+  RIVAL_EXTRA_INFO_TEXT_TYPE_TOTAL_DIAMOND_COUNT(2),
+
   DISTANCE(3),
 
-  DISTANCE_CITY(4);
+  RIVAL_EXTRA_INFO_TEXT_TYPE_DISTANCE(3),
+
+  DISTANCE_CITY(4),
+
+  RIVAL_EXTRA_INFO_TEXT_TYPE_DISTANCE_CITY(4);
 
   public static final ProtoAdapter<RivalExtraInfo_TextType> ADAPTER = new ProtoAdapter_RivalExtraInfo_TextType();
 

@@ -19,7 +19,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -89,11 +88,11 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
 
   @WireField(
       tag = 8,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.PermitGroupType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "permitGroupType"
   )
-  public final int permit_group_type;
+  public final PermitGroupType permit_group_type;
 
   @WireField(
       tag = 9,
@@ -106,14 +105,14 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
   public PermitJoinGroupContent(GroupPlayer approver, AgreeStatus agree_status, JoinType type,
       List<RTCExtraInfo> group_ext_info, GroupChannelAllUser group_user,
       MigrationDetails migration_details, List<String> linked_user_ui_positions,
-      int permit_group_type, LayoutData cross_room_layout) {
+      PermitGroupType permit_group_type, LayoutData cross_room_layout) {
     this(approver, agree_status, type, group_ext_info, group_user, migration_details, linked_user_ui_positions, permit_group_type, cross_room_layout, ByteString.EMPTY);
   }
 
   public PermitJoinGroupContent(GroupPlayer approver, AgreeStatus agree_status, JoinType type,
       List<RTCExtraInfo> group_ext_info, GroupChannelAllUser group_user,
       MigrationDetails migration_details, List<String> linked_user_ui_positions,
-      int permit_group_type, LayoutData cross_room_layout, ByteString unknownFields) {
+      PermitGroupType permit_group_type, LayoutData cross_room_layout, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.approver = approver;
     if (agree_status == null) {
@@ -128,6 +127,9 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
     this.group_user = group_user;
     this.migration_details = migration_details;
     this.linked_user_ui_positions = Internal.immutableCopyOf("linked_user_ui_positions", linked_user_ui_positions);
+    if (permit_group_type == null) {
+      throw new IllegalArgumentException("permit_group_type == null");
+    }
     this.permit_group_type = permit_group_type;
     this.cross_room_layout = cross_room_layout;
   }
@@ -177,7 +179,7 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
       result = result * 37 + (group_user != null ? group_user.hashCode() : 0);
       result = result * 37 + (migration_details != null ? migration_details.hashCode() : 0);
       result = result * 37 + linked_user_ui_positions.hashCode();
-      result = result * 37 + Integer.hashCode(permit_group_type);
+      result = result * 37 + (permit_group_type != null ? permit_group_type.hashCode() : 0);
       result = result * 37 + (cross_room_layout != null ? cross_room_layout.hashCode() : 0);
       super.hashCode = result;
     }
@@ -194,7 +196,7 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
     if (group_user != null) builder.append(", group_user=").append(group_user);
     if (migration_details != null) builder.append(", migration_details=").append(migration_details);
     if (!linked_user_ui_positions.isEmpty()) builder.append(", linked_user_ui_positions=").append(Internal.sanitize(linked_user_ui_positions));
-    builder.append(", permit_group_type=").append(permit_group_type);
+    if (permit_group_type != null) builder.append(", permit_group_type=").append(permit_group_type);
     if (cross_room_layout != null) builder.append(", cross_room_layout=").append(cross_room_layout);
     return builder.replace(0, 2, "PermitJoinGroupContent{").append('}').toString();
   }
@@ -214,7 +216,7 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
 
     public List<String> linked_user_ui_positions;
 
-    public int permit_group_type;
+    public PermitGroupType permit_group_type;
 
     public LayoutData cross_room_layout;
 
@@ -223,7 +225,7 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
       type = JoinType.JOIN_TYPE_UNKNOWN;
       group_ext_info = Internal.newMutableList();
       linked_user_ui_positions = Internal.newMutableList();
-      permit_group_type = 0;
+      permit_group_type = PermitGroupType.PERMIT_GROUP_TYPE_UNKNOWN;
     }
 
     public Builder approver(GroupPlayer approver) {
@@ -263,7 +265,7 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
       return this;
     }
 
-    public Builder permit_group_type(int permit_group_type) {
+    public Builder permit_group_type(PermitGroupType permit_group_type) {
       this.permit_group_type = permit_group_type;
       return this;
     }
@@ -304,8 +306,8 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
         result += MigrationDetails.ADAPTER.encodedSizeWithTag(6, value.migration_details);
       }
       result += ProtoAdapter.STRING.asRepeated().encodedSizeWithTag(7, value.linked_user_ui_positions);
-      if (!Objects.equals(value.permit_group_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(8, value.permit_group_type);
+      if (!Objects.equals(value.permit_group_type, PermitGroupType.PERMIT_GROUP_TYPE_UNKNOWN)) {
+        result += PermitGroupType.ADAPTER.encodedSizeWithTag(8, value.permit_group_type);
       }
       if (!Objects.equals(value.cross_room_layout, null)) {
         result += LayoutData.ADAPTER.encodedSizeWithTag(9, value.cross_room_layout);
@@ -323,7 +325,7 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
       if (!Objects.equals(value.group_user, null)) GroupChannelAllUser.ADAPTER.encodeWithTag(writer, 5, value.group_user);
       if (!Objects.equals(value.migration_details, null)) MigrationDetails.ADAPTER.encodeWithTag(writer, 6, value.migration_details);
       ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 7, value.linked_user_ui_positions);
-      if (!Objects.equals(value.permit_group_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 8, value.permit_group_type);
+      if (!Objects.equals(value.permit_group_type, PermitGroupType.PERMIT_GROUP_TYPE_UNKNOWN)) PermitGroupType.ADAPTER.encodeWithTag(writer, 8, value.permit_group_type);
       if (!Objects.equals(value.cross_room_layout, null)) LayoutData.ADAPTER.encodeWithTag(writer, 9, value.cross_room_layout);
       writer.writeBytes(value.unknownFields());
     }
@@ -332,7 +334,7 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
     public void encode(ReverseProtoWriter writer, PermitJoinGroupContent value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.cross_room_layout, null)) LayoutData.ADAPTER.encodeWithTag(writer, 9, value.cross_room_layout);
-      if (!Objects.equals(value.permit_group_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 8, value.permit_group_type);
+      if (!Objects.equals(value.permit_group_type, PermitGroupType.PERMIT_GROUP_TYPE_UNKNOWN)) PermitGroupType.ADAPTER.encodeWithTag(writer, 8, value.permit_group_type);
       ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 7, value.linked_user_ui_positions);
       if (!Objects.equals(value.migration_details, null)) MigrationDetails.ADAPTER.encodeWithTag(writer, 6, value.migration_details);
       if (!Objects.equals(value.group_user, null)) GroupChannelAllUser.ADAPTER.encodeWithTag(writer, 5, value.group_user);
@@ -369,7 +371,14 @@ public final class PermitJoinGroupContent extends Message<PermitJoinGroupContent
           case 5: builder.group_user(GroupChannelAllUser.ADAPTER.decode(reader)); break;
           case 6: builder.migration_details(MigrationDetails.ADAPTER.decode(reader)); break;
           case 7: builder.linked_user_ui_positions.add(ProtoAdapter.STRING.decode(reader)); break;
-          case 8: builder.permit_group_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 8: {
+            try {
+              builder.permit_group_type(PermitGroupType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 9: builder.cross_room_layout(LayoutData.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

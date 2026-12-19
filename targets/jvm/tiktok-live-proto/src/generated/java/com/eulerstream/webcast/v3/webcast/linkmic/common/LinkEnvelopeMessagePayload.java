@@ -12,7 +12,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,11 +26,11 @@ public final class LinkEnvelopeMessagePayload extends Message<LinkEnvelopeMessag
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.LinkEnvelopeMessagePayload_LinkEnvelopeMessageType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "messageType"
   )
-  public final int message_type;
+  public final LinkEnvelopeMessagePayload_LinkEnvelopeMessageType message_type;
 
   @WireField(
       tag = 100,
@@ -41,14 +40,17 @@ public final class LinkEnvelopeMessagePayload extends Message<LinkEnvelopeMessag
   )
   public final ResolutionDemandPayload resolution_demand_payload;
 
-  public LinkEnvelopeMessagePayload(int message_type,
+  public LinkEnvelopeMessagePayload(LinkEnvelopeMessagePayload_LinkEnvelopeMessageType message_type,
       ResolutionDemandPayload resolution_demand_payload) {
     this(message_type, resolution_demand_payload, ByteString.EMPTY);
   }
 
-  public LinkEnvelopeMessagePayload(int message_type,
+  public LinkEnvelopeMessagePayload(LinkEnvelopeMessagePayload_LinkEnvelopeMessageType message_type,
       ResolutionDemandPayload resolution_demand_payload, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (message_type == null) {
+      throw new IllegalArgumentException("message_type == null");
+    }
     this.message_type = message_type;
     this.resolution_demand_payload = resolution_demand_payload;
   }
@@ -77,7 +79,7 @@ public final class LinkEnvelopeMessagePayload extends Message<LinkEnvelopeMessag
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(message_type);
+      result = result * 37 + (message_type != null ? message_type.hashCode() : 0);
       result = result * 37 + (resolution_demand_payload != null ? resolution_demand_payload.hashCode() : 0);
       super.hashCode = result;
     }
@@ -87,21 +89,21 @@ public final class LinkEnvelopeMessagePayload extends Message<LinkEnvelopeMessag
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", message_type=").append(message_type);
+    if (message_type != null) builder.append(", message_type=").append(message_type);
     if (resolution_demand_payload != null) builder.append(", resolution_demand_payload=").append(resolution_demand_payload);
     return builder.replace(0, 2, "LinkEnvelopeMessagePayload{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<LinkEnvelopeMessagePayload, Builder> {
-    public int message_type;
+    public LinkEnvelopeMessagePayload_LinkEnvelopeMessageType message_type;
 
     public ResolutionDemandPayload resolution_demand_payload;
 
     public Builder() {
-      message_type = 0;
+      message_type = LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN;
     }
 
-    public Builder message_type(int message_type) {
+    public Builder message_type(LinkEnvelopeMessagePayload_LinkEnvelopeMessageType message_type) {
       this.message_type = message_type;
       return this;
     }
@@ -125,8 +127,8 @@ public final class LinkEnvelopeMessagePayload extends Message<LinkEnvelopeMessag
     @Override
     public int encodedSize(LinkEnvelopeMessagePayload value) {
       int result = 0;
-      if (!Objects.equals(value.message_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.message_type);
+      if (!Objects.equals(value.message_type, LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN)) {
+        result += LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.ADAPTER.encodedSizeWithTag(1, value.message_type);
       }
       if (!Objects.equals(value.resolution_demand_payload, null)) {
         result += ResolutionDemandPayload.ADAPTER.encodedSizeWithTag(100, value.resolution_demand_payload);
@@ -137,7 +139,7 @@ public final class LinkEnvelopeMessagePayload extends Message<LinkEnvelopeMessag
 
     @Override
     public void encode(ProtoWriter writer, LinkEnvelopeMessagePayload value) throws IOException {
-      if (!Objects.equals(value.message_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.message_type);
+      if (!Objects.equals(value.message_type, LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN)) LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.ADAPTER.encodeWithTag(writer, 1, value.message_type);
       if (!Objects.equals(value.resolution_demand_payload, null)) ResolutionDemandPayload.ADAPTER.encodeWithTag(writer, 100, value.resolution_demand_payload);
       writer.writeBytes(value.unknownFields());
     }
@@ -147,7 +149,7 @@ public final class LinkEnvelopeMessagePayload extends Message<LinkEnvelopeMessag
         IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.resolution_demand_payload, null)) ResolutionDemandPayload.ADAPTER.encodeWithTag(writer, 100, value.resolution_demand_payload);
-      if (!Objects.equals(value.message_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.message_type);
+      if (!Objects.equals(value.message_type, LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN)) LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.ADAPTER.encodeWithTag(writer, 1, value.message_type);
     }
 
     @Override
@@ -156,7 +158,14 @@ public final class LinkEnvelopeMessagePayload extends Message<LinkEnvelopeMessag
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.message_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.message_type(LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 100: builder.resolution_demand_payload(ResolutionDemandPayload.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

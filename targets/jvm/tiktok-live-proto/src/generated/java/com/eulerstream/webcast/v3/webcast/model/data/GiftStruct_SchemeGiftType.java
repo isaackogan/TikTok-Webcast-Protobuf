@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum GiftStruct_SchemeGiftType implements WireEnum {
   SCHEME_GIFT_TYPE_NONE(0),
 
-  SCHEME_GIFT_TYPE_MAGIC(1);
+  SCHEME_GIFT_TYPE_MAGIC(1),
+
+  SCHEME_GIFT_TYPE_OUTFIT(2),
+
+  SCHEME_GIFT_TYPE_SHINY_CARD(3);
 
   public static final ProtoAdapter<GiftStruct_SchemeGiftType> ADAPTER = new ProtoAdapter_GiftStruct_SchemeGiftType();
 
@@ -28,6 +32,8 @@ public enum GiftStruct_SchemeGiftType implements WireEnum {
     switch (value) {
       case 0: return SCHEME_GIFT_TYPE_NONE;
       case 1: return SCHEME_GIFT_TYPE_MAGIC;
+      case 2: return SCHEME_GIFT_TYPE_OUTFIT;
+      case 3: return SCHEME_GIFT_TYPE_SHINY_CARD;
       default: return null;
     }
   }

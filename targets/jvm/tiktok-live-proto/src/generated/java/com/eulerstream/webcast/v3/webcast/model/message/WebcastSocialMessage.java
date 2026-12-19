@@ -2,6 +2,7 @@
 // Source: webcast.model.message.WebcastSocialMessage in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.FollowType;
 import com.eulerstream.webcast.v3.webcast.model.base.user.User;
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData;
 import com.squareup.wire.FieldEncoding;
@@ -122,11 +123,11 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
 
   @WireField(
       tag = 13,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.FollowType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "followType"
   )
-  public final int follow_type;
+  public final FollowType follow_type;
 
   @WireField(
       tag = 14,
@@ -146,7 +147,7 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
   public WebcastSocialMessage(CommonMessageData common, User user, long share_type, long action,
       String share_target, long follow_count, long share_display_style, int share_count,
       PublicAreaMessageCommon public_area_message_common, String signature,
-      String signature_version, long show_duration_ms, int follow_type, long target_user_id,
+      String signature_version, long show_duration_ms, FollowType follow_type, long target_user_id,
       String scene) {
     this(common, user, share_type, action, share_target, follow_count, share_display_style, share_count, public_area_message_common, signature, signature_version, show_duration_ms, follow_type, target_user_id, scene, ByteString.EMPTY);
   }
@@ -154,7 +155,7 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
   public WebcastSocialMessage(CommonMessageData common, User user, long share_type, long action,
       String share_target, long follow_count, long share_display_style, int share_count,
       PublicAreaMessageCommon public_area_message_common, String signature,
-      String signature_version, long show_duration_ms, int follow_type, long target_user_id,
+      String signature_version, long show_duration_ms, FollowType follow_type, long target_user_id,
       String scene, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.common = common;
@@ -178,6 +179,9 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
     }
     this.signature_version = signature_version;
     this.show_duration_ms = show_duration_ms;
+    if (follow_type == null) {
+      throw new IllegalArgumentException("follow_type == null");
+    }
     this.follow_type = follow_type;
     this.target_user_id = target_user_id;
     if (scene == null) {
@@ -248,7 +252,7 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
       result = result * 37 + (signature != null ? signature.hashCode() : 0);
       result = result * 37 + (signature_version != null ? signature_version.hashCode() : 0);
       result = result * 37 + Long.hashCode(show_duration_ms);
-      result = result * 37 + Integer.hashCode(follow_type);
+      result = result * 37 + (follow_type != null ? follow_type.hashCode() : 0);
       result = result * 37 + Long.hashCode(target_user_id);
       result = result * 37 + (scene != null ? scene.hashCode() : 0);
       super.hashCode = result;
@@ -271,7 +275,7 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
     if (signature != null) builder.append(", signature=").append(Internal.sanitize(signature));
     if (signature_version != null) builder.append(", signature_version=").append(Internal.sanitize(signature_version));
     builder.append(", show_duration_ms=").append(show_duration_ms);
-    builder.append(", follow_type=").append(follow_type);
+    if (follow_type != null) builder.append(", follow_type=").append(follow_type);
     builder.append(", target_user_id=").append(target_user_id);
     if (scene != null) builder.append(", scene=").append(Internal.sanitize(scene));
     return builder.replace(0, 2, "WebcastSocialMessage{").append('}').toString();
@@ -302,7 +306,7 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
 
     public long show_duration_ms;
 
-    public int follow_type;
+    public FollowType follow_type;
 
     public long target_user_id;
 
@@ -318,7 +322,7 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
       signature = "";
       signature_version = "";
       show_duration_ms = 0L;
-      follow_type = 0;
+      follow_type = FollowType.FOLLOW_ANCHOR;
       target_user_id = 0L;
       scene = "";
     }
@@ -383,7 +387,7 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
       return this;
     }
 
-    public Builder follow_type(int follow_type) {
+    public Builder follow_type(FollowType follow_type) {
       this.follow_type = follow_type;
       return this;
     }
@@ -448,8 +452,8 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
       if (!Objects.equals(value.show_duration_ms, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(12, value.show_duration_ms);
       }
-      if (!Objects.equals(value.follow_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(13, value.follow_type);
+      if (!Objects.equals(value.follow_type, FollowType.FOLLOW_ANCHOR)) {
+        result += FollowType.ADAPTER.encodedSizeWithTag(13, value.follow_type);
       }
       if (!Objects.equals(value.target_user_id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(14, value.target_user_id);
@@ -475,7 +479,7 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
       if (!Objects.equals(value.signature, "")) ProtoAdapter.STRING.encodeWithTag(writer, 10, value.signature);
       if (!Objects.equals(value.signature_version, "")) ProtoAdapter.STRING.encodeWithTag(writer, 11, value.signature_version);
       if (!Objects.equals(value.show_duration_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 12, value.show_duration_ms);
-      if (!Objects.equals(value.follow_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 13, value.follow_type);
+      if (!Objects.equals(value.follow_type, FollowType.FOLLOW_ANCHOR)) FollowType.ADAPTER.encodeWithTag(writer, 13, value.follow_type);
       if (!Objects.equals(value.target_user_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 14, value.target_user_id);
       if (!Objects.equals(value.scene, "")) ProtoAdapter.STRING.encodeWithTag(writer, 15, value.scene);
       writer.writeBytes(value.unknownFields());
@@ -486,7 +490,7 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.scene, "")) ProtoAdapter.STRING.encodeWithTag(writer, 15, value.scene);
       if (!Objects.equals(value.target_user_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 14, value.target_user_id);
-      if (!Objects.equals(value.follow_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 13, value.follow_type);
+      if (!Objects.equals(value.follow_type, FollowType.FOLLOW_ANCHOR)) FollowType.ADAPTER.encodeWithTag(writer, 13, value.follow_type);
       if (!Objects.equals(value.show_duration_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 12, value.show_duration_ms);
       if (!Objects.equals(value.signature_version, "")) ProtoAdapter.STRING.encodeWithTag(writer, 11, value.signature_version);
       if (!Objects.equals(value.signature, "")) ProtoAdapter.STRING.encodeWithTag(writer, 10, value.signature);
@@ -519,7 +523,14 @@ public final class WebcastSocialMessage extends Message<WebcastSocialMessage, We
           case 10: builder.signature(ProtoAdapter.STRING.decode(reader)); break;
           case 11: builder.signature_version(ProtoAdapter.STRING.decode(reader)); break;
           case 12: builder.show_duration_ms(ProtoAdapter.INT64.decode(reader)); break;
-          case 13: builder.follow_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 13: {
+            try {
+              builder.follow_type(FollowType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 14: builder.target_user_id(ProtoAdapter.INT64.decode(reader)); break;
           case 15: builder.scene(ProtoAdapter.STRING.decode(reader)); break;
           default: {

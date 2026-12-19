@@ -102,7 +102,7 @@ public final class TimerDetail_AuditInfo extends Message<TimerDetail_AuditInfo, 
 
     public Builder() {
       violation_id = 0L;
-      task_type = TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT;
+      task_type = TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT;
     }
 
     public Builder violation_id(long violation_id) {
@@ -132,7 +132,7 @@ public final class TimerDetail_AuditInfo extends Message<TimerDetail_AuditInfo, 
       if (!Objects.equals(value.violation_id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(1, value.violation_id);
       }
-      if (!Objects.equals(value.task_type, TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT)) {
+      if (!Objects.equals(value.task_type, TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT)) {
         result += TimerDetail_AuditTaskType.ADAPTER.encodedSizeWithTag(2, value.task_type);
       }
       result += value.unknownFields().size();
@@ -142,14 +142,14 @@ public final class TimerDetail_AuditInfo extends Message<TimerDetail_AuditInfo, 
     @Override
     public void encode(ProtoWriter writer, TimerDetail_AuditInfo value) throws IOException {
       if (!Objects.equals(value.violation_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.violation_id);
-      if (!Objects.equals(value.task_type, TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT)) TimerDetail_AuditTaskType.ADAPTER.encodeWithTag(writer, 2, value.task_type);
+      if (!Objects.equals(value.task_type, TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT)) TimerDetail_AuditTaskType.ADAPTER.encodeWithTag(writer, 2, value.task_type);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, TimerDetail_AuditInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.task_type, TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT)) TimerDetail_AuditTaskType.ADAPTER.encodeWithTag(writer, 2, value.task_type);
+      if (!Objects.equals(value.task_type, TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT)) TimerDetail_AuditTaskType.ADAPTER.encodeWithTag(writer, 2, value.task_type);
       if (!Objects.equals(value.violation_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.violation_id);
     }
 

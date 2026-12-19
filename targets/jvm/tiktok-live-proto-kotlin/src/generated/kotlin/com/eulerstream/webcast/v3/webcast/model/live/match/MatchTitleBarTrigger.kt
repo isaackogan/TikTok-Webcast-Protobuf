@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.live.match
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.MatchTitleBarTriggerType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -31,11 +32,11 @@ import okio.ByteString
 public class MatchTitleBarTrigger(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.MatchTitleBarTriggerType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 0,
   )
-  public val type: Int = 0,
+  public val type: MatchTitleBarTriggerType = MatchTitleBarTriggerType.INVALID,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<MatchTitleBarTrigger, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -68,7 +69,7 @@ public class MatchTitleBarTrigger(
     return result.joinToString(prefix = "MatchTitleBarTrigger{", separator = ", ", postfix = "}")
   }
 
-  public fun copy(type: Int = this.type, unknownFields: ByteString = this.unknownFields): MatchTitleBarTrigger = MatchTitleBarTrigger(type, unknownFields)
+  public fun copy(type: MatchTitleBarTriggerType = this.type, unknownFields: ByteString = this.unknownFields): MatchTitleBarTrigger = MatchTitleBarTrigger(type, unknownFields)
 
   public companion object {
     @JvmField
@@ -83,31 +84,35 @@ public class MatchTitleBarTrigger(
     ) {
       override fun encodedSize(`value`: MatchTitleBarTrigger): Int {
         var size = value.unknownFields.size
-        if (value.type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.MatchTitleBarTriggerType.INVALID) {
+          size += MatchTitleBarTriggerType.ADAPTER.encodedSizeWithTag(1, value.type)
         }
         return size
       }
 
       override fun encode(writer: ProtoWriter, `value`: MatchTitleBarTrigger) {
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.MatchTitleBarTriggerType.INVALID) {
+          MatchTitleBarTriggerType.ADAPTER.encodeWithTag(writer, 1, value.type)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: MatchTitleBarTrigger) {
         writer.writeBytes(value.unknownFields)
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.MatchTitleBarTriggerType.INVALID) {
+          MatchTitleBarTriggerType.ADAPTER.encodeWithTag(writer, 1, value.type)
         }
       }
 
       override fun decode(reader: ProtoReader): MatchTitleBarTrigger {
-        var type: Int = 0
+        var type: MatchTitleBarTriggerType = MatchTitleBarTriggerType.INVALID
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              type = MatchTitleBarTriggerType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

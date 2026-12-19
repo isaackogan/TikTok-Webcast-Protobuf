@@ -2,7 +2,10 @@
 // Source: webcast.im.LeaveJoinGroupContent in webcast/im.proto
 package com.eulerstream.webcast.v3.webcast.im;
 
+import com.eulerstream.webcast.v3.webcast.linkmic.common.GroupChannelAllUser;
 import com.eulerstream.webcast.v3.webcast.linkmic.common.GroupPlayer;
+import com.eulerstream.webcast.v3.webcast.linkmic.common.MigrationDetails;
+import com.eulerstream.webcast.v3.webcast.model.message.linkcore.RTCExtraInfo;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -58,13 +61,40 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
   )
   public final List<String> linked_user_ui_positions;
 
+  @WireField(
+      tag = 5,
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.GroupChannelAllUser#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "groupUser"
+  )
+  public final GroupChannelAllUser group_user;
+
+  @WireField(
+      tag = 6,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.message.linkcore.RTCExtraInfo#ADAPTER",
+      label = WireField.Label.REPEATED,
+      jsonName = "groupRtcInfo"
+  )
+  public final List<RTCExtraInfo> group_rtc_info;
+
+  @WireField(
+      tag = 7,
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.MigrationDetails#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "migrationDetails"
+  )
+  public final MigrationDetails migration_details;
+
   public LeaveJoinGroupContent(GroupPlayer operator, long group_channel_id, String leave_source,
-      List<String> linked_user_ui_positions) {
-    this(operator, group_channel_id, leave_source, linked_user_ui_positions, ByteString.EMPTY);
+      List<String> linked_user_ui_positions, GroupChannelAllUser group_user,
+      List<RTCExtraInfo> group_rtc_info, MigrationDetails migration_details) {
+    this(operator, group_channel_id, leave_source, linked_user_ui_positions, group_user, group_rtc_info, migration_details, ByteString.EMPTY);
   }
 
   public LeaveJoinGroupContent(GroupPlayer operator, long group_channel_id, String leave_source,
-      List<String> linked_user_ui_positions, ByteString unknownFields) {
+      List<String> linked_user_ui_positions, GroupChannelAllUser group_user,
+      List<RTCExtraInfo> group_rtc_info, MigrationDetails migration_details,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.operator = operator;
     this.group_channel_id = group_channel_id;
@@ -73,6 +103,9 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
     }
     this.leave_source = leave_source;
     this.linked_user_ui_positions = Internal.immutableCopyOf("linked_user_ui_positions", linked_user_ui_positions);
+    this.group_user = group_user;
+    this.group_rtc_info = Internal.immutableCopyOf("group_rtc_info", group_rtc_info);
+    this.migration_details = migration_details;
   }
 
   @Override
@@ -82,6 +115,9 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
     builder.group_channel_id = group_channel_id;
     builder.leave_source = leave_source;
     builder.linked_user_ui_positions = Internal.copyOf(linked_user_ui_positions);
+    builder.group_user = group_user;
+    builder.group_rtc_info = Internal.copyOf(group_rtc_info);
+    builder.migration_details = migration_details;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -95,7 +131,10 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
         && Internal.equals(operator, o.operator)
         && Internal.equals(group_channel_id, o.group_channel_id)
         && Internal.equals(leave_source, o.leave_source)
-        && linked_user_ui_positions.equals(o.linked_user_ui_positions);
+        && linked_user_ui_positions.equals(o.linked_user_ui_positions)
+        && Internal.equals(group_user, o.group_user)
+        && group_rtc_info.equals(o.group_rtc_info)
+        && Internal.equals(migration_details, o.migration_details);
   }
 
   @Override
@@ -107,6 +146,9 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
       result = result * 37 + Long.hashCode(group_channel_id);
       result = result * 37 + (leave_source != null ? leave_source.hashCode() : 0);
       result = result * 37 + linked_user_ui_positions.hashCode();
+      result = result * 37 + (group_user != null ? group_user.hashCode() : 0);
+      result = result * 37 + group_rtc_info.hashCode();
+      result = result * 37 + (migration_details != null ? migration_details.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -119,6 +161,9 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
     builder.append(", group_channel_id=").append(group_channel_id);
     if (leave_source != null) builder.append(", leave_source=").append(Internal.sanitize(leave_source));
     if (!linked_user_ui_positions.isEmpty()) builder.append(", linked_user_ui_positions=").append(Internal.sanitize(linked_user_ui_positions));
+    if (group_user != null) builder.append(", group_user=").append(group_user);
+    if (!group_rtc_info.isEmpty()) builder.append(", group_rtc_info=").append(group_rtc_info);
+    if (migration_details != null) builder.append(", migration_details=").append(migration_details);
     return builder.replace(0, 2, "LeaveJoinGroupContent{").append('}').toString();
   }
 
@@ -131,10 +176,17 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
 
     public List<String> linked_user_ui_positions;
 
+    public GroupChannelAllUser group_user;
+
+    public List<RTCExtraInfo> group_rtc_info;
+
+    public MigrationDetails migration_details;
+
     public Builder() {
       group_channel_id = 0L;
       leave_source = "";
       linked_user_ui_positions = Internal.newMutableList();
+      group_rtc_info = Internal.newMutableList();
     }
 
     public Builder operator(GroupPlayer operator) {
@@ -158,9 +210,25 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
       return this;
     }
 
+    public Builder group_user(GroupChannelAllUser group_user) {
+      this.group_user = group_user;
+      return this;
+    }
+
+    public Builder group_rtc_info(List<RTCExtraInfo> group_rtc_info) {
+      Internal.checkElementsNotNull(group_rtc_info);
+      this.group_rtc_info = group_rtc_info;
+      return this;
+    }
+
+    public Builder migration_details(MigrationDetails migration_details) {
+      this.migration_details = migration_details;
+      return this;
+    }
+
     @Override
     public LeaveJoinGroupContent build() {
-      return new LeaveJoinGroupContent(operator, group_channel_id, leave_source, linked_user_ui_positions, super.buildUnknownFields());
+      return new LeaveJoinGroupContent(operator, group_channel_id, leave_source, linked_user_ui_positions, group_user, group_rtc_info, migration_details, super.buildUnknownFields());
     }
   }
 
@@ -182,6 +250,13 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
         result += ProtoAdapter.STRING.encodedSizeWithTag(3, value.leave_source);
       }
       result += ProtoAdapter.STRING.asRepeated().encodedSizeWithTag(4, value.linked_user_ui_positions);
+      if (!Objects.equals(value.group_user, null)) {
+        result += GroupChannelAllUser.ADAPTER.encodedSizeWithTag(5, value.group_user);
+      }
+      result += RTCExtraInfo.ADAPTER.asRepeated().encodedSizeWithTag(6, value.group_rtc_info);
+      if (!Objects.equals(value.migration_details, null)) {
+        result += MigrationDetails.ADAPTER.encodedSizeWithTag(7, value.migration_details);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -192,12 +267,18 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
       if (!Objects.equals(value.group_channel_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.group_channel_id);
       if (!Objects.equals(value.leave_source, "")) ProtoAdapter.STRING.encodeWithTag(writer, 3, value.leave_source);
       ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 4, value.linked_user_ui_positions);
+      if (!Objects.equals(value.group_user, null)) GroupChannelAllUser.ADAPTER.encodeWithTag(writer, 5, value.group_user);
+      RTCExtraInfo.ADAPTER.asRepeated().encodeWithTag(writer, 6, value.group_rtc_info);
+      if (!Objects.equals(value.migration_details, null)) MigrationDetails.ADAPTER.encodeWithTag(writer, 7, value.migration_details);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, LeaveJoinGroupContent value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.migration_details, null)) MigrationDetails.ADAPTER.encodeWithTag(writer, 7, value.migration_details);
+      RTCExtraInfo.ADAPTER.asRepeated().encodeWithTag(writer, 6, value.group_rtc_info);
+      if (!Objects.equals(value.group_user, null)) GroupChannelAllUser.ADAPTER.encodeWithTag(writer, 5, value.group_user);
       ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 4, value.linked_user_ui_positions);
       if (!Objects.equals(value.leave_source, "")) ProtoAdapter.STRING.encodeWithTag(writer, 3, value.leave_source);
       if (!Objects.equals(value.group_channel_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.group_channel_id);
@@ -214,6 +295,9 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
           case 2: builder.group_channel_id(ProtoAdapter.INT64.decode(reader)); break;
           case 3: builder.leave_source(ProtoAdapter.STRING.decode(reader)); break;
           case 4: builder.linked_user_ui_positions.add(ProtoAdapter.STRING.decode(reader)); break;
+          case 5: builder.group_user(GroupChannelAllUser.ADAPTER.decode(reader)); break;
+          case 6: builder.group_rtc_info.add(RTCExtraInfo.ADAPTER.decode(reader)); break;
+          case 7: builder.migration_details(MigrationDetails.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }
@@ -227,6 +311,9 @@ public final class LeaveJoinGroupContent extends Message<LeaveJoinGroupContent, 
     public LeaveJoinGroupContent redact(LeaveJoinGroupContent value) {
       Builder builder = value.newBuilder();
       if (builder.operator != null) builder.operator = GroupPlayer.ADAPTER.redact(builder.operator);
+      if (builder.group_user != null) builder.group_user = GroupChannelAllUser.ADAPTER.redact(builder.group_user);
+      Internal.redactElements(builder.group_rtc_info, RTCExtraInfo.ADAPTER);
+      if (builder.migration_details != null) builder.migration_details = MigrationDetails.ADAPTER.redact(builder.migration_details);
       builder.clearUnknownFields();
       return builder.build();
     }

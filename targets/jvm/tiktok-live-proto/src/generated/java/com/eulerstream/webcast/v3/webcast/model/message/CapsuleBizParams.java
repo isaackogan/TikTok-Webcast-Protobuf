@@ -118,6 +118,14 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
   )
   public final CapsuleBizParamsEcom ecom;
 
+  @WireField(
+      tag = 14,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.message.CapsuleBizParamsActivity#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "activityInfo"
+  )
+  public final CapsuleBizParamsActivity activity_info;
+
   public CapsuleBizParams(CapsuleBizParamsCohost cohost, CapsuleBizParamsRandomGift random_gift,
       CapsuleBizParamsNewAnchorEffect effect_params,
       CapsuleBizParamsCommentFlaggedPrompt comment_flagged_prompt,
@@ -127,8 +135,9 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
       CapsuleBizParamsCommentMuteRulePrompt comment_mute_rule_prompt,
       CapsuleBizParamsCommentFlaggedPromptForNewUser comment_flagged_prompt_for_new_user,
       CapsuleBizParamsModeratorGuide moderator_guide_info,
-      CapsuleBizParamsMultiGuestApplyGuide multi_guest_apply_guide, CapsuleBizParamsEcom ecom) {
-    this(cohost, random_gift, effect_params, comment_flagged_prompt, multi_guest_invite_guide, anchor_pin_perk, gaming_moderators_comment_guide, comment_mute_rule_prompt, comment_flagged_prompt_for_new_user, moderator_guide_info, multi_guest_apply_guide, ecom, ByteString.EMPTY);
+      CapsuleBizParamsMultiGuestApplyGuide multi_guest_apply_guide, CapsuleBizParamsEcom ecom,
+      CapsuleBizParamsActivity activity_info) {
+    this(cohost, random_gift, effect_params, comment_flagged_prompt, multi_guest_invite_guide, anchor_pin_perk, gaming_moderators_comment_guide, comment_mute_rule_prompt, comment_flagged_prompt_for_new_user, moderator_guide_info, multi_guest_apply_guide, ecom, activity_info, ByteString.EMPTY);
   }
 
   public CapsuleBizParams(CapsuleBizParamsCohost cohost, CapsuleBizParamsRandomGift random_gift,
@@ -141,7 +150,7 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
       CapsuleBizParamsCommentFlaggedPromptForNewUser comment_flagged_prompt_for_new_user,
       CapsuleBizParamsModeratorGuide moderator_guide_info,
       CapsuleBizParamsMultiGuestApplyGuide multi_guest_apply_guide, CapsuleBizParamsEcom ecom,
-      ByteString unknownFields) {
+      CapsuleBizParamsActivity activity_info, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.cohost = cohost;
     this.random_gift = random_gift;
@@ -155,6 +164,7 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
     this.moderator_guide_info = moderator_guide_info;
     this.multi_guest_apply_guide = multi_guest_apply_guide;
     this.ecom = ecom;
+    this.activity_info = activity_info;
   }
 
   @Override
@@ -172,6 +182,7 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
     builder.moderator_guide_info = moderator_guide_info;
     builder.multi_guest_apply_guide = multi_guest_apply_guide;
     builder.ecom = ecom;
+    builder.activity_info = activity_info;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -193,7 +204,8 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
         && Internal.equals(comment_flagged_prompt_for_new_user, o.comment_flagged_prompt_for_new_user)
         && Internal.equals(moderator_guide_info, o.moderator_guide_info)
         && Internal.equals(multi_guest_apply_guide, o.multi_guest_apply_guide)
-        && Internal.equals(ecom, o.ecom);
+        && Internal.equals(ecom, o.ecom)
+        && Internal.equals(activity_info, o.activity_info);
   }
 
   @Override
@@ -213,6 +225,7 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
       result = result * 37 + (moderator_guide_info != null ? moderator_guide_info.hashCode() : 0);
       result = result * 37 + (multi_guest_apply_guide != null ? multi_guest_apply_guide.hashCode() : 0);
       result = result * 37 + (ecom != null ? ecom.hashCode() : 0);
+      result = result * 37 + (activity_info != null ? activity_info.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -233,6 +246,7 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
     if (moderator_guide_info != null) builder.append(", moderator_guide_info=").append(moderator_guide_info);
     if (multi_guest_apply_guide != null) builder.append(", multi_guest_apply_guide=").append(multi_guest_apply_guide);
     if (ecom != null) builder.append(", ecom=").append(ecom);
+    if (activity_info != null) builder.append(", activity_info=").append(activity_info);
     return builder.replace(0, 2, "CapsuleBizParams{").append('}').toString();
   }
 
@@ -260,6 +274,8 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
     public CapsuleBizParamsMultiGuestApplyGuide multi_guest_apply_guide;
 
     public CapsuleBizParamsEcom ecom;
+
+    public CapsuleBizParamsActivity activity_info;
 
     public Builder() {
     }
@@ -330,9 +346,14 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
       return this;
     }
 
+    public Builder activity_info(CapsuleBizParamsActivity activity_info) {
+      this.activity_info = activity_info;
+      return this;
+    }
+
     @Override
     public CapsuleBizParams build() {
-      return new CapsuleBizParams(cohost, random_gift, effect_params, comment_flagged_prompt, multi_guest_invite_guide, anchor_pin_perk, gaming_moderators_comment_guide, comment_mute_rule_prompt, comment_flagged_prompt_for_new_user, moderator_guide_info, multi_guest_apply_guide, ecom, super.buildUnknownFields());
+      return new CapsuleBizParams(cohost, random_gift, effect_params, comment_flagged_prompt, multi_guest_invite_guide, anchor_pin_perk, gaming_moderators_comment_guide, comment_mute_rule_prompt, comment_flagged_prompt_for_new_user, moderator_guide_info, multi_guest_apply_guide, ecom, activity_info, super.buildUnknownFields());
     }
   }
 
@@ -380,6 +401,9 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
       if (!Objects.equals(value.ecom, null)) {
         result += CapsuleBizParamsEcom.ADAPTER.encodedSizeWithTag(13, value.ecom);
       }
+      if (!Objects.equals(value.activity_info, null)) {
+        result += CapsuleBizParamsActivity.ADAPTER.encodedSizeWithTag(14, value.activity_info);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -398,12 +422,14 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
       if (!Objects.equals(value.moderator_guide_info, null)) CapsuleBizParamsModeratorGuide.ADAPTER.encodeWithTag(writer, 11, value.moderator_guide_info);
       if (!Objects.equals(value.multi_guest_apply_guide, null)) CapsuleBizParamsMultiGuestApplyGuide.ADAPTER.encodeWithTag(writer, 12, value.multi_guest_apply_guide);
       if (!Objects.equals(value.ecom, null)) CapsuleBizParamsEcom.ADAPTER.encodeWithTag(writer, 13, value.ecom);
+      if (!Objects.equals(value.activity_info, null)) CapsuleBizParamsActivity.ADAPTER.encodeWithTag(writer, 14, value.activity_info);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, CapsuleBizParams value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.activity_info, null)) CapsuleBizParamsActivity.ADAPTER.encodeWithTag(writer, 14, value.activity_info);
       if (!Objects.equals(value.ecom, null)) CapsuleBizParamsEcom.ADAPTER.encodeWithTag(writer, 13, value.ecom);
       if (!Objects.equals(value.multi_guest_apply_guide, null)) CapsuleBizParamsMultiGuestApplyGuide.ADAPTER.encodeWithTag(writer, 12, value.multi_guest_apply_guide);
       if (!Objects.equals(value.moderator_guide_info, null)) CapsuleBizParamsModeratorGuide.ADAPTER.encodeWithTag(writer, 11, value.moderator_guide_info);
@@ -436,6 +462,7 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
           case 11: builder.moderator_guide_info(CapsuleBizParamsModeratorGuide.ADAPTER.decode(reader)); break;
           case 12: builder.multi_guest_apply_guide(CapsuleBizParamsMultiGuestApplyGuide.ADAPTER.decode(reader)); break;
           case 13: builder.ecom(CapsuleBizParamsEcom.ADAPTER.decode(reader)); break;
+          case 14: builder.activity_info(CapsuleBizParamsActivity.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }
@@ -460,6 +487,7 @@ public final class CapsuleBizParams extends Message<CapsuleBizParams, CapsuleBiz
       if (builder.moderator_guide_info != null) builder.moderator_guide_info = CapsuleBizParamsModeratorGuide.ADAPTER.redact(builder.moderator_guide_info);
       if (builder.multi_guest_apply_guide != null) builder.multi_guest_apply_guide = CapsuleBizParamsMultiGuestApplyGuide.ADAPTER.redact(builder.multi_guest_apply_guide);
       if (builder.ecom != null) builder.ecom = CapsuleBizParamsEcom.ADAPTER.redact(builder.ecom);
+      if (builder.activity_info != null) builder.activity_info = CapsuleBizParamsActivity.ADAPTER.redact(builder.activity_info);
       builder.clearUnknownFields();
       return builder.build();
     }

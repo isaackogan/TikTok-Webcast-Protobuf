@@ -20,7 +20,9 @@ public enum class HorizontalPaddingRule(
   override val `value`: Int,
 ) : WireEnum {
   USE_MIDDLE_AND_WIDTH(0),
+  HORIZONTAL_PADDING_RULE_USE_MIDDLE_AND_WIDTH(0),
   USE_LEFT_AND_MIDDLE_AND_RIGHT(1),
+  HORIZONTAL_PADDING_RULE_USE_LEFT_AND_MIDDLE_AND_RIGHT(1),
   ;
 
   public companion object {
@@ -37,7 +39,9 @@ public enum class HorizontalPaddingRule(
     @JvmStatic
     public fun fromValue(`value`: Int): HorizontalPaddingRule? = when (`value`) {
       0 -> USE_MIDDLE_AND_WIDTH
+      0 -> HORIZONTAL_PADDING_RULE_USE_MIDDLE_AND_WIDTH
       1 -> USE_LEFT_AND_MIDDLE_AND_RIGHT
+      1 -> HORIZONTAL_PADDING_RULE_USE_LEFT_AND_MIDDLE_AND_RIGHT
       else -> null
     }
   }

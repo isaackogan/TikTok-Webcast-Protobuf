@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum ContentSource implements WireEnum {
   CONTENT_SOURCE_UNKNOWN(0),
 
+  CONTENT_SOURCE_UNKNOWN_D9980C97(0),
+
   CONTENT_SOURCE_NORMAL(1),
 
-  CAMERA(2);
+  CONTENT_SOURCE_NORMAL_CBE58966(1),
+
+  CAMERA(2),
+
+  CONTENT_SOURCE_CAMERA(2);
 
   public static final ProtoAdapter<ContentSource> ADAPTER = new ProtoAdapter_ContentSource();
 

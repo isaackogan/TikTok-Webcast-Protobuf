@@ -19,7 +19,7 @@ import kotlin.Suppress
 public enum class LinkmicUserSettingMultiGuestApplyAutoApprove(
   override val `value`: Int,
 ) : WireEnum {
-  NOT_SET(0),
+  LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET(0),
   ALL_AUDIENCE(1),
   ONLY_FOLLOWER(2),
   ONLY_FRIEND(3),
@@ -32,14 +32,14 @@ public enum class LinkmicUserSettingMultiGuestApplyAutoApprove(
         object : EnumAdapter<LinkmicUserSettingMultiGuestApplyAutoApprove>(
       LinkmicUserSettingMultiGuestApplyAutoApprove::class, 
       PROTO_3, 
-      LinkmicUserSettingMultiGuestApplyAutoApprove.NOT_SET
+      LinkmicUserSettingMultiGuestApplyAutoApprove.LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET
     ) {
       override fun fromValue(`value`: Int): LinkmicUserSettingMultiGuestApplyAutoApprove? = LinkmicUserSettingMultiGuestApplyAutoApprove.fromValue(`value`)
     }
 
     @JvmStatic
     public fun fromValue(`value`: Int): LinkmicUserSettingMultiGuestApplyAutoApprove? = when (`value`) {
-      0 -> NOT_SET
+      0 -> LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET
       1 -> ALL_AUDIENCE
       2 -> ONLY_FOLLOWER
       3 -> ONLY_FRIEND

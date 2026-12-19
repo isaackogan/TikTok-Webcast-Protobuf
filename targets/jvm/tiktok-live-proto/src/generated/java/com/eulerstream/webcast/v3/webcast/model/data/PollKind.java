@@ -11,15 +11,27 @@ import java.lang.Override;
 public enum PollKind implements WireEnum {
   POLL_KIND_NORMAL(0),
 
+  POLL_KIND_NORMAL_388068FE(0),
+
   POLL_KIND_GIFT(1),
+
+  POLL_KIND_GIFT_2E57A2C8(1),
 
   CUSTOMIZABLE(2),
 
+  POLL_KIND_CUSTOMIZABLE(2),
+
   CUSTOMIZABLE_GIFT(3),
+
+  POLL_KIND_CUSTOMIZABLE_GIFT(3),
 
   QUICK_GIFT(4),
 
-  EMOTE(5);
+  POLL_KIND_QUICK_GIFT(4),
+
+  EMOTE(5),
+
+  POLL_KIND_EMOTE(5);
 
   public static final ProtoAdapter<PollKind> ADAPTER = new ProtoAdapter_PollKind();
 

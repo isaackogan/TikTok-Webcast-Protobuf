@@ -20,9 +20,13 @@ public enum class SubSplitPeriod(
   override val `value`: Int,
 ) : WireEnum {
   SUB_SPLIT_PERIOD_UNKNOWN(0),
+  SUB_SPLIT_PERIOD_UNKNOWN_4C04D002(0),
   ANNOUNCEMENT(1),
+  SUB_SPLIT_PERIOD_ANNOUNCEMENT(1),
   TRANSITION(2),
+  SUB_SPLIT_PERIOD_TRANSITION(2),
   OFFICIAL(3),
+  SUB_SPLIT_PERIOD_OFFICIAL(3),
   ;
 
   public companion object {
@@ -38,9 +42,13 @@ public enum class SubSplitPeriod(
     @JvmStatic
     public fun fromValue(`value`: Int): SubSplitPeriod? = when (`value`) {
       0 -> SUB_SPLIT_PERIOD_UNKNOWN
+      0 -> SUB_SPLIT_PERIOD_UNKNOWN_4C04D002
       1 -> ANNOUNCEMENT
+      1 -> SUB_SPLIT_PERIOD_ANNOUNCEMENT
       2 -> TRANSITION
+      2 -> SUB_SPLIT_PERIOD_TRANSITION
       3 -> OFFICIAL
+      3 -> SUB_SPLIT_PERIOD_OFFICIAL
       else -> null
     }
   }

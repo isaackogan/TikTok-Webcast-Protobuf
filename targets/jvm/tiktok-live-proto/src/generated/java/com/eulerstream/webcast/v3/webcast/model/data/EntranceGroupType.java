@@ -15,7 +15,11 @@ public enum EntranceGroupType implements WireEnum {
 
   E_COMMERCE(2),
 
-  ENTRANCE_GROUP_TYPE_GAME(3);
+  ENTRANCE_GROUP_TYPE_GAME(3),
+
+  CONTENT_SPOTLIGHT(5),
+
+  FRIEND(6);
 
   public static final ProtoAdapter<EntranceGroupType> ADAPTER = new ProtoAdapter_EntranceGroupType();
 
@@ -34,6 +38,8 @@ public enum EntranceGroupType implements WireEnum {
       case 1: return GIFT;
       case 2: return E_COMMERCE;
       case 3: return ENTRANCE_GROUP_TYPE_GAME;
+      case 5: return CONTENT_SPOTLIGHT;
+      case 6: return FRIEND;
       default: return null;
     }
   }

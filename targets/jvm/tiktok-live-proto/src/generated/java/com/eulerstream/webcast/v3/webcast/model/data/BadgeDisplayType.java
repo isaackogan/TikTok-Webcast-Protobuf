@@ -11,13 +11,23 @@ import java.lang.Override;
 public enum BadgeDisplayType implements WireEnum {
   BADGE_DISPLAY_TYPE_UNKNOWN(0),
 
+  BADGE_DISPLAY_TYPE_UNKNOWN_2D40EEB7(0),
+
   IMAGE(1),
+
+  BADGE_DISPLAY_TYPE_IMAGE(1),
 
   TEXT(2),
 
+  BADGE_DISPLAY_TYPE_TEXT(2),
+
   STRING(3),
 
-  COMBINE(4);
+  BADGE_DISPLAY_TYPE_STRING(3),
+
+  COMBINE(4),
+
+  BADGE_DISPLAY_TYPE_COMBINE(4);
 
   public static final ProtoAdapter<BadgeDisplayType> ADAPTER = new ProtoAdapter_BadgeDisplayType();
 

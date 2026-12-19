@@ -13,7 +13,6 @@ import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
 import java.lang.Double;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -29,10 +28,10 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.ResolutionDemandPayload_ResolutionDemandActionType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int action;
+  public final ResolutionDemandPayload_ResolutionDemandActionType action;
 
   @WireField(
       tag = 2,
@@ -98,16 +97,19 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
   )
   public final long timestamp_ms;
 
-  public ResolutionDemandPayload(int action, double width_ratio, double height_ratio,
-      String config_id, String layout_key, long spot_id, long canvas_width, long canvas_height,
-      long timestamp_ms) {
+  public ResolutionDemandPayload(ResolutionDemandPayload_ResolutionDemandActionType action,
+      double width_ratio, double height_ratio, String config_id, String layout_key, long spot_id,
+      long canvas_width, long canvas_height, long timestamp_ms) {
     this(action, width_ratio, height_ratio, config_id, layout_key, spot_id, canvas_width, canvas_height, timestamp_ms, ByteString.EMPTY);
   }
 
-  public ResolutionDemandPayload(int action, double width_ratio, double height_ratio,
-      String config_id, String layout_key, long spot_id, long canvas_width, long canvas_height,
-      long timestamp_ms, ByteString unknownFields) {
+  public ResolutionDemandPayload(ResolutionDemandPayload_ResolutionDemandActionType action,
+      double width_ratio, double height_ratio, String config_id, String layout_key, long spot_id,
+      long canvas_width, long canvas_height, long timestamp_ms, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (action == null) {
+      throw new IllegalArgumentException("action == null");
+    }
     this.action = action;
     this.width_ratio = width_ratio;
     this.height_ratio = height_ratio;
@@ -163,7 +165,7 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(action);
+      result = result * 37 + (action != null ? action.hashCode() : 0);
       result = result * 37 + Double.hashCode(width_ratio);
       result = result * 37 + Double.hashCode(height_ratio);
       result = result * 37 + (config_id != null ? config_id.hashCode() : 0);
@@ -180,7 +182,7 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", action=").append(action);
+    if (action != null) builder.append(", action=").append(action);
     builder.append(", width_ratio=").append(width_ratio);
     builder.append(", height_ratio=").append(height_ratio);
     if (config_id != null) builder.append(", config_id=").append(Internal.sanitize(config_id));
@@ -193,7 +195,7 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
   }
 
   public static final class Builder extends Message.Builder<ResolutionDemandPayload, Builder> {
-    public int action;
+    public ResolutionDemandPayload_ResolutionDemandActionType action;
 
     public double width_ratio;
 
@@ -212,7 +214,7 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
     public long timestamp_ms;
 
     public Builder() {
-      action = 0;
+      action = ResolutionDemandPayload_ResolutionDemandActionType.RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN;
       width_ratio = 0.0;
       height_ratio = 0.0;
       config_id = "";
@@ -223,7 +225,7 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
       timestamp_ms = 0L;
     }
 
-    public Builder action(int action) {
+    public Builder action(ResolutionDemandPayload_ResolutionDemandActionType action) {
       this.action = action;
       return this;
     }
@@ -282,8 +284,8 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
     @Override
     public int encodedSize(ResolutionDemandPayload value) {
       int result = 0;
-      if (!Objects.equals(value.action, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.action);
+      if (!Objects.equals(value.action, ResolutionDemandPayload_ResolutionDemandActionType.RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN)) {
+        result += ResolutionDemandPayload_ResolutionDemandActionType.ADAPTER.encodedSizeWithTag(1, value.action);
       }
       if (!Objects.equals(value.width_ratio, 0.0)) {
         result += ProtoAdapter.DOUBLE.encodedSizeWithTag(2, value.width_ratio);
@@ -315,7 +317,7 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
 
     @Override
     public void encode(ProtoWriter writer, ResolutionDemandPayload value) throws IOException {
-      if (!Objects.equals(value.action, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.action);
+      if (!Objects.equals(value.action, ResolutionDemandPayload_ResolutionDemandActionType.RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN)) ResolutionDemandPayload_ResolutionDemandActionType.ADAPTER.encodeWithTag(writer, 1, value.action);
       if (!Objects.equals(value.width_ratio, 0.0)) ProtoAdapter.DOUBLE.encodeWithTag(writer, 2, value.width_ratio);
       if (!Objects.equals(value.height_ratio, 0.0)) ProtoAdapter.DOUBLE.encodeWithTag(writer, 3, value.height_ratio);
       if (!Objects.equals(value.config_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 4, value.config_id);
@@ -339,7 +341,7 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
       if (!Objects.equals(value.config_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 4, value.config_id);
       if (!Objects.equals(value.height_ratio, 0.0)) ProtoAdapter.DOUBLE.encodeWithTag(writer, 3, value.height_ratio);
       if (!Objects.equals(value.width_ratio, 0.0)) ProtoAdapter.DOUBLE.encodeWithTag(writer, 2, value.width_ratio);
-      if (!Objects.equals(value.action, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.action);
+      if (!Objects.equals(value.action, ResolutionDemandPayload_ResolutionDemandActionType.RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN)) ResolutionDemandPayload_ResolutionDemandActionType.ADAPTER.encodeWithTag(writer, 1, value.action);
     }
 
     @Override
@@ -348,7 +350,14 @@ public final class ResolutionDemandPayload extends Message<ResolutionDemandPaylo
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.action(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.action(ResolutionDemandPayload_ResolutionDemandActionType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.width_ratio(ProtoAdapter.DOUBLE.decode(reader)); break;
           case 3: builder.height_ratio(ProtoAdapter.DOUBLE.decode(reader)); break;
           case 4: builder.config_id(ProtoAdapter.STRING.decode(reader)); break;

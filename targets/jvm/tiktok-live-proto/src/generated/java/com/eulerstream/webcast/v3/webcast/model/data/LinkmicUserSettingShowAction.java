@@ -15,9 +15,9 @@ public enum LinkmicUserSettingShowAction implements WireEnum {
 
   LINKMIC_USER_SETTING_SHOW_ACTION_HIDE(2),
 
-  OPEN(3),
+  LINKMIC_USER_SETTING_SHOW_ACTION_OPEN(3),
 
-  CLOSE(4);
+  LINKMIC_USER_SETTING_SHOW_ACTION_CLOSE(4);
 
   public static final ProtoAdapter<LinkmicUserSettingShowAction> ADAPTER = new ProtoAdapter_LinkmicUserSettingShowAction();
 
@@ -35,8 +35,8 @@ public enum LinkmicUserSettingShowAction implements WireEnum {
       case 0: return CHECKED;
       case 1: return NOT_CHECKED;
       case 2: return LINKMIC_USER_SETTING_SHOW_ACTION_HIDE;
-      case 3: return OPEN;
-      case 4: return CLOSE;
+      case 3: return LINKMIC_USER_SETTING_SHOW_ACTION_OPEN;
+      case 4: return LINKMIC_USER_SETTING_SHOW_ACTION_CLOSE;
       default: return null;
     }
   }

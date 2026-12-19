@@ -11,11 +11,19 @@ import java.lang.Override;
 public enum GiftSource implements WireEnum {
   GIFT_SOURCE_UNKNOWN(0),
 
+  GIFT_SOURCE_UNKNOWN_1FA536F1(0),
+
   PLATFORM(1),
+
+  GIFT_SOURCE_PLATFORM(1),
 
   USER_BUY_RANDOM(2),
 
-  USER_BUY_SPECIFIC(3);
+  GIFT_SOURCE_USER_BUY_RANDOM(2),
+
+  USER_BUY_SPECIFIC(3),
+
+  GIFT_SOURCE_USER_BUY_SPECIFIC(3);
 
   public static final ProtoAdapter<GiftSource> ADAPTER = new ProtoAdapter_GiftSource();
 

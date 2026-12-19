@@ -20,10 +20,15 @@ public enum class OldSubscribeStatus(
   override val `value`: Int,
 ) : WireEnum {
   FIRST(0),
+  OLD_SUBSCRIBE_STATUS_FIRST(0),
   RESUB(1),
+  OLD_SUBSCRIBE_STATUS_RESUB(1),
   SUB_IN_GRACE_PERIOD(2),
+  OLD_SUBSCRIBE_STATUS_SUB_IN_GRACE_PERIOD(2),
   SUB_NOT_IN_GRACE_PERIOD(3),
+  OLD_SUBSCRIBE_STATUS_SUB_NOT_IN_GRACE_PERIOD(3),
   OLD_SUBSCRIBE_STATUS_DEFAULT(100),
+  OLD_SUBSCRIBE_STATUS_DEFAULT_6B38B276(100),
   ;
 
   public companion object {
@@ -39,10 +44,15 @@ public enum class OldSubscribeStatus(
     @JvmStatic
     public fun fromValue(`value`: Int): OldSubscribeStatus? = when (`value`) {
       0 -> FIRST
+      0 -> OLD_SUBSCRIBE_STATUS_FIRST
       1 -> RESUB
+      1 -> OLD_SUBSCRIBE_STATUS_RESUB
       2 -> SUB_IN_GRACE_PERIOD
+      2 -> OLD_SUBSCRIBE_STATUS_SUB_IN_GRACE_PERIOD
       3 -> SUB_NOT_IN_GRACE_PERIOD
+      3 -> OLD_SUBSCRIBE_STATUS_SUB_NOT_IN_GRACE_PERIOD
       100 -> OLD_SUBSCRIBE_STATUS_DEFAULT
+      100 -> OLD_SUBSCRIBE_STATUS_DEFAULT_6B38B276
       else -> null
     }
   }

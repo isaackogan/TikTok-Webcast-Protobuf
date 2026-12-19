@@ -22,6 +22,7 @@ public enum class RewardCondition(
   REWARD_CONDITION_SUBSCRIPTION(0),
   SUB_WAVE_CUSTOM(1),
   REWARD_CONDITION_FANS_CLUB(2),
+  REWARD_CONDITION_SUPER_FAN(3),
   ;
 
   public companion object {
@@ -39,6 +40,7 @@ public enum class RewardCondition(
       0 -> REWARD_CONDITION_SUBSCRIPTION
       1 -> SUB_WAVE_CUSTOM
       2 -> REWARD_CONDITION_FANS_CLUB
+      3 -> REWARD_CONDITION_SUPER_FAN
       else -> null
     }
   }

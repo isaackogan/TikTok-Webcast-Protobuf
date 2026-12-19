@@ -42,6 +42,14 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
   public final GiftEffectSpecs specs;
 
   @WireField(
+      tag = 3,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.gift.model.GiftEffectInlineResource#ADAPTER",
+      label = WireField.Label.REPEATED,
+      jsonName = "inlineResources"
+  )
+  public final List<GiftEffectInlineResource> inline_resources;
+
+  @WireField(
       tag = 5,
       keyAdapter = "com.squareup.wire.ProtoAdapter#STRING",
       adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -50,15 +58,17 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
   public final Map<String, String> event_tracking_params;
 
   public GiftEffect(List<AssetsModel> assets, GiftEffectSpecs specs,
-      Map<String, String> event_tracking_params) {
-    this(assets, specs, event_tracking_params, ByteString.EMPTY);
+      List<GiftEffectInlineResource> inline_resources, Map<String, String> event_tracking_params) {
+    this(assets, specs, inline_resources, event_tracking_params, ByteString.EMPTY);
   }
 
   public GiftEffect(List<AssetsModel> assets, GiftEffectSpecs specs,
-      Map<String, String> event_tracking_params, ByteString unknownFields) {
+      List<GiftEffectInlineResource> inline_resources, Map<String, String> event_tracking_params,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.assets = Internal.immutableCopyOf("assets", assets);
     this.specs = specs;
+    this.inline_resources = Internal.immutableCopyOf("inline_resources", inline_resources);
     this.event_tracking_params = Internal.immutableCopyOf("event_tracking_params", event_tracking_params);
   }
 
@@ -67,6 +77,7 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
     Builder builder = new Builder();
     builder.assets = Internal.copyOf(assets);
     builder.specs = specs;
+    builder.inline_resources = Internal.copyOf(inline_resources);
     builder.event_tracking_params = Internal.copyOf(event_tracking_params);
     builder.addUnknownFields(unknownFields());
     return builder;
@@ -80,6 +91,7 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
     return unknownFields().equals(o.unknownFields())
         && assets.equals(o.assets)
         && Internal.equals(specs, o.specs)
+        && inline_resources.equals(o.inline_resources)
         && event_tracking_params.equals(o.event_tracking_params);
   }
 
@@ -90,6 +102,7 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
       result = unknownFields().hashCode();
       result = result * 37 + assets.hashCode();
       result = result * 37 + (specs != null ? specs.hashCode() : 0);
+      result = result * 37 + inline_resources.hashCode();
       result = result * 37 + event_tracking_params.hashCode();
       super.hashCode = result;
     }
@@ -101,6 +114,7 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
     StringBuilder builder = new StringBuilder();
     if (!assets.isEmpty()) builder.append(", assets=").append(assets);
     if (specs != null) builder.append(", specs=").append(specs);
+    if (!inline_resources.isEmpty()) builder.append(", inline_resources=").append(inline_resources);
     if (!event_tracking_params.isEmpty()) builder.append(", event_tracking_params=").append(event_tracking_params);
     return builder.replace(0, 2, "GiftEffect{").append('}').toString();
   }
@@ -110,10 +124,13 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
 
     public GiftEffectSpecs specs;
 
+    public List<GiftEffectInlineResource> inline_resources;
+
     public Map<String, String> event_tracking_params;
 
     public Builder() {
       assets = Internal.newMutableList();
+      inline_resources = Internal.newMutableList();
       event_tracking_params = Internal.newMutableMap();
     }
 
@@ -128,6 +145,12 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
       return this;
     }
 
+    public Builder inline_resources(List<GiftEffectInlineResource> inline_resources) {
+      Internal.checkElementsNotNull(inline_resources);
+      this.inline_resources = inline_resources;
+      return this;
+    }
+
     public Builder event_tracking_params(Map<String, String> event_tracking_params) {
       Internal.checkElementsNotNull(event_tracking_params);
       this.event_tracking_params = event_tracking_params;
@@ -136,7 +159,7 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
 
     @Override
     public GiftEffect build() {
-      return new GiftEffect(assets, specs, event_tracking_params, super.buildUnknownFields());
+      return new GiftEffect(assets, specs, inline_resources, event_tracking_params, super.buildUnknownFields());
     }
   }
 
@@ -154,6 +177,7 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
       if (!Objects.equals(value.specs, null)) {
         result += GiftEffectSpecs.ADAPTER.encodedSizeWithTag(2, value.specs);
       }
+      result += GiftEffectInlineResource.ADAPTER.asRepeated().encodedSizeWithTag(3, value.inline_resources);
       result += event_tracking_paramsAdapter().encodedSizeWithTag(5, value.event_tracking_params);
       result += value.unknownFields().size();
       return result;
@@ -163,6 +187,7 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
     public void encode(ProtoWriter writer, GiftEffect value) throws IOException {
       AssetsModel.ADAPTER.asRepeated().encodeWithTag(writer, 1, value.assets);
       if (!Objects.equals(value.specs, null)) GiftEffectSpecs.ADAPTER.encodeWithTag(writer, 2, value.specs);
+      GiftEffectInlineResource.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.inline_resources);
       event_tracking_paramsAdapter().encodeWithTag(writer, 5, value.event_tracking_params);
       writer.writeBytes(value.unknownFields());
     }
@@ -171,6 +196,7 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
     public void encode(ReverseProtoWriter writer, GiftEffect value) throws IOException {
       writer.writeBytes(value.unknownFields());
       event_tracking_paramsAdapter().encodeWithTag(writer, 5, value.event_tracking_params);
+      GiftEffectInlineResource.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.inline_resources);
       if (!Objects.equals(value.specs, null)) GiftEffectSpecs.ADAPTER.encodeWithTag(writer, 2, value.specs);
       AssetsModel.ADAPTER.asRepeated().encodeWithTag(writer, 1, value.assets);
     }
@@ -183,6 +209,7 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
         switch (tag) {
           case 1: builder.assets.add(AssetsModel.ADAPTER.decode(reader)); break;
           case 2: builder.specs(GiftEffectSpecs.ADAPTER.decode(reader)); break;
+          case 3: builder.inline_resources.add(GiftEffectInlineResource.ADAPTER.decode(reader)); break;
           case 5: builder.event_tracking_params.putAll(event_tracking_paramsAdapter().decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
@@ -198,6 +225,7 @@ public final class GiftEffect extends Message<GiftEffect, GiftEffect.Builder> {
       Builder builder = value.newBuilder();
       Internal.redactElements(builder.assets, AssetsModel.ADAPTER);
       if (builder.specs != null) builder.specs = GiftEffectSpecs.ADAPTER.redact(builder.specs);
+      Internal.redactElements(builder.inline_resources, GiftEffectInlineResource.ADAPTER);
       builder.clearUnknownFields();
       return builder.build();
     }

@@ -20,10 +20,15 @@ public enum class RivalExtraInfo_TextType(
   override val `value`: Int,
 ) : WireEnum {
   TEXT_TYPE_UNKNOWN(0),
+  RIVAL_EXTRA_INFO_TEXT_TYPE_TEXT_TYPE_UNKNOWN(0),
   CURRO_OMF_AN_TICKET(1),
+  CUR_ROOM_FAN_TICKET(1),
   TOTAL_DIAMOND_COUNT(2),
+  RIVAL_EXTRA_INFO_TEXT_TYPE_TOTAL_DIAMOND_COUNT(2),
   DISTANCE(3),
+  RIVAL_EXTRA_INFO_TEXT_TYPE_DISTANCE(3),
   DISTANCE_CITY(4),
+  RIVAL_EXTRA_INFO_TEXT_TYPE_DISTANCE_CITY(4),
   ;
 
   public companion object {
@@ -40,10 +45,15 @@ public enum class RivalExtraInfo_TextType(
     @JvmStatic
     public fun fromValue(`value`: Int): RivalExtraInfo_TextType? = when (`value`) {
       0 -> TEXT_TYPE_UNKNOWN
+      0 -> RIVAL_EXTRA_INFO_TEXT_TYPE_TEXT_TYPE_UNKNOWN
       1 -> CURRO_OMF_AN_TICKET
+      1 -> CUR_ROOM_FAN_TICKET
       2 -> TOTAL_DIAMOND_COUNT
+      2 -> RIVAL_EXTRA_INFO_TEXT_TYPE_TOTAL_DIAMOND_COUNT
       3 -> DISTANCE
+      3 -> RIVAL_EXTRA_INFO_TEXT_TYPE_DISTANCE
       4 -> DISTANCE_CITY
+      4 -> RIVAL_EXTRA_INFO_TEXT_TYPE_DISTANCE_CITY
       else -> null
     }
   }

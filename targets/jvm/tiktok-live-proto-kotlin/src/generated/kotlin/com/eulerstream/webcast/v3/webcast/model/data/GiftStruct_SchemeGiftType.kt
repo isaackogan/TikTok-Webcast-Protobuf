@@ -21,6 +21,8 @@ public enum class GiftStruct_SchemeGiftType(
 ) : WireEnum {
   SCHEME_GIFT_TYPE_NONE(0),
   SCHEME_GIFT_TYPE_MAGIC(1),
+  SCHEME_GIFT_TYPE_OUTFIT(2),
+  SCHEME_GIFT_TYPE_SHINY_CARD(3),
   ;
 
   public companion object {
@@ -38,6 +40,8 @@ public enum class GiftStruct_SchemeGiftType(
     public fun fromValue(`value`: Int): GiftStruct_SchemeGiftType? = when (`value`) {
       0 -> SCHEME_GIFT_TYPE_NONE
       1 -> SCHEME_GIFT_TYPE_MAGIC
+      2 -> SCHEME_GIFT_TYPE_OUTFIT
+      3 -> SCHEME_GIFT_TYPE_SHINY_CARD
       else -> null
     }
   }

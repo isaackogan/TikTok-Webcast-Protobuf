@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum BarrageMessage_IconDisplayType implements WireEnum {
   ICON_DISPLAY_TYPE_IMAGE(0),
 
-  ICON_DISPLAY_TYPE_BADGE(1);
+  BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_IMAGE(0),
+
+  ICON_DISPLAY_TYPE_BADGE(1),
+
+  BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_BADGE(1);
 
   public static final ProtoAdapter<BarrageMessage_IconDisplayType> ADAPTER = new ProtoAdapter_BarrageMessage_IconDisplayType();
 

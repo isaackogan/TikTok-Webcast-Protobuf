@@ -77,6 +77,14 @@ public class LinkMicAudienceInviteGuide(
     schemaIndex = 5,
   )
   public val linker_session_id: String = "",
+  @field:WireField(
+    tag = 7,
+    adapter = "com.squareup.wire.ProtoAdapter#STRING",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "matchTicketId",
+    schemaIndex = 6,
+  )
+  public val match_ticket_id: String = "",
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<LinkMicAudienceInviteGuide, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -95,6 +103,7 @@ public class LinkMicAudienceInviteGuide(
     if (display_strategy != other.display_strategy) return false
     if (linkmic_audience_invite_notice_reason != other.linkmic_audience_invite_notice_reason) return false
     if (linker_session_id != other.linker_session_id) return false
+    if (match_ticket_id != other.match_ticket_id) return false
     return true
   }
 
@@ -108,6 +117,7 @@ public class LinkMicAudienceInviteGuide(
       result = result * 37 + display_strategy.hashCode()
       result = result * 37 + linkmic_audience_invite_notice_reason.hashCode()
       result = result * 37 + linker_session_id.hashCode()
+      result = result * 37 + match_ticket_id.hashCode()
       super.hashCode = result
     }
     return result
@@ -121,6 +131,7 @@ public class LinkMicAudienceInviteGuide(
     result += """display_strategy=$display_strategy"""
     result += """linkmic_audience_invite_notice_reason=${sanitize(linkmic_audience_invite_notice_reason)}"""
     result += """linker_session_id=${sanitize(linker_session_id)}"""
+    result += """match_ticket_id=${sanitize(match_ticket_id)}"""
     return result.joinToString(prefix = "LinkMicAudienceInviteGuide{", separator = ", ", postfix = "}")
   }
 
@@ -131,8 +142,9 @@ public class LinkMicAudienceInviteGuide(
     display_strategy: Int = this.display_strategy,
     linkmic_audience_invite_notice_reason: String = this.linkmic_audience_invite_notice_reason,
     linker_session_id: String = this.linker_session_id,
+    match_ticket_id: String = this.match_ticket_id,
     unknownFields: ByteString = this.unknownFields,
-  ): LinkMicAudienceInviteGuide = LinkMicAudienceInviteGuide(content, button_content, user, display_strategy, linkmic_audience_invite_notice_reason, linker_session_id, unknownFields)
+  ): LinkMicAudienceInviteGuide = LinkMicAudienceInviteGuide(content, button_content, user, display_strategy, linkmic_audience_invite_notice_reason, linker_session_id, match_ticket_id, unknownFields)
 
   public companion object {
     @JvmField
@@ -165,6 +177,9 @@ public class LinkMicAudienceInviteGuide(
         if (value.linker_session_id != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(6, value.linker_session_id)
         }
+        if (value.match_ticket_id != "") {
+          size += ProtoAdapter.STRING.encodedSizeWithTag(7, value.match_ticket_id)
+        }
         return size
       }
 
@@ -187,11 +202,17 @@ public class LinkMicAudienceInviteGuide(
         if (value.linker_session_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 6, value.linker_session_id)
         }
+        if (value.match_ticket_id != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 7, value.match_ticket_id)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: LinkMicAudienceInviteGuide) {
         writer.writeBytes(value.unknownFields)
+        if (value.match_ticket_id != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 7, value.match_ticket_id)
+        }
         if (value.linker_session_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 6, value.linker_session_id)
         }
@@ -219,6 +240,7 @@ public class LinkMicAudienceInviteGuide(
         var display_strategy: Int = 0
         var linkmic_audience_invite_notice_reason: String = ""
         var linker_session_id: String = ""
+        var match_ticket_id: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> content = LinkMicAudienceNoticeText.ADAPTER.decode(reader)
@@ -227,6 +249,7 @@ public class LinkMicAudienceInviteGuide(
             4 -> display_strategy = ProtoAdapter.INT32.decode(reader)
             5 -> linkmic_audience_invite_notice_reason = ProtoAdapter.STRING.decode(reader)
             6 -> linker_session_id = ProtoAdapter.STRING.decode(reader)
+            7 -> match_ticket_id = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -237,6 +260,7 @@ public class LinkMicAudienceInviteGuide(
           display_strategy = display_strategy,
           linkmic_audience_invite_notice_reason = linkmic_audience_invite_notice_reason,
           linker_session_id = linker_session_id,
+          match_ticket_id = match_ticket_id,
           unknownFields = unknownFields
         )
       }

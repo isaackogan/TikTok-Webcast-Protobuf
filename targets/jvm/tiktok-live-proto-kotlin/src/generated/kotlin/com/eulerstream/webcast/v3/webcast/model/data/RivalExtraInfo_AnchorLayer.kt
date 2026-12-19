@@ -20,8 +20,11 @@ public enum class RivalExtraInfo_AnchorLayer(
   override val `value`: Int,
 ) : WireEnum {
   ANCHOR_LAYER_UNKNOWN(0),
+  RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_UNKNOWN(0),
   ANCHOR_LAYER_TOP(1),
+  RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_TOP(1),
   ANCHOR_LAYER_SMALL(2),
+  RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_SMALL(2),
   ;
 
   public companion object {
@@ -38,8 +41,11 @@ public enum class RivalExtraInfo_AnchorLayer(
     @JvmStatic
     public fun fromValue(`value`: Int): RivalExtraInfo_AnchorLayer? = when (`value`) {
       0 -> ANCHOR_LAYER_UNKNOWN
+      0 -> RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_UNKNOWN
       1 -> ANCHOR_LAYER_TOP
+      1 -> RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_TOP
       2 -> ANCHOR_LAYER_SMALL
+      2 -> RIVAL_EXTRA_INFO_ANCHOR_LAYER_ANCHOR_LAYER_SMALL
       else -> null
     }
   }

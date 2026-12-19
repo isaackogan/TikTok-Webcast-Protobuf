@@ -82,12 +82,12 @@ public class PermitJoinGroupContent(
   linked_user_ui_positions: List<String> = emptyList(),
   @field:WireField(
     tag = 8,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.PermitGroupType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "permitGroupType",
     schemaIndex = 7,
   )
-  public val permit_group_type: Int = 0,
+  public val permit_group_type: PermitGroupType = PermitGroupType.PERMIT_GROUP_TYPE_UNKNOWN,
   @field:WireField(
     tag = 9,
     adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutData#ADAPTER",
@@ -179,7 +179,7 @@ public class PermitJoinGroupContent(
     group_user: GroupChannelAllUser? = this.group_user,
     migration_details: MigrationDetails? = this.migration_details,
     linked_user_ui_positions: List<String> = this.linked_user_ui_positions,
-    permit_group_type: Int = this.permit_group_type,
+    permit_group_type: PermitGroupType = this.permit_group_type,
     cross_room_layout: LayoutData? = this.cross_room_layout,
     unknownFields: ByteString = this.unknownFields,
   ): PermitJoinGroupContent = PermitJoinGroupContent(approver, agree_status, type, group_ext_info, group_user, migration_details, linked_user_ui_positions, permit_group_type, cross_room_layout, unknownFields)
@@ -214,8 +214,8 @@ public class PermitJoinGroupContent(
           size += MigrationDetails.ADAPTER.encodedSizeWithTag(6, value.migration_details)
         }
         size += ProtoAdapter.STRING.asRepeated().encodedSizeWithTag(7, value.linked_user_ui_positions)
-        if (value.permit_group_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(8, value.permit_group_type)
+        if (value.permit_group_type != com.eulerstream.webcast.v3.webcast.im.PermitGroupType.PERMIT_GROUP_TYPE_UNKNOWN) {
+          size += PermitGroupType.ADAPTER.encodedSizeWithTag(8, value.permit_group_type)
         }
         if (value.cross_room_layout != null) {
           size += LayoutData.ADAPTER.encodedSizeWithTag(9, value.cross_room_layout)
@@ -241,8 +241,8 @@ public class PermitJoinGroupContent(
           MigrationDetails.ADAPTER.encodeWithTag(writer, 6, value.migration_details)
         }
         ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 7, value.linked_user_ui_positions)
-        if (value.permit_group_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 8, value.permit_group_type)
+        if (value.permit_group_type != com.eulerstream.webcast.v3.webcast.im.PermitGroupType.PERMIT_GROUP_TYPE_UNKNOWN) {
+          PermitGroupType.ADAPTER.encodeWithTag(writer, 8, value.permit_group_type)
         }
         if (value.cross_room_layout != null) {
           LayoutData.ADAPTER.encodeWithTag(writer, 9, value.cross_room_layout)
@@ -255,8 +255,8 @@ public class PermitJoinGroupContent(
         if (value.cross_room_layout != null) {
           LayoutData.ADAPTER.encodeWithTag(writer, 9, value.cross_room_layout)
         }
-        if (value.permit_group_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 8, value.permit_group_type)
+        if (value.permit_group_type != com.eulerstream.webcast.v3.webcast.im.PermitGroupType.PERMIT_GROUP_TYPE_UNKNOWN) {
+          PermitGroupType.ADAPTER.encodeWithTag(writer, 8, value.permit_group_type)
         }
         ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 7, value.linked_user_ui_positions)
         if (value.migration_details != null) {
@@ -285,7 +285,7 @@ public class PermitJoinGroupContent(
         var group_user: GroupChannelAllUser? = null
         var migration_details: MigrationDetails? = null
         val linked_user_ui_positions = mutableListOf<String>()
-        var permit_group_type: Int = 0
+        var permit_group_type: PermitGroupType = PermitGroupType.PERMIT_GROUP_TYPE_UNKNOWN
         var cross_room_layout: LayoutData? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
@@ -304,7 +304,11 @@ public class PermitJoinGroupContent(
             5 -> group_user = GroupChannelAllUser.ADAPTER.decode(reader)
             6 -> migration_details = MigrationDetails.ADAPTER.decode(reader)
             7 -> linked_user_ui_positions.add(ProtoAdapter.STRING.decode(reader))
-            8 -> permit_group_type = ProtoAdapter.INT32.decode(reader)
+            8 -> try {
+              permit_group_type = PermitGroupType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             9 -> cross_room_layout = LayoutData.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }

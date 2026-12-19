@@ -22,6 +22,7 @@ public enum class EnvelopeDisplay(
   ENVELOPE_DISPLAY_UNKNOWN(0),
   NEW(1),
   HIDE(2),
+  ENVELOPE_PUBLIC_SCREEN_NOTICE(3),
   ;
 
   public companion object {
@@ -39,6 +40,7 @@ public enum class EnvelopeDisplay(
       0 -> ENVELOPE_DISPLAY_UNKNOWN
       1 -> NEW
       2 -> HIDE
+      3 -> ENVELOPE_PUBLIC_SCREEN_NOTICE
       else -> null
     }
   }

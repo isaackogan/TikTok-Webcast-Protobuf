@@ -450,6 +450,30 @@ public final class Gift extends Message<Gift, Gift.Builder> {
   public final ImageModel gift_bottom_right_label_icon;
 
   @WireField(
+      tag = 142,
+      adapter = "com.squareup.wire.ProtoAdapter#STRING",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "galleryGiftType"
+  )
+  public final String gallery_gift_type;
+
+  @WireField(
+      tag = 143,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.GiftPickerInfo#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "giftPickerInfo"
+  )
+  public final GiftPickerInfo gift_picker_info;
+
+  @WireField(
+      tag = 144,
+      adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "isGalleryTeamUpGift"
+  )
+  public final boolean is_gallery_team_up_gift;
+
+  @WireField(
       tag = 201,
       adapter = "com.squareup.wire.ProtoAdapter#STRING",
       label = WireField.Label.OMIT_IDENTITY,
@@ -527,6 +551,12 @@ public final class Gift extends Message<Gift, Gift.Builder> {
     this.color_picker_info = builder.color_picker_info;
     this.music_info = builder.music_info;
     this.gift_bottom_right_label_icon = builder.gift_bottom_right_label_icon;
+    if (builder.gallery_gift_type == null) {
+      throw new IllegalArgumentException("builder.gallery_gift_type == null");
+    }
+    this.gallery_gift_type = builder.gallery_gift_type;
+    this.gift_picker_info = builder.gift_picker_info;
+    this.is_gallery_team_up_gift = builder.is_gallery_team_up_gift;
     if (builder.strategy_event == null) {
       throw new IllegalArgumentException("builder.strategy_event == null");
     }
@@ -589,6 +619,9 @@ public final class Gift extends Message<Gift, Gift.Builder> {
     builder.color_picker_info = color_picker_info;
     builder.music_info = music_info;
     builder.gift_bottom_right_label_icon = gift_bottom_right_label_icon;
+    builder.gallery_gift_type = gallery_gift_type;
+    builder.gift_picker_info = gift_picker_info;
+    builder.is_gallery_team_up_gift = is_gallery_team_up_gift;
     builder.strategy_event = strategy_event;
     builder.addUnknownFields(unknownFields());
     return builder;
@@ -653,6 +686,9 @@ public final class Gift extends Message<Gift, Gift.Builder> {
         && Internal.equals(color_picker_info, o.color_picker_info)
         && Internal.equals(music_info, o.music_info)
         && Internal.equals(gift_bottom_right_label_icon, o.gift_bottom_right_label_icon)
+        && Internal.equals(gallery_gift_type, o.gallery_gift_type)
+        && Internal.equals(gift_picker_info, o.gift_picker_info)
+        && Internal.equals(is_gallery_team_up_gift, o.is_gallery_team_up_gift)
         && Internal.equals(strategy_event, o.strategy_event);
   }
 
@@ -714,6 +750,9 @@ public final class Gift extends Message<Gift, Gift.Builder> {
       result = result * 37 + (color_picker_info != null ? color_picker_info.hashCode() : 0);
       result = result * 37 + (music_info != null ? music_info.hashCode() : 0);
       result = result * 37 + (gift_bottom_right_label_icon != null ? gift_bottom_right_label_icon.hashCode() : 0);
+      result = result * 37 + (gallery_gift_type != null ? gallery_gift_type.hashCode() : 0);
+      result = result * 37 + (gift_picker_info != null ? gift_picker_info.hashCode() : 0);
+      result = result * 37 + Boolean.hashCode(is_gallery_team_up_gift);
       result = result * 37 + (strategy_event != null ? strategy_event.hashCode() : 0);
       super.hashCode = result;
     }
@@ -776,6 +815,9 @@ public final class Gift extends Message<Gift, Gift.Builder> {
     if (color_picker_info != null) builder.append(", color_picker_info=").append(color_picker_info);
     if (music_info != null) builder.append(", music_info=").append(music_info);
     if (gift_bottom_right_label_icon != null) builder.append(", gift_bottom_right_label_icon=").append(gift_bottom_right_label_icon);
+    if (gallery_gift_type != null) builder.append(", gallery_gift_type=").append(Internal.sanitize(gallery_gift_type));
+    if (gift_picker_info != null) builder.append(", gift_picker_info=").append(gift_picker_info);
+    builder.append(", is_gallery_team_up_gift=").append(is_gallery_team_up_gift);
     if (strategy_event != null) builder.append(", strategy_event=").append(Internal.sanitize(strategy_event));
     return builder.replace(0, 2, "Gift{").append('}').toString();
   }
@@ -887,6 +929,12 @@ public final class Gift extends Message<Gift, Gift.Builder> {
 
     public ImageModel gift_bottom_right_label_icon;
 
+    public String gallery_gift_type;
+
+    public GiftPickerInfo gift_picker_info;
+
+    public boolean is_gallery_team_up_gift;
+
     public String strategy_event;
 
     public Builder() {
@@ -924,6 +972,8 @@ public final class Gift extends Message<Gift, Gift.Builder> {
       resource_id = 0L;
       biz_extra = Internal.newMutableMap();
       gift_struct_hash = "";
+      gallery_gift_type = "";
+      is_gallery_team_up_gift = false;
       strategy_event = "";
     }
 
@@ -1202,6 +1252,21 @@ public final class Gift extends Message<Gift, Gift.Builder> {
       return this;
     }
 
+    public Builder gallery_gift_type(String gallery_gift_type) {
+      this.gallery_gift_type = gallery_gift_type;
+      return this;
+    }
+
+    public Builder gift_picker_info(GiftPickerInfo gift_picker_info) {
+      this.gift_picker_info = gift_picker_info;
+      return this;
+    }
+
+    public Builder is_gallery_team_up_gift(boolean is_gallery_team_up_gift) {
+      this.is_gallery_team_up_gift = is_gallery_team_up_gift;
+      return this;
+    }
+
     public Builder strategy_event(String strategy_event) {
       this.strategy_event = strategy_event;
       return this;
@@ -1370,6 +1435,15 @@ public final class Gift extends Message<Gift, Gift.Builder> {
       if (!Objects.equals(value.gift_bottom_right_label_icon, null)) {
         result += ImageModel.ADAPTER.encodedSizeWithTag(141, value.gift_bottom_right_label_icon);
       }
+      if (!Objects.equals(value.gallery_gift_type, "")) {
+        result += ProtoAdapter.STRING.encodedSizeWithTag(142, value.gallery_gift_type);
+      }
+      if (!Objects.equals(value.gift_picker_info, null)) {
+        result += GiftPickerInfo.ADAPTER.encodedSizeWithTag(143, value.gift_picker_info);
+      }
+      if (!Objects.equals(value.is_gallery_team_up_gift, false)) {
+        result += ProtoAdapter.BOOL.encodedSizeWithTag(144, value.is_gallery_team_up_gift);
+      }
       if (!Objects.equals(value.strategy_event, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(201, value.strategy_event);
       }
@@ -1432,6 +1506,9 @@ public final class Gift extends Message<Gift, Gift.Builder> {
       if (!Objects.equals(value.color_picker_info, null)) ColorPickerInfo.ADAPTER.encodeWithTag(writer, 128, value.color_picker_info);
       if (!Objects.equals(value.music_info, null)) MusicGiftInfo.ADAPTER.encodeWithTag(writer, 140, value.music_info);
       if (!Objects.equals(value.gift_bottom_right_label_icon, null)) ImageModel.ADAPTER.encodeWithTag(writer, 141, value.gift_bottom_right_label_icon);
+      if (!Objects.equals(value.gallery_gift_type, "")) ProtoAdapter.STRING.encodeWithTag(writer, 142, value.gallery_gift_type);
+      if (!Objects.equals(value.gift_picker_info, null)) GiftPickerInfo.ADAPTER.encodeWithTag(writer, 143, value.gift_picker_info);
+      if (!Objects.equals(value.is_gallery_team_up_gift, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 144, value.is_gallery_team_up_gift);
       if (!Objects.equals(value.strategy_event, "")) ProtoAdapter.STRING.encodeWithTag(writer, 201, value.strategy_event);
       writer.writeBytes(value.unknownFields());
     }
@@ -1440,6 +1517,9 @@ public final class Gift extends Message<Gift, Gift.Builder> {
     public void encode(ReverseProtoWriter writer, Gift value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.strategy_event, "")) ProtoAdapter.STRING.encodeWithTag(writer, 201, value.strategy_event);
+      if (!Objects.equals(value.is_gallery_team_up_gift, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 144, value.is_gallery_team_up_gift);
+      if (!Objects.equals(value.gift_picker_info, null)) GiftPickerInfo.ADAPTER.encodeWithTag(writer, 143, value.gift_picker_info);
+      if (!Objects.equals(value.gallery_gift_type, "")) ProtoAdapter.STRING.encodeWithTag(writer, 142, value.gallery_gift_type);
       if (!Objects.equals(value.gift_bottom_right_label_icon, null)) ImageModel.ADAPTER.encodeWithTag(writer, 141, value.gift_bottom_right_label_icon);
       if (!Objects.equals(value.music_info, null)) MusicGiftInfo.ADAPTER.encodeWithTag(writer, 140, value.music_info);
       if (!Objects.equals(value.color_picker_info, null)) ColorPickerInfo.ADAPTER.encodeWithTag(writer, 128, value.color_picker_info);
@@ -1554,6 +1634,9 @@ public final class Gift extends Message<Gift, Gift.Builder> {
           case 128: builder.color_picker_info(ColorPickerInfo.ADAPTER.decode(reader)); break;
           case 140: builder.music_info(MusicGiftInfo.ADAPTER.decode(reader)); break;
           case 141: builder.gift_bottom_right_label_icon(ImageModel.ADAPTER.decode(reader)); break;
+          case 142: builder.gallery_gift_type(ProtoAdapter.STRING.decode(reader)); break;
+          case 143: builder.gift_picker_info(GiftPickerInfo.ADAPTER.decode(reader)); break;
+          case 144: builder.is_gallery_team_up_gift(ProtoAdapter.BOOL.decode(reader)); break;
           case 201: builder.strategy_event(ProtoAdapter.STRING.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
@@ -1591,6 +1674,7 @@ public final class Gift extends Message<Gift, Gift.Builder> {
       if (builder.color_picker_info != null) builder.color_picker_info = ColorPickerInfo.ADAPTER.redact(builder.color_picker_info);
       if (builder.music_info != null) builder.music_info = MusicGiftInfo.ADAPTER.redact(builder.music_info);
       if (builder.gift_bottom_right_label_icon != null) builder.gift_bottom_right_label_icon = ImageModel.ADAPTER.redact(builder.gift_bottom_right_label_icon);
+      if (builder.gift_picker_info != null) builder.gift_picker_info = GiftPickerInfo.ADAPTER.redact(builder.gift_picker_info);
       builder.clearUnknownFields();
       return builder.build();
     }

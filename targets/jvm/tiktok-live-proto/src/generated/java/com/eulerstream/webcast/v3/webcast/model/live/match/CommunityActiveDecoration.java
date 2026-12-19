@@ -3,6 +3,7 @@
 package com.eulerstream.webcast.v3.webcast.model.live.match;
 
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel;
+import com.eulerstream.webcast.v3.webcast.model.data.CommunitySlotType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -38,11 +39,11 @@ public final class CommunityActiveDecoration extends Message<CommunityActiveDeco
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.CommunitySlotType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "slotType"
   )
-  public final int slot_type;
+  public final CommunitySlotType slot_type;
 
   @WireField(
       tag = 3,
@@ -51,15 +52,18 @@ public final class CommunityActiveDecoration extends Message<CommunityActiveDeco
   )
   public final Map<Integer, ImageModel> images;
 
-  public CommunityActiveDecoration(long decoration_id, int slot_type,
+  public CommunityActiveDecoration(long decoration_id, CommunitySlotType slot_type,
       Map<Integer, ImageModel> images) {
     this(decoration_id, slot_type, images, ByteString.EMPTY);
   }
 
-  public CommunityActiveDecoration(long decoration_id, int slot_type,
+  public CommunityActiveDecoration(long decoration_id, CommunitySlotType slot_type,
       Map<Integer, ImageModel> images, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.decoration_id = decoration_id;
+    if (slot_type == null) {
+      throw new IllegalArgumentException("slot_type == null");
+    }
     this.slot_type = slot_type;
     this.images = Internal.immutableCopyOf("images", images);
   }
@@ -91,7 +95,7 @@ public final class CommunityActiveDecoration extends Message<CommunityActiveDeco
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + Long.hashCode(decoration_id);
-      result = result * 37 + Integer.hashCode(slot_type);
+      result = result * 37 + (slot_type != null ? slot_type.hashCode() : 0);
       result = result * 37 + images.hashCode();
       super.hashCode = result;
     }
@@ -102,7 +106,7 @@ public final class CommunityActiveDecoration extends Message<CommunityActiveDeco
   public String toString() {
     StringBuilder builder = new StringBuilder();
     builder.append(", decoration_id=").append(decoration_id);
-    builder.append(", slot_type=").append(slot_type);
+    if (slot_type != null) builder.append(", slot_type=").append(slot_type);
     if (!images.isEmpty()) builder.append(", images=").append(images);
     return builder.replace(0, 2, "CommunityActiveDecoration{").append('}').toString();
   }
@@ -110,13 +114,13 @@ public final class CommunityActiveDecoration extends Message<CommunityActiveDeco
   public static final class Builder extends Message.Builder<CommunityActiveDecoration, Builder> {
     public long decoration_id;
 
-    public int slot_type;
+    public CommunitySlotType slot_type;
 
     public Map<Integer, ImageModel> images;
 
     public Builder() {
       decoration_id = 0L;
-      slot_type = 0;
+      slot_type = CommunitySlotType.SLOT_UNKNOWN;
       images = Internal.newMutableMap();
     }
 
@@ -125,7 +129,7 @@ public final class CommunityActiveDecoration extends Message<CommunityActiveDeco
       return this;
     }
 
-    public Builder slot_type(int slot_type) {
+    public Builder slot_type(CommunitySlotType slot_type) {
       this.slot_type = slot_type;
       return this;
     }
@@ -155,8 +159,8 @@ public final class CommunityActiveDecoration extends Message<CommunityActiveDeco
       if (!Objects.equals(value.decoration_id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(1, value.decoration_id);
       }
-      if (!Objects.equals(value.slot_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.slot_type);
+      if (!Objects.equals(value.slot_type, CommunitySlotType.SLOT_UNKNOWN)) {
+        result += CommunitySlotType.ADAPTER.encodedSizeWithTag(2, value.slot_type);
       }
       result += imagesAdapter().encodedSizeWithTag(3, value.images);
       result += value.unknownFields().size();
@@ -166,7 +170,7 @@ public final class CommunityActiveDecoration extends Message<CommunityActiveDeco
     @Override
     public void encode(ProtoWriter writer, CommunityActiveDecoration value) throws IOException {
       if (!Objects.equals(value.decoration_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.decoration_id);
-      if (!Objects.equals(value.slot_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.slot_type);
+      if (!Objects.equals(value.slot_type, CommunitySlotType.SLOT_UNKNOWN)) CommunitySlotType.ADAPTER.encodeWithTag(writer, 2, value.slot_type);
       imagesAdapter().encodeWithTag(writer, 3, value.images);
       writer.writeBytes(value.unknownFields());
     }
@@ -176,7 +180,7 @@ public final class CommunityActiveDecoration extends Message<CommunityActiveDeco
         IOException {
       writer.writeBytes(value.unknownFields());
       imagesAdapter().encodeWithTag(writer, 3, value.images);
-      if (!Objects.equals(value.slot_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.slot_type);
+      if (!Objects.equals(value.slot_type, CommunitySlotType.SLOT_UNKNOWN)) CommunitySlotType.ADAPTER.encodeWithTag(writer, 2, value.slot_type);
       if (!Objects.equals(value.decoration_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.decoration_id);
     }
 
@@ -187,7 +191,14 @@ public final class CommunityActiveDecoration extends Message<CommunityActiveDeco
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.decoration_id(ProtoAdapter.INT64.decode(reader)); break;
-          case 2: builder.slot_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 2: {
+            try {
+              builder.slot_type(CommunitySlotType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 3: builder.images.putAll(imagesAdapter().decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

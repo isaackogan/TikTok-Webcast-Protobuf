@@ -20,8 +20,11 @@ public enum class BadgeTextPosition(
   override val `value`: Int,
 ) : WireEnum {
   BADGE_TEXT_POSITION_UNKNOWN(0),
+  BADGE_TEXT_POSITION_UNKNOWN_9412B657(0),
   RIGHT(1),
+  BADGE_TEXT_POSITION_RIGHT(1),
   BELOW(2),
+  BADGE_TEXT_POSITION_BELOW(2),
   ;
 
   public companion object {
@@ -37,8 +40,11 @@ public enum class BadgeTextPosition(
     @JvmStatic
     public fun fromValue(`value`: Int): BadgeTextPosition? = when (`value`) {
       0 -> BADGE_TEXT_POSITION_UNKNOWN
+      0 -> BADGE_TEXT_POSITION_UNKNOWN_9412B657
       1 -> RIGHT
+      1 -> BADGE_TEXT_POSITION_RIGHT
       2 -> BELOW
+      2 -> BADGE_TEXT_POSITION_BELOW
       else -> null
     }
   }

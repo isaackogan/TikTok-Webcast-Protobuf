@@ -12,6 +12,7 @@ import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.TopHostInfo;
 import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.UserSuggestionInfo;
 import com.eulerstream.webcast.v3.webcast.model.data.CohostLayoutMode;
 import com.eulerstream.webcast.v3.webcast.model.data.DetailBlockReason;
+import com.eulerstream.webcast.v3.webcast.model.data.ForceInsertType;
 import com.eulerstream.webcast.v3.webcast.model.data.LinkmicPlayType;
 import com.eulerstream.webcast.v3.webcast.model.data.RivalExtraInfo_AnchorLayer;
 import com.eulerstream.webcast.v3.webcast.model.data.RivalExtraInfo_InviteBlockReason;
@@ -26,6 +27,7 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
+import java.lang.Boolean;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -228,6 +230,22 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
   )
   public final ActivityBadgeInfo activity_badge_info;
 
+  @WireField(
+      tag = 25,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.ForceInsertType#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "forceInsertType"
+  )
+  public final ForceInsertType force_insert_type;
+
+  @WireField(
+      tag = 26,
+      adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "isMissedInvite"
+  )
+  public final boolean is_missed_invite;
+
   public RivalExtraInfo(Builder builder, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (builder.text == null) {
@@ -278,6 +296,11 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
     this.user_suggestion_info = builder.user_suggestion_info;
     this.friend_suggestion_info = builder.friend_suggestion_info;
     this.activity_badge_info = builder.activity_badge_info;
+    if (builder.force_insert_type == null) {
+      throw new IllegalArgumentException("builder.force_insert_type == null");
+    }
+    this.force_insert_type = builder.force_insert_type;
+    this.is_missed_invite = builder.is_missed_invite;
   }
 
   @Override
@@ -307,6 +330,8 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
     builder.user_suggestion_info = user_suggestion_info;
     builder.friend_suggestion_info = friend_suggestion_info;
     builder.activity_badge_info = activity_badge_info;
+    builder.force_insert_type = force_insert_type;
+    builder.is_missed_invite = is_missed_invite;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -340,7 +365,9 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
         && Internal.equals(offlive_invite_info, o.offlive_invite_info)
         && Internal.equals(user_suggestion_info, o.user_suggestion_info)
         && Internal.equals(friend_suggestion_info, o.friend_suggestion_info)
-        && Internal.equals(activity_badge_info, o.activity_badge_info);
+        && Internal.equals(activity_badge_info, o.activity_badge_info)
+        && Internal.equals(force_insert_type, o.force_insert_type)
+        && Internal.equals(is_missed_invite, o.is_missed_invite);
   }
 
   @Override
@@ -372,6 +399,8 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
       result = result * 37 + (user_suggestion_info != null ? user_suggestion_info.hashCode() : 0);
       result = result * 37 + (friend_suggestion_info != null ? friend_suggestion_info.hashCode() : 0);
       result = result * 37 + (activity_badge_info != null ? activity_badge_info.hashCode() : 0);
+      result = result * 37 + (force_insert_type != null ? force_insert_type.hashCode() : 0);
+      result = result * 37 + Boolean.hashCode(is_missed_invite);
       super.hashCode = result;
     }
     return result;
@@ -404,6 +433,8 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
     if (user_suggestion_info != null) builder.append(", user_suggestion_info=").append(user_suggestion_info);
     if (friend_suggestion_info != null) builder.append(", friend_suggestion_info=").append(friend_suggestion_info);
     if (activity_badge_info != null) builder.append(", activity_badge_info=").append(activity_badge_info);
+    if (force_insert_type != null) builder.append(", force_insert_type=").append(force_insert_type);
+    builder.append(", is_missed_invite=").append(is_missed_invite);
     return builder.replace(0, 2, "RivalExtraInfo{").append('}').toString();
   }
 
@@ -456,6 +487,10 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
 
     public ActivityBadgeInfo activity_badge_info;
 
+    public ForceInsertType force_insert_type;
+
+    public boolean is_missed_invite;
+
     public Builder() {
       text = "";
       text_type = RivalExtraInfo_TextType.TEXT_TYPE_UNKNOWN;
@@ -466,6 +501,8 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
       detail_block_reason = DetailBlockReason.BLOCK_REASON_NONE;
       eoy_level = 0L;
       cohost_layout_mode = CohostLayoutMode.COHOST_LAYOUT_MODE_NORMAL;
+      force_insert_type = ForceInsertType.FORCE_INSERT_TYPE_NONE;
+      is_missed_invite = false;
     }
 
     public Builder text(String text) {
@@ -588,6 +625,16 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
       return this;
     }
 
+    public Builder force_insert_type(ForceInsertType force_insert_type) {
+      this.force_insert_type = force_insert_type;
+      return this;
+    }
+
+    public Builder is_missed_invite(boolean is_missed_invite) {
+      this.is_missed_invite = is_missed_invite;
+      return this;
+    }
+
     @Override
     public RivalExtraInfo build() {
       return new RivalExtraInfo(this, super.buildUnknownFields());
@@ -674,6 +721,12 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
       if (!Objects.equals(value.activity_badge_info, null)) {
         result += ActivityBadgeInfo.ADAPTER.encodedSizeWithTag(24, value.activity_badge_info);
       }
+      if (!Objects.equals(value.force_insert_type, ForceInsertType.FORCE_INSERT_TYPE_NONE)) {
+        result += ForceInsertType.ADAPTER.encodedSizeWithTag(25, value.force_insert_type);
+      }
+      if (!Objects.equals(value.is_missed_invite, false)) {
+        result += ProtoAdapter.BOOL.encodedSizeWithTag(26, value.is_missed_invite);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -704,12 +757,16 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
       if (!Objects.equals(value.user_suggestion_info, null)) UserSuggestionInfo.ADAPTER.encodeWithTag(writer, 22, value.user_suggestion_info);
       if (!Objects.equals(value.friend_suggestion_info, null)) UserSuggestionInfo.ADAPTER.encodeWithTag(writer, 23, value.friend_suggestion_info);
       if (!Objects.equals(value.activity_badge_info, null)) ActivityBadgeInfo.ADAPTER.encodeWithTag(writer, 24, value.activity_badge_info);
+      if (!Objects.equals(value.force_insert_type, ForceInsertType.FORCE_INSERT_TYPE_NONE)) ForceInsertType.ADAPTER.encodeWithTag(writer, 25, value.force_insert_type);
+      if (!Objects.equals(value.is_missed_invite, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 26, value.is_missed_invite);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, RivalExtraInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.is_missed_invite, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 26, value.is_missed_invite);
+      if (!Objects.equals(value.force_insert_type, ForceInsertType.FORCE_INSERT_TYPE_NONE)) ForceInsertType.ADAPTER.encodeWithTag(writer, 25, value.force_insert_type);
       if (!Objects.equals(value.activity_badge_info, null)) ActivityBadgeInfo.ADAPTER.encodeWithTag(writer, 24, value.activity_badge_info);
       if (!Objects.equals(value.friend_suggestion_info, null)) UserSuggestionInfo.ADAPTER.encodeWithTag(writer, 23, value.friend_suggestion_info);
       if (!Objects.equals(value.user_suggestion_info, null)) UserSuggestionInfo.ADAPTER.encodeWithTag(writer, 22, value.user_suggestion_info);
@@ -808,6 +865,15 @@ public final class RivalExtraInfo extends Message<RivalExtraInfo, RivalExtraInfo
           case 22: builder.user_suggestion_info(UserSuggestionInfo.ADAPTER.decode(reader)); break;
           case 23: builder.friend_suggestion_info(UserSuggestionInfo.ADAPTER.decode(reader)); break;
           case 24: builder.activity_badge_info(ActivityBadgeInfo.ADAPTER.decode(reader)); break;
+          case 25: {
+            try {
+              builder.force_insert_type(ForceInsertType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 26: builder.is_missed_invite(ProtoAdapter.BOOL.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }

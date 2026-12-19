@@ -49,16 +49,29 @@ public final class MsgMeta extends Message<MsgMeta, MsgMeta.Builder> {
   )
   public final List<String> reasons;
 
-  public MsgMeta(long source_operate_ms, long server_send_ms, List<String> reasons) {
-    this(source_operate_ms, server_send_ms, reasons, ByteString.EMPTY);
+  @WireField(
+      tag = 4,
+      adapter = "com.squareup.wire.ProtoAdapter#STRING",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "traceTimeMap"
+  )
+  public final String trace_time_map;
+
+  public MsgMeta(long source_operate_ms, long server_send_ms, List<String> reasons,
+      String trace_time_map) {
+    this(source_operate_ms, server_send_ms, reasons, trace_time_map, ByteString.EMPTY);
   }
 
   public MsgMeta(long source_operate_ms, long server_send_ms, List<String> reasons,
-      ByteString unknownFields) {
+      String trace_time_map, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.source_operate_ms = source_operate_ms;
     this.server_send_ms = server_send_ms;
     this.reasons = Internal.immutableCopyOf("reasons", reasons);
+    if (trace_time_map == null) {
+      throw new IllegalArgumentException("trace_time_map == null");
+    }
+    this.trace_time_map = trace_time_map;
   }
 
   @Override
@@ -67,6 +80,7 @@ public final class MsgMeta extends Message<MsgMeta, MsgMeta.Builder> {
     builder.source_operate_ms = source_operate_ms;
     builder.server_send_ms = server_send_ms;
     builder.reasons = Internal.copyOf(reasons);
+    builder.trace_time_map = trace_time_map;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -79,7 +93,8 @@ public final class MsgMeta extends Message<MsgMeta, MsgMeta.Builder> {
     return unknownFields().equals(o.unknownFields())
         && Internal.equals(source_operate_ms, o.source_operate_ms)
         && Internal.equals(server_send_ms, o.server_send_ms)
-        && reasons.equals(o.reasons);
+        && reasons.equals(o.reasons)
+        && Internal.equals(trace_time_map, o.trace_time_map);
   }
 
   @Override
@@ -90,6 +105,7 @@ public final class MsgMeta extends Message<MsgMeta, MsgMeta.Builder> {
       result = result * 37 + Long.hashCode(source_operate_ms);
       result = result * 37 + Long.hashCode(server_send_ms);
       result = result * 37 + reasons.hashCode();
+      result = result * 37 + (trace_time_map != null ? trace_time_map.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -101,6 +117,7 @@ public final class MsgMeta extends Message<MsgMeta, MsgMeta.Builder> {
     builder.append(", source_operate_ms=").append(source_operate_ms);
     builder.append(", server_send_ms=").append(server_send_ms);
     if (!reasons.isEmpty()) builder.append(", reasons=").append(Internal.sanitize(reasons));
+    if (trace_time_map != null) builder.append(", trace_time_map=").append(Internal.sanitize(trace_time_map));
     return builder.replace(0, 2, "MsgMeta{").append('}').toString();
   }
 
@@ -111,10 +128,13 @@ public final class MsgMeta extends Message<MsgMeta, MsgMeta.Builder> {
 
     public List<String> reasons;
 
+    public String trace_time_map;
+
     public Builder() {
       source_operate_ms = 0L;
       server_send_ms = 0L;
       reasons = Internal.newMutableList();
+      trace_time_map = "";
     }
 
     public Builder source_operate_ms(long source_operate_ms) {
@@ -133,9 +153,14 @@ public final class MsgMeta extends Message<MsgMeta, MsgMeta.Builder> {
       return this;
     }
 
+    public Builder trace_time_map(String trace_time_map) {
+      this.trace_time_map = trace_time_map;
+      return this;
+    }
+
     @Override
     public MsgMeta build() {
-      return new MsgMeta(source_operate_ms, server_send_ms, reasons, super.buildUnknownFields());
+      return new MsgMeta(source_operate_ms, server_send_ms, reasons, trace_time_map, super.buildUnknownFields());
     }
   }
 
@@ -154,6 +179,9 @@ public final class MsgMeta extends Message<MsgMeta, MsgMeta.Builder> {
         result += ProtoAdapter.INT64.encodedSizeWithTag(2, value.server_send_ms);
       }
       result += ProtoAdapter.STRING.asRepeated().encodedSizeWithTag(3, value.reasons);
+      if (!Objects.equals(value.trace_time_map, "")) {
+        result += ProtoAdapter.STRING.encodedSizeWithTag(4, value.trace_time_map);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -163,12 +191,14 @@ public final class MsgMeta extends Message<MsgMeta, MsgMeta.Builder> {
       if (!Objects.equals(value.source_operate_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.source_operate_ms);
       if (!Objects.equals(value.server_send_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.server_send_ms);
       ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 3, value.reasons);
+      if (!Objects.equals(value.trace_time_map, "")) ProtoAdapter.STRING.encodeWithTag(writer, 4, value.trace_time_map);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, MsgMeta value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.trace_time_map, "")) ProtoAdapter.STRING.encodeWithTag(writer, 4, value.trace_time_map);
       ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 3, value.reasons);
       if (!Objects.equals(value.server_send_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.server_send_ms);
       if (!Objects.equals(value.source_operate_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.source_operate_ms);
@@ -183,6 +213,7 @@ public final class MsgMeta extends Message<MsgMeta, MsgMeta.Builder> {
           case 1: builder.source_operate_ms(ProtoAdapter.INT64.decode(reader)); break;
           case 2: builder.server_send_ms(ProtoAdapter.INT64.decode(reader)); break;
           case 3: builder.reasons.add(ProtoAdapter.STRING.decode(reader)); break;
+          case 4: builder.trace_time_map(ProtoAdapter.STRING.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }

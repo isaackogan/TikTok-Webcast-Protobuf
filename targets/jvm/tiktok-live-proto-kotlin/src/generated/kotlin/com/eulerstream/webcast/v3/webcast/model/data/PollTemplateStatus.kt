@@ -20,9 +20,13 @@ public enum class PollTemplateStatus(
   override val `value`: Int,
 ) : WireEnum {
   TO_BE_REVIEWED(0),
+  POLL_TEMPLATE_STATUS_TO_BE_REVIEWED(0),
   UNDER_REVIEW(1),
+  POLL_TEMPLATE_STATUS_UNDER_REVIEW(1),
   REVIEWED(2),
+  POLL_TEMPLATE_STATUS_REVIEWED(2),
   REFUSED(3),
+  POLL_TEMPLATE_STATUS_REFUSED(3),
   ;
 
   public companion object {
@@ -38,9 +42,13 @@ public enum class PollTemplateStatus(
     @JvmStatic
     public fun fromValue(`value`: Int): PollTemplateStatus? = when (`value`) {
       0 -> TO_BE_REVIEWED
+      0 -> POLL_TEMPLATE_STATUS_TO_BE_REVIEWED
       1 -> UNDER_REVIEW
+      1 -> POLL_TEMPLATE_STATUS_UNDER_REVIEW
       2 -> REVIEWED
+      2 -> POLL_TEMPLATE_STATUS_REVIEWED
       3 -> REFUSED
+      3 -> POLL_TEMPLATE_STATUS_REFUSED
       else -> null
     }
   }

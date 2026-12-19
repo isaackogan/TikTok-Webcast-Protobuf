@@ -22,8 +22,8 @@ public enum class LinkmicUserSettingShowAction(
   CHECKED(0),
   NOT_CHECKED(1),
   LINKMIC_USER_SETTING_SHOW_ACTION_HIDE(2),
-  OPEN(3),
-  CLOSE(4),
+  LINKMIC_USER_SETTING_SHOW_ACTION_OPEN(3),
+  LINKMIC_USER_SETTING_SHOW_ACTION_CLOSE(4),
   ;
 
   public companion object {
@@ -42,8 +42,8 @@ public enum class LinkmicUserSettingShowAction(
       0 -> CHECKED
       1 -> NOT_CHECKED
       2 -> LINKMIC_USER_SETTING_SHOW_ACTION_HIDE
-      3 -> OPEN
-      4 -> CLOSE
+      3 -> LINKMIC_USER_SETTING_SHOW_ACTION_OPEN
+      4 -> LINKMIC_USER_SETTING_SHOW_ACTION_CLOSE
       else -> null
     }
   }

@@ -50,17 +50,29 @@ public final class MigrationDetails extends Message<MigrationDetails, MigrationD
   )
   public final long target_group_channel_id;
 
+  @WireField(
+      tag = 4,
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.MigrateType#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "migrateType"
+  )
+  public final MigrateType migrate_type;
+
   public MigrationDetails(boolean is_migrate, long source_group_channel_id,
-      long target_group_channel_id) {
-    this(is_migrate, source_group_channel_id, target_group_channel_id, ByteString.EMPTY);
+      long target_group_channel_id, MigrateType migrate_type) {
+    this(is_migrate, source_group_channel_id, target_group_channel_id, migrate_type, ByteString.EMPTY);
   }
 
   public MigrationDetails(boolean is_migrate, long source_group_channel_id,
-      long target_group_channel_id, ByteString unknownFields) {
+      long target_group_channel_id, MigrateType migrate_type, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.is_migrate = is_migrate;
     this.source_group_channel_id = source_group_channel_id;
     this.target_group_channel_id = target_group_channel_id;
+    if (migrate_type == null) {
+      throw new IllegalArgumentException("migrate_type == null");
+    }
+    this.migrate_type = migrate_type;
   }
 
   @Override
@@ -69,6 +81,7 @@ public final class MigrationDetails extends Message<MigrationDetails, MigrationD
     builder.is_migrate = is_migrate;
     builder.source_group_channel_id = source_group_channel_id;
     builder.target_group_channel_id = target_group_channel_id;
+    builder.migrate_type = migrate_type;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -81,7 +94,8 @@ public final class MigrationDetails extends Message<MigrationDetails, MigrationD
     return unknownFields().equals(o.unknownFields())
         && Internal.equals(is_migrate, o.is_migrate)
         && Internal.equals(source_group_channel_id, o.source_group_channel_id)
-        && Internal.equals(target_group_channel_id, o.target_group_channel_id);
+        && Internal.equals(target_group_channel_id, o.target_group_channel_id)
+        && Internal.equals(migrate_type, o.migrate_type);
   }
 
   @Override
@@ -92,6 +106,7 @@ public final class MigrationDetails extends Message<MigrationDetails, MigrationD
       result = result * 37 + Boolean.hashCode(is_migrate);
       result = result * 37 + Long.hashCode(source_group_channel_id);
       result = result * 37 + Long.hashCode(target_group_channel_id);
+      result = result * 37 + (migrate_type != null ? migrate_type.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -103,6 +118,7 @@ public final class MigrationDetails extends Message<MigrationDetails, MigrationD
     builder.append(", is_migrate=").append(is_migrate);
     builder.append(", source_group_channel_id=").append(source_group_channel_id);
     builder.append(", target_group_channel_id=").append(target_group_channel_id);
+    if (migrate_type != null) builder.append(", migrate_type=").append(migrate_type);
     return builder.replace(0, 2, "MigrationDetails{").append('}').toString();
   }
 
@@ -113,10 +129,13 @@ public final class MigrationDetails extends Message<MigrationDetails, MigrationD
 
     public long target_group_channel_id;
 
+    public MigrateType migrate_type;
+
     public Builder() {
       is_migrate = false;
       source_group_channel_id = 0L;
       target_group_channel_id = 0L;
+      migrate_type = MigrateType.DEFAULT;
     }
 
     public Builder is_migrate(boolean is_migrate) {
@@ -134,9 +153,14 @@ public final class MigrationDetails extends Message<MigrationDetails, MigrationD
       return this;
     }
 
+    public Builder migrate_type(MigrateType migrate_type) {
+      this.migrate_type = migrate_type;
+      return this;
+    }
+
     @Override
     public MigrationDetails build() {
-      return new MigrationDetails(is_migrate, source_group_channel_id, target_group_channel_id, super.buildUnknownFields());
+      return new MigrationDetails(is_migrate, source_group_channel_id, target_group_channel_id, migrate_type, super.buildUnknownFields());
     }
   }
 
@@ -157,6 +181,9 @@ public final class MigrationDetails extends Message<MigrationDetails, MigrationD
       if (!Objects.equals(value.target_group_channel_id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(3, value.target_group_channel_id);
       }
+      if (!Objects.equals(value.migrate_type, MigrateType.DEFAULT)) {
+        result += MigrateType.ADAPTER.encodedSizeWithTag(4, value.migrate_type);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -166,12 +193,14 @@ public final class MigrationDetails extends Message<MigrationDetails, MigrationD
       if (!Objects.equals(value.is_migrate, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 1, value.is_migrate);
       if (!Objects.equals(value.source_group_channel_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.source_group_channel_id);
       if (!Objects.equals(value.target_group_channel_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.target_group_channel_id);
+      if (!Objects.equals(value.migrate_type, MigrateType.DEFAULT)) MigrateType.ADAPTER.encodeWithTag(writer, 4, value.migrate_type);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, MigrationDetails value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.migrate_type, MigrateType.DEFAULT)) MigrateType.ADAPTER.encodeWithTag(writer, 4, value.migrate_type);
       if (!Objects.equals(value.target_group_channel_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.target_group_channel_id);
       if (!Objects.equals(value.source_group_channel_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.source_group_channel_id);
       if (!Objects.equals(value.is_migrate, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 1, value.is_migrate);
@@ -186,6 +215,14 @@ public final class MigrationDetails extends Message<MigrationDetails, MigrationD
           case 1: builder.is_migrate(ProtoAdapter.BOOL.decode(reader)); break;
           case 2: builder.source_group_channel_id(ProtoAdapter.INT64.decode(reader)); break;
           case 3: builder.target_group_channel_id(ProtoAdapter.INT64.decode(reader)); break;
+          case 4: {
+            try {
+              builder.migrate_type(MigrateType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

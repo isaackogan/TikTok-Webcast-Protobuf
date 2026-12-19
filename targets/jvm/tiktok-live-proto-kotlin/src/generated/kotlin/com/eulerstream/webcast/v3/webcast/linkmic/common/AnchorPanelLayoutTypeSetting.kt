@@ -31,12 +31,12 @@ import okio.ByteString
 public class AnchorPanelLayoutTypeSetting(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.PanelLayoutType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "panelLayoutType",
     schemaIndex = 0,
   )
-  public val panel_layout_type: Int = 0,
+  public val panel_layout_type: PanelLayoutType = PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#INT32",
@@ -81,7 +81,7 @@ public class AnchorPanelLayoutTypeSetting(
   }
 
   public fun copy(
-    panel_layout_type: Int = this.panel_layout_type,
+    panel_layout_type: PanelLayoutType = this.panel_layout_type,
     max_position: Int = this.max_position,
     unknownFields: ByteString = this.unknownFields,
   ): AnchorPanelLayoutTypeSetting = AnchorPanelLayoutTypeSetting(panel_layout_type, max_position, unknownFields)
@@ -99,8 +99,8 @@ public class AnchorPanelLayoutTypeSetting(
     ) {
       override fun encodedSize(`value`: AnchorPanelLayoutTypeSetting): Int {
         var size = value.unknownFields.size
-        if (value.panel_layout_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.panel_layout_type)
+        if (value.panel_layout_type != com.eulerstream.webcast.v3.webcast.linkmic.common.PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED) {
+          size += PanelLayoutType.ADAPTER.encodedSizeWithTag(1, value.panel_layout_type)
         }
         if (value.max_position != 0) {
           size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.max_position)
@@ -109,8 +109,8 @@ public class AnchorPanelLayoutTypeSetting(
       }
 
       override fun encode(writer: ProtoWriter, `value`: AnchorPanelLayoutTypeSetting) {
-        if (value.panel_layout_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.panel_layout_type)
+        if (value.panel_layout_type != com.eulerstream.webcast.v3.webcast.linkmic.common.PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED) {
+          PanelLayoutType.ADAPTER.encodeWithTag(writer, 1, value.panel_layout_type)
         }
         if (value.max_position != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 2, value.max_position)
@@ -123,17 +123,21 @@ public class AnchorPanelLayoutTypeSetting(
         if (value.max_position != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 2, value.max_position)
         }
-        if (value.panel_layout_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.panel_layout_type)
+        if (value.panel_layout_type != com.eulerstream.webcast.v3.webcast.linkmic.common.PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED) {
+          PanelLayoutType.ADAPTER.encodeWithTag(writer, 1, value.panel_layout_type)
         }
       }
 
       override fun decode(reader: ProtoReader): AnchorPanelLayoutTypeSetting {
-        var panel_layout_type: Int = 0
+        var panel_layout_type: PanelLayoutType = PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED
         var max_position: Int = 0
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> panel_layout_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              panel_layout_type = PanelLayoutType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> max_position = ProtoAdapter.INT32.decode(reader)
             else -> reader.readUnknownField(tag)
           }

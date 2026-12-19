@@ -2,6 +2,7 @@
 // Source: webcast.model.base.user.CreatorScoreDisplayInfo in webcast/model/base/user.proto
 package com.eulerstream.webcast.v3.webcast.model.base.user;
 
+import com.eulerstream.webcast.v3.webcast.model.data.User_CreatorScoreLevelEnum;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -35,20 +35,24 @@ public final class CreatorScoreDisplayInfo extends Message<CreatorScoreDisplayIn
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.User_CreatorScoreLevelEnum#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "scoreLevel"
   )
-  public final int score_level;
+  public final User_CreatorScoreLevelEnum score_level;
 
-  public CreatorScoreDisplayInfo(CreatorScoreLabelInfo ecommerce_entrance_label, int score_level) {
+  public CreatorScoreDisplayInfo(CreatorScoreLabelInfo ecommerce_entrance_label,
+      User_CreatorScoreLevelEnum score_level) {
     this(ecommerce_entrance_label, score_level, ByteString.EMPTY);
   }
 
-  public CreatorScoreDisplayInfo(CreatorScoreLabelInfo ecommerce_entrance_label, int score_level,
-      ByteString unknownFields) {
+  public CreatorScoreDisplayInfo(CreatorScoreLabelInfo ecommerce_entrance_label,
+      User_CreatorScoreLevelEnum score_level, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.ecommerce_entrance_label = ecommerce_entrance_label;
+    if (score_level == null) {
+      throw new IllegalArgumentException("score_level == null");
+    }
     this.score_level = score_level;
   }
 
@@ -77,7 +81,7 @@ public final class CreatorScoreDisplayInfo extends Message<CreatorScoreDisplayIn
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + (ecommerce_entrance_label != null ? ecommerce_entrance_label.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(score_level);
+      result = result * 37 + (score_level != null ? score_level.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -87,17 +91,17 @@ public final class CreatorScoreDisplayInfo extends Message<CreatorScoreDisplayIn
   public String toString() {
     StringBuilder builder = new StringBuilder();
     if (ecommerce_entrance_label != null) builder.append(", ecommerce_entrance_label=").append(ecommerce_entrance_label);
-    builder.append(", score_level=").append(score_level);
+    if (score_level != null) builder.append(", score_level=").append(score_level);
     return builder.replace(0, 2, "CreatorScoreDisplayInfo{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<CreatorScoreDisplayInfo, Builder> {
     public CreatorScoreLabelInfo ecommerce_entrance_label;
 
-    public int score_level;
+    public User_CreatorScoreLevelEnum score_level;
 
     public Builder() {
-      score_level = 0;
+      score_level = User_CreatorScoreLevelEnum.USER_CREATOR_SCORE_LEVEL_ENUM_UNKNOWN;
     }
 
     public Builder ecommerce_entrance_label(CreatorScoreLabelInfo ecommerce_entrance_label) {
@@ -105,7 +109,7 @@ public final class CreatorScoreDisplayInfo extends Message<CreatorScoreDisplayIn
       return this;
     }
 
-    public Builder score_level(int score_level) {
+    public Builder score_level(User_CreatorScoreLevelEnum score_level) {
       this.score_level = score_level;
       return this;
     }
@@ -127,8 +131,8 @@ public final class CreatorScoreDisplayInfo extends Message<CreatorScoreDisplayIn
       if (!Objects.equals(value.ecommerce_entrance_label, null)) {
         result += CreatorScoreLabelInfo.ADAPTER.encodedSizeWithTag(1, value.ecommerce_entrance_label);
       }
-      if (!Objects.equals(value.score_level, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.score_level);
+      if (!Objects.equals(value.score_level, User_CreatorScoreLevelEnum.USER_CREATOR_SCORE_LEVEL_ENUM_UNKNOWN)) {
+        result += User_CreatorScoreLevelEnum.ADAPTER.encodedSizeWithTag(2, value.score_level);
       }
       result += value.unknownFields().size();
       return result;
@@ -137,7 +141,7 @@ public final class CreatorScoreDisplayInfo extends Message<CreatorScoreDisplayIn
     @Override
     public void encode(ProtoWriter writer, CreatorScoreDisplayInfo value) throws IOException {
       if (!Objects.equals(value.ecommerce_entrance_label, null)) CreatorScoreLabelInfo.ADAPTER.encodeWithTag(writer, 1, value.ecommerce_entrance_label);
-      if (!Objects.equals(value.score_level, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.score_level);
+      if (!Objects.equals(value.score_level, User_CreatorScoreLevelEnum.USER_CREATOR_SCORE_LEVEL_ENUM_UNKNOWN)) User_CreatorScoreLevelEnum.ADAPTER.encodeWithTag(writer, 2, value.score_level);
       writer.writeBytes(value.unknownFields());
     }
 
@@ -145,7 +149,7 @@ public final class CreatorScoreDisplayInfo extends Message<CreatorScoreDisplayIn
     public void encode(ReverseProtoWriter writer, CreatorScoreDisplayInfo value) throws
         IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.score_level, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.score_level);
+      if (!Objects.equals(value.score_level, User_CreatorScoreLevelEnum.USER_CREATOR_SCORE_LEVEL_ENUM_UNKNOWN)) User_CreatorScoreLevelEnum.ADAPTER.encodeWithTag(writer, 2, value.score_level);
       if (!Objects.equals(value.ecommerce_entrance_label, null)) CreatorScoreLabelInfo.ADAPTER.encodeWithTag(writer, 1, value.ecommerce_entrance_label);
     }
 
@@ -156,7 +160,14 @@ public final class CreatorScoreDisplayInfo extends Message<CreatorScoreDisplayIn
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.ecommerce_entrance_label(CreatorScoreLabelInfo.ADAPTER.decode(reader)); break;
-          case 2: builder.score_level(ProtoAdapter.INT32.decode(reader)); break;
+          case 2: {
+            try {
+              builder.score_level(User_CreatorScoreLevelEnum.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum Position implements WireEnum {
   POSITION_UNKNOWN(0),
 
+  POSITION_UNKNOWN_39D6551B(0),
+
   LEFT(1),
 
-  POSITION_RIGHT(2);
+  POSITION_LEFT(1),
+
+  POSITION_RIGHT(2),
+
+  POSITION_RIGHT_A5C77E5D(2);
 
   public static final ProtoAdapter<Position> ADAPTER = new ProtoAdapter_Position();
 

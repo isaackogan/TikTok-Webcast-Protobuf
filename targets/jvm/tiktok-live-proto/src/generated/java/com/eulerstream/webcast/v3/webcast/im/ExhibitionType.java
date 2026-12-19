@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum ExhibitionType implements WireEnum {
   EXHIBITION_TYPE_DEFAULT(0),
 
+  EXHIBITION_TYPE_DEFAULT_5DB7DDBE(0),
+
   FOLD(1),
 
-  PUBLIC_SCREEN(2);
+  EXHIBITION_TYPE_FOLD(1),
+
+  PUBLIC_SCREEN(2),
+
+  EXHIBITION_TYPE_PUBLIC_SCREEN(2);
 
   public static final ProtoAdapter<ExhibitionType> ADAPTER = new ProtoAdapter_ExhibitionType();
 

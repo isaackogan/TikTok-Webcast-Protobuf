@@ -93,7 +93,7 @@ public class Topic(
     schemaIndex = 6,
   )
   public val display_location:
-      PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation = PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN,
+      PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation = PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN,
   event_tracking_fields: Map<String, String> = emptyMap(),
   @field:WireField(
     tag = 9,
@@ -227,7 +227,7 @@ public class Topic(
         if (value.tag_type != com.eulerstream.webcast.v3.webcast.model.`data`.TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN) {
           size += TagType.ADAPTER.encodedSizeWithTag(6, value.tag_type)
         }
-        if (value.display_location != com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN) {
+        if (value.display_location != com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN) {
           size += PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.ADAPTER.encodedSizeWithTag(7, value.display_location)
         }
         size += event_tracking_fieldsAdapter.encodedSizeWithTag(8, value.event_tracking_fields)
@@ -259,7 +259,7 @@ public class Topic(
         if (value.tag_type != com.eulerstream.webcast.v3.webcast.model.`data`.TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN) {
           TagType.ADAPTER.encodeWithTag(writer, 6, value.tag_type)
         }
-        if (value.display_location != com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN) {
+        if (value.display_location != com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN) {
           PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.ADAPTER.encodeWithTag(writer, 7, value.display_location)
         }
         event_tracking_fieldsAdapter.encodeWithTag(writer, 8, value.event_tracking_fields)
@@ -281,7 +281,7 @@ public class Topic(
           ProtoAdapter.STRING.encodeWithTag(writer, 9, value.biz_name)
         }
         event_tracking_fieldsAdapter.encodeWithTag(writer, 8, value.event_tracking_fields)
-        if (value.display_location != com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN) {
+        if (value.display_location != com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN) {
           PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.ADAPTER.encodeWithTag(writer, 7, value.display_location)
         }
         if (value.tag_type != com.eulerstream.webcast.v3.webcast.model.`data`.TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN) {
@@ -311,7 +311,7 @@ public class Topic(
         var has_button: Boolean = false
         var action_button: ActionButton? = null
         var tag_type: TagType = TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN
-        var display_location: PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation = PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN
+        var display_location: PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation = PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN
         val event_tracking_fields = mutableMapOf<String, String>()
         var biz_name: String = ""
         var disable_count_frequency_control: Boolean = false

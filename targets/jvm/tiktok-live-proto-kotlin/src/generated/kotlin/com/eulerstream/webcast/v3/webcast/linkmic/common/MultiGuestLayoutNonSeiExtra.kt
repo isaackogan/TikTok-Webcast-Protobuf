@@ -37,6 +37,14 @@ public class MultiGuestLayoutNonSeiExtra(
     schemaIndex = 0,
   )
   public val social_game: SocialGameLayoutNonSeiExtra? = null,
+  @field:WireField(
+    tag = 2,
+    adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "enableSharebgShow",
+    schemaIndex = 1,
+  )
+  public val enable_sharebg_show: Boolean = false,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<MultiGuestLayoutNonSeiExtra, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -50,6 +58,7 @@ public class MultiGuestLayoutNonSeiExtra(
     if (other !is MultiGuestLayoutNonSeiExtra) return false
     if (unknownFields != other.unknownFields) return false
     if (social_game != other.social_game) return false
+    if (enable_sharebg_show != other.enable_sharebg_show) return false
     return true
   }
 
@@ -58,6 +67,7 @@ public class MultiGuestLayoutNonSeiExtra(
     if (result == 0) {
       result = unknownFields.hashCode()
       result = result * 37 + (social_game?.hashCode() ?: 0)
+      result = result * 37 + enable_sharebg_show.hashCode()
       super.hashCode = result
     }
     return result
@@ -66,10 +76,15 @@ public class MultiGuestLayoutNonSeiExtra(
   override fun toString(): String {
     val result = mutableListOf<String>()
     if (social_game != null) result += """social_game=$social_game"""
+    result += """enable_sharebg_show=$enable_sharebg_show"""
     return result.joinToString(prefix = "MultiGuestLayoutNonSeiExtra{", separator = ", ", postfix = "}")
   }
 
-  public fun copy(social_game: SocialGameLayoutNonSeiExtra? = this.social_game, unknownFields: ByteString = this.unknownFields): MultiGuestLayoutNonSeiExtra = MultiGuestLayoutNonSeiExtra(social_game, unknownFields)
+  public fun copy(
+    social_game: SocialGameLayoutNonSeiExtra? = this.social_game,
+    enable_sharebg_show: Boolean = this.enable_sharebg_show,
+    unknownFields: ByteString = this.unknownFields,
+  ): MultiGuestLayoutNonSeiExtra = MultiGuestLayoutNonSeiExtra(social_game, enable_sharebg_show, unknownFields)
 
   public companion object {
     @JvmField
@@ -87,6 +102,9 @@ public class MultiGuestLayoutNonSeiExtra(
         if (value.social_game != null) {
           size += SocialGameLayoutNonSeiExtra.ADAPTER.encodedSizeWithTag(1, value.social_game)
         }
+        if (value.enable_sharebg_show != false) {
+          size += ProtoAdapter.BOOL.encodedSizeWithTag(2, value.enable_sharebg_show)
+        }
         return size
       }
 
@@ -94,11 +112,17 @@ public class MultiGuestLayoutNonSeiExtra(
         if (value.social_game != null) {
           SocialGameLayoutNonSeiExtra.ADAPTER.encodeWithTag(writer, 1, value.social_game)
         }
+        if (value.enable_sharebg_show != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.enable_sharebg_show)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: MultiGuestLayoutNonSeiExtra) {
         writer.writeBytes(value.unknownFields)
+        if (value.enable_sharebg_show != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.enable_sharebg_show)
+        }
         if (value.social_game != null) {
           SocialGameLayoutNonSeiExtra.ADAPTER.encodeWithTag(writer, 1, value.social_game)
         }
@@ -106,14 +130,17 @@ public class MultiGuestLayoutNonSeiExtra(
 
       override fun decode(reader: ProtoReader): MultiGuestLayoutNonSeiExtra {
         var social_game: SocialGameLayoutNonSeiExtra? = null
+        var enable_sharebg_show: Boolean = false
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> social_game = SocialGameLayoutNonSeiExtra.ADAPTER.decode(reader)
+            2 -> enable_sharebg_show = ProtoAdapter.BOOL.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
         return MultiGuestLayoutNonSeiExtra(
           social_game = social_game,
+          enable_sharebg_show = enable_sharebg_show,
           unknownFields = unknownFields
         )
       }

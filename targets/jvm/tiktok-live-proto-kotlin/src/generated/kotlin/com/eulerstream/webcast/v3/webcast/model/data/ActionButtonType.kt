@@ -38,6 +38,10 @@ public enum class ActionButtonType(
   LAUNCH_GAME_QUIZ(16),
   PIN_COMMENT(17),
   INVITE_ON_MIC(18),
+  GALLERY(19),
+  E_COMMERCE_APP_PC(20),
+  MULTI_GUEST_INVITATION(21),
+  MULTI_GUEST_ACCEPTANCE(22),
   ;
 
   public companion object {
@@ -71,6 +75,10 @@ public enum class ActionButtonType(
       16 -> LAUNCH_GAME_QUIZ
       17 -> PIN_COMMENT
       18 -> INVITE_ON_MIC
+      19 -> GALLERY
+      20 -> E_COMMERCE_APP_PC
+      21 -> MULTI_GUEST_INVITATION
+      22 -> MULTI_GUEST_ACCEPTANCE
       else -> null
     }
   }

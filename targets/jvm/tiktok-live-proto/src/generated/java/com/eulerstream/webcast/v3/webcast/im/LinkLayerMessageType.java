@@ -45,7 +45,13 @@ public enum LinkLayerMessageType implements WireEnum {
 
   LINKER_P_2_P_GROUP_CHANGE(17),
 
-  LINKER_GROUP_CHANGE(18);
+  LINKER_GROUP_CHANGE(18),
+
+  LINKER_JOIN_GROUP_DIRECT(19),
+
+  LINKER_JOIN_ROOM_DIRECT(20),
+
+  LINKER_ENVELOPE_NOTIFY(21);
 
   public static final ProtoAdapter<LinkLayerMessageType> ADAPTER = new ProtoAdapter_LinkLayerMessageType();
 
@@ -79,6 +85,9 @@ public enum LinkLayerMessageType implements WireEnum {
       case 16: return LINKER_LEAVE_GROUP;
       case 17: return LINKER_P_2_P_GROUP_CHANGE;
       case 18: return LINKER_GROUP_CHANGE;
+      case 19: return LINKER_JOIN_GROUP_DIRECT;
+      case 20: return LINKER_JOIN_ROOM_DIRECT;
+      case 21: return LINKER_ENVELOPE_NOTIFY;
       default: return null;
     }
   }

@@ -3,6 +3,7 @@
 package com.eulerstream.webcast.v3.webcast.model.live.match;
 
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel;
+import com.eulerstream.webcast.v3.webcast.model.data.MatchTheme;
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
@@ -15,7 +16,6 @@ import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
 import java.lang.Boolean;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -79,11 +79,11 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
 
   @WireField(
       tag = 7,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.MatchTheme#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "matchTheme"
   )
-  public final int match_theme;
+  public final MatchTheme match_theme;
 
   @WireField(
       tag = 8,
@@ -110,13 +110,13 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
   public final String right_schema_jump_link;
 
   public LeagueScoreInfo(long estimated_score, boolean is_opt_out, boolean is_activity_period,
-      Text content_text, boolean class_opt_out, Text content_text_open, int match_theme,
+      Text content_text, boolean class_opt_out, Text content_text_open, MatchTheme match_theme,
       ImageModel left_icon, ImageModel right_icon, String right_schema_jump_link) {
     this(estimated_score, is_opt_out, is_activity_period, content_text, class_opt_out, content_text_open, match_theme, left_icon, right_icon, right_schema_jump_link, ByteString.EMPTY);
   }
 
   public LeagueScoreInfo(long estimated_score, boolean is_opt_out, boolean is_activity_period,
-      Text content_text, boolean class_opt_out, Text content_text_open, int match_theme,
+      Text content_text, boolean class_opt_out, Text content_text_open, MatchTheme match_theme,
       ImageModel left_icon, ImageModel right_icon, String right_schema_jump_link,
       ByteString unknownFields) {
     super(ADAPTER, unknownFields);
@@ -126,6 +126,9 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
     this.content_text = content_text;
     this.class_opt_out = class_opt_out;
     this.content_text_open = content_text_open;
+    if (match_theme == null) {
+      throw new IllegalArgumentException("match_theme == null");
+    }
     this.match_theme = match_theme;
     this.left_icon = left_icon;
     this.right_icon = right_icon;
@@ -181,7 +184,7 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
       result = result * 37 + (content_text != null ? content_text.hashCode() : 0);
       result = result * 37 + Boolean.hashCode(class_opt_out);
       result = result * 37 + (content_text_open != null ? content_text_open.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(match_theme);
+      result = result * 37 + (match_theme != null ? match_theme.hashCode() : 0);
       result = result * 37 + (left_icon != null ? left_icon.hashCode() : 0);
       result = result * 37 + (right_icon != null ? right_icon.hashCode() : 0);
       result = result * 37 + (right_schema_jump_link != null ? right_schema_jump_link.hashCode() : 0);
@@ -199,7 +202,7 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
     if (content_text != null) builder.append(", content_text=").append(content_text);
     builder.append(", class_opt_out=").append(class_opt_out);
     if (content_text_open != null) builder.append(", content_text_open=").append(content_text_open);
-    builder.append(", match_theme=").append(match_theme);
+    if (match_theme != null) builder.append(", match_theme=").append(match_theme);
     if (left_icon != null) builder.append(", left_icon=").append(left_icon);
     if (right_icon != null) builder.append(", right_icon=").append(right_icon);
     if (right_schema_jump_link != null) builder.append(", right_schema_jump_link=").append(Internal.sanitize(right_schema_jump_link));
@@ -219,7 +222,7 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
 
     public Text content_text_open;
 
-    public int match_theme;
+    public MatchTheme match_theme;
 
     public ImageModel left_icon;
 
@@ -232,7 +235,7 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
       is_opt_out = false;
       is_activity_period = false;
       class_opt_out = false;
-      match_theme = 0;
+      match_theme = MatchTheme.MATCH_THEME_UNKNOWN;
       right_schema_jump_link = "";
     }
 
@@ -266,7 +269,7 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
       return this;
     }
 
-    public Builder match_theme(int match_theme) {
+    public Builder match_theme(MatchTheme match_theme) {
       this.match_theme = match_theme;
       return this;
     }
@@ -318,8 +321,8 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
       if (!Objects.equals(value.content_text_open, null)) {
         result += Text.ADAPTER.encodedSizeWithTag(6, value.content_text_open);
       }
-      if (!Objects.equals(value.match_theme, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(7, value.match_theme);
+      if (!Objects.equals(value.match_theme, MatchTheme.MATCH_THEME_UNKNOWN)) {
+        result += MatchTheme.ADAPTER.encodedSizeWithTag(7, value.match_theme);
       }
       if (!Objects.equals(value.left_icon, null)) {
         result += ImageModel.ADAPTER.encodedSizeWithTag(8, value.left_icon);
@@ -342,7 +345,7 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
       if (!Objects.equals(value.content_text, null)) Text.ADAPTER.encodeWithTag(writer, 4, value.content_text);
       if (!Objects.equals(value.class_opt_out, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 5, value.class_opt_out);
       if (!Objects.equals(value.content_text_open, null)) Text.ADAPTER.encodeWithTag(writer, 6, value.content_text_open);
-      if (!Objects.equals(value.match_theme, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 7, value.match_theme);
+      if (!Objects.equals(value.match_theme, MatchTheme.MATCH_THEME_UNKNOWN)) MatchTheme.ADAPTER.encodeWithTag(writer, 7, value.match_theme);
       if (!Objects.equals(value.left_icon, null)) ImageModel.ADAPTER.encodeWithTag(writer, 8, value.left_icon);
       if (!Objects.equals(value.right_icon, null)) ImageModel.ADAPTER.encodeWithTag(writer, 9, value.right_icon);
       if (!Objects.equals(value.right_schema_jump_link, "")) ProtoAdapter.STRING.encodeWithTag(writer, 10, value.right_schema_jump_link);
@@ -355,7 +358,7 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
       if (!Objects.equals(value.right_schema_jump_link, "")) ProtoAdapter.STRING.encodeWithTag(writer, 10, value.right_schema_jump_link);
       if (!Objects.equals(value.right_icon, null)) ImageModel.ADAPTER.encodeWithTag(writer, 9, value.right_icon);
       if (!Objects.equals(value.left_icon, null)) ImageModel.ADAPTER.encodeWithTag(writer, 8, value.left_icon);
-      if (!Objects.equals(value.match_theme, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 7, value.match_theme);
+      if (!Objects.equals(value.match_theme, MatchTheme.MATCH_THEME_UNKNOWN)) MatchTheme.ADAPTER.encodeWithTag(writer, 7, value.match_theme);
       if (!Objects.equals(value.content_text_open, null)) Text.ADAPTER.encodeWithTag(writer, 6, value.content_text_open);
       if (!Objects.equals(value.class_opt_out, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 5, value.class_opt_out);
       if (!Objects.equals(value.content_text, null)) Text.ADAPTER.encodeWithTag(writer, 4, value.content_text);
@@ -376,7 +379,14 @@ public final class LeagueScoreInfo extends Message<LeagueScoreInfo, LeagueScoreI
           case 4: builder.content_text(Text.ADAPTER.decode(reader)); break;
           case 5: builder.class_opt_out(ProtoAdapter.BOOL.decode(reader)); break;
           case 6: builder.content_text_open(Text.ADAPTER.decode(reader)); break;
-          case 7: builder.match_theme(ProtoAdapter.INT32.decode(reader)); break;
+          case 7: {
+            try {
+              builder.match_theme(MatchTheme.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 8: builder.left_icon(ImageModel.ADAPTER.decode(reader)); break;
           case 9: builder.right_icon(ImageModel.ADAPTER.decode(reader)); break;
           case 10: builder.right_schema_jump_link(ProtoAdapter.STRING.decode(reader)); break;

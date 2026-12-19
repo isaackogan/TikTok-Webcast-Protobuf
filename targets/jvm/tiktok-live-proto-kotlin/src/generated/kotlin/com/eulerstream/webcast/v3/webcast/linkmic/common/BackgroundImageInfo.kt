@@ -32,12 +32,13 @@ import okio.ByteString
 public class BackgroundImageInfo(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.MultiGuestBackgroundImageInfoType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "infoType",
     schemaIndex = 0,
   )
-  public val info_type: Int = 0,
+  public val info_type:
+      MultiGuestBackgroundImageInfoType = MultiGuestBackgroundImageInfoType.IMAGE_INFO_TYPE_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -82,7 +83,7 @@ public class BackgroundImageInfo(
   }
 
   public fun copy(
-    info_type: Int = this.info_type,
+    info_type: MultiGuestBackgroundImageInfoType = this.info_type,
     image_info: String = this.image_info,
     unknownFields: ByteString = this.unknownFields,
   ): BackgroundImageInfo = BackgroundImageInfo(info_type, image_info, unknownFields)
@@ -100,8 +101,8 @@ public class BackgroundImageInfo(
     ) {
       override fun encodedSize(`value`: BackgroundImageInfo): Int {
         var size = value.unknownFields.size
-        if (value.info_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.info_type)
+        if (value.info_type != com.eulerstream.webcast.v3.webcast.linkmic.common.MultiGuestBackgroundImageInfoType.IMAGE_INFO_TYPE_UNKNOWN) {
+          size += MultiGuestBackgroundImageInfoType.ADAPTER.encodedSizeWithTag(1, value.info_type)
         }
         if (value.image_info != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(2, value.image_info)
@@ -110,8 +111,8 @@ public class BackgroundImageInfo(
       }
 
       override fun encode(writer: ProtoWriter, `value`: BackgroundImageInfo) {
-        if (value.info_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.info_type)
+        if (value.info_type != com.eulerstream.webcast.v3.webcast.linkmic.common.MultiGuestBackgroundImageInfoType.IMAGE_INFO_TYPE_UNKNOWN) {
+          MultiGuestBackgroundImageInfoType.ADAPTER.encodeWithTag(writer, 1, value.info_type)
         }
         if (value.image_info != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 2, value.image_info)
@@ -124,17 +125,21 @@ public class BackgroundImageInfo(
         if (value.image_info != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 2, value.image_info)
         }
-        if (value.info_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.info_type)
+        if (value.info_type != com.eulerstream.webcast.v3.webcast.linkmic.common.MultiGuestBackgroundImageInfoType.IMAGE_INFO_TYPE_UNKNOWN) {
+          MultiGuestBackgroundImageInfoType.ADAPTER.encodeWithTag(writer, 1, value.info_type)
         }
       }
 
       override fun decode(reader: ProtoReader): BackgroundImageInfo {
-        var info_type: Int = 0
+        var info_type: MultiGuestBackgroundImageInfoType = MultiGuestBackgroundImageInfoType.IMAGE_INFO_TYPE_UNKNOWN
         var image_info: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> info_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              info_type = MultiGuestBackgroundImageInfoType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> image_info = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)
           }

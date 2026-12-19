@@ -20,8 +20,13 @@ public enum class EmoteType(
   override val `value`: Int,
 ) : WireEnum {
   EMOTE_TYPE_NORMAL(0),
+  EMOTE_TYPE_NORMAL_7C29285F(0),
   WITH_STICKER(1),
+  EMOTE_TYPE_WITH_STICKER(1),
   EMOTE_TYPE_FANS(2),
+  EMOTE_TYPE_FANS_9A0CF5ED(2),
+  EMOTE_TYPE_SUPER_FAN(3),
+  EMOTE_TYPE_SUPER_FAN_4D4F1D91(3),
   ;
 
   public companion object {
@@ -37,8 +42,13 @@ public enum class EmoteType(
     @JvmStatic
     public fun fromValue(`value`: Int): EmoteType? = when (`value`) {
       0 -> EMOTE_TYPE_NORMAL
+      0 -> EMOTE_TYPE_NORMAL_7C29285F
       1 -> WITH_STICKER
+      1 -> EMOTE_TYPE_WITH_STICKER
       2 -> EMOTE_TYPE_FANS
+      2 -> EMOTE_TYPE_FANS_9A0CF5ED
+      3 -> EMOTE_TYPE_SUPER_FAN
+      3 -> EMOTE_TYPE_SUPER_FAN_4D4F1D91
       else -> null
     }
   }

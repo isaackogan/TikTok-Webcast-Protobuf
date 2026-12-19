@@ -60,6 +60,14 @@ public class LiveStreamSubGoalGift(
     schemaIndex = 3,
   )
   public val type: Int = 0,
+  @field:WireField(
+    tag = 5,
+    adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "teamUpModeGift",
+    schemaIndex = 4,
+  )
+  public val team_up_mode_gift: Boolean = false,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<LiveStreamSubGoalGift, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -76,6 +84,7 @@ public class LiveStreamSubGoalGift(
     if (icon != other.icon) return false
     if (diamond_count != other.diamond_count) return false
     if (type != other.type) return false
+    if (team_up_mode_gift != other.team_up_mode_gift) return false
     return true
   }
 
@@ -87,6 +96,7 @@ public class LiveStreamSubGoalGift(
       result = result * 37 + (icon?.hashCode() ?: 0)
       result = result * 37 + diamond_count.hashCode()
       result = result * 37 + type.hashCode()
+      result = result * 37 + team_up_mode_gift.hashCode()
       super.hashCode = result
     }
     return result
@@ -98,6 +108,7 @@ public class LiveStreamSubGoalGift(
     if (icon != null) result += """icon=$icon"""
     result += """diamond_count=$diamond_count"""
     result += """type=$type"""
+    result += """team_up_mode_gift=$team_up_mode_gift"""
     return result.joinToString(prefix = "LiveStreamSubGoalGift{", separator = ", ", postfix = "}")
   }
 
@@ -106,8 +117,9 @@ public class LiveStreamSubGoalGift(
     icon: ImageModel? = this.icon,
     diamond_count: Long = this.diamond_count,
     type: Int = this.type,
+    team_up_mode_gift: Boolean = this.team_up_mode_gift,
     unknownFields: ByteString = this.unknownFields,
-  ): LiveStreamSubGoalGift = LiveStreamSubGoalGift(name, icon, diamond_count, type, unknownFields)
+  ): LiveStreamSubGoalGift = LiveStreamSubGoalGift(name, icon, diamond_count, type, team_up_mode_gift, unknownFields)
 
   public companion object {
     @JvmField
@@ -134,6 +146,9 @@ public class LiveStreamSubGoalGift(
         if (value.type != 0) {
           size += ProtoAdapter.INT32.encodedSizeWithTag(4, value.type)
         }
+        if (value.team_up_mode_gift != false) {
+          size += ProtoAdapter.BOOL.encodedSizeWithTag(5, value.team_up_mode_gift)
+        }
         return size
       }
 
@@ -150,11 +165,17 @@ public class LiveStreamSubGoalGift(
         if (value.type != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 4, value.type)
         }
+        if (value.team_up_mode_gift != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 5, value.team_up_mode_gift)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: LiveStreamSubGoalGift) {
         writer.writeBytes(value.unknownFields)
+        if (value.team_up_mode_gift != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 5, value.team_up_mode_gift)
+        }
         if (value.type != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 4, value.type)
         }
@@ -174,12 +195,14 @@ public class LiveStreamSubGoalGift(
         var icon: ImageModel? = null
         var diamond_count: Long = 0L
         var type: Int = 0
+        var team_up_mode_gift: Boolean = false
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> name = ProtoAdapter.STRING.decode(reader)
             2 -> icon = ImageModel.ADAPTER.decode(reader)
             3 -> diamond_count = ProtoAdapter.INT64.decode(reader)
             4 -> type = ProtoAdapter.INT32.decode(reader)
+            5 -> team_up_mode_gift = ProtoAdapter.BOOL.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -188,6 +211,7 @@ public class LiveStreamSubGoalGift(
           icon = icon,
           diamond_count = diamond_count,
           type = type,
+          team_up_mode_gift = team_up_mode_gift,
           unknownFields = unknownFields
         )
       }

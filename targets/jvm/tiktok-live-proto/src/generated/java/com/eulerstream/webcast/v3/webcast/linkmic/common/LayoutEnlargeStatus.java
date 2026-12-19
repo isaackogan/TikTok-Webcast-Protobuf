@@ -9,7 +9,7 @@ import com.squareup.wire.WireEnum;
 import java.lang.Override;
 
 public enum LayoutEnlargeStatus implements WireEnum {
-  NONE(0),
+  LAYOUT_ENLARGE_STATUS_NONE(0),
 
   SINGLE_ENLARGED(1),
 
@@ -28,7 +28,7 @@ public enum LayoutEnlargeStatus implements WireEnum {
    */
   public static LayoutEnlargeStatus fromValue(int value) {
     switch (value) {
-      case 0: return NONE;
+      case 0: return LAYOUT_ENLARGE_STATUS_NONE;
       case 1: return SINGLE_ENLARGED;
       case 2: return DOUBLE_ENLARGED;
       default: return null;
@@ -42,7 +42,7 @@ public enum LayoutEnlargeStatus implements WireEnum {
 
   private static final class ProtoAdapter_LayoutEnlargeStatus extends EnumAdapter<LayoutEnlargeStatus> {
     ProtoAdapter_LayoutEnlargeStatus() {
-      super(LayoutEnlargeStatus.class, Syntax.PROTO_3, LayoutEnlargeStatus.NONE);
+      super(LayoutEnlargeStatus.class, Syntax.PROTO_3, LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE);
     }
 
     @Override

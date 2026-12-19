@@ -46,7 +46,7 @@ public class TimerDetail_AuditInfo(
     schemaIndex = 1,
   )
   public val task_type:
-      TimerDetail_AuditTaskType = TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT,
+      TimerDetail_AuditTaskType = TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<TimerDetail_AuditInfo, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -104,7 +104,7 @@ public class TimerDetail_AuditInfo(
         if (value.violation_id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(1, value.violation_id)
         }
-        if (value.task_type != com.eulerstream.webcast.v3.webcast.model.`data`.TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT) {
+        if (value.task_type != com.eulerstream.webcast.v3.webcast.model.`data`.TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT) {
           size += TimerDetail_AuditTaskType.ADAPTER.encodedSizeWithTag(2, value.task_type)
         }
         return size
@@ -114,7 +114,7 @@ public class TimerDetail_AuditInfo(
         if (value.violation_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 1, value.violation_id)
         }
-        if (value.task_type != com.eulerstream.webcast.v3.webcast.model.`data`.TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT) {
+        if (value.task_type != com.eulerstream.webcast.v3.webcast.model.`data`.TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT) {
           TimerDetail_AuditTaskType.ADAPTER.encodeWithTag(writer, 2, value.task_type)
         }
         writer.writeBytes(value.unknownFields)
@@ -122,7 +122,7 @@ public class TimerDetail_AuditInfo(
 
       override fun encode(writer: ReverseProtoWriter, `value`: TimerDetail_AuditInfo) {
         writer.writeBytes(value.unknownFields)
-        if (value.task_type != com.eulerstream.webcast.v3.webcast.model.`data`.TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT) {
+        if (value.task_type != com.eulerstream.webcast.v3.webcast.model.`data`.TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT) {
           TimerDetail_AuditTaskType.ADAPTER.encodeWithTag(writer, 2, value.task_type)
         }
         if (value.violation_id != 0L) {
@@ -132,7 +132,7 @@ public class TimerDetail_AuditInfo(
 
       override fun decode(reader: ProtoReader): TimerDetail_AuditInfo {
         var violation_id: Long = 0L
-        var task_type: TimerDetail_AuditTaskType = TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT
+        var task_type: TimerDetail_AuditTaskType = TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> violation_id = ProtoAdapter.INT64.decode(reader)

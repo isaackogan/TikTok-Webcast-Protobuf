@@ -20,9 +20,13 @@ public enum class GiftSource(
   override val `value`: Int,
 ) : WireEnum {
   GIFT_SOURCE_UNKNOWN(0),
+  GIFT_SOURCE_UNKNOWN_1FA536F1(0),
   PLATFORM(1),
+  GIFT_SOURCE_PLATFORM(1),
   USER_BUY_RANDOM(2),
+  GIFT_SOURCE_USER_BUY_RANDOM(2),
   USER_BUY_SPECIFIC(3),
+  GIFT_SOURCE_USER_BUY_SPECIFIC(3),
   ;
 
   public companion object {
@@ -38,9 +42,13 @@ public enum class GiftSource(
     @JvmStatic
     public fun fromValue(`value`: Int): GiftSource? = when (`value`) {
       0 -> GIFT_SOURCE_UNKNOWN
+      0 -> GIFT_SOURCE_UNKNOWN_1FA536F1
       1 -> PLATFORM
+      1 -> GIFT_SOURCE_PLATFORM
       2 -> USER_BUY_RANDOM
+      2 -> GIFT_SOURCE_USER_BUY_RANDOM
       3 -> USER_BUY_SPECIFIC
+      3 -> GIFT_SOURCE_USER_BUY_SPECIFIC
       else -> null
     }
   }

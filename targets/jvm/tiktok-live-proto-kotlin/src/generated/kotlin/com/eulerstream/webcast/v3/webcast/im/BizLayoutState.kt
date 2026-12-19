@@ -45,6 +45,14 @@ public class BizLayoutState(
     schemaIndex = 1,
   )
   public val co_host_biz_layout_extra: CoHostBizLayoutExtra? = null,
+  @field:WireField(
+    tag = 3,
+    adapter = "com.eulerstream.webcast.v3.webcast.im.BizLayoutExtra#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "bizLayoutExtra",
+    schemaIndex = 2,
+  )
+  public val biz_layout_extra: BizLayoutExtra? = null,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<BizLayoutState, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -59,6 +67,7 @@ public class BizLayoutState(
     if (unknownFields != other.unknownFields) return false
     if (multi_guest_biz_layout_extra != other.multi_guest_biz_layout_extra) return false
     if (co_host_biz_layout_extra != other.co_host_biz_layout_extra) return false
+    if (biz_layout_extra != other.biz_layout_extra) return false
     return true
   }
 
@@ -68,6 +77,7 @@ public class BizLayoutState(
       result = unknownFields.hashCode()
       result = result * 37 + (multi_guest_biz_layout_extra?.hashCode() ?: 0)
       result = result * 37 + (co_host_biz_layout_extra?.hashCode() ?: 0)
+      result = result * 37 + (biz_layout_extra?.hashCode() ?: 0)
       super.hashCode = result
     }
     return result
@@ -77,14 +87,16 @@ public class BizLayoutState(
     val result = mutableListOf<String>()
     if (multi_guest_biz_layout_extra != null) result += """multi_guest_biz_layout_extra=$multi_guest_biz_layout_extra"""
     if (co_host_biz_layout_extra != null) result += """co_host_biz_layout_extra=$co_host_biz_layout_extra"""
+    if (biz_layout_extra != null) result += """biz_layout_extra=$biz_layout_extra"""
     return result.joinToString(prefix = "BizLayoutState{", separator = ", ", postfix = "}")
   }
 
   public fun copy(
     multi_guest_biz_layout_extra: MultiGuestBizLayoutExtra? = this.multi_guest_biz_layout_extra,
     co_host_biz_layout_extra: CoHostBizLayoutExtra? = this.co_host_biz_layout_extra,
+    biz_layout_extra: BizLayoutExtra? = this.biz_layout_extra,
     unknownFields: ByteString = this.unknownFields,
-  ): BizLayoutState = BizLayoutState(multi_guest_biz_layout_extra, co_host_biz_layout_extra, unknownFields)
+  ): BizLayoutState = BizLayoutState(multi_guest_biz_layout_extra, co_host_biz_layout_extra, biz_layout_extra, unknownFields)
 
   public companion object {
     @JvmField
@@ -104,6 +116,9 @@ public class BizLayoutState(
         if (value.co_host_biz_layout_extra != null) {
           size += CoHostBizLayoutExtra.ADAPTER.encodedSizeWithTag(2, value.co_host_biz_layout_extra)
         }
+        if (value.biz_layout_extra != null) {
+          size += BizLayoutExtra.ADAPTER.encodedSizeWithTag(3, value.biz_layout_extra)
+        }
         return size
       }
 
@@ -114,11 +129,17 @@ public class BizLayoutState(
         if (value.co_host_biz_layout_extra != null) {
           CoHostBizLayoutExtra.ADAPTER.encodeWithTag(writer, 2, value.co_host_biz_layout_extra)
         }
+        if (value.biz_layout_extra != null) {
+          BizLayoutExtra.ADAPTER.encodeWithTag(writer, 3, value.biz_layout_extra)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: BizLayoutState) {
         writer.writeBytes(value.unknownFields)
+        if (value.biz_layout_extra != null) {
+          BizLayoutExtra.ADAPTER.encodeWithTag(writer, 3, value.biz_layout_extra)
+        }
         if (value.co_host_biz_layout_extra != null) {
           CoHostBizLayoutExtra.ADAPTER.encodeWithTag(writer, 2, value.co_host_biz_layout_extra)
         }
@@ -130,16 +151,19 @@ public class BizLayoutState(
       override fun decode(reader: ProtoReader): BizLayoutState {
         var multi_guest_biz_layout_extra: MultiGuestBizLayoutExtra? = null
         var co_host_biz_layout_extra: CoHostBizLayoutExtra? = null
+        var biz_layout_extra: BizLayoutExtra? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> multi_guest_biz_layout_extra = MultiGuestBizLayoutExtra.ADAPTER.decode(reader)
             2 -> co_host_biz_layout_extra = CoHostBizLayoutExtra.ADAPTER.decode(reader)
+            3 -> biz_layout_extra = BizLayoutExtra.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
         return BizLayoutState(
           multi_guest_biz_layout_extra = multi_guest_biz_layout_extra,
           co_host_biz_layout_extra = co_host_biz_layout_extra,
+          biz_layout_extra = biz_layout_extra,
           unknownFields = unknownFields
         )
       }
@@ -147,6 +171,7 @@ public class BizLayoutState(
       override fun redact(`value`: BizLayoutState): BizLayoutState = value.copy(
         multi_guest_biz_layout_extra = value.multi_guest_biz_layout_extra?.let(MultiGuestBizLayoutExtra.ADAPTER::redact),
         co_host_biz_layout_extra = value.co_host_biz_layout_extra?.let(CoHostBizLayoutExtra.ADAPTER::redact),
+        biz_layout_extra = value.biz_layout_extra?.let(BizLayoutExtra.ADAPTER::redact),
         unknownFields = ByteString.EMPTY
       )
     }

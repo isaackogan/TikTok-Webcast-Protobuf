@@ -40,16 +40,26 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
   )
   public final CoHostBizLayoutExtra co_host_biz_layout_extra;
 
+  @WireField(
+      tag = 3,
+      adapter = "com.eulerstream.webcast.v3.webcast.im.BizLayoutExtra#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "bizLayoutExtra"
+  )
+  public final BizLayoutExtra biz_layout_extra;
+
   public BizLayoutState(MultiGuestBizLayoutExtra multi_guest_biz_layout_extra,
-      CoHostBizLayoutExtra co_host_biz_layout_extra) {
-    this(multi_guest_biz_layout_extra, co_host_biz_layout_extra, ByteString.EMPTY);
+      CoHostBizLayoutExtra co_host_biz_layout_extra, BizLayoutExtra biz_layout_extra) {
+    this(multi_guest_biz_layout_extra, co_host_biz_layout_extra, biz_layout_extra, ByteString.EMPTY);
   }
 
   public BizLayoutState(MultiGuestBizLayoutExtra multi_guest_biz_layout_extra,
-      CoHostBizLayoutExtra co_host_biz_layout_extra, ByteString unknownFields) {
+      CoHostBizLayoutExtra co_host_biz_layout_extra, BizLayoutExtra biz_layout_extra,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.multi_guest_biz_layout_extra = multi_guest_biz_layout_extra;
     this.co_host_biz_layout_extra = co_host_biz_layout_extra;
+    this.biz_layout_extra = biz_layout_extra;
   }
 
   @Override
@@ -57,6 +67,7 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
     Builder builder = new Builder();
     builder.multi_guest_biz_layout_extra = multi_guest_biz_layout_extra;
     builder.co_host_biz_layout_extra = co_host_biz_layout_extra;
+    builder.biz_layout_extra = biz_layout_extra;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -68,7 +79,8 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
     BizLayoutState o = (BizLayoutState) other;
     return unknownFields().equals(o.unknownFields())
         && Internal.equals(multi_guest_biz_layout_extra, o.multi_guest_biz_layout_extra)
-        && Internal.equals(co_host_biz_layout_extra, o.co_host_biz_layout_extra);
+        && Internal.equals(co_host_biz_layout_extra, o.co_host_biz_layout_extra)
+        && Internal.equals(biz_layout_extra, o.biz_layout_extra);
   }
 
   @Override
@@ -78,6 +90,7 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
       result = unknownFields().hashCode();
       result = result * 37 + (multi_guest_biz_layout_extra != null ? multi_guest_biz_layout_extra.hashCode() : 0);
       result = result * 37 + (co_host_biz_layout_extra != null ? co_host_biz_layout_extra.hashCode() : 0);
+      result = result * 37 + (biz_layout_extra != null ? biz_layout_extra.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -88,6 +101,7 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
     StringBuilder builder = new StringBuilder();
     if (multi_guest_biz_layout_extra != null) builder.append(", multi_guest_biz_layout_extra=").append(multi_guest_biz_layout_extra);
     if (co_host_biz_layout_extra != null) builder.append(", co_host_biz_layout_extra=").append(co_host_biz_layout_extra);
+    if (biz_layout_extra != null) builder.append(", biz_layout_extra=").append(biz_layout_extra);
     return builder.replace(0, 2, "BizLayoutState{").append('}').toString();
   }
 
@@ -95,6 +109,8 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
     public MultiGuestBizLayoutExtra multi_guest_biz_layout_extra;
 
     public CoHostBizLayoutExtra co_host_biz_layout_extra;
+
+    public BizLayoutExtra biz_layout_extra;
 
     public Builder() {
     }
@@ -110,9 +126,14 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
       return this;
     }
 
+    public Builder biz_layout_extra(BizLayoutExtra biz_layout_extra) {
+      this.biz_layout_extra = biz_layout_extra;
+      return this;
+    }
+
     @Override
     public BizLayoutState build() {
-      return new BizLayoutState(multi_guest_biz_layout_extra, co_host_biz_layout_extra, super.buildUnknownFields());
+      return new BizLayoutState(multi_guest_biz_layout_extra, co_host_biz_layout_extra, biz_layout_extra, super.buildUnknownFields());
     }
   }
 
@@ -130,6 +151,9 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
       if (!Objects.equals(value.co_host_biz_layout_extra, null)) {
         result += CoHostBizLayoutExtra.ADAPTER.encodedSizeWithTag(2, value.co_host_biz_layout_extra);
       }
+      if (!Objects.equals(value.biz_layout_extra, null)) {
+        result += BizLayoutExtra.ADAPTER.encodedSizeWithTag(3, value.biz_layout_extra);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -138,12 +162,14 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
     public void encode(ProtoWriter writer, BizLayoutState value) throws IOException {
       if (!Objects.equals(value.multi_guest_biz_layout_extra, null)) MultiGuestBizLayoutExtra.ADAPTER.encodeWithTag(writer, 1, value.multi_guest_biz_layout_extra);
       if (!Objects.equals(value.co_host_biz_layout_extra, null)) CoHostBizLayoutExtra.ADAPTER.encodeWithTag(writer, 2, value.co_host_biz_layout_extra);
+      if (!Objects.equals(value.biz_layout_extra, null)) BizLayoutExtra.ADAPTER.encodeWithTag(writer, 3, value.biz_layout_extra);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, BizLayoutState value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.biz_layout_extra, null)) BizLayoutExtra.ADAPTER.encodeWithTag(writer, 3, value.biz_layout_extra);
       if (!Objects.equals(value.co_host_biz_layout_extra, null)) CoHostBizLayoutExtra.ADAPTER.encodeWithTag(writer, 2, value.co_host_biz_layout_extra);
       if (!Objects.equals(value.multi_guest_biz_layout_extra, null)) MultiGuestBizLayoutExtra.ADAPTER.encodeWithTag(writer, 1, value.multi_guest_biz_layout_extra);
     }
@@ -156,6 +182,7 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
         switch (tag) {
           case 1: builder.multi_guest_biz_layout_extra(MultiGuestBizLayoutExtra.ADAPTER.decode(reader)); break;
           case 2: builder.co_host_biz_layout_extra(CoHostBizLayoutExtra.ADAPTER.decode(reader)); break;
+          case 3: builder.biz_layout_extra(BizLayoutExtra.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }
@@ -170,6 +197,7 @@ public final class BizLayoutState extends Message<BizLayoutState, BizLayoutState
       Builder builder = value.newBuilder();
       if (builder.multi_guest_biz_layout_extra != null) builder.multi_guest_biz_layout_extra = MultiGuestBizLayoutExtra.ADAPTER.redact(builder.multi_guest_biz_layout_extra);
       if (builder.co_host_biz_layout_extra != null) builder.co_host_biz_layout_extra = CoHostBizLayoutExtra.ADAPTER.redact(builder.co_host_biz_layout_extra);
+      if (builder.biz_layout_extra != null) builder.biz_layout_extra = BizLayoutExtra.ADAPTER.redact(builder.biz_layout_extra);
       builder.clearUnknownFields();
       return builder.build();
     }

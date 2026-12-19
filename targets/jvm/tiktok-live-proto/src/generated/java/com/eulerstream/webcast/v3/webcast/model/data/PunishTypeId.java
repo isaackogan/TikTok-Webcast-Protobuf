@@ -11,23 +11,55 @@ import java.lang.Override;
 public enum PunishTypeId implements WireEnum {
   PUNISH_TYPE_IDUN_KNOWN(0),
 
+  PUNISH_TYPE_ID_UNKNOWN(0),
+
+  INTERRUPT_ROOM(1),
+
+  PUNISH_TYPE_ID_INTERRUPT_ROOM(1),
+
+  NR(3),
+
+  PUNISH_TYPE_IDNR(3),
+
+  BAN_WEBCAST(4),
+
+  PUNISH_TYPE_ID_BAN_WEBCAST(4),
+
   BAN_LINKMIC(9),
+
+  BAN_LINK_MIC(9),
 
   BAN_GAME_PARTNERSHIP(25),
 
+  PUNISH_TYPE_ID_BAN_GAME_PARTNERSHIP(25),
+
   REMOVE_GAME_PARTNERSHIP(26),
+
+  PUNISH_TYPE_ID_REMOVE_GAME_PARTNERSHIP(26),
 
   BAN_COHOST_LINKMIC(55),
 
+  BAN_CO_HOST_LINKMIC(55),
+
   AUTHORITY_LIMIT_MATCH(57),
+
+  PUNISH_TYPE_ID_AUTHORITY_LIMIT_MATCH(57),
 
   BAN_VOICE_CHAT(59),
 
+  PUNISH_TYPE_ID_BAN_VOICE_CHAT(59),
+
   BAN_LIVE_GOAL(64),
+
+  PUNISH_TYPE_ID_BAN_LIVE_GOAL(64),
 
   VIEWER_LIMIT(70),
 
-  LIVE_CONSOLE_BAN(76);
+  PUNISH_TYPE_ID_VIEWER_LIMIT(70),
+
+  LIVE_CONSOLE_BAN(76),
+
+  PUNISH_TYPE_ID_LIVE_CONSOLE_BAN(76);
 
   public static final ProtoAdapter<PunishTypeId> ADAPTER = new ProtoAdapter_PunishTypeId();
 
@@ -43,6 +75,9 @@ public enum PunishTypeId implements WireEnum {
   public static PunishTypeId fromValue(int value) {
     switch (value) {
       case 0: return PUNISH_TYPE_IDUN_KNOWN;
+      case 1: return INTERRUPT_ROOM;
+      case 3: return NR;
+      case 4: return BAN_WEBCAST;
       case 9: return BAN_LINKMIC;
       case 25: return BAN_GAME_PARTNERSHIP;
       case 26: return REMOVE_GAME_PARTNERSHIP;

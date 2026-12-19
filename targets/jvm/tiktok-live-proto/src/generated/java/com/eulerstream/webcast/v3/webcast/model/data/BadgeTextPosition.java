@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum BadgeTextPosition implements WireEnum {
   BADGE_TEXT_POSITION_UNKNOWN(0),
 
+  BADGE_TEXT_POSITION_UNKNOWN_9412B657(0),
+
   RIGHT(1),
 
-  BELOW(2);
+  BADGE_TEXT_POSITION_RIGHT(1),
+
+  BELOW(2),
+
+  BADGE_TEXT_POSITION_BELOW(2);
 
   public static final ProtoAdapter<BadgeTextPosition> ADAPTER = new ProtoAdapter_BadgeTextPosition();
 

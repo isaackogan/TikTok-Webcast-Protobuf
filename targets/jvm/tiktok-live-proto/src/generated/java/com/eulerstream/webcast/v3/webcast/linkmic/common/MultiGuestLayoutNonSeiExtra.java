@@ -12,6 +12,7 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
+import java.lang.Boolean;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -32,20 +33,31 @@ public final class MultiGuestLayoutNonSeiExtra extends Message<MultiGuestLayoutN
   )
   public final SocialGameLayoutNonSeiExtra social_game;
 
-  public MultiGuestLayoutNonSeiExtra(SocialGameLayoutNonSeiExtra social_game) {
-    this(social_game, ByteString.EMPTY);
+  @WireField(
+      tag = 2,
+      adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "enableSharebgShow"
+  )
+  public final boolean enable_sharebg_show;
+
+  public MultiGuestLayoutNonSeiExtra(SocialGameLayoutNonSeiExtra social_game,
+      boolean enable_sharebg_show) {
+    this(social_game, enable_sharebg_show, ByteString.EMPTY);
   }
 
   public MultiGuestLayoutNonSeiExtra(SocialGameLayoutNonSeiExtra social_game,
-      ByteString unknownFields) {
+      boolean enable_sharebg_show, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.social_game = social_game;
+    this.enable_sharebg_show = enable_sharebg_show;
   }
 
   @Override
   public Builder newBuilder() {
     Builder builder = new Builder();
     builder.social_game = social_game;
+    builder.enable_sharebg_show = enable_sharebg_show;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -56,7 +68,8 @@ public final class MultiGuestLayoutNonSeiExtra extends Message<MultiGuestLayoutN
     if (!(other instanceof MultiGuestLayoutNonSeiExtra)) return false;
     MultiGuestLayoutNonSeiExtra o = (MultiGuestLayoutNonSeiExtra) other;
     return unknownFields().equals(o.unknownFields())
-        && Internal.equals(social_game, o.social_game);
+        && Internal.equals(social_game, o.social_game)
+        && Internal.equals(enable_sharebg_show, o.enable_sharebg_show);
   }
 
   @Override
@@ -65,6 +78,7 @@ public final class MultiGuestLayoutNonSeiExtra extends Message<MultiGuestLayoutN
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + (social_game != null ? social_game.hashCode() : 0);
+      result = result * 37 + Boolean.hashCode(enable_sharebg_show);
       super.hashCode = result;
     }
     return result;
@@ -74,13 +88,17 @@ public final class MultiGuestLayoutNonSeiExtra extends Message<MultiGuestLayoutN
   public String toString() {
     StringBuilder builder = new StringBuilder();
     if (social_game != null) builder.append(", social_game=").append(social_game);
+    builder.append(", enable_sharebg_show=").append(enable_sharebg_show);
     return builder.replace(0, 2, "MultiGuestLayoutNonSeiExtra{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<MultiGuestLayoutNonSeiExtra, Builder> {
     public SocialGameLayoutNonSeiExtra social_game;
 
+    public boolean enable_sharebg_show;
+
     public Builder() {
+      enable_sharebg_show = false;
     }
 
     public Builder social_game(SocialGameLayoutNonSeiExtra social_game) {
@@ -88,9 +106,14 @@ public final class MultiGuestLayoutNonSeiExtra extends Message<MultiGuestLayoutN
       return this;
     }
 
+    public Builder enable_sharebg_show(boolean enable_sharebg_show) {
+      this.enable_sharebg_show = enable_sharebg_show;
+      return this;
+    }
+
     @Override
     public MultiGuestLayoutNonSeiExtra build() {
-      return new MultiGuestLayoutNonSeiExtra(social_game, super.buildUnknownFields());
+      return new MultiGuestLayoutNonSeiExtra(social_game, enable_sharebg_show, super.buildUnknownFields());
     }
   }
 
@@ -105,6 +128,9 @@ public final class MultiGuestLayoutNonSeiExtra extends Message<MultiGuestLayoutN
       if (!Objects.equals(value.social_game, null)) {
         result += SocialGameLayoutNonSeiExtra.ADAPTER.encodedSizeWithTag(1, value.social_game);
       }
+      if (!Objects.equals(value.enable_sharebg_show, false)) {
+        result += ProtoAdapter.BOOL.encodedSizeWithTag(2, value.enable_sharebg_show);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -112,6 +138,7 @@ public final class MultiGuestLayoutNonSeiExtra extends Message<MultiGuestLayoutN
     @Override
     public void encode(ProtoWriter writer, MultiGuestLayoutNonSeiExtra value) throws IOException {
       if (!Objects.equals(value.social_game, null)) SocialGameLayoutNonSeiExtra.ADAPTER.encodeWithTag(writer, 1, value.social_game);
+      if (!Objects.equals(value.enable_sharebg_show, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.enable_sharebg_show);
       writer.writeBytes(value.unknownFields());
     }
 
@@ -119,6 +146,7 @@ public final class MultiGuestLayoutNonSeiExtra extends Message<MultiGuestLayoutN
     public void encode(ReverseProtoWriter writer, MultiGuestLayoutNonSeiExtra value) throws
         IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.enable_sharebg_show, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.enable_sharebg_show);
       if (!Objects.equals(value.social_game, null)) SocialGameLayoutNonSeiExtra.ADAPTER.encodeWithTag(writer, 1, value.social_game);
     }
 
@@ -129,6 +157,7 @@ public final class MultiGuestLayoutNonSeiExtra extends Message<MultiGuestLayoutN
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.social_game(SocialGameLayoutNonSeiExtra.ADAPTER.decode(reader)); break;
+          case 2: builder.enable_sharebg_show(ProtoAdapter.BOOL.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }

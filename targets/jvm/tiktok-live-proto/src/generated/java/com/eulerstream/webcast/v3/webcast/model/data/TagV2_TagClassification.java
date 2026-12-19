@@ -11,15 +11,31 @@ import java.lang.Override;
 public enum TagV2_TagClassification implements WireEnum {
   TAG_V2_TAG_CLASSIFICATION_UNKNOWN(0),
 
+  TAG_V2_TAG_CLASSIFICATION_UNKNOWN_CBBC79C3(0),
+
   COHOST_HISTORY(1),
+
+  TAG_V2_TAG_CLASSIFICATION_COHOST_HISTORY(1),
 
   FIRST_DEGREE_RELATION(2),
 
+  TAG_V2_TAG_CLASSIFICATION_FIRST_DEGREE_RELATION(2),
+
   SECOND_DEGREE_RELATION(3),
+
+  TAG_V2_TAG_CLASSIFICATION_SECOND_DEGREE_RELATION(3),
 
   RANK(4),
 
-  SIMILAR_INTERESTS(5);
+  TAG_V2_TAG_CLASSIFICATION_RANK(4),
+
+  SIMILAR_INTERESTS(5),
+
+  TAG_V2_TAG_CLASSIFICATION_SIMILAR_INTERESTS(5),
+
+  VERTICAL_TAG(6),
+
+  TAG_V2_TAG_CLASSIFICATION_VERTICAL_TAG(6);
 
   public static final ProtoAdapter<TagV2_TagClassification> ADAPTER = new ProtoAdapter_TagV2_TagClassification();
 
@@ -40,6 +56,7 @@ public enum TagV2_TagClassification implements WireEnum {
       case 3: return SECOND_DEGREE_RELATION;
       case 4: return RANK;
       case 5: return SIMILAR_INTERESTS;
+      case 6: return VERTICAL_TAG;
       default: return null;
     }
   }

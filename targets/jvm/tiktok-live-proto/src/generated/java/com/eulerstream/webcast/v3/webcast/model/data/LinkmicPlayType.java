@@ -17,7 +17,9 @@ public enum LinkmicPlayType implements WireEnum {
 
   PLAY_TYPE_OFF_LIVE(3),
 
-  PLAY_TYPE_OFFLINE(4);
+  PLAY_TYPE_OFFLINE(4),
+
+  PLAY_TYPE_DIRECT_BATTLE(5);
 
   public static final ProtoAdapter<LinkmicPlayType> ADAPTER = new ProtoAdapter_LinkmicPlayType();
 
@@ -37,6 +39,7 @@ public enum LinkmicPlayType implements WireEnum {
       case 2: return PLAY_TYPE_RESERVE;
       case 3: return PLAY_TYPE_OFF_LIVE;
       case 4: return PLAY_TYPE_OFFLINE;
+      case 5: return PLAY_TYPE_DIRECT_BATTLE;
       default: return null;
     }
   }

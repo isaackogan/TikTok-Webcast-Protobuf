@@ -20,27 +20,49 @@ public enum class ClassType(
   override val `value`: Int,
 ) : WireEnum {
   NONE(0),
+  CLASS_TYPE_NONE(0),
   D_5(100),
+  CLASS_TYPE_D_5(100),
   D_4(200),
+  CLASS_TYPE_D_4(200),
   D_3(300),
+  CLASS_TYPE_D_3(300),
   D_2(400),
+  CLASS_TYPE_D_2(400),
   D_1(500),
+  CLASS_TYPE_D_1(500),
   C_5(600),
+  CLASS_TYPE_C_5(600),
   C_4(700),
+  CLASS_TYPE_C_4(700),
   C_3(800),
+  CLASS_TYPE_C_3(800),
   C_2(900),
+  CLASS_TYPE_C_2(900),
   C_1(1_000),
+  CLASS_TYPE_C_1(1_000),
   B_5(1_100),
+  CLASS_TYPE_B_5(1_100),
   B_4(1_200),
+  CLASS_TYPE_B_4(1_200),
   B_3(1_300),
+  CLASS_TYPE_B_3(1_300),
   B_2(1_400),
+  CLASS_TYPE_B_2(1_400),
   B_1(1_500),
+  CLASS_TYPE_B_1(1_500),
   A_5(1_600),
+  CLASS_TYPE_A_5(1_600),
   A_4(1_700),
+  CLASS_TYPE_A_4(1_700),
   A_3(1_800),
+  CLASS_TYPE_A_3(1_800),
   A_2(1_900),
+  CLASS_TYPE_A_2(1_900),
   A_1(2_000),
+  CLASS_TYPE_A_1(2_000),
   S(2_100),
+  CLASS_TYPE_S(2_100),
   ;
 
   public companion object {
@@ -56,27 +78,49 @@ public enum class ClassType(
     @JvmStatic
     public fun fromValue(`value`: Int): ClassType? = when (`value`) {
       0 -> NONE
+      0 -> CLASS_TYPE_NONE
       100 -> D_5
+      100 -> CLASS_TYPE_D_5
       200 -> D_4
+      200 -> CLASS_TYPE_D_4
       300 -> D_3
+      300 -> CLASS_TYPE_D_3
       400 -> D_2
+      400 -> CLASS_TYPE_D_2
       500 -> D_1
+      500 -> CLASS_TYPE_D_1
       600 -> C_5
+      600 -> CLASS_TYPE_C_5
       700 -> C_4
+      700 -> CLASS_TYPE_C_4
       800 -> C_3
+      800 -> CLASS_TYPE_C_3
       900 -> C_2
+      900 -> CLASS_TYPE_C_2
       1_000 -> C_1
+      1_000 -> CLASS_TYPE_C_1
       1_100 -> B_5
+      1_100 -> CLASS_TYPE_B_5
       1_200 -> B_4
+      1_200 -> CLASS_TYPE_B_4
       1_300 -> B_3
+      1_300 -> CLASS_TYPE_B_3
       1_400 -> B_2
+      1_400 -> CLASS_TYPE_B_2
       1_500 -> B_1
+      1_500 -> CLASS_TYPE_B_1
       1_600 -> A_5
+      1_600 -> CLASS_TYPE_A_5
       1_700 -> A_4
+      1_700 -> CLASS_TYPE_A_4
       1_800 -> A_3
+      1_800 -> CLASS_TYPE_A_3
       1_900 -> A_2
+      1_900 -> CLASS_TYPE_A_2
       2_000 -> A_1
+      2_000 -> CLASS_TYPE_A_1
       2_100 -> S
+      2_100 -> CLASS_TYPE_S
       else -> null
     }
   }

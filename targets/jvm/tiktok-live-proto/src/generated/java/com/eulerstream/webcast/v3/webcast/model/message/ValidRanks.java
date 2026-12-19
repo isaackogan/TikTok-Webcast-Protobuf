@@ -2,6 +2,7 @@
 // Source: webcast.model.message.ValidRanks in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.model.data.ProfitRankType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -13,7 +14,6 @@ import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
 import java.lang.Boolean;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -37,17 +37,17 @@ public final class ValidRanks extends Message<ValidRanks, ValidRanks.Builder> {
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
-      label = WireField.Label.PACKED,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.ProfitRankType#ADAPTER",
+      label = WireField.Label.REPEATED,
       jsonName = "rankTypes"
   )
-  public final List<Integer> rank_types;
+  public final List<ProfitRankType> rank_types;
 
-  public ValidRanks(boolean is_effect, List<Integer> rank_types) {
+  public ValidRanks(boolean is_effect, List<ProfitRankType> rank_types) {
     this(is_effect, rank_types, ByteString.EMPTY);
   }
 
-  public ValidRanks(boolean is_effect, List<Integer> rank_types, ByteString unknownFields) {
+  public ValidRanks(boolean is_effect, List<ProfitRankType> rank_types, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.is_effect = is_effect;
     this.rank_types = Internal.immutableCopyOf("rank_types", rank_types);
@@ -95,7 +95,7 @@ public final class ValidRanks extends Message<ValidRanks, ValidRanks.Builder> {
   public static final class Builder extends Message.Builder<ValidRanks, Builder> {
     public boolean is_effect;
 
-    public List<Integer> rank_types;
+    public List<ProfitRankType> rank_types;
 
     public Builder() {
       is_effect = false;
@@ -107,7 +107,7 @@ public final class ValidRanks extends Message<ValidRanks, ValidRanks.Builder> {
       return this;
     }
 
-    public Builder rank_types(List<Integer> rank_types) {
+    public Builder rank_types(List<ProfitRankType> rank_types) {
       Internal.checkElementsNotNull(rank_types);
       this.rank_types = rank_types;
       return this;
@@ -130,7 +130,7 @@ public final class ValidRanks extends Message<ValidRanks, ValidRanks.Builder> {
       if (!Objects.equals(value.is_effect, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(1, value.is_effect);
       }
-      result += ProtoAdapter.INT32.asPacked().encodedSizeWithTag(2, value.rank_types);
+      result += ProfitRankType.ADAPTER.asRepeated().encodedSizeWithTag(2, value.rank_types);
       result += value.unknownFields().size();
       return result;
     }
@@ -138,14 +138,14 @@ public final class ValidRanks extends Message<ValidRanks, ValidRanks.Builder> {
     @Override
     public void encode(ProtoWriter writer, ValidRanks value) throws IOException {
       if (!Objects.equals(value.is_effect, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 1, value.is_effect);
-      ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.rank_types);
+      ProfitRankType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.rank_types);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, ValidRanks value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.rank_types);
+      ProfitRankType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.rank_types);
       if (!Objects.equals(value.is_effect, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 1, value.is_effect);
     }
 
@@ -156,7 +156,14 @@ public final class ValidRanks extends Message<ValidRanks, ValidRanks.Builder> {
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.is_effect(ProtoAdapter.BOOL.decode(reader)); break;
-          case 2: builder.rank_types.add(ProtoAdapter.INT32.decode(reader)); break;
+          case 2: {
+            try {
+              builder.rank_types.add(ProfitRankType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

@@ -49,6 +49,14 @@ public class MsgMeta(
   )
   public val server_send_ms: Long = 0L,
   reasons: List<String> = emptyList(),
+  @field:WireField(
+    tag = 4,
+    adapter = "com.squareup.wire.ProtoAdapter#STRING",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "traceTimeMap",
+    schemaIndex = 3,
+  )
+  public val trace_time_map: String = "",
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<MsgMeta, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
@@ -72,6 +80,7 @@ public class MsgMeta(
     if (source_operate_ms != other.source_operate_ms) return false
     if (server_send_ms != other.server_send_ms) return false
     if (reasons != other.reasons) return false
+    if (trace_time_map != other.trace_time_map) return false
     return true
   }
 
@@ -82,6 +91,7 @@ public class MsgMeta(
       result = result * 37 + source_operate_ms.hashCode()
       result = result * 37 + server_send_ms.hashCode()
       result = result * 37 + reasons.hashCode()
+      result = result * 37 + trace_time_map.hashCode()
       super.hashCode = result
     }
     return result
@@ -92,6 +102,7 @@ public class MsgMeta(
     result += """source_operate_ms=$source_operate_ms"""
     result += """server_send_ms=$server_send_ms"""
     if (reasons.isNotEmpty()) result += """reasons=${sanitize(reasons)}"""
+    result += """trace_time_map=${sanitize(trace_time_map)}"""
     return result.joinToString(prefix = "MsgMeta{", separator = ", ", postfix = "}")
   }
 
@@ -99,8 +110,9 @@ public class MsgMeta(
     source_operate_ms: Long = this.source_operate_ms,
     server_send_ms: Long = this.server_send_ms,
     reasons: List<String> = this.reasons,
+    trace_time_map: String = this.trace_time_map,
     unknownFields: ByteString = this.unknownFields,
-  ): MsgMeta = MsgMeta(source_operate_ms, server_send_ms, reasons, unknownFields)
+  ): MsgMeta = MsgMeta(source_operate_ms, server_send_ms, reasons, trace_time_map, unknownFields)
 
   public companion object {
     @JvmField
@@ -121,6 +133,9 @@ public class MsgMeta(
           size += ProtoAdapter.INT64.encodedSizeWithTag(2, value.server_send_ms)
         }
         size += ProtoAdapter.STRING.asRepeated().encodedSizeWithTag(3, value.reasons)
+        if (value.trace_time_map != "") {
+          size += ProtoAdapter.STRING.encodedSizeWithTag(4, value.trace_time_map)
+        }
         return size
       }
 
@@ -132,11 +147,17 @@ public class MsgMeta(
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.server_send_ms)
         }
         ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 3, value.reasons)
+        if (value.trace_time_map != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 4, value.trace_time_map)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: MsgMeta) {
         writer.writeBytes(value.unknownFields)
+        if (value.trace_time_map != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 4, value.trace_time_map)
+        }
         ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 3, value.reasons)
         if (value.server_send_ms != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.server_send_ms)
@@ -150,11 +171,13 @@ public class MsgMeta(
         var source_operate_ms: Long = 0L
         var server_send_ms: Long = 0L
         val reasons = mutableListOf<String>()
+        var trace_time_map: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> source_operate_ms = ProtoAdapter.INT64.decode(reader)
             2 -> server_send_ms = ProtoAdapter.INT64.decode(reader)
             3 -> reasons.add(ProtoAdapter.STRING.decode(reader))
+            4 -> trace_time_map = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -162,6 +185,7 @@ public class MsgMeta(
           source_operate_ms = source_operate_ms,
           server_send_ms = server_send_ms,
           reasons = reasons,
+          trace_time_map = trace_time_map,
           unknownFields = unknownFields
         )
       }

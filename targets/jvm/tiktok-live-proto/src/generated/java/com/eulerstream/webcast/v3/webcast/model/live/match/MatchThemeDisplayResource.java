@@ -2,6 +2,7 @@
 // Source: webcast.model.live.match.MatchThemeDisplayResource in webcast/model/live_match.proto
 package com.eulerstream.webcast.v3.webcast.model.live.match;
 
+import com.eulerstream.webcast.v3.webcast.model.data.MatchTheme;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,11 +27,11 @@ public final class MatchThemeDisplayResource extends Message<MatchThemeDisplayRe
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.MatchTheme#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "matchTheme"
   )
-  public final int match_theme;
+  public final MatchTheme match_theme;
 
   @WireField(
       tag = 2,
@@ -57,18 +57,21 @@ public final class MatchThemeDisplayResource extends Message<MatchThemeDisplayRe
   )
   public final MatchInvitePanelConfig match_invite_panel_config;
 
-  public MatchThemeDisplayResource(int match_theme,
+  public MatchThemeDisplayResource(MatchTheme match_theme,
       MatchOpeningAnimationConfig match_opening_animation_config,
       MatchTitleBarConfig match_title_bar_config,
       MatchInvitePanelConfig match_invite_panel_config) {
     this(match_theme, match_opening_animation_config, match_title_bar_config, match_invite_panel_config, ByteString.EMPTY);
   }
 
-  public MatchThemeDisplayResource(int match_theme,
+  public MatchThemeDisplayResource(MatchTheme match_theme,
       MatchOpeningAnimationConfig match_opening_animation_config,
       MatchTitleBarConfig match_title_bar_config, MatchInvitePanelConfig match_invite_panel_config,
       ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (match_theme == null) {
+      throw new IllegalArgumentException("match_theme == null");
+    }
     this.match_theme = match_theme;
     this.match_opening_animation_config = match_opening_animation_config;
     this.match_title_bar_config = match_title_bar_config;
@@ -103,7 +106,7 @@ public final class MatchThemeDisplayResource extends Message<MatchThemeDisplayRe
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(match_theme);
+      result = result * 37 + (match_theme != null ? match_theme.hashCode() : 0);
       result = result * 37 + (match_opening_animation_config != null ? match_opening_animation_config.hashCode() : 0);
       result = result * 37 + (match_title_bar_config != null ? match_title_bar_config.hashCode() : 0);
       result = result * 37 + (match_invite_panel_config != null ? match_invite_panel_config.hashCode() : 0);
@@ -115,7 +118,7 @@ public final class MatchThemeDisplayResource extends Message<MatchThemeDisplayRe
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", match_theme=").append(match_theme);
+    if (match_theme != null) builder.append(", match_theme=").append(match_theme);
     if (match_opening_animation_config != null) builder.append(", match_opening_animation_config=").append(match_opening_animation_config);
     if (match_title_bar_config != null) builder.append(", match_title_bar_config=").append(match_title_bar_config);
     if (match_invite_panel_config != null) builder.append(", match_invite_panel_config=").append(match_invite_panel_config);
@@ -123,7 +126,7 @@ public final class MatchThemeDisplayResource extends Message<MatchThemeDisplayRe
   }
 
   public static final class Builder extends Message.Builder<MatchThemeDisplayResource, Builder> {
-    public int match_theme;
+    public MatchTheme match_theme;
 
     public MatchOpeningAnimationConfig match_opening_animation_config;
 
@@ -132,10 +135,10 @@ public final class MatchThemeDisplayResource extends Message<MatchThemeDisplayRe
     public MatchInvitePanelConfig match_invite_panel_config;
 
     public Builder() {
-      match_theme = 0;
+      match_theme = MatchTheme.MATCH_THEME_UNKNOWN;
     }
 
-    public Builder match_theme(int match_theme) {
+    public Builder match_theme(MatchTheme match_theme) {
       this.match_theme = match_theme;
       return this;
     }
@@ -170,8 +173,8 @@ public final class MatchThemeDisplayResource extends Message<MatchThemeDisplayRe
     @Override
     public int encodedSize(MatchThemeDisplayResource value) {
       int result = 0;
-      if (!Objects.equals(value.match_theme, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.match_theme);
+      if (!Objects.equals(value.match_theme, MatchTheme.MATCH_THEME_UNKNOWN)) {
+        result += MatchTheme.ADAPTER.encodedSizeWithTag(1, value.match_theme);
       }
       if (!Objects.equals(value.match_opening_animation_config, null)) {
         result += MatchOpeningAnimationConfig.ADAPTER.encodedSizeWithTag(2, value.match_opening_animation_config);
@@ -188,7 +191,7 @@ public final class MatchThemeDisplayResource extends Message<MatchThemeDisplayRe
 
     @Override
     public void encode(ProtoWriter writer, MatchThemeDisplayResource value) throws IOException {
-      if (!Objects.equals(value.match_theme, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.match_theme);
+      if (!Objects.equals(value.match_theme, MatchTheme.MATCH_THEME_UNKNOWN)) MatchTheme.ADAPTER.encodeWithTag(writer, 1, value.match_theme);
       if (!Objects.equals(value.match_opening_animation_config, null)) MatchOpeningAnimationConfig.ADAPTER.encodeWithTag(writer, 2, value.match_opening_animation_config);
       if (!Objects.equals(value.match_title_bar_config, null)) MatchTitleBarConfig.ADAPTER.encodeWithTag(writer, 3, value.match_title_bar_config);
       if (!Objects.equals(value.match_invite_panel_config, null)) MatchInvitePanelConfig.ADAPTER.encodeWithTag(writer, 4, value.match_invite_panel_config);
@@ -202,7 +205,7 @@ public final class MatchThemeDisplayResource extends Message<MatchThemeDisplayRe
       if (!Objects.equals(value.match_invite_panel_config, null)) MatchInvitePanelConfig.ADAPTER.encodeWithTag(writer, 4, value.match_invite_panel_config);
       if (!Objects.equals(value.match_title_bar_config, null)) MatchTitleBarConfig.ADAPTER.encodeWithTag(writer, 3, value.match_title_bar_config);
       if (!Objects.equals(value.match_opening_animation_config, null)) MatchOpeningAnimationConfig.ADAPTER.encodeWithTag(writer, 2, value.match_opening_animation_config);
-      if (!Objects.equals(value.match_theme, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.match_theme);
+      if (!Objects.equals(value.match_theme, MatchTheme.MATCH_THEME_UNKNOWN)) MatchTheme.ADAPTER.encodeWithTag(writer, 1, value.match_theme);
     }
 
     @Override
@@ -211,7 +214,14 @@ public final class MatchThemeDisplayResource extends Message<MatchThemeDisplayRe
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.match_theme(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.match_theme(MatchTheme.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.match_opening_animation_config(MatchOpeningAnimationConfig.ADAPTER.decode(reader)); break;
           case 3: builder.match_title_bar_config(MatchTitleBarConfig.ADAPTER.decode(reader)); break;
           case 4: builder.match_invite_panel_config(MatchInvitePanelConfig.ADAPTER.decode(reader)); break;

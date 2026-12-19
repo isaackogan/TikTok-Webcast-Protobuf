@@ -11,9 +11,19 @@ import java.lang.Override;
 public enum SubPinEventMessage_ActionType implements WireEnum {
   SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN(0),
 
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN_EC68018A(0),
+
   SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN(1),
 
-  UNPIN(2);
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN_D8170675(1),
+
+  UNPIN(2),
+
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNPIN(2),
+
+  UPDATE(3),
+
+  SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UPDATE(3);
 
   public static final ProtoAdapter<SubPinEventMessage_ActionType> ADAPTER = new ProtoAdapter_SubPinEventMessage_ActionType();
 
@@ -31,6 +41,7 @@ public enum SubPinEventMessage_ActionType implements WireEnum {
       case 0: return SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_UNKNOWN;
       case 1: return SUB_PIN_EVENT_MESSAGE_ACTION_TYPE_PIN;
       case 2: return UNPIN;
+      case 3: return UPDATE;
       default: return null;
     }
   }

@@ -39,12 +39,12 @@ public class CohostTypeSpotExtra(
   public val is_enlarged: Boolean = false,
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.ContentPositionType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "contentType",
     schemaIndex = 1,
   )
-  public val content_type: Int = 0,
+  public val content_type: ContentPositionType = ContentPositionType.UNKNOWN,
   @field:WireField(
     tag = 3,
     adapter = "com.squareup.wire.ProtoAdapter#INT32",
@@ -93,7 +93,7 @@ public class CohostTypeSpotExtra(
 
   public fun copy(
     is_enlarged: Boolean = this.is_enlarged,
-    content_type: Int = this.content_type,
+    content_type: ContentPositionType = this.content_type,
     pre_enlarge_spot_id: Int = this.pre_enlarge_spot_id,
     unknownFields: ByteString = this.unknownFields,
   ): CohostTypeSpotExtra = CohostTypeSpotExtra(is_enlarged, content_type, pre_enlarge_spot_id, unknownFields)
@@ -114,8 +114,8 @@ public class CohostTypeSpotExtra(
         if (value.is_enlarged != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(1, value.is_enlarged)
         }
-        if (value.content_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.content_type)
+        if (value.content_type != com.eulerstream.webcast.v3.webcast.linkmic.common.ContentPositionType.UNKNOWN) {
+          size += ContentPositionType.ADAPTER.encodedSizeWithTag(2, value.content_type)
         }
         if (value.pre_enlarge_spot_id != 0) {
           size += ProtoAdapter.INT32.encodedSizeWithTag(3, value.pre_enlarge_spot_id)
@@ -127,8 +127,8 @@ public class CohostTypeSpotExtra(
         if (value.is_enlarged != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 1, value.is_enlarged)
         }
-        if (value.content_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.content_type)
+        if (value.content_type != com.eulerstream.webcast.v3.webcast.linkmic.common.ContentPositionType.UNKNOWN) {
+          ContentPositionType.ADAPTER.encodeWithTag(writer, 2, value.content_type)
         }
         if (value.pre_enlarge_spot_id != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 3, value.pre_enlarge_spot_id)
@@ -141,8 +141,8 @@ public class CohostTypeSpotExtra(
         if (value.pre_enlarge_spot_id != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 3, value.pre_enlarge_spot_id)
         }
-        if (value.content_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.content_type)
+        if (value.content_type != com.eulerstream.webcast.v3.webcast.linkmic.common.ContentPositionType.UNKNOWN) {
+          ContentPositionType.ADAPTER.encodeWithTag(writer, 2, value.content_type)
         }
         if (value.is_enlarged != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 1, value.is_enlarged)
@@ -151,12 +151,16 @@ public class CohostTypeSpotExtra(
 
       override fun decode(reader: ProtoReader): CohostTypeSpotExtra {
         var is_enlarged: Boolean = false
-        var content_type: Int = 0
+        var content_type: ContentPositionType = ContentPositionType.UNKNOWN
         var pre_enlarge_spot_id: Int = 0
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> is_enlarged = ProtoAdapter.BOOL.decode(reader)
-            2 -> content_type = ProtoAdapter.INT32.decode(reader)
+            2 -> try {
+              content_type = ContentPositionType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             3 -> pre_enlarge_spot_id = ProtoAdapter.INT32.decode(reader)
             else -> reader.readUnknownField(tag)
           }

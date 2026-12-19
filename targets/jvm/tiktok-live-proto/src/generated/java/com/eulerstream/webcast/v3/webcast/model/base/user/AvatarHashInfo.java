@@ -2,6 +2,7 @@
 // Source: webcast.model.base.user.AvatarHashInfo in webcast/model/base/user.proto
 package com.eulerstream.webcast.v3.webcast.model.base.user;
 
+import com.eulerstream.webcast.v3.webcast.model.data.User_AvatarHashInfo_AvatarHashType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,11 +27,11 @@ public final class AvatarHashInfo extends Message<AvatarHashInfo, AvatarHashInfo
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.User_AvatarHashInfo_AvatarHashType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "avatarHashType"
   )
-  public final int avatar_hash_type;
+  public final User_AvatarHashInfo_AvatarHashType avatar_hash_type;
 
   @WireField(
       tag = 2,
@@ -41,12 +41,16 @@ public final class AvatarHashInfo extends Message<AvatarHashInfo, AvatarHashInfo
   )
   public final String avatar_hash;
 
-  public AvatarHashInfo(int avatar_hash_type, String avatar_hash) {
+  public AvatarHashInfo(User_AvatarHashInfo_AvatarHashType avatar_hash_type, String avatar_hash) {
     this(avatar_hash_type, avatar_hash, ByteString.EMPTY);
   }
 
-  public AvatarHashInfo(int avatar_hash_type, String avatar_hash, ByteString unknownFields) {
+  public AvatarHashInfo(User_AvatarHashInfo_AvatarHashType avatar_hash_type, String avatar_hash,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (avatar_hash_type == null) {
+      throw new IllegalArgumentException("avatar_hash_type == null");
+    }
     this.avatar_hash_type = avatar_hash_type;
     if (avatar_hash == null) {
       throw new IllegalArgumentException("avatar_hash == null");
@@ -78,7 +82,7 @@ public final class AvatarHashInfo extends Message<AvatarHashInfo, AvatarHashInfo
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(avatar_hash_type);
+      result = result * 37 + (avatar_hash_type != null ? avatar_hash_type.hashCode() : 0);
       result = result * 37 + (avatar_hash != null ? avatar_hash.hashCode() : 0);
       super.hashCode = result;
     }
@@ -88,22 +92,22 @@ public final class AvatarHashInfo extends Message<AvatarHashInfo, AvatarHashInfo
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", avatar_hash_type=").append(avatar_hash_type);
+    if (avatar_hash_type != null) builder.append(", avatar_hash_type=").append(avatar_hash_type);
     if (avatar_hash != null) builder.append(", avatar_hash=").append(Internal.sanitize(avatar_hash));
     return builder.replace(0, 2, "AvatarHashInfo{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<AvatarHashInfo, Builder> {
-    public int avatar_hash_type;
+    public User_AvatarHashInfo_AvatarHashType avatar_hash_type;
 
     public String avatar_hash;
 
     public Builder() {
-      avatar_hash_type = 0;
+      avatar_hash_type = User_AvatarHashInfo_AvatarHashType.AVATAR_HASH_TYPE_UNKNOWN;
       avatar_hash = "";
     }
 
-    public Builder avatar_hash_type(int avatar_hash_type) {
+    public Builder avatar_hash_type(User_AvatarHashInfo_AvatarHashType avatar_hash_type) {
       this.avatar_hash_type = avatar_hash_type;
       return this;
     }
@@ -127,8 +131,8 @@ public final class AvatarHashInfo extends Message<AvatarHashInfo, AvatarHashInfo
     @Override
     public int encodedSize(AvatarHashInfo value) {
       int result = 0;
-      if (!Objects.equals(value.avatar_hash_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.avatar_hash_type);
+      if (!Objects.equals(value.avatar_hash_type, User_AvatarHashInfo_AvatarHashType.AVATAR_HASH_TYPE_UNKNOWN)) {
+        result += User_AvatarHashInfo_AvatarHashType.ADAPTER.encodedSizeWithTag(1, value.avatar_hash_type);
       }
       if (!Objects.equals(value.avatar_hash, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(2, value.avatar_hash);
@@ -139,7 +143,7 @@ public final class AvatarHashInfo extends Message<AvatarHashInfo, AvatarHashInfo
 
     @Override
     public void encode(ProtoWriter writer, AvatarHashInfo value) throws IOException {
-      if (!Objects.equals(value.avatar_hash_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.avatar_hash_type);
+      if (!Objects.equals(value.avatar_hash_type, User_AvatarHashInfo_AvatarHashType.AVATAR_HASH_TYPE_UNKNOWN)) User_AvatarHashInfo_AvatarHashType.ADAPTER.encodeWithTag(writer, 1, value.avatar_hash_type);
       if (!Objects.equals(value.avatar_hash, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.avatar_hash);
       writer.writeBytes(value.unknownFields());
     }
@@ -148,7 +152,7 @@ public final class AvatarHashInfo extends Message<AvatarHashInfo, AvatarHashInfo
     public void encode(ReverseProtoWriter writer, AvatarHashInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.avatar_hash, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.avatar_hash);
-      if (!Objects.equals(value.avatar_hash_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.avatar_hash_type);
+      if (!Objects.equals(value.avatar_hash_type, User_AvatarHashInfo_AvatarHashType.AVATAR_HASH_TYPE_UNKNOWN)) User_AvatarHashInfo_AvatarHashType.ADAPTER.encodeWithTag(writer, 1, value.avatar_hash_type);
     }
 
     @Override
@@ -157,7 +161,14 @@ public final class AvatarHashInfo extends Message<AvatarHashInfo, AvatarHashInfo
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.avatar_hash_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.avatar_hash_type(User_AvatarHashInfo_AvatarHashType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.avatar_hash(ProtoAdapter.STRING.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

@@ -13,6 +13,7 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
@@ -56,12 +57,21 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
   )
   public final int type;
 
-  public LiveStreamSubGoalGift(String name, ImageModel icon, long diamond_count, int type) {
-    this(name, icon, diamond_count, type, ByteString.EMPTY);
+  @WireField(
+      tag = 5,
+      adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "teamUpModeGift"
+  )
+  public final boolean team_up_mode_gift;
+
+  public LiveStreamSubGoalGift(String name, ImageModel icon, long diamond_count, int type,
+      boolean team_up_mode_gift) {
+    this(name, icon, diamond_count, type, team_up_mode_gift, ByteString.EMPTY);
   }
 
   public LiveStreamSubGoalGift(String name, ImageModel icon, long diamond_count, int type,
-      ByteString unknownFields) {
+      boolean team_up_mode_gift, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (name == null) {
       throw new IllegalArgumentException("name == null");
@@ -70,6 +80,7 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
     this.icon = icon;
     this.diamond_count = diamond_count;
     this.type = type;
+    this.team_up_mode_gift = team_up_mode_gift;
   }
 
   @Override
@@ -79,6 +90,7 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
     builder.icon = icon;
     builder.diamond_count = diamond_count;
     builder.type = type;
+    builder.team_up_mode_gift = team_up_mode_gift;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -92,7 +104,8 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
         && Internal.equals(name, o.name)
         && Internal.equals(icon, o.icon)
         && Internal.equals(diamond_count, o.diamond_count)
-        && Internal.equals(type, o.type);
+        && Internal.equals(type, o.type)
+        && Internal.equals(team_up_mode_gift, o.team_up_mode_gift);
   }
 
   @Override
@@ -104,6 +117,7 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
       result = result * 37 + (icon != null ? icon.hashCode() : 0);
       result = result * 37 + Long.hashCode(diamond_count);
       result = result * 37 + Integer.hashCode(type);
+      result = result * 37 + Boolean.hashCode(team_up_mode_gift);
       super.hashCode = result;
     }
     return result;
@@ -116,6 +130,7 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
     if (icon != null) builder.append(", icon=").append(icon);
     builder.append(", diamond_count=").append(diamond_count);
     builder.append(", type=").append(type);
+    builder.append(", team_up_mode_gift=").append(team_up_mode_gift);
     return builder.replace(0, 2, "LiveStreamSubGoalGift{").append('}').toString();
   }
 
@@ -128,10 +143,13 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
 
     public int type;
 
+    public boolean team_up_mode_gift;
+
     public Builder() {
       name = "";
       diamond_count = 0L;
       type = 0;
+      team_up_mode_gift = false;
     }
 
     public Builder name(String name) {
@@ -154,9 +172,14 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
       return this;
     }
 
+    public Builder team_up_mode_gift(boolean team_up_mode_gift) {
+      this.team_up_mode_gift = team_up_mode_gift;
+      return this;
+    }
+
     @Override
     public LiveStreamSubGoalGift build() {
-      return new LiveStreamSubGoalGift(name, icon, diamond_count, type, super.buildUnknownFields());
+      return new LiveStreamSubGoalGift(name, icon, diamond_count, type, team_up_mode_gift, super.buildUnknownFields());
     }
   }
 
@@ -180,6 +203,9 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
       if (!Objects.equals(value.type, 0)) {
         result += ProtoAdapter.INT32.encodedSizeWithTag(4, value.type);
       }
+      if (!Objects.equals(value.team_up_mode_gift, false)) {
+        result += ProtoAdapter.BOOL.encodedSizeWithTag(5, value.team_up_mode_gift);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -190,12 +216,14 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
       if (!Objects.equals(value.icon, null)) ImageModel.ADAPTER.encodeWithTag(writer, 2, value.icon);
       if (!Objects.equals(value.diamond_count, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.diamond_count);
       if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.type);
+      if (!Objects.equals(value.team_up_mode_gift, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 5, value.team_up_mode_gift);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, LiveStreamSubGoalGift value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.team_up_mode_gift, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 5, value.team_up_mode_gift);
       if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.type);
       if (!Objects.equals(value.diamond_count, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.diamond_count);
       if (!Objects.equals(value.icon, null)) ImageModel.ADAPTER.encodeWithTag(writer, 2, value.icon);
@@ -212,6 +240,7 @@ public final class LiveStreamSubGoalGift extends Message<LiveStreamSubGoalGift, 
           case 2: builder.icon(ImageModel.ADAPTER.decode(reader)); break;
           case 3: builder.diamond_count(ProtoAdapter.INT64.decode(reader)); break;
           case 4: builder.type(ProtoAdapter.INT32.decode(reader)); break;
+          case 5: builder.team_up_mode_gift(ProtoAdapter.BOOL.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }

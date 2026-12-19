@@ -2,6 +2,7 @@
 // Source: webcast.chatroom.model.multiguestv3.JoinDirectBizContent in webcast/chatroom/model/multiguestv3.proto
 package com.eulerstream.webcast.v3.webcast.chatroom.model.multiguestv3;
 
+import com.eulerstream.webcast.v3.webcast.model.data.MGSourceRole;
 import com.eulerstream.webcast.v3.webcast.model.data.MultiGuestOutsideRoomInviteSource;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
@@ -14,7 +15,6 @@ import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
 import java.lang.Boolean;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -54,21 +54,22 @@ public final class JoinDirectBizContent extends Message<JoinDirectBizContent, Jo
 
   @WireField(
       tag = 4,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.MGSourceRole#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "mgSourceRole"
   )
-  public final int mg_source_role;
+  public final MGSourceRole mg_source_role;
 
   public JoinDirectBizContent(long reply_im_msg_id,
       MultiGuestOutsideRoomInviteSource outside_room_invite_source,
-      boolean is_full_position_pre_approved, int mg_source_role) {
+      boolean is_full_position_pre_approved, MGSourceRole mg_source_role) {
     this(reply_im_msg_id, outside_room_invite_source, is_full_position_pre_approved, mg_source_role, ByteString.EMPTY);
   }
 
   public JoinDirectBizContent(long reply_im_msg_id,
       MultiGuestOutsideRoomInviteSource outside_room_invite_source,
-      boolean is_full_position_pre_approved, int mg_source_role, ByteString unknownFields) {
+      boolean is_full_position_pre_approved, MGSourceRole mg_source_role,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.reply_im_msg_id = reply_im_msg_id;
     if (outside_room_invite_source == null) {
@@ -76,6 +77,9 @@ public final class JoinDirectBizContent extends Message<JoinDirectBizContent, Jo
     }
     this.outside_room_invite_source = outside_room_invite_source;
     this.is_full_position_pre_approved = is_full_position_pre_approved;
+    if (mg_source_role == null) {
+      throw new IllegalArgumentException("mg_source_role == null");
+    }
     this.mg_source_role = mg_source_role;
   }
 
@@ -110,7 +114,7 @@ public final class JoinDirectBizContent extends Message<JoinDirectBizContent, Jo
       result = result * 37 + Long.hashCode(reply_im_msg_id);
       result = result * 37 + (outside_room_invite_source != null ? outside_room_invite_source.hashCode() : 0);
       result = result * 37 + Boolean.hashCode(is_full_position_pre_approved);
-      result = result * 37 + Integer.hashCode(mg_source_role);
+      result = result * 37 + (mg_source_role != null ? mg_source_role.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -122,7 +126,7 @@ public final class JoinDirectBizContent extends Message<JoinDirectBizContent, Jo
     builder.append(", reply_im_msg_id=").append(reply_im_msg_id);
     if (outside_room_invite_source != null) builder.append(", outside_room_invite_source=").append(outside_room_invite_source);
     builder.append(", is_full_position_pre_approved=").append(is_full_position_pre_approved);
-    builder.append(", mg_source_role=").append(mg_source_role);
+    if (mg_source_role != null) builder.append(", mg_source_role=").append(mg_source_role);
     return builder.replace(0, 2, "JoinDirectBizContent{").append('}').toString();
   }
 
@@ -133,13 +137,13 @@ public final class JoinDirectBizContent extends Message<JoinDirectBizContent, Jo
 
     public boolean is_full_position_pre_approved;
 
-    public int mg_source_role;
+    public MGSourceRole mg_source_role;
 
     public Builder() {
       reply_im_msg_id = 0L;
       outside_room_invite_source = MultiGuestOutsideRoomInviteSource.OUTSIDE_ROOM_INVITE_SOURCE_UNKNOWN;
       is_full_position_pre_approved = false;
-      mg_source_role = 0;
+      mg_source_role = MGSourceRole.MG_SOURCE_ROLE_ANCHOR;
     }
 
     public Builder reply_im_msg_id(long reply_im_msg_id) {
@@ -158,7 +162,7 @@ public final class JoinDirectBizContent extends Message<JoinDirectBizContent, Jo
       return this;
     }
 
-    public Builder mg_source_role(int mg_source_role) {
+    public Builder mg_source_role(MGSourceRole mg_source_role) {
       this.mg_source_role = mg_source_role;
       return this;
     }
@@ -186,8 +190,8 @@ public final class JoinDirectBizContent extends Message<JoinDirectBizContent, Jo
       if (!Objects.equals(value.is_full_position_pre_approved, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(3, value.is_full_position_pre_approved);
       }
-      if (!Objects.equals(value.mg_source_role, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(4, value.mg_source_role);
+      if (!Objects.equals(value.mg_source_role, MGSourceRole.MG_SOURCE_ROLE_ANCHOR)) {
+        result += MGSourceRole.ADAPTER.encodedSizeWithTag(4, value.mg_source_role);
       }
       result += value.unknownFields().size();
       return result;
@@ -198,14 +202,14 @@ public final class JoinDirectBizContent extends Message<JoinDirectBizContent, Jo
       if (!Objects.equals(value.reply_im_msg_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.reply_im_msg_id);
       if (!Objects.equals(value.outside_room_invite_source, MultiGuestOutsideRoomInviteSource.OUTSIDE_ROOM_INVITE_SOURCE_UNKNOWN)) MultiGuestOutsideRoomInviteSource.ADAPTER.encodeWithTag(writer, 2, value.outside_room_invite_source);
       if (!Objects.equals(value.is_full_position_pre_approved, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.is_full_position_pre_approved);
-      if (!Objects.equals(value.mg_source_role, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.mg_source_role);
+      if (!Objects.equals(value.mg_source_role, MGSourceRole.MG_SOURCE_ROLE_ANCHOR)) MGSourceRole.ADAPTER.encodeWithTag(writer, 4, value.mg_source_role);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, JoinDirectBizContent value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.mg_source_role, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.mg_source_role);
+      if (!Objects.equals(value.mg_source_role, MGSourceRole.MG_SOURCE_ROLE_ANCHOR)) MGSourceRole.ADAPTER.encodeWithTag(writer, 4, value.mg_source_role);
       if (!Objects.equals(value.is_full_position_pre_approved, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.is_full_position_pre_approved);
       if (!Objects.equals(value.outside_room_invite_source, MultiGuestOutsideRoomInviteSource.OUTSIDE_ROOM_INVITE_SOURCE_UNKNOWN)) MultiGuestOutsideRoomInviteSource.ADAPTER.encodeWithTag(writer, 2, value.outside_room_invite_source);
       if (!Objects.equals(value.reply_im_msg_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.reply_im_msg_id);
@@ -227,7 +231,14 @@ public final class JoinDirectBizContent extends Message<JoinDirectBizContent, Jo
             break;
           }
           case 3: builder.is_full_position_pre_approved(ProtoAdapter.BOOL.decode(reader)); break;
-          case 4: builder.mg_source_role(ProtoAdapter.INT32.decode(reader)); break;
+          case 4: {
+            try {
+              builder.mg_source_role(MGSourceRole.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

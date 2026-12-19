@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum GiftShowType implements WireEnum {
   GIFT_SHOW_DEFAULT(0),
 
-  GIFT_SHOW_NAME(1);
+  GIFT_SHOW_TYPE_GIFT_SHOW_DEFAULT(0),
+
+  GIFT_SHOW_NAME(1),
+
+  GIFT_SHOW_TYPE_GIFT_SHOW_NAME(1);
 
   public static final ProtoAdapter<GiftShowType> ADAPTER = new ProtoAdapter_GiftShowType();
 

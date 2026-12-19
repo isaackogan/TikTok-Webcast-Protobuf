@@ -33,7 +33,15 @@ public enum BattleCardMsgType implements WireEnum {
 
   USE_TOP_3_CARD(11),
 
-  USE_VAULT_GLOVE_CARD(12);
+  USE_VAULT_GLOVE_CARD(12),
+
+  USE_MUSIC_CARD(13),
+
+  MUSIC_AWARD_NOTICE(14),
+
+  MUSIC_EFFECT_NOTICE(15),
+
+  ANCHOR_LEFT_CARD_REFUND_NOTICE(16);
 
   public static final ProtoAdapter<BattleCardMsgType> ADAPTER = new ProtoAdapter_BattleCardMsgType();
 
@@ -61,6 +69,10 @@ public enum BattleCardMsgType implements WireEnum {
       case 10: return USE_TOP_2_CARD;
       case 11: return USE_TOP_3_CARD;
       case 12: return USE_VAULT_GLOVE_CARD;
+      case 13: return USE_MUSIC_CARD;
+      case 14: return MUSIC_AWARD_NOTICE;
+      case 15: return MUSIC_EFFECT_NOTICE;
+      case 16: return ANCHOR_LEFT_CARD_REFUND_NOTICE;
       default: return null;
     }
   }

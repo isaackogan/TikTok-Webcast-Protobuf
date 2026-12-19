@@ -8,6 +8,7 @@
 package com.eulerstream.webcast.v3.webcast.model.message
 
 import com.eulerstream.webcast.v3.webcast.im.UnionAnimationInfoType
+import com.eulerstream.webcast.v3.webcast.model.`data`.ProfitRankType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -40,7 +41,7 @@ public class UnionAnimationInfo(
     schemaIndex = 0,
   )
   public val union_type: UnionAnimationInfoType = UnionAnimationInfoType.NO_UNION_ANIMATION,
-  rank_type_array: List<Int> = emptyList(),
+  rank_type_array: List<ProfitRankType> = emptyList(),
   @field:WireField(
     tag = 3,
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
@@ -53,12 +54,13 @@ public class UnionAnimationInfo(
 ) : Message<UnionAnimationInfo, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
-    label = WireField.Label.PACKED,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.ProfitRankType#ADAPTER",
+    label = WireField.Label.REPEATED,
     jsonName = "rankTypeArray",
     schemaIndex = 1,
   )
-  public val rank_type_array: List<Int> = immutableCopyOf("rank_type_array", rank_type_array)
+  public val rank_type_array: List<ProfitRankType> =
+      immutableCopyOf("rank_type_array", rank_type_array)
 
   @Deprecated(
     message = "Shouldn't be used in Kotlin",
@@ -98,7 +100,7 @@ public class UnionAnimationInfo(
 
   public fun copy(
     union_type: UnionAnimationInfoType = this.union_type,
-    rank_type_array: List<Int> = this.rank_type_array,
+    rank_type_array: List<ProfitRankType> = this.rank_type_array,
     supported_version: Long = this.supported_version,
     unknownFields: ByteString = this.unknownFields,
   ): UnionAnimationInfo = UnionAnimationInfo(union_type, rank_type_array, supported_version, unknownFields)
@@ -119,7 +121,7 @@ public class UnionAnimationInfo(
         if (value.union_type != com.eulerstream.webcast.v3.webcast.im.UnionAnimationInfoType.NO_UNION_ANIMATION) {
           size += UnionAnimationInfoType.ADAPTER.encodedSizeWithTag(1, value.union_type)
         }
-        size += ProtoAdapter.INT32.asPacked().encodedSizeWithTag(2, value.rank_type_array)
+        size += ProfitRankType.ADAPTER.asRepeated().encodedSizeWithTag(2, value.rank_type_array)
         if (value.supported_version != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(3, value.supported_version)
         }
@@ -130,7 +132,7 @@ public class UnionAnimationInfo(
         if (value.union_type != com.eulerstream.webcast.v3.webcast.im.UnionAnimationInfoType.NO_UNION_ANIMATION) {
           UnionAnimationInfoType.ADAPTER.encodeWithTag(writer, 1, value.union_type)
         }
-        ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.rank_type_array)
+        ProfitRankType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.rank_type_array)
         if (value.supported_version != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 3, value.supported_version)
         }
@@ -142,7 +144,7 @@ public class UnionAnimationInfo(
         if (value.supported_version != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 3, value.supported_version)
         }
-        ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.rank_type_array)
+        ProfitRankType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.rank_type_array)
         if (value.union_type != com.eulerstream.webcast.v3.webcast.im.UnionAnimationInfoType.NO_UNION_ANIMATION) {
           UnionAnimationInfoType.ADAPTER.encodeWithTag(writer, 1, value.union_type)
         }
@@ -150,7 +152,7 @@ public class UnionAnimationInfo(
 
       override fun decode(reader: ProtoReader): UnionAnimationInfo {
         var union_type: UnionAnimationInfoType = UnionAnimationInfoType.NO_UNION_ANIMATION
-        var rank_type_array: MutableList<Int>? = null
+        val rank_type_array = mutableListOf<ProfitRankType>()
         var supported_version: Long = 0L
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
@@ -159,15 +161,10 @@ public class UnionAnimationInfo(
             } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
               reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
             }
-            2 -> {
-              if (rank_type_array == null) {
-                val minimumByteSize = 1
-                val initialCapacity = (reader.nextFieldMinLengthInBytes() / minimumByteSize)
-                  .coerceAtMost(Int.MAX_VALUE.toLong())
-                  .toInt()
-                rank_type_array = ArrayList(initialCapacity)
-              }
-              rank_type_array!!.add(ProtoAdapter.INT32.decode(reader))
+            2 -> try {
+              ProfitRankType.ADAPTER.tryDecode(reader, rank_type_array)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
             }
             3 -> supported_version = ProtoAdapter.INT64.decode(reader)
             else -> reader.readUnknownField(tag)
@@ -175,7 +172,7 @@ public class UnionAnimationInfo(
         }
         return UnionAnimationInfo(
           union_type = union_type,
-          rank_type_array = rank_type_array ?: listOf(),
+          rank_type_array = rank_type_array,
           supported_version = supported_version,
           unknownFields = unknownFields
         )

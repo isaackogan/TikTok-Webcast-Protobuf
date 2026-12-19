@@ -24,6 +24,7 @@ public enum class GuestMicCameraChangeScene(
   LIVE_SHOW_BY_SERVER_NORMAL(2),
   LIVE_SHOW_BY_SHOW_END(3),
   COHOST_WITH_GUEST(4),
+  ANCHOR_DISABLE_GUEST_OPEN_CAMERA(5),
   ;
 
   public companion object {
@@ -44,6 +45,7 @@ public enum class GuestMicCameraChangeScene(
       2 -> LIVE_SHOW_BY_SERVER_NORMAL
       3 -> LIVE_SHOW_BY_SHOW_END
       4 -> COHOST_WITH_GUEST
+      5 -> ANCHOR_DISABLE_GUEST_OPEN_CAMERA
       else -> null
     }
   }

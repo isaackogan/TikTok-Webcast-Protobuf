@@ -24,6 +24,7 @@ public enum class MatchInfo_MultiplierType(
   TOP_2(2),
   TOP_3(3),
   VAULT_GLOVE(4),
+  MUSIC(5),
   ;
 
   public companion object {
@@ -44,6 +45,7 @@ public enum class MatchInfo_MultiplierType(
       2 -> TOP_2
       3 -> TOP_3
       4 -> VAULT_GLOVE
+      5 -> MUSIC
       else -> null
     }
   }

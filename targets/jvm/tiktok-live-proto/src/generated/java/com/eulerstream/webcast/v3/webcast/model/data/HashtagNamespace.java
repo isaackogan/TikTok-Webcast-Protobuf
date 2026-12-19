@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum HashtagNamespace implements WireEnum {
   GLOBAL(0),
 
-  GAMING(1);
+  HASHTAG_NAMESPACE_GLOBAL(0),
+
+  GAMING(1),
+
+  HASHTAG_NAMESPACE_GAMING(1);
 
   public static final ProtoAdapter<HashtagNamespace> ADAPTER = new ProtoAdapter_HashtagNamespace();
 

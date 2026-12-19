@@ -20,8 +20,11 @@ public enum class User_EcommerceEntrance_EntranceType(
   override val `value`: Int,
 ) : WireEnum {
   PROFILE(0),
+  USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_PROFILE(0),
   SHOWCASE(1),
+  USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_SHOWCASE(1),
   SHOP(2),
+  USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_SHOP(2),
   ;
 
   public companion object {
@@ -38,8 +41,11 @@ public enum class User_EcommerceEntrance_EntranceType(
     @JvmStatic
     public fun fromValue(`value`: Int): User_EcommerceEntrance_EntranceType? = when (`value`) {
       0 -> PROFILE
+      0 -> USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_PROFILE
       1 -> SHOWCASE
+      1 -> USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_SHOWCASE
       2 -> SHOP
+      2 -> USER_ECOMMERCE_ENTRANCE_ENTRANCE_TYPE_SHOP
       else -> null
     }
   }

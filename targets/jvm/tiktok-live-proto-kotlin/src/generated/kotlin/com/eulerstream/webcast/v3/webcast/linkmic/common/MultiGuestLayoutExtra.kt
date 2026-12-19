@@ -36,7 +36,7 @@ public class MultiGuestLayoutExtra(
     jsonName = "originLayoutStyle",
     schemaIndex = 0,
   )
-  public val origin_layout_style: LayoutStyle = LayoutStyle.UNDEFINED,
+  public val origin_layout_style: LayoutStyle = LayoutStyle.LAYOUT_STYLE_UNDEFINED,
   @field:WireField(
     tag = 2,
     adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle#ADAPTER",
@@ -44,7 +44,7 @@ public class MultiGuestLayoutExtra(
     jsonName = "currentLayoutStyle",
     schemaIndex = 1,
   )
-  public val current_layout_style: LayoutStyle = LayoutStyle.UNDEFINED,
+  public val current_layout_style: LayoutStyle = LayoutStyle.LAYOUT_STYLE_UNDEFINED,
   @field:WireField(
     tag = 3,
     adapter = "com.squareup.wire.ProtoAdapter#INT32",
@@ -68,15 +68,16 @@ public class MultiGuestLayoutExtra(
     jsonName = "enlargeStatus",
     schemaIndex = 4,
   )
-  public val enlarge_status: LayoutEnlargeStatus = LayoutEnlargeStatus.NONE,
+  public val enlarge_status: LayoutEnlargeStatus = LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE,
   @field:WireField(
     tag = 6,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.PanelLayoutType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "currentPanelLayoutType",
     schemaIndex = 5,
   )
-  public val current_panel_layout_type: Int = 0,
+  public val current_panel_layout_type:
+      PanelLayoutType = PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED,
   @field:WireField(
     tag = 7,
     adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.SocialGameLayoutExtra#ADAPTER",
@@ -141,7 +142,7 @@ public class MultiGuestLayoutExtra(
     origin_max_position: Int = this.origin_max_position,
     current_max_position: Int = this.current_max_position,
     enlarge_status: LayoutEnlargeStatus = this.enlarge_status,
-    current_panel_layout_type: Int = this.current_panel_layout_type,
+    current_panel_layout_type: PanelLayoutType = this.current_panel_layout_type,
     social_game: SocialGameLayoutExtra? = this.social_game,
     unknownFields: ByteString = this.unknownFields,
   ): MultiGuestLayoutExtra = MultiGuestLayoutExtra(origin_layout_style, current_layout_style, origin_max_position, current_max_position, enlarge_status, current_panel_layout_type, social_game, unknownFields)
@@ -159,10 +160,10 @@ public class MultiGuestLayoutExtra(
     ) {
       override fun encodedSize(`value`: MultiGuestLayoutExtra): Int {
         var size = value.unknownFields.size
-        if (value.origin_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.origin_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           size += LayoutStyle.ADAPTER.encodedSizeWithTag(1, value.origin_layout_style)
         }
-        if (value.current_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.current_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           size += LayoutStyle.ADAPTER.encodedSizeWithTag(2, value.current_layout_style)
         }
         if (value.origin_max_position != 0) {
@@ -171,11 +172,11 @@ public class MultiGuestLayoutExtra(
         if (value.current_max_position != 0) {
           size += ProtoAdapter.INT32.encodedSizeWithTag(4, value.current_max_position)
         }
-        if (value.enlarge_status != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutEnlargeStatus.NONE) {
+        if (value.enlarge_status != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE) {
           size += LayoutEnlargeStatus.ADAPTER.encodedSizeWithTag(5, value.enlarge_status)
         }
-        if (value.current_panel_layout_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(6, value.current_panel_layout_type)
+        if (value.current_panel_layout_type != com.eulerstream.webcast.v3.webcast.linkmic.common.PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED) {
+          size += PanelLayoutType.ADAPTER.encodedSizeWithTag(6, value.current_panel_layout_type)
         }
         if (value.social_game != null) {
           size += SocialGameLayoutExtra.ADAPTER.encodedSizeWithTag(7, value.social_game)
@@ -184,10 +185,10 @@ public class MultiGuestLayoutExtra(
       }
 
       override fun encode(writer: ProtoWriter, `value`: MultiGuestLayoutExtra) {
-        if (value.origin_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.origin_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.origin_layout_style)
         }
-        if (value.current_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.current_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           LayoutStyle.ADAPTER.encodeWithTag(writer, 2, value.current_layout_style)
         }
         if (value.origin_max_position != 0) {
@@ -196,11 +197,11 @@ public class MultiGuestLayoutExtra(
         if (value.current_max_position != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 4, value.current_max_position)
         }
-        if (value.enlarge_status != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutEnlargeStatus.NONE) {
+        if (value.enlarge_status != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE) {
           LayoutEnlargeStatus.ADAPTER.encodeWithTag(writer, 5, value.enlarge_status)
         }
-        if (value.current_panel_layout_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 6, value.current_panel_layout_type)
+        if (value.current_panel_layout_type != com.eulerstream.webcast.v3.webcast.linkmic.common.PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED) {
+          PanelLayoutType.ADAPTER.encodeWithTag(writer, 6, value.current_panel_layout_type)
         }
         if (value.social_game != null) {
           SocialGameLayoutExtra.ADAPTER.encodeWithTag(writer, 7, value.social_game)
@@ -213,10 +214,10 @@ public class MultiGuestLayoutExtra(
         if (value.social_game != null) {
           SocialGameLayoutExtra.ADAPTER.encodeWithTag(writer, 7, value.social_game)
         }
-        if (value.current_panel_layout_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 6, value.current_panel_layout_type)
+        if (value.current_panel_layout_type != com.eulerstream.webcast.v3.webcast.linkmic.common.PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED) {
+          PanelLayoutType.ADAPTER.encodeWithTag(writer, 6, value.current_panel_layout_type)
         }
-        if (value.enlarge_status != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutEnlargeStatus.NONE) {
+        if (value.enlarge_status != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE) {
           LayoutEnlargeStatus.ADAPTER.encodeWithTag(writer, 5, value.enlarge_status)
         }
         if (value.current_max_position != 0) {
@@ -225,21 +226,21 @@ public class MultiGuestLayoutExtra(
         if (value.origin_max_position != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 3, value.origin_max_position)
         }
-        if (value.current_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.current_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           LayoutStyle.ADAPTER.encodeWithTag(writer, 2, value.current_layout_style)
         }
-        if (value.origin_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.origin_layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.origin_layout_style)
         }
       }
 
       override fun decode(reader: ProtoReader): MultiGuestLayoutExtra {
-        var origin_layout_style: LayoutStyle = LayoutStyle.UNDEFINED
-        var current_layout_style: LayoutStyle = LayoutStyle.UNDEFINED
+        var origin_layout_style: LayoutStyle = LayoutStyle.LAYOUT_STYLE_UNDEFINED
+        var current_layout_style: LayoutStyle = LayoutStyle.LAYOUT_STYLE_UNDEFINED
         var origin_max_position: Int = 0
         var current_max_position: Int = 0
-        var enlarge_status: LayoutEnlargeStatus = LayoutEnlargeStatus.NONE
-        var current_panel_layout_type: Int = 0
+        var enlarge_status: LayoutEnlargeStatus = LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE
+        var current_panel_layout_type: PanelLayoutType = PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED
         var social_game: SocialGameLayoutExtra? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
@@ -260,7 +261,11 @@ public class MultiGuestLayoutExtra(
             } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
               reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
             }
-            6 -> current_panel_layout_type = ProtoAdapter.INT32.decode(reader)
+            6 -> try {
+              current_panel_layout_type = PanelLayoutType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             7 -> social_game = SocialGameLayoutExtra.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }

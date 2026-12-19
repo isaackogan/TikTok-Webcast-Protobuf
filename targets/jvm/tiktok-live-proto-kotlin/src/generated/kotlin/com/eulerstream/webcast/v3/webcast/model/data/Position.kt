@@ -20,8 +20,11 @@ public enum class Position(
   override val `value`: Int,
 ) : WireEnum {
   POSITION_UNKNOWN(0),
+  POSITION_UNKNOWN_39D6551B(0),
   LEFT(1),
+  POSITION_LEFT(1),
   POSITION_RIGHT(2),
+  POSITION_RIGHT_A5C77E5D(2),
   ;
 
   public companion object {
@@ -37,8 +40,11 @@ public enum class Position(
     @JvmStatic
     public fun fromValue(`value`: Int): Position? = when (`value`) {
       0 -> POSITION_UNKNOWN
+      0 -> POSITION_UNKNOWN_39D6551B
       1 -> LEFT
+      1 -> POSITION_LEFT
       2 -> POSITION_RIGHT
+      2 -> POSITION_RIGHT_A5C77E5D
       else -> null
     }
   }

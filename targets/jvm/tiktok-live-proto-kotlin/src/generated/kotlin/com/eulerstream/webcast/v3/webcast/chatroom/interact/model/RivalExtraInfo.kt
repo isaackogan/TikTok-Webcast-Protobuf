@@ -17,6 +17,7 @@ import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.TopHostInfo
 import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.UserSuggestionInfo
 import com.eulerstream.webcast.v3.webcast.model.`data`.CohostLayoutMode
 import com.eulerstream.webcast.v3.webcast.model.`data`.DetailBlockReason
+import com.eulerstream.webcast.v3.webcast.model.`data`.ForceInsertType
 import com.eulerstream.webcast.v3.webcast.model.`data`.LinkmicPlayType
 import com.eulerstream.webcast.v3.webcast.model.`data`.RivalExtraInfo_AnchorLayer
 import com.eulerstream.webcast.v3.webcast.model.`data`.RivalExtraInfo_InviteBlockReason
@@ -235,6 +236,22 @@ public class RivalExtraInfo(
     schemaIndex = 23,
   )
   public val activity_badge_info: ActivityBadgeInfo? = null,
+  @field:WireField(
+    tag = 25,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.ForceInsertType#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "forceInsertType",
+    schemaIndex = 24,
+  )
+  public val force_insert_type: ForceInsertType = ForceInsertType.FORCE_INSERT_TYPE_NONE,
+  @field:WireField(
+    tag = 26,
+    adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "isMissedInvite",
+    schemaIndex = 25,
+  )
+  public val is_missed_invite: Boolean = false,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<RivalExtraInfo, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -271,6 +288,8 @@ public class RivalExtraInfo(
     if (user_suggestion_info != other.user_suggestion_info) return false
     if (friend_suggestion_info != other.friend_suggestion_info) return false
     if (activity_badge_info != other.activity_badge_info) return false
+    if (force_insert_type != other.force_insert_type) return false
+    if (is_missed_invite != other.is_missed_invite) return false
     return true
   }
 
@@ -302,6 +321,8 @@ public class RivalExtraInfo(
       result = result * 37 + (user_suggestion_info?.hashCode() ?: 0)
       result = result * 37 + (friend_suggestion_info?.hashCode() ?: 0)
       result = result * 37 + (activity_badge_info?.hashCode() ?: 0)
+      result = result * 37 + force_insert_type.hashCode()
+      result = result * 37 + is_missed_invite.hashCode()
       super.hashCode = result
     }
     return result
@@ -333,6 +354,8 @@ public class RivalExtraInfo(
     if (user_suggestion_info != null) result += """user_suggestion_info=$user_suggestion_info"""
     if (friend_suggestion_info != null) result += """friend_suggestion_info=$friend_suggestion_info"""
     if (activity_badge_info != null) result += """activity_badge_info=$activity_badge_info"""
+    result += """force_insert_type=$force_insert_type"""
+    result += """is_missed_invite=$is_missed_invite"""
     return result.joinToString(prefix = "RivalExtraInfo{", separator = ", ", postfix = "}")
   }
 
@@ -361,8 +384,10 @@ public class RivalExtraInfo(
     user_suggestion_info: UserSuggestionInfo? = this.user_suggestion_info,
     friend_suggestion_info: UserSuggestionInfo? = this.friend_suggestion_info,
     activity_badge_info: ActivityBadgeInfo? = this.activity_badge_info,
+    force_insert_type: ForceInsertType = this.force_insert_type,
+    is_missed_invite: Boolean = this.is_missed_invite,
     unknownFields: ByteString = this.unknownFields,
-  ): RivalExtraInfo = RivalExtraInfo(text, text_type, label, anchor_layer, linker_info, linkmic_user_settings, battle_user_settings, invite_block_reason, show_play_type, top_host_info, tag, reserve_info, detail_block_reason, opt_pair_info, tag_v2, eoy_level, battle_info, cohost_layout_mode, game_tag, gift_gallery_badge_info, offlive_invite_info, user_suggestion_info, friend_suggestion_info, activity_badge_info, unknownFields)
+  ): RivalExtraInfo = RivalExtraInfo(text, text_type, label, anchor_layer, linker_info, linkmic_user_settings, battle_user_settings, invite_block_reason, show_play_type, top_host_info, tag, reserve_info, detail_block_reason, opt_pair_info, tag_v2, eoy_level, battle_info, cohost_layout_mode, game_tag, gift_gallery_badge_info, offlive_invite_info, user_suggestion_info, friend_suggestion_info, activity_badge_info, force_insert_type, is_missed_invite, unknownFields)
 
   public companion object {
     @JvmField
@@ -448,6 +473,12 @@ public class RivalExtraInfo(
         if (value.activity_badge_info != null) {
           size += ActivityBadgeInfo.ADAPTER.encodedSizeWithTag(24, value.activity_badge_info)
         }
+        if (value.force_insert_type != com.eulerstream.webcast.v3.webcast.model.`data`.ForceInsertType.FORCE_INSERT_TYPE_NONE) {
+          size += ForceInsertType.ADAPTER.encodedSizeWithTag(25, value.force_insert_type)
+        }
+        if (value.is_missed_invite != false) {
+          size += ProtoAdapter.BOOL.encodedSizeWithTag(26, value.is_missed_invite)
+        }
         return size
       }
 
@@ -524,11 +555,23 @@ public class RivalExtraInfo(
         if (value.activity_badge_info != null) {
           ActivityBadgeInfo.ADAPTER.encodeWithTag(writer, 24, value.activity_badge_info)
         }
+        if (value.force_insert_type != com.eulerstream.webcast.v3.webcast.model.`data`.ForceInsertType.FORCE_INSERT_TYPE_NONE) {
+          ForceInsertType.ADAPTER.encodeWithTag(writer, 25, value.force_insert_type)
+        }
+        if (value.is_missed_invite != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 26, value.is_missed_invite)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: RivalExtraInfo) {
         writer.writeBytes(value.unknownFields)
+        if (value.is_missed_invite != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 26, value.is_missed_invite)
+        }
+        if (value.force_insert_type != com.eulerstream.webcast.v3.webcast.model.`data`.ForceInsertType.FORCE_INSERT_TYPE_NONE) {
+          ForceInsertType.ADAPTER.encodeWithTag(writer, 25, value.force_insert_type)
+        }
         if (value.activity_badge_info != null) {
           ActivityBadgeInfo.ADAPTER.encodeWithTag(writer, 24, value.activity_badge_info)
         }
@@ -628,6 +671,8 @@ public class RivalExtraInfo(
         var user_suggestion_info: UserSuggestionInfo? = null
         var friend_suggestion_info: UserSuggestionInfo? = null
         var activity_badge_info: ActivityBadgeInfo? = null
+        var force_insert_type: ForceInsertType = ForceInsertType.FORCE_INSERT_TYPE_NONE
+        var is_missed_invite: Boolean = false
         val unknownFields = reader.forEachTag { tag_ ->
           when (tag_) {
             1 -> text = ProtoAdapter.STRING.decode(reader)
@@ -678,6 +723,12 @@ public class RivalExtraInfo(
             22 -> user_suggestion_info = UserSuggestionInfo.ADAPTER.decode(reader)
             23 -> friend_suggestion_info = UserSuggestionInfo.ADAPTER.decode(reader)
             24 -> activity_badge_info = ActivityBadgeInfo.ADAPTER.decode(reader)
+            25 -> try {
+              force_insert_type = ForceInsertType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag_, FieldEncoding.VARINT, e.value.toLong())
+            }
+            26 -> is_missed_invite = ProtoAdapter.BOOL.decode(reader)
             else -> reader.readUnknownField(tag_)
           }
         }
@@ -706,6 +757,8 @@ public class RivalExtraInfo(
           user_suggestion_info = user_suggestion_info,
           friend_suggestion_info = friend_suggestion_info,
           activity_badge_info = activity_badge_info,
+          force_insert_type = force_insert_type,
+          is_missed_invite = is_missed_invite,
           unknownFields = unknownFields
         )
       }

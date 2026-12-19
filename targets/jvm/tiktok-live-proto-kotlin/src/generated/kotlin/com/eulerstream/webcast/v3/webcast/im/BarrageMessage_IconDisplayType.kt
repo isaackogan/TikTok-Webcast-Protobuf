@@ -20,7 +20,9 @@ public enum class BarrageMessage_IconDisplayType(
   override val `value`: Int,
 ) : WireEnum {
   ICON_DISPLAY_TYPE_IMAGE(0),
+  BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_IMAGE(0),
   ICON_DISPLAY_TYPE_BADGE(1),
+  BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_BADGE(1),
   ;
 
   public companion object {
@@ -37,7 +39,9 @@ public enum class BarrageMessage_IconDisplayType(
     @JvmStatic
     public fun fromValue(`value`: Int): BarrageMessage_IconDisplayType? = when (`value`) {
       0 -> ICON_DISPLAY_TYPE_IMAGE
+      0 -> BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_IMAGE
       1 -> ICON_DISPLAY_TYPE_BADGE
+      1 -> BARRAGE_MESSAGE_ICON_DISPLAY_TYPE_ICON_DISPLAY_TYPE_BADGE
       else -> null
     }
   }

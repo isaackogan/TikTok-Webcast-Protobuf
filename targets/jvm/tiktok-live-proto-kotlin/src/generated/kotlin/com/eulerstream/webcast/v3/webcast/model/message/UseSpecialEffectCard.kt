@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.SpecialEffectType
 import com.eulerstream.webcast.v3.webcast.model.live.match.CommunityHeartMeInfo
 import com.eulerstream.webcast.v3.webcast.model.live.match.SpecialEffectCardInfo
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text
@@ -63,12 +64,12 @@ public class UseSpecialEffectCard(
   affected_anchor_pairs: List<AnchorPair> = emptyList(),
   @field:WireField(
     tag = 5,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.SpecialEffectType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "effectType",
     schemaIndex = 4,
   )
-  public val effect_type: Int = 0,
+  public val effect_type: SpecialEffectType = SpecialEffectType.SPECIAL_EFFECT_DEFAULT_STUN_HAMMER,
   @field:WireField(
     tag = 6,
     adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.CommunityHeartMeInfo#ADAPTER",
@@ -150,7 +151,7 @@ public class UseSpecialEffectCard(
     anchor_id: Long = this.anchor_id,
     display_content: Text? = this.display_content,
     affected_anchor_pairs: List<AnchorPair> = this.affected_anchor_pairs,
-    effect_type: Int = this.effect_type,
+    effect_type: SpecialEffectType = this.effect_type,
     community_heart_me_info: CommunityHeartMeInfo? = this.community_heart_me_info,
     community_heart_me_info_str: String = this.community_heart_me_info_str,
     unknownFields: ByteString = this.unknownFields,
@@ -179,8 +180,8 @@ public class UseSpecialEffectCard(
           size += Text.ADAPTER.encodedSizeWithTag(3, value.display_content)
         }
         size += AnchorPair.ADAPTER.asRepeated().encodedSizeWithTag(4, value.affected_anchor_pairs)
-        if (value.effect_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(5, value.effect_type)
+        if (value.effect_type != com.eulerstream.webcast.v3.webcast.im.SpecialEffectType.SPECIAL_EFFECT_DEFAULT_STUN_HAMMER) {
+          size += SpecialEffectType.ADAPTER.encodedSizeWithTag(5, value.effect_type)
         }
         if (value.community_heart_me_info != null) {
           size += CommunityHeartMeInfo.ADAPTER.encodedSizeWithTag(6, value.community_heart_me_info)
@@ -202,8 +203,8 @@ public class UseSpecialEffectCard(
           Text.ADAPTER.encodeWithTag(writer, 3, value.display_content)
         }
         AnchorPair.ADAPTER.asRepeated().encodeWithTag(writer, 4, value.affected_anchor_pairs)
-        if (value.effect_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 5, value.effect_type)
+        if (value.effect_type != com.eulerstream.webcast.v3.webcast.im.SpecialEffectType.SPECIAL_EFFECT_DEFAULT_STUN_HAMMER) {
+          SpecialEffectType.ADAPTER.encodeWithTag(writer, 5, value.effect_type)
         }
         if (value.community_heart_me_info != null) {
           CommunityHeartMeInfo.ADAPTER.encodeWithTag(writer, 6, value.community_heart_me_info)
@@ -222,8 +223,8 @@ public class UseSpecialEffectCard(
         if (value.community_heart_me_info != null) {
           CommunityHeartMeInfo.ADAPTER.encodeWithTag(writer, 6, value.community_heart_me_info)
         }
-        if (value.effect_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 5, value.effect_type)
+        if (value.effect_type != com.eulerstream.webcast.v3.webcast.im.SpecialEffectType.SPECIAL_EFFECT_DEFAULT_STUN_HAMMER) {
+          SpecialEffectType.ADAPTER.encodeWithTag(writer, 5, value.effect_type)
         }
         AnchorPair.ADAPTER.asRepeated().encodeWithTag(writer, 4, value.affected_anchor_pairs)
         if (value.display_content != null) {
@@ -242,7 +243,7 @@ public class UseSpecialEffectCard(
         var anchor_id: Long = 0L
         var display_content: Text? = null
         val affected_anchor_pairs = mutableListOf<AnchorPair>()
-        var effect_type: Int = 0
+        var effect_type: SpecialEffectType = SpecialEffectType.SPECIAL_EFFECT_DEFAULT_STUN_HAMMER
         var community_heart_me_info: CommunityHeartMeInfo? = null
         var community_heart_me_info_str: String = ""
         val unknownFields = reader.forEachTag { tag ->
@@ -251,7 +252,11 @@ public class UseSpecialEffectCard(
             2 -> anchor_id = ProtoAdapter.INT64.decode(reader)
             3 -> display_content = Text.ADAPTER.decode(reader)
             4 -> affected_anchor_pairs.add(AnchorPair.ADAPTER.decode(reader))
-            5 -> effect_type = ProtoAdapter.INT32.decode(reader)
+            5 -> try {
+              effect_type = SpecialEffectType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             6 -> community_heart_me_info = CommunityHeartMeInfo.ADAPTER.decode(reader)
             7 -> community_heart_me_info_str = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)

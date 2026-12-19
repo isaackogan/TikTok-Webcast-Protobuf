@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.AwardReason
 import com.eulerstream.webcast.v3.webcast.im.BattleCardMsgType
 import com.eulerstream.webcast.v3.webcast.model.live.match.EffectingCardQueue
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData
@@ -157,12 +158,12 @@ public class WebcastLinkMicBattleItemCard(
   public val use_vault_glove_card: UseVaultGloveCard? = null,
   @field:WireField(
     tag = 16,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.AwardReason#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "awardReason",
     schemaIndex = 15,
   )
-  public val award_reason: Int = 0,
+  public val award_reason: AwardReason = AwardReason.NORMAL,
   @field:WireField(
     tag = 17,
     adapter = "com.eulerstream.webcast.v3.webcast.model.message.UseMusicCard#ADAPTER",
@@ -314,7 +315,7 @@ public class WebcastLinkMicBattleItemCard(
     use_top2_card: UseTop2Card? = this.use_top2_card,
     use_top3_card: UseTop3Card? = this.use_top3_card,
     use_vault_glove_card: UseVaultGloveCard? = this.use_vault_glove_card,
-    award_reason: Int = this.award_reason,
+    award_reason: AwardReason = this.award_reason,
     use_music_card: UseMusicCard? = this.use_music_card,
     music_award_notice: MusicAwardNotice? = this.music_award_notice,
     music_effect_notice: MusicEffectNotice? = this.music_effect_notice,
@@ -384,8 +385,8 @@ public class WebcastLinkMicBattleItemCard(
         if (value.use_vault_glove_card != null) {
           size += UseVaultGloveCard.ADAPTER.encodedSizeWithTag(15, value.use_vault_glove_card)
         }
-        if (value.award_reason != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(16, value.award_reason)
+        if (value.award_reason != com.eulerstream.webcast.v3.webcast.im.AwardReason.NORMAL) {
+          size += AwardReason.ADAPTER.encodedSizeWithTag(16, value.award_reason)
         }
         if (value.use_music_card != null) {
           size += UseMusicCard.ADAPTER.encodedSizeWithTag(17, value.use_music_card)
@@ -449,8 +450,8 @@ public class WebcastLinkMicBattleItemCard(
         if (value.use_vault_glove_card != null) {
           UseVaultGloveCard.ADAPTER.encodeWithTag(writer, 15, value.use_vault_glove_card)
         }
-        if (value.award_reason != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 16, value.award_reason)
+        if (value.award_reason != com.eulerstream.webcast.v3.webcast.im.AwardReason.NORMAL) {
+          AwardReason.ADAPTER.encodeWithTag(writer, 16, value.award_reason)
         }
         if (value.use_music_card != null) {
           UseMusicCard.ADAPTER.encodeWithTag(writer, 17, value.use_music_card)
@@ -483,8 +484,8 @@ public class WebcastLinkMicBattleItemCard(
         if (value.use_music_card != null) {
           UseMusicCard.ADAPTER.encodeWithTag(writer, 17, value.use_music_card)
         }
-        if (value.award_reason != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 16, value.award_reason)
+        if (value.award_reason != com.eulerstream.webcast.v3.webcast.im.AwardReason.NORMAL) {
+          AwardReason.ADAPTER.encodeWithTag(writer, 16, value.award_reason)
         }
         if (value.use_vault_glove_card != null) {
           UseVaultGloveCard.ADAPTER.encodeWithTag(writer, 15, value.use_vault_glove_card)
@@ -549,7 +550,7 @@ public class WebcastLinkMicBattleItemCard(
         var use_top2_card: UseTop2Card? = null
         var use_top3_card: UseTop3Card? = null
         var use_vault_glove_card: UseVaultGloveCard? = null
-        var award_reason: Int = 0
+        var award_reason: AwardReason = AwardReason.NORMAL
         var use_music_card: UseMusicCard? = null
         var music_award_notice: MusicAwardNotice? = null
         var music_effect_notice: MusicEffectNotice? = null
@@ -576,7 +577,11 @@ public class WebcastLinkMicBattleItemCard(
             13 -> use_top2_card = UseTop2Card.ADAPTER.decode(reader)
             14 -> use_top3_card = UseTop3Card.ADAPTER.decode(reader)
             15 -> use_vault_glove_card = UseVaultGloveCard.ADAPTER.decode(reader)
-            16 -> award_reason = ProtoAdapter.INT32.decode(reader)
+            16 -> try {
+              award_reason = AwardReason.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             17 -> use_music_card = UseMusicCard.ADAPTER.decode(reader)
             18 -> music_award_notice = MusicAwardNotice.ADAPTER.decode(reader)
             19 -> music_effect_notice = MusicEffectNotice.ADAPTER.decode(reader)

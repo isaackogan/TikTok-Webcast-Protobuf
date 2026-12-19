@@ -32,22 +32,36 @@ public final class PosIdentityExtra extends Message<PosIdentityExtra, PosIdentit
   )
   public final String content_linkmic_i_d;
 
-  public PosIdentityExtra(String content_linkmic_i_d) {
-    this(content_linkmic_i_d, ByteString.EMPTY);
+  @WireField(
+      tag = 2,
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.GuestSubscribeMode#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "guestSubscribeMode"
+  )
+  public final GuestSubscribeMode guest_subscribe_mode;
+
+  public PosIdentityExtra(String content_linkmic_i_d, GuestSubscribeMode guest_subscribe_mode) {
+    this(content_linkmic_i_d, guest_subscribe_mode, ByteString.EMPTY);
   }
 
-  public PosIdentityExtra(String content_linkmic_i_d, ByteString unknownFields) {
+  public PosIdentityExtra(String content_linkmic_i_d, GuestSubscribeMode guest_subscribe_mode,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (content_linkmic_i_d == null) {
       throw new IllegalArgumentException("content_linkmic_i_d == null");
     }
     this.content_linkmic_i_d = content_linkmic_i_d;
+    if (guest_subscribe_mode == null) {
+      throw new IllegalArgumentException("guest_subscribe_mode == null");
+    }
+    this.guest_subscribe_mode = guest_subscribe_mode;
   }
 
   @Override
   public Builder newBuilder() {
     Builder builder = new Builder();
     builder.content_linkmic_i_d = content_linkmic_i_d;
+    builder.guest_subscribe_mode = guest_subscribe_mode;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -58,7 +72,8 @@ public final class PosIdentityExtra extends Message<PosIdentityExtra, PosIdentit
     if (!(other instanceof PosIdentityExtra)) return false;
     PosIdentityExtra o = (PosIdentityExtra) other;
     return unknownFields().equals(o.unknownFields())
-        && Internal.equals(content_linkmic_i_d, o.content_linkmic_i_d);
+        && Internal.equals(content_linkmic_i_d, o.content_linkmic_i_d)
+        && Internal.equals(guest_subscribe_mode, o.guest_subscribe_mode);
   }
 
   @Override
@@ -67,6 +82,7 @@ public final class PosIdentityExtra extends Message<PosIdentityExtra, PosIdentit
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + (content_linkmic_i_d != null ? content_linkmic_i_d.hashCode() : 0);
+      result = result * 37 + (guest_subscribe_mode != null ? guest_subscribe_mode.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -76,14 +92,18 @@ public final class PosIdentityExtra extends Message<PosIdentityExtra, PosIdentit
   public String toString() {
     StringBuilder builder = new StringBuilder();
     if (content_linkmic_i_d != null) builder.append(", content_linkmic_i_d=").append(Internal.sanitize(content_linkmic_i_d));
+    if (guest_subscribe_mode != null) builder.append(", guest_subscribe_mode=").append(guest_subscribe_mode);
     return builder.replace(0, 2, "PosIdentityExtra{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<PosIdentityExtra, Builder> {
     public String content_linkmic_i_d;
 
+    public GuestSubscribeMode guest_subscribe_mode;
+
     public Builder() {
       content_linkmic_i_d = "";
+      guest_subscribe_mode = GuestSubscribeMode.UNDEFINED;
     }
 
     public Builder content_linkmic_i_d(String content_linkmic_i_d) {
@@ -91,9 +111,14 @@ public final class PosIdentityExtra extends Message<PosIdentityExtra, PosIdentit
       return this;
     }
 
+    public Builder guest_subscribe_mode(GuestSubscribeMode guest_subscribe_mode) {
+      this.guest_subscribe_mode = guest_subscribe_mode;
+      return this;
+    }
+
     @Override
     public PosIdentityExtra build() {
-      return new PosIdentityExtra(content_linkmic_i_d, super.buildUnknownFields());
+      return new PosIdentityExtra(content_linkmic_i_d, guest_subscribe_mode, super.buildUnknownFields());
     }
   }
 
@@ -108,6 +133,9 @@ public final class PosIdentityExtra extends Message<PosIdentityExtra, PosIdentit
       if (!Objects.equals(value.content_linkmic_i_d, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(1, value.content_linkmic_i_d);
       }
+      if (!Objects.equals(value.guest_subscribe_mode, GuestSubscribeMode.UNDEFINED)) {
+        result += GuestSubscribeMode.ADAPTER.encodedSizeWithTag(2, value.guest_subscribe_mode);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -115,12 +143,14 @@ public final class PosIdentityExtra extends Message<PosIdentityExtra, PosIdentit
     @Override
     public void encode(ProtoWriter writer, PosIdentityExtra value) throws IOException {
       if (!Objects.equals(value.content_linkmic_i_d, "")) ProtoAdapter.STRING.encodeWithTag(writer, 1, value.content_linkmic_i_d);
+      if (!Objects.equals(value.guest_subscribe_mode, GuestSubscribeMode.UNDEFINED)) GuestSubscribeMode.ADAPTER.encodeWithTag(writer, 2, value.guest_subscribe_mode);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, PosIdentityExtra value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.guest_subscribe_mode, GuestSubscribeMode.UNDEFINED)) GuestSubscribeMode.ADAPTER.encodeWithTag(writer, 2, value.guest_subscribe_mode);
       if (!Objects.equals(value.content_linkmic_i_d, "")) ProtoAdapter.STRING.encodeWithTag(writer, 1, value.content_linkmic_i_d);
     }
 
@@ -131,6 +161,14 @@ public final class PosIdentityExtra extends Message<PosIdentityExtra, PosIdentit
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.content_linkmic_i_d(ProtoAdapter.STRING.decode(reader)); break;
+          case 2: {
+            try {
+              builder.guest_subscribe_mode(GuestSubscribeMode.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

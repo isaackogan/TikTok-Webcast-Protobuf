@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.live.match
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.BattleType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -31,12 +32,12 @@ import okio.ByteString
 public class CohostContentGuideInfo(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.BattleType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "recommendedBattleType",
     schemaIndex = 0,
   )
-  public val recommended_battle_type: Int = 0,
+  public val recommended_battle_type: BattleType = BattleType.UNKNOWN_BATTLE_TYPE,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<CohostContentGuideInfo, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -69,7 +70,7 @@ public class CohostContentGuideInfo(
     return result.joinToString(prefix = "CohostContentGuideInfo{", separator = ", ", postfix = "}")
   }
 
-  public fun copy(recommended_battle_type: Int = this.recommended_battle_type, unknownFields: ByteString = this.unknownFields): CohostContentGuideInfo = CohostContentGuideInfo(recommended_battle_type, unknownFields)
+  public fun copy(recommended_battle_type: BattleType = this.recommended_battle_type, unknownFields: ByteString = this.unknownFields): CohostContentGuideInfo = CohostContentGuideInfo(recommended_battle_type, unknownFields)
 
   public companion object {
     @JvmField
@@ -84,31 +85,35 @@ public class CohostContentGuideInfo(
     ) {
       override fun encodedSize(`value`: CohostContentGuideInfo): Int {
         var size = value.unknownFields.size
-        if (value.recommended_battle_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.recommended_battle_type)
+        if (value.recommended_battle_type != com.eulerstream.webcast.v3.webcast.model.`data`.BattleType.UNKNOWN_BATTLE_TYPE) {
+          size += BattleType.ADAPTER.encodedSizeWithTag(1, value.recommended_battle_type)
         }
         return size
       }
 
       override fun encode(writer: ProtoWriter, `value`: CohostContentGuideInfo) {
-        if (value.recommended_battle_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.recommended_battle_type)
+        if (value.recommended_battle_type != com.eulerstream.webcast.v3.webcast.model.`data`.BattleType.UNKNOWN_BATTLE_TYPE) {
+          BattleType.ADAPTER.encodeWithTag(writer, 1, value.recommended_battle_type)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: CohostContentGuideInfo) {
         writer.writeBytes(value.unknownFields)
-        if (value.recommended_battle_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.recommended_battle_type)
+        if (value.recommended_battle_type != com.eulerstream.webcast.v3.webcast.model.`data`.BattleType.UNKNOWN_BATTLE_TYPE) {
+          BattleType.ADAPTER.encodeWithTag(writer, 1, value.recommended_battle_type)
         }
       }
 
       override fun decode(reader: ProtoReader): CohostContentGuideInfo {
-        var recommended_battle_type: Int = 0
+        var recommended_battle_type: BattleType = BattleType.UNKNOWN_BATTLE_TYPE
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> recommended_battle_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              recommended_battle_type = BattleType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

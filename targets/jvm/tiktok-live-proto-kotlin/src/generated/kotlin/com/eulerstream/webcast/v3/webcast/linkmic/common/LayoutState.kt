@@ -78,6 +78,14 @@ public class LayoutState(
     schemaIndex = 5,
   )
   public val cohost_layout_non_sei_extra: CohostTypeLayoutNonSeiExtra? = null,
+  @field:WireField(
+    tag = 7,
+    adapter = "com.squareup.wire.ProtoAdapter#STRING",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "fromSource",
+    schemaIndex = 6,
+  )
+  public val from_source: String = "",
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<LayoutState, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -96,6 +104,7 @@ public class LayoutState(
     if (multi_guest_layout_non_sei_extra != other.multi_guest_layout_non_sei_extra) return false
     if (cohost_layout_extra != other.cohost_layout_extra) return false
     if (cohost_layout_non_sei_extra != other.cohost_layout_non_sei_extra) return false
+    if (from_source != other.from_source) return false
     return true
   }
 
@@ -109,6 +118,7 @@ public class LayoutState(
       result = result * 37 + (multi_guest_layout_non_sei_extra?.hashCode() ?: 0)
       result = result * 37 + (cohost_layout_extra?.hashCode() ?: 0)
       result = result * 37 + (cohost_layout_non_sei_extra?.hashCode() ?: 0)
+      result = result * 37 + from_source.hashCode()
       super.hashCode = result
     }
     return result
@@ -122,6 +132,7 @@ public class LayoutState(
     if (multi_guest_layout_non_sei_extra != null) result += """multi_guest_layout_non_sei_extra=$multi_guest_layout_non_sei_extra"""
     if (cohost_layout_extra != null) result += """cohost_layout_extra=$cohost_layout_extra"""
     if (cohost_layout_non_sei_extra != null) result += """cohost_layout_non_sei_extra=$cohost_layout_non_sei_extra"""
+    result += """from_source=${sanitize(from_source)}"""
     return result.joinToString(prefix = "LayoutState{", separator = ", ", postfix = "}")
   }
 
@@ -132,8 +143,9 @@ public class LayoutState(
     multi_guest_layout_non_sei_extra: MultiGuestLayoutNonSeiExtra? = this.multi_guest_layout_non_sei_extra,
     cohost_layout_extra: CohostTypeLayoutExtra? = this.cohost_layout_extra,
     cohost_layout_non_sei_extra: CohostTypeLayoutNonSeiExtra? = this.cohost_layout_non_sei_extra,
+    from_source: String = this.from_source,
     unknownFields: ByteString = this.unknownFields,
-  ): LayoutState = LayoutState(layout_id, layout_key, multi_guest_layout_extra, multi_guest_layout_non_sei_extra, cohost_layout_extra, cohost_layout_non_sei_extra, unknownFields)
+  ): LayoutState = LayoutState(layout_id, layout_key, multi_guest_layout_extra, multi_guest_layout_non_sei_extra, cohost_layout_extra, cohost_layout_non_sei_extra, from_source, unknownFields)
 
   public companion object {
     @JvmField
@@ -165,6 +177,9 @@ public class LayoutState(
         if (value.cohost_layout_non_sei_extra != null) {
           size += CohostTypeLayoutNonSeiExtra.ADAPTER.encodedSizeWithTag(6, value.cohost_layout_non_sei_extra)
         }
+        if (value.from_source != "") {
+          size += ProtoAdapter.STRING.encodedSizeWithTag(7, value.from_source)
+        }
         return size
       }
 
@@ -187,11 +202,17 @@ public class LayoutState(
         if (value.cohost_layout_non_sei_extra != null) {
           CohostTypeLayoutNonSeiExtra.ADAPTER.encodeWithTag(writer, 6, value.cohost_layout_non_sei_extra)
         }
+        if (value.from_source != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 7, value.from_source)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: LayoutState) {
         writer.writeBytes(value.unknownFields)
+        if (value.from_source != "") {
+          ProtoAdapter.STRING.encodeWithTag(writer, 7, value.from_source)
+        }
         if (value.cohost_layout_non_sei_extra != null) {
           CohostTypeLayoutNonSeiExtra.ADAPTER.encodeWithTag(writer, 6, value.cohost_layout_non_sei_extra)
         }
@@ -219,6 +240,7 @@ public class LayoutState(
         var multi_guest_layout_non_sei_extra: MultiGuestLayoutNonSeiExtra? = null
         var cohost_layout_extra: CohostTypeLayoutExtra? = null
         var cohost_layout_non_sei_extra: CohostTypeLayoutNonSeiExtra? = null
+        var from_source: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> layout_id = ProtoAdapter.STRING.decode(reader)
@@ -227,6 +249,7 @@ public class LayoutState(
             4 -> multi_guest_layout_non_sei_extra = MultiGuestLayoutNonSeiExtra.ADAPTER.decode(reader)
             5 -> cohost_layout_extra = CohostTypeLayoutExtra.ADAPTER.decode(reader)
             6 -> cohost_layout_non_sei_extra = CohostTypeLayoutNonSeiExtra.ADAPTER.decode(reader)
+            7 -> from_source = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -237,6 +260,7 @@ public class LayoutState(
           multi_guest_layout_non_sei_extra = multi_guest_layout_non_sei_extra,
           cohost_layout_extra = cohost_layout_extra,
           cohost_layout_non_sei_extra = cohost_layout_non_sei_extra,
+          from_source = from_source,
           unknownFields = unknownFields
         )
       }

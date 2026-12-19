@@ -19,7 +19,7 @@ import kotlin.Suppress
 public enum class LinkmicUserSettingDisableVideoLinkmic(
   override val `value`: Int,
 ) : WireEnum {
-  UN_SET(0),
+  LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET(0),
   OPEN_AND_SHOW(1),
   CLOSE_AND_SHOW(2),
   OPEN_AND_HIDE(3),
@@ -32,14 +32,14 @@ public enum class LinkmicUserSettingDisableVideoLinkmic(
         object : EnumAdapter<LinkmicUserSettingDisableVideoLinkmic>(
       LinkmicUserSettingDisableVideoLinkmic::class, 
       PROTO_3, 
-      LinkmicUserSettingDisableVideoLinkmic.UN_SET
+      LinkmicUserSettingDisableVideoLinkmic.LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET
     ) {
       override fun fromValue(`value`: Int): LinkmicUserSettingDisableVideoLinkmic? = LinkmicUserSettingDisableVideoLinkmic.fromValue(`value`)
     }
 
     @JvmStatic
     public fun fromValue(`value`: Int): LinkmicUserSettingDisableVideoLinkmic? = when (`value`) {
-      0 -> UN_SET
+      0 -> LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET
       1 -> OPEN_AND_SHOW
       2 -> CLOSE_AND_SHOW
       3 -> OPEN_AND_HIDE

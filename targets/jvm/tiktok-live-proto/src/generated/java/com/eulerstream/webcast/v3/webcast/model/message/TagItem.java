@@ -2,6 +2,7 @@
 // Source: webcast.model.message.TagItem in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation;
 import com.eulerstream.webcast.v3.webcast.model.data.TagType;
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text;
 import com.squareup.wire.FieldEncoding;
@@ -15,7 +16,6 @@ import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
 import java.lang.Boolean;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -56,11 +56,11 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
 
   @WireField(
       tag = 4,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "displayLocation"
   )
-  public final int display_location;
+  public final PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation display_location;
 
   @WireField(
       tag = 5,
@@ -94,13 +94,15 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
   )
   public final boolean disable_crm_click;
 
-  public TagItem(TagType tag_type, Text tag_text, long tag_value, int display_location,
+  public TagItem(TagType tag_type, Text tag_text, long tag_value,
+      PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation display_location,
       Map<String, String> event_tracking_fields, String biz_name,
       boolean disable_count_frequency_control, boolean disable_crm_click) {
     this(tag_type, tag_text, tag_value, display_location, event_tracking_fields, biz_name, disable_count_frequency_control, disable_crm_click, ByteString.EMPTY);
   }
 
-  public TagItem(TagType tag_type, Text tag_text, long tag_value, int display_location,
+  public TagItem(TagType tag_type, Text tag_text, long tag_value,
+      PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation display_location,
       Map<String, String> event_tracking_fields, String biz_name,
       boolean disable_count_frequency_control, boolean disable_crm_click,
       ByteString unknownFields) {
@@ -111,6 +113,9 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
     this.tag_type = tag_type;
     this.tag_text = tag_text;
     this.tag_value = tag_value;
+    if (display_location == null) {
+      throw new IllegalArgumentException("display_location == null");
+    }
     this.display_location = display_location;
     this.event_tracking_fields = Internal.immutableCopyOf("event_tracking_fields", event_tracking_fields);
     if (biz_name == null) {
@@ -160,7 +165,7 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
       result = result * 37 + (tag_type != null ? tag_type.hashCode() : 0);
       result = result * 37 + (tag_text != null ? tag_text.hashCode() : 0);
       result = result * 37 + Long.hashCode(tag_value);
-      result = result * 37 + Integer.hashCode(display_location);
+      result = result * 37 + (display_location != null ? display_location.hashCode() : 0);
       result = result * 37 + event_tracking_fields.hashCode();
       result = result * 37 + (biz_name != null ? biz_name.hashCode() : 0);
       result = result * 37 + Boolean.hashCode(disable_count_frequency_control);
@@ -176,7 +181,7 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
     if (tag_type != null) builder.append(", tag_type=").append(tag_type);
     if (tag_text != null) builder.append(", tag_text=").append(tag_text);
     builder.append(", tag_value=").append(tag_value);
-    builder.append(", display_location=").append(display_location);
+    if (display_location != null) builder.append(", display_location=").append(display_location);
     if (!event_tracking_fields.isEmpty()) builder.append(", event_tracking_fields=").append(event_tracking_fields);
     if (biz_name != null) builder.append(", biz_name=").append(Internal.sanitize(biz_name));
     builder.append(", disable_count_frequency_control=").append(disable_count_frequency_control);
@@ -191,7 +196,7 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
 
     public long tag_value;
 
-    public int display_location;
+    public PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation display_location;
 
     public Map<String, String> event_tracking_fields;
 
@@ -204,7 +209,7 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
     public Builder() {
       tag_type = TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN;
       tag_value = 0L;
-      display_location = 0;
+      display_location = PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN;
       event_tracking_fields = Internal.newMutableMap();
       biz_name = "";
       disable_count_frequency_control = false;
@@ -226,7 +231,8 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
       return this;
     }
 
-    public Builder display_location(int display_location) {
+    public Builder display_location(
+        PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation display_location) {
       this.display_location = display_location;
       return this;
     }
@@ -277,8 +283,8 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
       if (!Objects.equals(value.tag_value, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(3, value.tag_value);
       }
-      if (!Objects.equals(value.display_location, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(4, value.display_location);
+      if (!Objects.equals(value.display_location, PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN)) {
+        result += PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.ADAPTER.encodedSizeWithTag(4, value.display_location);
       }
       result += event_tracking_fieldsAdapter().encodedSizeWithTag(5, value.event_tracking_fields);
       if (!Objects.equals(value.biz_name, "")) {
@@ -299,7 +305,7 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
       if (!Objects.equals(value.tag_type, TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN)) TagType.ADAPTER.encodeWithTag(writer, 1, value.tag_type);
       if (!Objects.equals(value.tag_text, null)) Text.ADAPTER.encodeWithTag(writer, 2, value.tag_text);
       if (!Objects.equals(value.tag_value, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.tag_value);
-      if (!Objects.equals(value.display_location, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.display_location);
+      if (!Objects.equals(value.display_location, PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN)) PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.ADAPTER.encodeWithTag(writer, 4, value.display_location);
       event_tracking_fieldsAdapter().encodeWithTag(writer, 5, value.event_tracking_fields);
       if (!Objects.equals(value.biz_name, "")) ProtoAdapter.STRING.encodeWithTag(writer, 6, value.biz_name);
       if (!Objects.equals(value.disable_count_frequency_control, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 10, value.disable_count_frequency_control);
@@ -314,7 +320,7 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
       if (!Objects.equals(value.disable_count_frequency_control, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 10, value.disable_count_frequency_control);
       if (!Objects.equals(value.biz_name, "")) ProtoAdapter.STRING.encodeWithTag(writer, 6, value.biz_name);
       event_tracking_fieldsAdapter().encodeWithTag(writer, 5, value.event_tracking_fields);
-      if (!Objects.equals(value.display_location, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.display_location);
+      if (!Objects.equals(value.display_location, PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN)) PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.ADAPTER.encodeWithTag(writer, 4, value.display_location);
       if (!Objects.equals(value.tag_value, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.tag_value);
       if (!Objects.equals(value.tag_text, null)) Text.ADAPTER.encodeWithTag(writer, 2, value.tag_text);
       if (!Objects.equals(value.tag_type, TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN)) TagType.ADAPTER.encodeWithTag(writer, 1, value.tag_type);
@@ -336,7 +342,14 @@ public final class TagItem extends Message<TagItem, TagItem.Builder> {
           }
           case 2: builder.tag_text(Text.ADAPTER.decode(reader)); break;
           case 3: builder.tag_value(ProtoAdapter.INT64.decode(reader)); break;
-          case 4: builder.display_location(ProtoAdapter.INT32.decode(reader)); break;
+          case 4: {
+            try {
+              builder.display_location(PublicAreaMessageCommon_CreatorSuccessInfo_TagItem_DisplayLocation.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 5: builder.event_tracking_fields.putAll(event_tracking_fieldsAdapter().decode(reader)); break;
           case 6: builder.biz_name(ProtoAdapter.STRING.decode(reader)); break;
           case 10: builder.disable_count_frequency_control(ProtoAdapter.BOOL.decode(reader)); break;

@@ -11,19 +11,51 @@ import java.lang.Override;
 public enum GoalMessageSource implements WireEnum {
   GOAL_MESSAGE_SOURCE_UNKNOWN(0),
 
+  GOAL_MESSAGE_SOURCE_UNKNOWN_CDD883BA(0),
+
   COMMIT(1),
+
+  GOAL_MESSAGE_SOURCE_COMMIT(1),
 
   PROGRESS_UPDATE(2),
 
+  GOAL_MESSAGE_SOURCE_PROGRESS_UPDATE(2),
+
   PIN(3),
+
+  GOAL_MESSAGE_SOURCE_PIN(3),
 
   UNPIN(4),
 
+  UN_PIN(4),
+
   REVIEW_CALLBACK(5),
+
+  GOAL_MESSAGE_SOURCE_REVIEW_CALLBACK(5),
 
   SUSPEND(6),
 
-  CHALLENGE_PROMPT(7);
+  GOAL_MESSAGE_SOURCE_SUSPEND(6),
+
+  CHALLENGE_PROMPT(7),
+
+  GOAL_MESSAGE_SOURCE_CHALLENGE_PROMPT(7),
+
+  FLASH_GOAL_PROMPT(8),
+
+  GOAL_MESSAGE_SOURCE_FLASH_GOAL_PROMPT(8),
+
+  FLASH_GOAL_START(9),
+
+  GOAL_MESSAGE_SOURCE_FLASH_GOAL_START(9),
+
+  FLASH_GOAL_LIGHT_TORCH(10),
+
+  GOAL_MESSAGE_SOURCE_FLASH_GOAL_LIGHT_TORCH(10),
+
+  GOAL_REWARD_START(11),
+
+  GOAL_MESSAGE_SOURCE_GOAL_REWARD_START(11);
 
   public static final ProtoAdapter<GoalMessageSource> ADAPTER = new ProtoAdapter_GoalMessageSource();
 
@@ -46,6 +78,10 @@ public enum GoalMessageSource implements WireEnum {
       case 5: return REVIEW_CALLBACK;
       case 6: return SUSPEND;
       case 7: return CHALLENGE_PROMPT;
+      case 8: return FLASH_GOAL_PROMPT;
+      case 9: return FLASH_GOAL_START;
+      case 10: return FLASH_GOAL_LIGHT_TORCH;
+      case 11: return GOAL_REWARD_START;
       default: return null;
     }
   }

@@ -97,6 +97,14 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
   public final BattleDisplayConfig fuzzy_display_config;
 
   @WireField(
+      tag = 7,
+      adapter = "com.squareup.wire.ProtoAdapter#BYTES",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "battleCombo"
+  )
+  public final ByteString battle_combo;
+
+  @WireField(
       tag = 8,
       adapter = "com.eulerstream.webcast.v3.webcast.model.data.GiftPermissionType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
@@ -290,6 +298,10 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
     this.action = builder.action;
     this.battle_result = Internal.immutableCopyOf("battle_result", builder.battle_result);
     this.fuzzy_display_config = builder.fuzzy_display_config;
+    if (builder.battle_combo == null) {
+      throw new IllegalArgumentException("builder.battle_combo == null");
+    }
+    this.battle_combo = builder.battle_combo;
     if (builder.invitee_gift_permission_type == null) {
       throw new IllegalArgumentException("builder.invitee_gift_permission_type == null");
     }
@@ -330,6 +342,7 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
     builder.action = action;
     builder.battle_result = Internal.copyOf(battle_result);
     builder.fuzzy_display_config = fuzzy_display_config;
+    builder.battle_combo = battle_combo;
     builder.invitee_gift_permission_type = invitee_gift_permission_type;
     builder.armies = Internal.copyOf(armies);
     builder.anchors_info = Internal.copyOf(anchors_info);
@@ -369,6 +382,7 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
         && Internal.equals(action, o.action)
         && battle_result.equals(o.battle_result)
         && Internal.equals(fuzzy_display_config, o.fuzzy_display_config)
+        && Internal.equals(battle_combo, o.battle_combo)
         && Internal.equals(invitee_gift_permission_type, o.invitee_gift_permission_type)
         && armies.equals(o.armies)
         && anchors_info.equals(o.anchors_info)
@@ -405,6 +419,7 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
       result = result * 37 + (action != null ? action.hashCode() : 0);
       result = result * 37 + battle_result.hashCode();
       result = result * 37 + (fuzzy_display_config != null ? fuzzy_display_config.hashCode() : 0);
+      result = result * 37 + (battle_combo != null ? battle_combo.hashCode() : 0);
       result = result * 37 + (invitee_gift_permission_type != null ? invitee_gift_permission_type.hashCode() : 0);
       result = result * 37 + armies.hashCode();
       result = result * 37 + anchors_info.hashCode();
@@ -442,6 +457,7 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
     if (action != null) builder.append(", action=").append(action);
     if (!battle_result.isEmpty()) builder.append(", battle_result=").append(battle_result);
     if (fuzzy_display_config != null) builder.append(", fuzzy_display_config=").append(fuzzy_display_config);
+    if (battle_combo != null) builder.append(", battle_combo=").append(battle_combo);
     if (invitee_gift_permission_type != null) builder.append(", invitee_gift_permission_type=").append(invitee_gift_permission_type);
     if (!armies.isEmpty()) builder.append(", armies=").append(armies);
     if (!anchors_info.isEmpty()) builder.append(", anchors_info=").append(anchors_info);
@@ -480,6 +496,8 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
     public Map<Long, BattleResult> battle_result;
 
     public BattleDisplayConfig fuzzy_display_config;
+
+    public ByteString battle_combo;
 
     public GiftPermissionType invitee_gift_permission_type;
 
@@ -529,8 +547,9 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
 
     public Builder() {
       battle_id = 0L;
-      action = LinkMicBattle_BattleAction.LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN;
+      action = LinkMicBattle_BattleAction.LINK_MIC_BATTLE_ACTION_UNKNOWN;
       battle_result = Internal.newMutableMap();
+      battle_combo = ByteString.EMPTY;
       invitee_gift_permission_type = GiftPermissionType.UNKNOWN_TYPE;
       armies = Internal.newMutableList();
       anchors_info = Internal.newMutableList();
@@ -577,6 +596,11 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
 
     public Builder fuzzy_display_config(BattleDisplayConfig fuzzy_display_config) {
       this.fuzzy_display_config = fuzzy_display_config;
+      return this;
+    }
+
+    public Builder battle_combo(ByteString battle_combo) {
+      this.battle_combo = battle_combo;
       return this;
     }
 
@@ -745,12 +769,15 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
       if (!Objects.equals(value.battle_settings, null)) {
         result += BattleSetting.ADAPTER.encodedSizeWithTag(3, value.battle_settings);
       }
-      if (!Objects.equals(value.action, LinkMicBattle_BattleAction.LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN)) {
+      if (!Objects.equals(value.action, LinkMicBattle_BattleAction.LINK_MIC_BATTLE_ACTION_UNKNOWN)) {
         result += LinkMicBattle_BattleAction.ADAPTER.encodedSizeWithTag(4, value.action);
       }
       result += battle_resultAdapter().encodedSizeWithTag(5, value.battle_result);
       if (!Objects.equals(value.fuzzy_display_config, null)) {
         result += BattleDisplayConfig.ADAPTER.encodedSizeWithTag(6, value.fuzzy_display_config);
+      }
+      if (!Objects.equals(value.battle_combo, ByteString.EMPTY)) {
+        result += ProtoAdapter.BYTES.encodedSizeWithTag(7, value.battle_combo);
       }
       if (!Objects.equals(value.invitee_gift_permission_type, GiftPermissionType.UNKNOWN_TYPE)) {
         result += GiftPermissionType.ADAPTER.encodedSizeWithTag(8, value.invitee_gift_permission_type);
@@ -804,9 +831,10 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
       if (!Objects.equals(value.common, null)) CommonMessageData.ADAPTER.encodeWithTag(writer, 1, value.common);
       if (!Objects.equals(value.battle_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.battle_id);
       if (!Objects.equals(value.battle_settings, null)) BattleSetting.ADAPTER.encodeWithTag(writer, 3, value.battle_settings);
-      if (!Objects.equals(value.action, LinkMicBattle_BattleAction.LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN)) LinkMicBattle_BattleAction.ADAPTER.encodeWithTag(writer, 4, value.action);
+      if (!Objects.equals(value.action, LinkMicBattle_BattleAction.LINK_MIC_BATTLE_ACTION_UNKNOWN)) LinkMicBattle_BattleAction.ADAPTER.encodeWithTag(writer, 4, value.action);
       battle_resultAdapter().encodeWithTag(writer, 5, value.battle_result);
       if (!Objects.equals(value.fuzzy_display_config, null)) BattleDisplayConfig.ADAPTER.encodeWithTag(writer, 6, value.fuzzy_display_config);
+      if (!Objects.equals(value.battle_combo, ByteString.EMPTY)) ProtoAdapter.BYTES.encodeWithTag(writer, 7, value.battle_combo);
       if (!Objects.equals(value.invitee_gift_permission_type, GiftPermissionType.UNKNOWN_TYPE)) GiftPermissionType.ADAPTER.encodeWithTag(writer, 8, value.invitee_gift_permission_type);
       UserArmiesWrapper.ADAPTER.asRepeated().encodeWithTag(writer, 9, value.armies);
       BattleUserInfoWrapper.ADAPTER.asRepeated().encodeWithTag(writer, 10, value.anchors_info);
@@ -859,9 +887,10 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
       BattleUserInfoWrapper.ADAPTER.asRepeated().encodeWithTag(writer, 10, value.anchors_info);
       UserArmiesWrapper.ADAPTER.asRepeated().encodeWithTag(writer, 9, value.armies);
       if (!Objects.equals(value.invitee_gift_permission_type, GiftPermissionType.UNKNOWN_TYPE)) GiftPermissionType.ADAPTER.encodeWithTag(writer, 8, value.invitee_gift_permission_type);
+      if (!Objects.equals(value.battle_combo, ByteString.EMPTY)) ProtoAdapter.BYTES.encodeWithTag(writer, 7, value.battle_combo);
       if (!Objects.equals(value.fuzzy_display_config, null)) BattleDisplayConfig.ADAPTER.encodeWithTag(writer, 6, value.fuzzy_display_config);
       battle_resultAdapter().encodeWithTag(writer, 5, value.battle_result);
-      if (!Objects.equals(value.action, LinkMicBattle_BattleAction.LINK_MIC_BATTLE_BATTLE_ACTION_UNKNOWN)) LinkMicBattle_BattleAction.ADAPTER.encodeWithTag(writer, 4, value.action);
+      if (!Objects.equals(value.action, LinkMicBattle_BattleAction.LINK_MIC_BATTLE_ACTION_UNKNOWN)) LinkMicBattle_BattleAction.ADAPTER.encodeWithTag(writer, 4, value.action);
       if (!Objects.equals(value.battle_settings, null)) BattleSetting.ADAPTER.encodeWithTag(writer, 3, value.battle_settings);
       if (!Objects.equals(value.battle_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.battle_id);
       if (!Objects.equals(value.common, null)) CommonMessageData.ADAPTER.encodeWithTag(writer, 1, value.common);
@@ -886,6 +915,7 @@ public final class WebcastLinkMicBattle extends Message<WebcastLinkMicBattle, We
           }
           case 5: builder.battle_result.putAll(battle_resultAdapter().decode(reader)); break;
           case 6: builder.fuzzy_display_config(BattleDisplayConfig.ADAPTER.decode(reader)); break;
+          case 7: builder.battle_combo(ProtoAdapter.BYTES.decode(reader)); break;
           case 8: {
             try {
               builder.invitee_gift_permission_type(GiftPermissionType.ADAPTER.decode(reader));

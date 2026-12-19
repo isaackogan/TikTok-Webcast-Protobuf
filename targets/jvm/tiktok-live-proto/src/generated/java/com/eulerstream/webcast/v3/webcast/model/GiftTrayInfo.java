@@ -3,6 +3,7 @@
 package com.eulerstream.webcast.v3.webcast.model;
 
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel;
+import com.eulerstream.webcast.v3.webcast.model.data.GiftTrayBackgroundAnimationStyle;
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
@@ -132,46 +133,84 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
   )
   public final String gift_tray_jump_schema;
 
-  public GiftTrayInfo(ImageModel tray_dynamic_img, boolean can_mirror,
-      ImageModel tray_normal_bg_img, List<String> tray_normal_bg_color,
-      ImageModel tray_small_bg_img, List<String> tray_small_bg_color, Text right_tag_text,
-      ImageModel right_tag_bg_img, List<String> right_tag_bg_color, String tray_name_text_color,
-      String tray_desc_text_color, String right_tag_jump_schema, String gift_tray_jump_schema) {
-    this(tray_dynamic_img, can_mirror, tray_normal_bg_img, tray_normal_bg_color, tray_small_bg_img, tray_small_bg_color, right_tag_text, right_tag_bg_img, right_tag_bg_color, tray_name_text_color, tray_desc_text_color, right_tag_jump_schema, gift_tray_jump_schema, ByteString.EMPTY);
-  }
+  @WireField(
+      tag = 14,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.base.ImageModel#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "trayTextureImg"
+  )
+  public final ImageModel tray_texture_img;
 
-  public GiftTrayInfo(ImageModel tray_dynamic_img, boolean can_mirror,
-      ImageModel tray_normal_bg_img, List<String> tray_normal_bg_color,
-      ImageModel tray_small_bg_img, List<String> tray_small_bg_color, Text right_tag_text,
-      ImageModel right_tag_bg_img, List<String> right_tag_bg_color, String tray_name_text_color,
-      String tray_desc_text_color, String right_tag_jump_schema, String gift_tray_jump_schema,
-      ByteString unknownFields) {
+  @WireField(
+      tag = 15,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.base.ImageModel#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "trayEntranceAnimation"
+  )
+  public final ImageModel tray_entrance_animation;
+
+  @WireField(
+      tag = 16,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.GiftTrayBackgroundAnimationStyle#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "backgroundAnimationStyle"
+  )
+  public final GiftTrayBackgroundAnimationStyle background_animation_style;
+
+  @WireField(
+      tag = 17,
+      adapter = "com.squareup.wire.ProtoAdapter#STRING",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "trayScene"
+  )
+  public final String tray_scene;
+
+  @WireField(
+      tag = 18,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.base.ImageModel#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "postAnimation"
+  )
+  public final ImageModel post_animation;
+
+  public GiftTrayInfo(Builder builder, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
-    this.tray_dynamic_img = tray_dynamic_img;
-    this.can_mirror = can_mirror;
-    this.tray_normal_bg_img = tray_normal_bg_img;
-    this.tray_normal_bg_color = Internal.immutableCopyOf("tray_normal_bg_color", tray_normal_bg_color);
-    this.tray_small_bg_img = tray_small_bg_img;
-    this.tray_small_bg_color = Internal.immutableCopyOf("tray_small_bg_color", tray_small_bg_color);
-    this.right_tag_text = right_tag_text;
-    this.right_tag_bg_img = right_tag_bg_img;
-    this.right_tag_bg_color = Internal.immutableCopyOf("right_tag_bg_color", right_tag_bg_color);
-    if (tray_name_text_color == null) {
-      throw new IllegalArgumentException("tray_name_text_color == null");
+    this.tray_dynamic_img = builder.tray_dynamic_img;
+    this.can_mirror = builder.can_mirror;
+    this.tray_normal_bg_img = builder.tray_normal_bg_img;
+    this.tray_normal_bg_color = Internal.immutableCopyOf("tray_normal_bg_color", builder.tray_normal_bg_color);
+    this.tray_small_bg_img = builder.tray_small_bg_img;
+    this.tray_small_bg_color = Internal.immutableCopyOf("tray_small_bg_color", builder.tray_small_bg_color);
+    this.right_tag_text = builder.right_tag_text;
+    this.right_tag_bg_img = builder.right_tag_bg_img;
+    this.right_tag_bg_color = Internal.immutableCopyOf("right_tag_bg_color", builder.right_tag_bg_color);
+    if (builder.tray_name_text_color == null) {
+      throw new IllegalArgumentException("builder.tray_name_text_color == null");
     }
-    this.tray_name_text_color = tray_name_text_color;
-    if (tray_desc_text_color == null) {
-      throw new IllegalArgumentException("tray_desc_text_color == null");
+    this.tray_name_text_color = builder.tray_name_text_color;
+    if (builder.tray_desc_text_color == null) {
+      throw new IllegalArgumentException("builder.tray_desc_text_color == null");
     }
-    this.tray_desc_text_color = tray_desc_text_color;
-    if (right_tag_jump_schema == null) {
-      throw new IllegalArgumentException("right_tag_jump_schema == null");
+    this.tray_desc_text_color = builder.tray_desc_text_color;
+    if (builder.right_tag_jump_schema == null) {
+      throw new IllegalArgumentException("builder.right_tag_jump_schema == null");
     }
-    this.right_tag_jump_schema = right_tag_jump_schema;
-    if (gift_tray_jump_schema == null) {
-      throw new IllegalArgumentException("gift_tray_jump_schema == null");
+    this.right_tag_jump_schema = builder.right_tag_jump_schema;
+    if (builder.gift_tray_jump_schema == null) {
+      throw new IllegalArgumentException("builder.gift_tray_jump_schema == null");
     }
-    this.gift_tray_jump_schema = gift_tray_jump_schema;
+    this.gift_tray_jump_schema = builder.gift_tray_jump_schema;
+    this.tray_texture_img = builder.tray_texture_img;
+    this.tray_entrance_animation = builder.tray_entrance_animation;
+    if (builder.background_animation_style == null) {
+      throw new IllegalArgumentException("builder.background_animation_style == null");
+    }
+    this.background_animation_style = builder.background_animation_style;
+    if (builder.tray_scene == null) {
+      throw new IllegalArgumentException("builder.tray_scene == null");
+    }
+    this.tray_scene = builder.tray_scene;
+    this.post_animation = builder.post_animation;
   }
 
   @Override
@@ -190,6 +229,11 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
     builder.tray_desc_text_color = tray_desc_text_color;
     builder.right_tag_jump_schema = right_tag_jump_schema;
     builder.gift_tray_jump_schema = gift_tray_jump_schema;
+    builder.tray_texture_img = tray_texture_img;
+    builder.tray_entrance_animation = tray_entrance_animation;
+    builder.background_animation_style = background_animation_style;
+    builder.tray_scene = tray_scene;
+    builder.post_animation = post_animation;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -212,7 +256,12 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
         && Internal.equals(tray_name_text_color, o.tray_name_text_color)
         && Internal.equals(tray_desc_text_color, o.tray_desc_text_color)
         && Internal.equals(right_tag_jump_schema, o.right_tag_jump_schema)
-        && Internal.equals(gift_tray_jump_schema, o.gift_tray_jump_schema);
+        && Internal.equals(gift_tray_jump_schema, o.gift_tray_jump_schema)
+        && Internal.equals(tray_texture_img, o.tray_texture_img)
+        && Internal.equals(tray_entrance_animation, o.tray_entrance_animation)
+        && Internal.equals(background_animation_style, o.background_animation_style)
+        && Internal.equals(tray_scene, o.tray_scene)
+        && Internal.equals(post_animation, o.post_animation);
   }
 
   @Override
@@ -233,6 +282,11 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
       result = result * 37 + (tray_desc_text_color != null ? tray_desc_text_color.hashCode() : 0);
       result = result * 37 + (right_tag_jump_schema != null ? right_tag_jump_schema.hashCode() : 0);
       result = result * 37 + (gift_tray_jump_schema != null ? gift_tray_jump_schema.hashCode() : 0);
+      result = result * 37 + (tray_texture_img != null ? tray_texture_img.hashCode() : 0);
+      result = result * 37 + (tray_entrance_animation != null ? tray_entrance_animation.hashCode() : 0);
+      result = result * 37 + (background_animation_style != null ? background_animation_style.hashCode() : 0);
+      result = result * 37 + (tray_scene != null ? tray_scene.hashCode() : 0);
+      result = result * 37 + (post_animation != null ? post_animation.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -254,6 +308,11 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
     if (tray_desc_text_color != null) builder.append(", tray_desc_text_color=").append(Internal.sanitize(tray_desc_text_color));
     if (right_tag_jump_schema != null) builder.append(", right_tag_jump_schema=").append(Internal.sanitize(right_tag_jump_schema));
     if (gift_tray_jump_schema != null) builder.append(", gift_tray_jump_schema=").append(Internal.sanitize(gift_tray_jump_schema));
+    if (tray_texture_img != null) builder.append(", tray_texture_img=").append(tray_texture_img);
+    if (tray_entrance_animation != null) builder.append(", tray_entrance_animation=").append(tray_entrance_animation);
+    if (background_animation_style != null) builder.append(", background_animation_style=").append(background_animation_style);
+    if (tray_scene != null) builder.append(", tray_scene=").append(Internal.sanitize(tray_scene));
+    if (post_animation != null) builder.append(", post_animation=").append(post_animation);
     return builder.replace(0, 2, "GiftTrayInfo{").append('}').toString();
   }
 
@@ -284,6 +343,16 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
 
     public String gift_tray_jump_schema;
 
+    public ImageModel tray_texture_img;
+
+    public ImageModel tray_entrance_animation;
+
+    public GiftTrayBackgroundAnimationStyle background_animation_style;
+
+    public String tray_scene;
+
+    public ImageModel post_animation;
+
     public Builder() {
       can_mirror = false;
       tray_normal_bg_color = Internal.newMutableList();
@@ -293,6 +362,8 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
       tray_desc_text_color = "";
       right_tag_jump_schema = "";
       gift_tray_jump_schema = "";
+      background_animation_style = GiftTrayBackgroundAnimationStyle.GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE;
+      tray_scene = "";
     }
 
     public Builder tray_dynamic_img(ImageModel tray_dynamic_img) {
@@ -363,9 +434,35 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
       return this;
     }
 
+    public Builder tray_texture_img(ImageModel tray_texture_img) {
+      this.tray_texture_img = tray_texture_img;
+      return this;
+    }
+
+    public Builder tray_entrance_animation(ImageModel tray_entrance_animation) {
+      this.tray_entrance_animation = tray_entrance_animation;
+      return this;
+    }
+
+    public Builder background_animation_style(
+        GiftTrayBackgroundAnimationStyle background_animation_style) {
+      this.background_animation_style = background_animation_style;
+      return this;
+    }
+
+    public Builder tray_scene(String tray_scene) {
+      this.tray_scene = tray_scene;
+      return this;
+    }
+
+    public Builder post_animation(ImageModel post_animation) {
+      this.post_animation = post_animation;
+      return this;
+    }
+
     @Override
     public GiftTrayInfo build() {
-      return new GiftTrayInfo(tray_dynamic_img, can_mirror, tray_normal_bg_img, tray_normal_bg_color, tray_small_bg_img, tray_small_bg_color, right_tag_text, right_tag_bg_img, right_tag_bg_color, tray_name_text_color, tray_desc_text_color, right_tag_jump_schema, gift_tray_jump_schema, super.buildUnknownFields());
+      return new GiftTrayInfo(this, super.buildUnknownFields());
     }
   }
 
@@ -410,6 +507,21 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
       if (!Objects.equals(value.gift_tray_jump_schema, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(13, value.gift_tray_jump_schema);
       }
+      if (!Objects.equals(value.tray_texture_img, null)) {
+        result += ImageModel.ADAPTER.encodedSizeWithTag(14, value.tray_texture_img);
+      }
+      if (!Objects.equals(value.tray_entrance_animation, null)) {
+        result += ImageModel.ADAPTER.encodedSizeWithTag(15, value.tray_entrance_animation);
+      }
+      if (!Objects.equals(value.background_animation_style, GiftTrayBackgroundAnimationStyle.GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE)) {
+        result += GiftTrayBackgroundAnimationStyle.ADAPTER.encodedSizeWithTag(16, value.background_animation_style);
+      }
+      if (!Objects.equals(value.tray_scene, "")) {
+        result += ProtoAdapter.STRING.encodedSizeWithTag(17, value.tray_scene);
+      }
+      if (!Objects.equals(value.post_animation, null)) {
+        result += ImageModel.ADAPTER.encodedSizeWithTag(18, value.post_animation);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -429,12 +541,22 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
       if (!Objects.equals(value.tray_desc_text_color, "")) ProtoAdapter.STRING.encodeWithTag(writer, 11, value.tray_desc_text_color);
       if (!Objects.equals(value.right_tag_jump_schema, "")) ProtoAdapter.STRING.encodeWithTag(writer, 12, value.right_tag_jump_schema);
       if (!Objects.equals(value.gift_tray_jump_schema, "")) ProtoAdapter.STRING.encodeWithTag(writer, 13, value.gift_tray_jump_schema);
+      if (!Objects.equals(value.tray_texture_img, null)) ImageModel.ADAPTER.encodeWithTag(writer, 14, value.tray_texture_img);
+      if (!Objects.equals(value.tray_entrance_animation, null)) ImageModel.ADAPTER.encodeWithTag(writer, 15, value.tray_entrance_animation);
+      if (!Objects.equals(value.background_animation_style, GiftTrayBackgroundAnimationStyle.GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE)) GiftTrayBackgroundAnimationStyle.ADAPTER.encodeWithTag(writer, 16, value.background_animation_style);
+      if (!Objects.equals(value.tray_scene, "")) ProtoAdapter.STRING.encodeWithTag(writer, 17, value.tray_scene);
+      if (!Objects.equals(value.post_animation, null)) ImageModel.ADAPTER.encodeWithTag(writer, 18, value.post_animation);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, GiftTrayInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.post_animation, null)) ImageModel.ADAPTER.encodeWithTag(writer, 18, value.post_animation);
+      if (!Objects.equals(value.tray_scene, "")) ProtoAdapter.STRING.encodeWithTag(writer, 17, value.tray_scene);
+      if (!Objects.equals(value.background_animation_style, GiftTrayBackgroundAnimationStyle.GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE)) GiftTrayBackgroundAnimationStyle.ADAPTER.encodeWithTag(writer, 16, value.background_animation_style);
+      if (!Objects.equals(value.tray_entrance_animation, null)) ImageModel.ADAPTER.encodeWithTag(writer, 15, value.tray_entrance_animation);
+      if (!Objects.equals(value.tray_texture_img, null)) ImageModel.ADAPTER.encodeWithTag(writer, 14, value.tray_texture_img);
       if (!Objects.equals(value.gift_tray_jump_schema, "")) ProtoAdapter.STRING.encodeWithTag(writer, 13, value.gift_tray_jump_schema);
       if (!Objects.equals(value.right_tag_jump_schema, "")) ProtoAdapter.STRING.encodeWithTag(writer, 12, value.right_tag_jump_schema);
       if (!Objects.equals(value.tray_desc_text_color, "")) ProtoAdapter.STRING.encodeWithTag(writer, 11, value.tray_desc_text_color);
@@ -469,6 +591,18 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
           case 11: builder.tray_desc_text_color(ProtoAdapter.STRING.decode(reader)); break;
           case 12: builder.right_tag_jump_schema(ProtoAdapter.STRING.decode(reader)); break;
           case 13: builder.gift_tray_jump_schema(ProtoAdapter.STRING.decode(reader)); break;
+          case 14: builder.tray_texture_img(ImageModel.ADAPTER.decode(reader)); break;
+          case 15: builder.tray_entrance_animation(ImageModel.ADAPTER.decode(reader)); break;
+          case 16: {
+            try {
+              builder.background_animation_style(GiftTrayBackgroundAnimationStyle.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 17: builder.tray_scene(ProtoAdapter.STRING.decode(reader)); break;
+          case 18: builder.post_animation(ImageModel.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }
@@ -486,6 +620,9 @@ public final class GiftTrayInfo extends Message<GiftTrayInfo, GiftTrayInfo.Build
       if (builder.tray_small_bg_img != null) builder.tray_small_bg_img = ImageModel.ADAPTER.redact(builder.tray_small_bg_img);
       if (builder.right_tag_text != null) builder.right_tag_text = Text.ADAPTER.redact(builder.right_tag_text);
       if (builder.right_tag_bg_img != null) builder.right_tag_bg_img = ImageModel.ADAPTER.redact(builder.right_tag_bg_img);
+      if (builder.tray_texture_img != null) builder.tray_texture_img = ImageModel.ADAPTER.redact(builder.tray_texture_img);
+      if (builder.tray_entrance_animation != null) builder.tray_entrance_animation = ImageModel.ADAPTER.redact(builder.tray_entrance_animation);
+      if (builder.post_animation != null) builder.post_animation = ImageModel.ADAPTER.redact(builder.post_animation);
       builder.clearUnknownFields();
       return builder.build();
     }

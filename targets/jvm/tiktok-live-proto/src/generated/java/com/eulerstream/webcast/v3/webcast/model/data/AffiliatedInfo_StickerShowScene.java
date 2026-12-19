@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum AffiliatedInfo_StickerShowScene implements WireEnum {
   NORMAL(0),
 
+  AFFILIATED_INFO_STICKER_SHOW_SCENE_NORMAL(0),
+
   SETTLING(1),
 
-  SETTLED(2);
+  AFFILIATED_INFO_STICKER_SHOW_SCENE_SETTLING(1),
+
+  SETTLED(2),
+
+  AFFILIATED_INFO_STICKER_SHOW_SCENE_SETTLED(2);
 
   public static final ProtoAdapter<AffiliatedInfo_StickerShowScene> ADAPTER = new ProtoAdapter_AffiliatedInfo_StickerShowScene();
 

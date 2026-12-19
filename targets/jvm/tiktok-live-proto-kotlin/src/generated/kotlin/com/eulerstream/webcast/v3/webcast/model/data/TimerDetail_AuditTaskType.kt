@@ -19,8 +19,8 @@ import kotlin.Suppress
 public enum class TimerDetail_AuditTaskType(
   override val `value`: Int,
 ) : WireEnum {
-  AUDIT_TASK_TYPE_DEFAULT(0),
-  AUDIT_TASK_TYPE_APPEAL(1),
+  TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT(0),
+  TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL(1),
   ;
 
   public companion object {
@@ -29,15 +29,15 @@ public enum class TimerDetail_AuditTaskType(
         object : EnumAdapter<TimerDetail_AuditTaskType>(
       TimerDetail_AuditTaskType::class, 
       PROTO_3, 
-      TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT
+      TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT
     ) {
       override fun fromValue(`value`: Int): TimerDetail_AuditTaskType? = TimerDetail_AuditTaskType.fromValue(`value`)
     }
 
     @JvmStatic
     public fun fromValue(`value`: Int): TimerDetail_AuditTaskType? = when (`value`) {
-      0 -> AUDIT_TASK_TYPE_DEFAULT
-      1 -> AUDIT_TASK_TYPE_APPEAL
+      0 -> TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT
+      1 -> TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL
       else -> null
     }
   }

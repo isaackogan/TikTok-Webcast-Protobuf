@@ -11,11 +11,19 @@ import java.lang.Override;
 public enum PollTemplateStatus implements WireEnum {
   TO_BE_REVIEWED(0),
 
+  POLL_TEMPLATE_STATUS_TO_BE_REVIEWED(0),
+
   UNDER_REVIEW(1),
+
+  POLL_TEMPLATE_STATUS_UNDER_REVIEW(1),
 
   REVIEWED(2),
 
-  REFUSED(3);
+  POLL_TEMPLATE_STATUS_REVIEWED(2),
+
+  REFUSED(3),
+
+  POLL_TEMPLATE_STATUS_REFUSED(3);
 
   public static final ProtoAdapter<PollTemplateStatus> ADAPTER = new ProtoAdapter_PollTemplateStatus();
 

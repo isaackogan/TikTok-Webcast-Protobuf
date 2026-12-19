@@ -11,47 +11,91 @@ import java.lang.Override;
 public enum ClassType implements WireEnum {
   NONE(0),
 
+  CLASS_TYPE_NONE(0),
+
   D_5(100),
+
+  CLASS_TYPE_D_5(100),
 
   D_4(200),
 
+  CLASS_TYPE_D_4(200),
+
   D_3(300),
+
+  CLASS_TYPE_D_3(300),
 
   D_2(400),
 
+  CLASS_TYPE_D_2(400),
+
   D_1(500),
+
+  CLASS_TYPE_D_1(500),
 
   C_5(600),
 
+  CLASS_TYPE_C_5(600),
+
   C_4(700),
+
+  CLASS_TYPE_C_4(700),
 
   C_3(800),
 
+  CLASS_TYPE_C_3(800),
+
   C_2(900),
+
+  CLASS_TYPE_C_2(900),
 
   C_1(1000),
 
+  CLASS_TYPE_C_1(1000),
+
   B_5(1100),
+
+  CLASS_TYPE_B_5(1100),
 
   B_4(1200),
 
+  CLASS_TYPE_B_4(1200),
+
   B_3(1300),
+
+  CLASS_TYPE_B_3(1300),
 
   B_2(1400),
 
+  CLASS_TYPE_B_2(1400),
+
   B_1(1500),
+
+  CLASS_TYPE_B_1(1500),
 
   A_5(1600),
 
+  CLASS_TYPE_A_5(1600),
+
   A_4(1700),
+
+  CLASS_TYPE_A_4(1700),
 
   A_3(1800),
 
+  CLASS_TYPE_A_3(1800),
+
   A_2(1900),
+
+  CLASS_TYPE_A_2(1900),
 
   A_1(2000),
 
-  S(2100);
+  CLASS_TYPE_A_1(2000),
+
+  S(2100),
+
+  CLASS_TYPE_S(2100);
 
   public static final ProtoAdapter<ClassType> ADAPTER = new ProtoAdapter_ClassType();
 

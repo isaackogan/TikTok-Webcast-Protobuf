@@ -7,7 +7,10 @@
 
 package com.eulerstream.webcast.v3.webcast.im
 
+import com.eulerstream.webcast.v3.webcast.linkmic.common.GroupChannelAllUser
 import com.eulerstream.webcast.v3.webcast.linkmic.common.GroupPlayer
+import com.eulerstream.webcast.v3.webcast.linkmic.common.MigrationDetails
+import com.eulerstream.webcast.v3.webcast.model.message.linkcore.RTCExtraInfo
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -18,6 +21,7 @@ import com.squareup.wire.Syntax.PROTO_3
 import com.squareup.wire.WireField
 import com.squareup.wire.`internal`.JvmField
 import com.squareup.wire.`internal`.immutableCopyOf
+import com.squareup.wire.`internal`.redactElements
 import com.squareup.wire.`internal`.sanitize
 import kotlin.Any
 import kotlin.AssertionError
@@ -58,6 +62,23 @@ public class LeaveJoinGroupContent(
   )
   public val leave_source: String = "",
   linked_user_ui_positions: List<String> = emptyList(),
+  @field:WireField(
+    tag = 5,
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.GroupChannelAllUser#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "groupUser",
+    schemaIndex = 4,
+  )
+  public val group_user: GroupChannelAllUser? = null,
+  group_rtc_info: List<RTCExtraInfo> = emptyList(),
+  @field:WireField(
+    tag = 7,
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.MigrationDetails#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "migrationDetails",
+    schemaIndex = 6,
+  )
+  public val migration_details: MigrationDetails? = null,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<LeaveJoinGroupContent, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
@@ -69,6 +90,15 @@ public class LeaveJoinGroupContent(
   )
   public val linked_user_ui_positions: List<String> =
       immutableCopyOf("linked_user_ui_positions", linked_user_ui_positions)
+
+  @field:WireField(
+    tag = 6,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.message.linkcore.RTCExtraInfo#ADAPTER",
+    label = WireField.Label.REPEATED,
+    jsonName = "groupRtcInfo",
+    schemaIndex = 5,
+  )
+  public val group_rtc_info: List<RTCExtraInfo> = immutableCopyOf("group_rtc_info", group_rtc_info)
 
   @Deprecated(
     message = "Shouldn't be used in Kotlin",
@@ -84,6 +114,9 @@ public class LeaveJoinGroupContent(
     if (group_channel_id != other.group_channel_id) return false
     if (leave_source != other.leave_source) return false
     if (linked_user_ui_positions != other.linked_user_ui_positions) return false
+    if (group_user != other.group_user) return false
+    if (group_rtc_info != other.group_rtc_info) return false
+    if (migration_details != other.migration_details) return false
     return true
   }
 
@@ -95,6 +128,9 @@ public class LeaveJoinGroupContent(
       result = result * 37 + group_channel_id.hashCode()
       result = result * 37 + leave_source.hashCode()
       result = result * 37 + linked_user_ui_positions.hashCode()
+      result = result * 37 + (group_user?.hashCode() ?: 0)
+      result = result * 37 + group_rtc_info.hashCode()
+      result = result * 37 + (migration_details?.hashCode() ?: 0)
       super.hashCode = result
     }
     return result
@@ -106,6 +142,9 @@ public class LeaveJoinGroupContent(
     result += """group_channel_id=$group_channel_id"""
     result += """leave_source=${sanitize(leave_source)}"""
     if (linked_user_ui_positions.isNotEmpty()) result += """linked_user_ui_positions=${sanitize(linked_user_ui_positions)}"""
+    if (group_user != null) result += """group_user=$group_user"""
+    if (group_rtc_info.isNotEmpty()) result += """group_rtc_info=$group_rtc_info"""
+    if (migration_details != null) result += """migration_details=$migration_details"""
     return result.joinToString(prefix = "LeaveJoinGroupContent{", separator = ", ", postfix = "}")
   }
 
@@ -114,8 +153,11 @@ public class LeaveJoinGroupContent(
     group_channel_id: Long = this.group_channel_id,
     leave_source: String = this.leave_source,
     linked_user_ui_positions: List<String> = this.linked_user_ui_positions,
+    group_user: GroupChannelAllUser? = this.group_user,
+    group_rtc_info: List<RTCExtraInfo> = this.group_rtc_info,
+    migration_details: MigrationDetails? = this.migration_details,
     unknownFields: ByteString = this.unknownFields,
-  ): LeaveJoinGroupContent = LeaveJoinGroupContent(operator_, group_channel_id, leave_source, linked_user_ui_positions, unknownFields)
+  ): LeaveJoinGroupContent = LeaveJoinGroupContent(operator_, group_channel_id, leave_source, linked_user_ui_positions, group_user, group_rtc_info, migration_details, unknownFields)
 
   public companion object {
     @JvmField
@@ -140,6 +182,13 @@ public class LeaveJoinGroupContent(
           size += ProtoAdapter.STRING.encodedSizeWithTag(3, value.leave_source)
         }
         size += ProtoAdapter.STRING.asRepeated().encodedSizeWithTag(4, value.linked_user_ui_positions)
+        if (value.group_user != null) {
+          size += GroupChannelAllUser.ADAPTER.encodedSizeWithTag(5, value.group_user)
+        }
+        size += RTCExtraInfo.ADAPTER.asRepeated().encodedSizeWithTag(6, value.group_rtc_info)
+        if (value.migration_details != null) {
+          size += MigrationDetails.ADAPTER.encodedSizeWithTag(7, value.migration_details)
+        }
         return size
       }
 
@@ -154,11 +203,25 @@ public class LeaveJoinGroupContent(
           ProtoAdapter.STRING.encodeWithTag(writer, 3, value.leave_source)
         }
         ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 4, value.linked_user_ui_positions)
+        if (value.group_user != null) {
+          GroupChannelAllUser.ADAPTER.encodeWithTag(writer, 5, value.group_user)
+        }
+        RTCExtraInfo.ADAPTER.asRepeated().encodeWithTag(writer, 6, value.group_rtc_info)
+        if (value.migration_details != null) {
+          MigrationDetails.ADAPTER.encodeWithTag(writer, 7, value.migration_details)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: LeaveJoinGroupContent) {
         writer.writeBytes(value.unknownFields)
+        if (value.migration_details != null) {
+          MigrationDetails.ADAPTER.encodeWithTag(writer, 7, value.migration_details)
+        }
+        RTCExtraInfo.ADAPTER.asRepeated().encodeWithTag(writer, 6, value.group_rtc_info)
+        if (value.group_user != null) {
+          GroupChannelAllUser.ADAPTER.encodeWithTag(writer, 5, value.group_user)
+        }
         ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 4, value.linked_user_ui_positions)
         if (value.leave_source != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 3, value.leave_source)
@@ -176,12 +239,18 @@ public class LeaveJoinGroupContent(
         var group_channel_id: Long = 0L
         var leave_source: String = ""
         val linked_user_ui_positions = mutableListOf<String>()
+        var group_user: GroupChannelAllUser? = null
+        val group_rtc_info = mutableListOf<RTCExtraInfo>()
+        var migration_details: MigrationDetails? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> operator_ = GroupPlayer.ADAPTER.decode(reader)
             2 -> group_channel_id = ProtoAdapter.INT64.decode(reader)
             3 -> leave_source = ProtoAdapter.STRING.decode(reader)
             4 -> linked_user_ui_positions.add(ProtoAdapter.STRING.decode(reader))
+            5 -> group_user = GroupChannelAllUser.ADAPTER.decode(reader)
+            6 -> group_rtc_info.add(RTCExtraInfo.ADAPTER.decode(reader))
+            7 -> migration_details = MigrationDetails.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -190,12 +259,18 @@ public class LeaveJoinGroupContent(
           group_channel_id = group_channel_id,
           leave_source = leave_source,
           linked_user_ui_positions = linked_user_ui_positions,
+          group_user = group_user,
+          group_rtc_info = group_rtc_info,
+          migration_details = migration_details,
           unknownFields = unknownFields
         )
       }
 
       override fun redact(`value`: LeaveJoinGroupContent): LeaveJoinGroupContent = value.copy(
         operator_ = value.operator_?.let(GroupPlayer.ADAPTER::redact),
+        group_user = value.group_user?.let(GroupChannelAllUser.ADAPTER::redact),
+        group_rtc_info = value.group_rtc_info.redactElements(RTCExtraInfo.ADAPTER),
+        migration_details = value.migration_details?.let(MigrationDetails.ADAPTER::redact),
         unknownFields = ByteString.EMPTY
       )
     }

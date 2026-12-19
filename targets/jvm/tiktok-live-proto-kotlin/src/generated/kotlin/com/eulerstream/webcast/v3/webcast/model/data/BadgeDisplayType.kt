@@ -20,10 +20,15 @@ public enum class BadgeDisplayType(
   override val `value`: Int,
 ) : WireEnum {
   BADGE_DISPLAY_TYPE_UNKNOWN(0),
+  BADGE_DISPLAY_TYPE_UNKNOWN_2D40EEB7(0),
   IMAGE(1),
+  BADGE_DISPLAY_TYPE_IMAGE(1),
   TEXT(2),
+  BADGE_DISPLAY_TYPE_TEXT(2),
   STRING(3),
+  BADGE_DISPLAY_TYPE_STRING(3),
   COMBINE(4),
+  BADGE_DISPLAY_TYPE_COMBINE(4),
   ;
 
   public companion object {
@@ -39,10 +44,15 @@ public enum class BadgeDisplayType(
     @JvmStatic
     public fun fromValue(`value`: Int): BadgeDisplayType? = when (`value`) {
       0 -> BADGE_DISPLAY_TYPE_UNKNOWN
+      0 -> BADGE_DISPLAY_TYPE_UNKNOWN_2D40EEB7
       1 -> IMAGE
+      1 -> BADGE_DISPLAY_TYPE_IMAGE
       2 -> TEXT
+      2 -> BADGE_DISPLAY_TYPE_TEXT
       3 -> STRING
+      3 -> BADGE_DISPLAY_TYPE_STRING
       4 -> COMBINE
+      4 -> BADGE_DISPLAY_TYPE_COMBINE
       else -> null
     }
   }

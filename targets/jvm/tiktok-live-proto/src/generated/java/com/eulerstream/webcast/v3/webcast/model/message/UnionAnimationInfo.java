@@ -3,6 +3,7 @@
 package com.eulerstream.webcast.v3.webcast.model.message;
 
 import com.eulerstream.webcast.v3.webcast.im.UnionAnimationInfoType;
+import com.eulerstream.webcast.v3.webcast.model.data.ProfitRankType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -13,7 +14,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -38,11 +38,11 @@ public final class UnionAnimationInfo extends Message<UnionAnimationInfo, UnionA
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
-      label = WireField.Label.PACKED,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.ProfitRankType#ADAPTER",
+      label = WireField.Label.REPEATED,
       jsonName = "rankTypeArray"
   )
-  public final List<Integer> rank_type_array;
+  public final List<ProfitRankType> rank_type_array;
 
   @WireField(
       tag = 3,
@@ -52,12 +52,12 @@ public final class UnionAnimationInfo extends Message<UnionAnimationInfo, UnionA
   )
   public final long supported_version;
 
-  public UnionAnimationInfo(UnionAnimationInfoType union_type, List<Integer> rank_type_array,
+  public UnionAnimationInfo(UnionAnimationInfoType union_type, List<ProfitRankType> rank_type_array,
       long supported_version) {
     this(union_type, rank_type_array, supported_version, ByteString.EMPTY);
   }
 
-  public UnionAnimationInfo(UnionAnimationInfoType union_type, List<Integer> rank_type_array,
+  public UnionAnimationInfo(UnionAnimationInfoType union_type, List<ProfitRankType> rank_type_array,
       long supported_version, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (union_type == null) {
@@ -114,7 +114,7 @@ public final class UnionAnimationInfo extends Message<UnionAnimationInfo, UnionA
   public static final class Builder extends Message.Builder<UnionAnimationInfo, Builder> {
     public UnionAnimationInfoType union_type;
 
-    public List<Integer> rank_type_array;
+    public List<ProfitRankType> rank_type_array;
 
     public long supported_version;
 
@@ -129,7 +129,7 @@ public final class UnionAnimationInfo extends Message<UnionAnimationInfo, UnionA
       return this;
     }
 
-    public Builder rank_type_array(List<Integer> rank_type_array) {
+    public Builder rank_type_array(List<ProfitRankType> rank_type_array) {
       Internal.checkElementsNotNull(rank_type_array);
       this.rank_type_array = rank_type_array;
       return this;
@@ -157,7 +157,7 @@ public final class UnionAnimationInfo extends Message<UnionAnimationInfo, UnionA
       if (!Objects.equals(value.union_type, UnionAnimationInfoType.NO_UNION_ANIMATION)) {
         result += UnionAnimationInfoType.ADAPTER.encodedSizeWithTag(1, value.union_type);
       }
-      result += ProtoAdapter.INT32.asPacked().encodedSizeWithTag(2, value.rank_type_array);
+      result += ProfitRankType.ADAPTER.asRepeated().encodedSizeWithTag(2, value.rank_type_array);
       if (!Objects.equals(value.supported_version, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(3, value.supported_version);
       }
@@ -168,7 +168,7 @@ public final class UnionAnimationInfo extends Message<UnionAnimationInfo, UnionA
     @Override
     public void encode(ProtoWriter writer, UnionAnimationInfo value) throws IOException {
       if (!Objects.equals(value.union_type, UnionAnimationInfoType.NO_UNION_ANIMATION)) UnionAnimationInfoType.ADAPTER.encodeWithTag(writer, 1, value.union_type);
-      ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.rank_type_array);
+      ProfitRankType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.rank_type_array);
       if (!Objects.equals(value.supported_version, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.supported_version);
       writer.writeBytes(value.unknownFields());
     }
@@ -177,7 +177,7 @@ public final class UnionAnimationInfo extends Message<UnionAnimationInfo, UnionA
     public void encode(ReverseProtoWriter writer, UnionAnimationInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.supported_version, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.supported_version);
-      ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.rank_type_array);
+      ProfitRankType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.rank_type_array);
       if (!Objects.equals(value.union_type, UnionAnimationInfoType.NO_UNION_ANIMATION)) UnionAnimationInfoType.ADAPTER.encodeWithTag(writer, 1, value.union_type);
     }
 
@@ -195,7 +195,14 @@ public final class UnionAnimationInfo extends Message<UnionAnimationInfo, UnionA
             }
             break;
           }
-          case 2: builder.rank_type_array.add(ProtoAdapter.INT32.decode(reader)); break;
+          case 2: {
+            try {
+              builder.rank_type_array.add(ProfitRankType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 3: builder.supported_version(ProtoAdapter.INT64.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

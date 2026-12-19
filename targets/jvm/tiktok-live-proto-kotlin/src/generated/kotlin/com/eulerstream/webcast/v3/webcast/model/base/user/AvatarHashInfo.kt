@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.base.user
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.User_AvatarHashInfo_AvatarHashType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -32,12 +33,13 @@ import okio.ByteString
 public class AvatarHashInfo(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.User_AvatarHashInfo_AvatarHashType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "avatarHashType",
     schemaIndex = 0,
   )
-  public val avatar_hash_type: Int = 0,
+  public val avatar_hash_type:
+      User_AvatarHashInfo_AvatarHashType = User_AvatarHashInfo_AvatarHashType.AVATAR_HASH_TYPE_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -82,7 +84,7 @@ public class AvatarHashInfo(
   }
 
   public fun copy(
-    avatar_hash_type: Int = this.avatar_hash_type,
+    avatar_hash_type: User_AvatarHashInfo_AvatarHashType = this.avatar_hash_type,
     avatar_hash: String = this.avatar_hash,
     unknownFields: ByteString = this.unknownFields,
   ): AvatarHashInfo = AvatarHashInfo(avatar_hash_type, avatar_hash, unknownFields)
@@ -99,8 +101,8 @@ public class AvatarHashInfo(
     ) {
       override fun encodedSize(`value`: AvatarHashInfo): Int {
         var size = value.unknownFields.size
-        if (value.avatar_hash_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.avatar_hash_type)
+        if (value.avatar_hash_type != com.eulerstream.webcast.v3.webcast.model.`data`.User_AvatarHashInfo_AvatarHashType.AVATAR_HASH_TYPE_UNKNOWN) {
+          size += User_AvatarHashInfo_AvatarHashType.ADAPTER.encodedSizeWithTag(1, value.avatar_hash_type)
         }
         if (value.avatar_hash != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(2, value.avatar_hash)
@@ -109,8 +111,8 @@ public class AvatarHashInfo(
       }
 
       override fun encode(writer: ProtoWriter, `value`: AvatarHashInfo) {
-        if (value.avatar_hash_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.avatar_hash_type)
+        if (value.avatar_hash_type != com.eulerstream.webcast.v3.webcast.model.`data`.User_AvatarHashInfo_AvatarHashType.AVATAR_HASH_TYPE_UNKNOWN) {
+          User_AvatarHashInfo_AvatarHashType.ADAPTER.encodeWithTag(writer, 1, value.avatar_hash_type)
         }
         if (value.avatar_hash != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 2, value.avatar_hash)
@@ -123,17 +125,21 @@ public class AvatarHashInfo(
         if (value.avatar_hash != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 2, value.avatar_hash)
         }
-        if (value.avatar_hash_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.avatar_hash_type)
+        if (value.avatar_hash_type != com.eulerstream.webcast.v3.webcast.model.`data`.User_AvatarHashInfo_AvatarHashType.AVATAR_HASH_TYPE_UNKNOWN) {
+          User_AvatarHashInfo_AvatarHashType.ADAPTER.encodeWithTag(writer, 1, value.avatar_hash_type)
         }
       }
 
       override fun decode(reader: ProtoReader): AvatarHashInfo {
-        var avatar_hash_type: Int = 0
+        var avatar_hash_type: User_AvatarHashInfo_AvatarHashType = User_AvatarHashInfo_AvatarHashType.AVATAR_HASH_TYPE_UNKNOWN
         var avatar_hash: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> avatar_hash_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              avatar_hash_type = User_AvatarHashInfo_AvatarHashType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> avatar_hash = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)
           }

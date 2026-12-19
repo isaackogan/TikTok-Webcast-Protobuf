@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum UnionAnimationInfoType implements WireEnum {
   NO_UNION_ANIMATION(0),
 
+  UNION_ANIMATION_INFO_TYPE_NO_UNION_ANIMATION(0),
+
   LOOP(1),
 
-  LOCK(2);
+  UNION_ANIMATION_INFO_TYPE_LOOP(1),
+
+  LOCK(2),
+
+  UNION_ANIMATION_INFO_TYPE_LOCK(2);
 
   public static final ProtoAdapter<UnionAnimationInfoType> ADAPTER = new ProtoAdapter_UnionAnimationInfoType();
 

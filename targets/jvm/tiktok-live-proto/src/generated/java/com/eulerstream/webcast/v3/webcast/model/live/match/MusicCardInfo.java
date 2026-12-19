@@ -2,6 +2,7 @@
 // Source: webcast.model.live.match.MusicCardInfo in webcast/model/live_match.proto
 package com.eulerstream.webcast.v3.webcast.model.live.match;
 
+import com.eulerstream.webcast.v3.webcast.model.data.MusicCardDetectionResult;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -66,26 +66,30 @@ public final class MusicCardInfo extends Message<MusicCardInfo, MusicCardInfo.Bu
 
   @WireField(
       tag = 6,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.MusicCardDetectionResult#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "detectionResult"
   )
-  public final int detection_result;
+  public final MusicCardDetectionResult detection_result;
 
   public MusicCardInfo(CommonCardInfo common, long award_start_time_sec, long multiple,
-      long critical_strike_rate_low, long critical_strike_rate_high, int detection_result) {
+      long critical_strike_rate_low, long critical_strike_rate_high,
+      MusicCardDetectionResult detection_result) {
     this(common, award_start_time_sec, multiple, critical_strike_rate_low, critical_strike_rate_high, detection_result, ByteString.EMPTY);
   }
 
   public MusicCardInfo(CommonCardInfo common, long award_start_time_sec, long multiple,
-      long critical_strike_rate_low, long critical_strike_rate_high, int detection_result,
-      ByteString unknownFields) {
+      long critical_strike_rate_low, long critical_strike_rate_high,
+      MusicCardDetectionResult detection_result, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.common = common;
     this.award_start_time_sec = award_start_time_sec;
     this.multiple = multiple;
     this.critical_strike_rate_low = critical_strike_rate_low;
     this.critical_strike_rate_high = critical_strike_rate_high;
+    if (detection_result == null) {
+      throw new IllegalArgumentException("detection_result == null");
+    }
     this.detection_result = detection_result;
   }
 
@@ -126,7 +130,7 @@ public final class MusicCardInfo extends Message<MusicCardInfo, MusicCardInfo.Bu
       result = result * 37 + Long.hashCode(multiple);
       result = result * 37 + Long.hashCode(critical_strike_rate_low);
       result = result * 37 + Long.hashCode(critical_strike_rate_high);
-      result = result * 37 + Integer.hashCode(detection_result);
+      result = result * 37 + (detection_result != null ? detection_result.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -140,7 +144,7 @@ public final class MusicCardInfo extends Message<MusicCardInfo, MusicCardInfo.Bu
     builder.append(", multiple=").append(multiple);
     builder.append(", critical_strike_rate_low=").append(critical_strike_rate_low);
     builder.append(", critical_strike_rate_high=").append(critical_strike_rate_high);
-    builder.append(", detection_result=").append(detection_result);
+    if (detection_result != null) builder.append(", detection_result=").append(detection_result);
     return builder.replace(0, 2, "MusicCardInfo{").append('}').toString();
   }
 
@@ -155,14 +159,14 @@ public final class MusicCardInfo extends Message<MusicCardInfo, MusicCardInfo.Bu
 
     public long critical_strike_rate_high;
 
-    public int detection_result;
+    public MusicCardDetectionResult detection_result;
 
     public Builder() {
       award_start_time_sec = 0L;
       multiple = 0L;
       critical_strike_rate_low = 0L;
       critical_strike_rate_high = 0L;
-      detection_result = 0;
+      detection_result = MusicCardDetectionResult.DETECTING;
     }
 
     public Builder common(CommonCardInfo common) {
@@ -190,7 +194,7 @@ public final class MusicCardInfo extends Message<MusicCardInfo, MusicCardInfo.Bu
       return this;
     }
 
-    public Builder detection_result(int detection_result) {
+    public Builder detection_result(MusicCardDetectionResult detection_result) {
       this.detection_result = detection_result;
       return this;
     }
@@ -224,8 +228,8 @@ public final class MusicCardInfo extends Message<MusicCardInfo, MusicCardInfo.Bu
       if (!Objects.equals(value.critical_strike_rate_high, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(5, value.critical_strike_rate_high);
       }
-      if (!Objects.equals(value.detection_result, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(6, value.detection_result);
+      if (!Objects.equals(value.detection_result, MusicCardDetectionResult.DETECTING)) {
+        result += MusicCardDetectionResult.ADAPTER.encodedSizeWithTag(6, value.detection_result);
       }
       result += value.unknownFields().size();
       return result;
@@ -238,14 +242,14 @@ public final class MusicCardInfo extends Message<MusicCardInfo, MusicCardInfo.Bu
       if (!Objects.equals(value.multiple, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.multiple);
       if (!Objects.equals(value.critical_strike_rate_low, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.critical_strike_rate_low);
       if (!Objects.equals(value.critical_strike_rate_high, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.critical_strike_rate_high);
-      if (!Objects.equals(value.detection_result, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.detection_result);
+      if (!Objects.equals(value.detection_result, MusicCardDetectionResult.DETECTING)) MusicCardDetectionResult.ADAPTER.encodeWithTag(writer, 6, value.detection_result);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, MusicCardInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.detection_result, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.detection_result);
+      if (!Objects.equals(value.detection_result, MusicCardDetectionResult.DETECTING)) MusicCardDetectionResult.ADAPTER.encodeWithTag(writer, 6, value.detection_result);
       if (!Objects.equals(value.critical_strike_rate_high, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.critical_strike_rate_high);
       if (!Objects.equals(value.critical_strike_rate_low, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.critical_strike_rate_low);
       if (!Objects.equals(value.multiple, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.multiple);
@@ -264,7 +268,14 @@ public final class MusicCardInfo extends Message<MusicCardInfo, MusicCardInfo.Bu
           case 3: builder.multiple(ProtoAdapter.INT64.decode(reader)); break;
           case 4: builder.critical_strike_rate_low(ProtoAdapter.INT64.decode(reader)); break;
           case 5: builder.critical_strike_rate_high(ProtoAdapter.INT64.decode(reader)); break;
-          case 6: builder.detection_result(ProtoAdapter.INT32.decode(reader)); break;
+          case 6: {
+            try {
+              builder.detection_result(MusicCardDetectionResult.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

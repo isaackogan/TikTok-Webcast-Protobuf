@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum HorizontalPaddingRule implements WireEnum {
   USE_MIDDLE_AND_WIDTH(0),
 
-  USE_LEFT_AND_MIDDLE_AND_RIGHT(1);
+  HORIZONTAL_PADDING_RULE_USE_MIDDLE_AND_WIDTH(0),
+
+  USE_LEFT_AND_MIDDLE_AND_RIGHT(1),
+
+  HORIZONTAL_PADDING_RULE_USE_LEFT_AND_MIDDLE_AND_RIGHT(1);
 
   public static final ProtoAdapter<HorizontalPaddingRule> ADAPTER = new ProtoAdapter_HorizontalPaddingRule();
 

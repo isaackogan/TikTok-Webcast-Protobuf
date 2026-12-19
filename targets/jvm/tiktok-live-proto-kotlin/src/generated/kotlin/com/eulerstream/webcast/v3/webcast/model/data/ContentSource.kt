@@ -20,8 +20,11 @@ public enum class ContentSource(
   override val `value`: Int,
 ) : WireEnum {
   CONTENT_SOURCE_UNKNOWN(0),
+  CONTENT_SOURCE_UNKNOWN_D9980C97(0),
   CONTENT_SOURCE_NORMAL(1),
+  CONTENT_SOURCE_NORMAL_CBE58966(1),
   CAMERA(2),
+  CONTENT_SOURCE_CAMERA(2),
   ;
 
   public companion object {
@@ -37,8 +40,11 @@ public enum class ContentSource(
     @JvmStatic
     public fun fromValue(`value`: Int): ContentSource? = when (`value`) {
       0 -> CONTENT_SOURCE_UNKNOWN
+      0 -> CONTENT_SOURCE_UNKNOWN_D9980C97
       1 -> CONTENT_SOURCE_NORMAL
+      1 -> CONTENT_SOURCE_NORMAL_CBE58966
       2 -> CAMERA
+      2 -> CONTENT_SOURCE_CAMERA
       else -> null
     }
   }

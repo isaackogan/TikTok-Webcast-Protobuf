@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum User_FansClub_FansClubData_UserFansClubStatus implements WireEnum {
   NOT_JOINED(0),
 
+  USER_FANS_CLUB_FANS_CLUB_DATA_USER_FANS_CLUB_STATUS_NOT_JOINED(0),
+
   ACTIVE(1),
 
-  INACTIVE(2);
+  USER_FANS_CLUB_FANS_CLUB_DATA_USER_FANS_CLUB_STATUS_ACTIVE(1),
+
+  INACTIVE(2),
+
+  USER_FANS_CLUB_FANS_CLUB_DATA_USER_FANS_CLUB_STATUS_INACTIVE(2);
 
   public static final ProtoAdapter<User_FansClub_FansClubData_UserFansClubStatus> ADAPTER = new ProtoAdapter_User_FansClub_FansClubData_UserFansClubStatus();
 

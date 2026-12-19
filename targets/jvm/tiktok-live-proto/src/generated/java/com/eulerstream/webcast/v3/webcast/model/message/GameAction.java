@@ -4,6 +4,7 @@ package com.eulerstream.webcast.v3.webcast.model.message;
 
 import com.eulerstream.webcast.v3.webcast.im.GameActionType;
 import com.eulerstream.webcast.v3.webcast.im.JumpPage;
+import com.eulerstream.webcast.v3.webcast.model.base.ImageModel;
 import com.eulerstream.webcast.v3.webcast.model.base.user.User;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
@@ -68,13 +69,20 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
   )
   public final String action_schema;
 
+  @WireField(
+      tag = 6,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.base.ImageModel#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY
+  )
+  public final ImageModel icon;
+
   public GameAction(GameActionType action_type, JumpPage jump_page, long follow_user_id,
-      User follow_user_info, String action_schema) {
-    this(action_type, jump_page, follow_user_id, follow_user_info, action_schema, ByteString.EMPTY);
+      User follow_user_info, String action_schema, ImageModel icon) {
+    this(action_type, jump_page, follow_user_id, follow_user_info, action_schema, icon, ByteString.EMPTY);
   }
 
   public GameAction(GameActionType action_type, JumpPage jump_page, long follow_user_id,
-      User follow_user_info, String action_schema, ByteString unknownFields) {
+      User follow_user_info, String action_schema, ImageModel icon, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (action_type == null) {
       throw new IllegalArgumentException("action_type == null");
@@ -90,6 +98,7 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
       throw new IllegalArgumentException("action_schema == null");
     }
     this.action_schema = action_schema;
+    this.icon = icon;
   }
 
   @Override
@@ -100,6 +109,7 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
     builder.follow_user_id = follow_user_id;
     builder.follow_user_info = follow_user_info;
     builder.action_schema = action_schema;
+    builder.icon = icon;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -114,7 +124,8 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
         && Internal.equals(jump_page, o.jump_page)
         && Internal.equals(follow_user_id, o.follow_user_id)
         && Internal.equals(follow_user_info, o.follow_user_info)
-        && Internal.equals(action_schema, o.action_schema);
+        && Internal.equals(action_schema, o.action_schema)
+        && Internal.equals(icon, o.icon);
   }
 
   @Override
@@ -127,6 +138,7 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
       result = result * 37 + Long.hashCode(follow_user_id);
       result = result * 37 + (follow_user_info != null ? follow_user_info.hashCode() : 0);
       result = result * 37 + (action_schema != null ? action_schema.hashCode() : 0);
+      result = result * 37 + (icon != null ? icon.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -140,6 +152,7 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
     builder.append(", follow_user_id=").append(follow_user_id);
     if (follow_user_info != null) builder.append(", follow_user_info=").append(follow_user_info);
     if (action_schema != null) builder.append(", action_schema=").append(Internal.sanitize(action_schema));
+    if (icon != null) builder.append(", icon=").append(icon);
     return builder.replace(0, 2, "GameAction{").append('}').toString();
   }
 
@@ -153,6 +166,8 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
     public User follow_user_info;
 
     public String action_schema;
+
+    public ImageModel icon;
 
     public Builder() {
       action_type = GameActionType.SHOW;
@@ -186,9 +201,14 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
       return this;
     }
 
+    public Builder icon(ImageModel icon) {
+      this.icon = icon;
+      return this;
+    }
+
     @Override
     public GameAction build() {
-      return new GameAction(action_type, jump_page, follow_user_id, follow_user_info, action_schema, super.buildUnknownFields());
+      return new GameAction(action_type, jump_page, follow_user_id, follow_user_info, action_schema, icon, super.buildUnknownFields());
     }
   }
 
@@ -215,6 +235,9 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
       if (!Objects.equals(value.action_schema, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(5, value.action_schema);
       }
+      if (!Objects.equals(value.icon, null)) {
+        result += ImageModel.ADAPTER.encodedSizeWithTag(6, value.icon);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -226,12 +249,14 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
       if (!Objects.equals(value.follow_user_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.follow_user_id);
       if (!Objects.equals(value.follow_user_info, null)) User.ADAPTER.encodeWithTag(writer, 4, value.follow_user_info);
       if (!Objects.equals(value.action_schema, "")) ProtoAdapter.STRING.encodeWithTag(writer, 5, value.action_schema);
+      if (!Objects.equals(value.icon, null)) ImageModel.ADAPTER.encodeWithTag(writer, 6, value.icon);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, GameAction value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.icon, null)) ImageModel.ADAPTER.encodeWithTag(writer, 6, value.icon);
       if (!Objects.equals(value.action_schema, "")) ProtoAdapter.STRING.encodeWithTag(writer, 5, value.action_schema);
       if (!Objects.equals(value.follow_user_info, null)) User.ADAPTER.encodeWithTag(writer, 4, value.follow_user_info);
       if (!Objects.equals(value.follow_user_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.follow_user_id);
@@ -264,6 +289,7 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
           case 3: builder.follow_user_id(ProtoAdapter.INT64.decode(reader)); break;
           case 4: builder.follow_user_info(User.ADAPTER.decode(reader)); break;
           case 5: builder.action_schema(ProtoAdapter.STRING.decode(reader)); break;
+          case 6: builder.icon(ImageModel.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }
@@ -277,6 +303,7 @@ public final class GameAction extends Message<GameAction, GameAction.Builder> {
     public GameAction redact(GameAction value) {
       Builder builder = value.newBuilder();
       if (builder.follow_user_info != null) builder.follow_user_info = User.ADAPTER.redact(builder.follow_user_info);
+      if (builder.icon != null) builder.icon = ImageModel.ADAPTER.redact(builder.icon);
       builder.clearUnknownFields();
       return builder.build();
     }

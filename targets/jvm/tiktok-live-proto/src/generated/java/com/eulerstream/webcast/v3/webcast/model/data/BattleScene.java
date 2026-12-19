@@ -11,7 +11,9 @@ import java.lang.Override;
 public enum BattleScene implements WireEnum {
   BATTLE_SCENE_NORMAL(0),
 
-  TEAM_PAIR(1);
+  TEAM_PAIR(1),
+
+  DIRECT_BATTLE(2);
 
   public static final ProtoAdapter<BattleScene> ADAPTER = new ProtoAdapter_BattleScene();
 
@@ -28,6 +30,7 @@ public enum BattleScene implements WireEnum {
     switch (value) {
       case 0: return BATTLE_SCENE_NORMAL;
       case 1: return TEAM_PAIR;
+      case 2: return DIRECT_BATTLE;
       default: return null;
     }
   }

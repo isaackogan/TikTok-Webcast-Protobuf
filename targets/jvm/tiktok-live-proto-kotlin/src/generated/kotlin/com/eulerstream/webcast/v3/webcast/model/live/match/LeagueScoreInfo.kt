@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.live.match
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.MatchTheme
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text
 import com.squareup.wire.FieldEncoding
@@ -82,12 +83,12 @@ public class LeagueScoreInfo(
   public val content_text_open: Text? = null,
   @field:WireField(
     tag = 7,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.MatchTheme#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "matchTheme",
     schemaIndex = 6,
   )
-  public val match_theme: Int = 0,
+  public val match_theme: MatchTheme = MatchTheme.MATCH_THEME_UNKNOWN,
   @field:WireField(
     tag = 8,
     adapter = "com.eulerstream.webcast.v3.webcast.model.base.ImageModel#ADAPTER",
@@ -178,7 +179,7 @@ public class LeagueScoreInfo(
     content_text: Text? = this.content_text,
     class_opt_out: Boolean = this.class_opt_out,
     content_text_open: Text? = this.content_text_open,
-    match_theme: Int = this.match_theme,
+    match_theme: MatchTheme = this.match_theme,
     left_icon: ImageModel? = this.left_icon,
     right_icon: ImageModel? = this.right_icon,
     right_schema_jump_link: String = this.right_schema_jump_link,
@@ -215,8 +216,8 @@ public class LeagueScoreInfo(
         if (value.content_text_open != null) {
           size += Text.ADAPTER.encodedSizeWithTag(6, value.content_text_open)
         }
-        if (value.match_theme != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(7, value.match_theme)
+        if (value.match_theme != com.eulerstream.webcast.v3.webcast.model.`data`.MatchTheme.MATCH_THEME_UNKNOWN) {
+          size += MatchTheme.ADAPTER.encodedSizeWithTag(7, value.match_theme)
         }
         if (value.left_icon != null) {
           size += ImageModel.ADAPTER.encodedSizeWithTag(8, value.left_icon)
@@ -249,8 +250,8 @@ public class LeagueScoreInfo(
         if (value.content_text_open != null) {
           Text.ADAPTER.encodeWithTag(writer, 6, value.content_text_open)
         }
-        if (value.match_theme != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 7, value.match_theme)
+        if (value.match_theme != com.eulerstream.webcast.v3.webcast.model.`data`.MatchTheme.MATCH_THEME_UNKNOWN) {
+          MatchTheme.ADAPTER.encodeWithTag(writer, 7, value.match_theme)
         }
         if (value.left_icon != null) {
           ImageModel.ADAPTER.encodeWithTag(writer, 8, value.left_icon)
@@ -275,8 +276,8 @@ public class LeagueScoreInfo(
         if (value.left_icon != null) {
           ImageModel.ADAPTER.encodeWithTag(writer, 8, value.left_icon)
         }
-        if (value.match_theme != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 7, value.match_theme)
+        if (value.match_theme != com.eulerstream.webcast.v3.webcast.model.`data`.MatchTheme.MATCH_THEME_UNKNOWN) {
+          MatchTheme.ADAPTER.encodeWithTag(writer, 7, value.match_theme)
         }
         if (value.content_text_open != null) {
           Text.ADAPTER.encodeWithTag(writer, 6, value.content_text_open)
@@ -305,7 +306,7 @@ public class LeagueScoreInfo(
         var content_text: Text? = null
         var class_opt_out: Boolean = false
         var content_text_open: Text? = null
-        var match_theme: Int = 0
+        var match_theme: MatchTheme = MatchTheme.MATCH_THEME_UNKNOWN
         var left_icon: ImageModel? = null
         var right_icon: ImageModel? = null
         var right_schema_jump_link: String = ""
@@ -317,7 +318,11 @@ public class LeagueScoreInfo(
             4 -> content_text = Text.ADAPTER.decode(reader)
             5 -> class_opt_out = ProtoAdapter.BOOL.decode(reader)
             6 -> content_text_open = Text.ADAPTER.decode(reader)
-            7 -> match_theme = ProtoAdapter.INT32.decode(reader)
+            7 -> try {
+              match_theme = MatchTheme.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             8 -> left_icon = ImageModel.ADAPTER.decode(reader)
             9 -> right_icon = ImageModel.ADAPTER.decode(reader)
             10 -> right_schema_jump_link = ProtoAdapter.STRING.decode(reader)

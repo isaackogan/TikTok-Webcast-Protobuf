@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.ProfitRankType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -39,17 +40,17 @@ public class ValidRanks(
     schemaIndex = 0,
   )
   public val is_effect: Boolean = false,
-  rank_types: List<Int> = emptyList(),
+  rank_types: List<ProfitRankType> = emptyList(),
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<ValidRanks, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
-    label = WireField.Label.PACKED,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.ProfitRankType#ADAPTER",
+    label = WireField.Label.REPEATED,
     jsonName = "rankTypes",
     schemaIndex = 1,
   )
-  public val rank_types: List<Int> = immutableCopyOf("rank_types", rank_types)
+  public val rank_types: List<ProfitRankType> = immutableCopyOf("rank_types", rank_types)
 
   @Deprecated(
     message = "Shouldn't be used in Kotlin",
@@ -86,7 +87,7 @@ public class ValidRanks(
 
   public fun copy(
     is_effect: Boolean = this.is_effect,
-    rank_types: List<Int> = this.rank_types,
+    rank_types: List<ProfitRankType> = this.rank_types,
     unknownFields: ByteString = this.unknownFields,
   ): ValidRanks = ValidRanks(is_effect, rank_types, unknownFields)
 
@@ -105,7 +106,7 @@ public class ValidRanks(
         if (value.is_effect != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(1, value.is_effect)
         }
-        size += ProtoAdapter.INT32.asPacked().encodedSizeWithTag(2, value.rank_types)
+        size += ProfitRankType.ADAPTER.asRepeated().encodedSizeWithTag(2, value.rank_types)
         return size
       }
 
@@ -113,13 +114,13 @@ public class ValidRanks(
         if (value.is_effect != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 1, value.is_effect)
         }
-        ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.rank_types)
+        ProfitRankType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.rank_types)
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: ValidRanks) {
         writer.writeBytes(value.unknownFields)
-        ProtoAdapter.INT32.asPacked().encodeWithTag(writer, 2, value.rank_types)
+        ProfitRankType.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.rank_types)
         if (value.is_effect != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 1, value.is_effect)
         }
@@ -127,26 +128,21 @@ public class ValidRanks(
 
       override fun decode(reader: ProtoReader): ValidRanks {
         var is_effect: Boolean = false
-        var rank_types: MutableList<Int>? = null
+        val rank_types = mutableListOf<ProfitRankType>()
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> is_effect = ProtoAdapter.BOOL.decode(reader)
-            2 -> {
-              if (rank_types == null) {
-                val minimumByteSize = 1
-                val initialCapacity = (reader.nextFieldMinLengthInBytes() / minimumByteSize)
-                  .coerceAtMost(Int.MAX_VALUE.toLong())
-                  .toInt()
-                rank_types = ArrayList(initialCapacity)
-              }
-              rank_types!!.add(ProtoAdapter.INT32.decode(reader))
+            2 -> try {
+              ProfitRankType.ADAPTER.tryDecode(reader, rank_types)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
             }
             else -> reader.readUnknownField(tag)
           }
         }
         return ValidRanks(
           is_effect = is_effect,
-          rank_types = rank_types ?: listOf(),
+          rank_types = rank_types,
           unknownFields = unknownFields
         )
       }

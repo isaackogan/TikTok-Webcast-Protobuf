@@ -61,7 +61,25 @@ public enum JumpPage implements WireEnum {
 
   GIFT_LIST(25),
 
-  RANK_STICKER_SETTING(26);
+  RANK_STICKER_SETTING(26),
+
+  AI_SCRIPT_SETTING(27),
+
+  GAME_PRANK(28),
+
+  REF_REVENUE_SCHEMA(29),
+
+  INTERACTIVE_GAME_PLAY(30),
+
+  AI_CUE_SETTING(31),
+
+  LIVE_GOAL_REWARD(32),
+
+  LIVE_GOAL_PIN(33),
+
+  INTERACTIVE_GAME_DETAIL(34),
+
+  GAME_HIGHLIGHT_HYPE(35);
 
   public static final ProtoAdapter<JumpPage> ADAPTER = new ProtoAdapter_JumpPage();
 
@@ -103,6 +121,15 @@ public enum JumpPage implements WireEnum {
       case 24: return PK_GTE_3;
       case 25: return GIFT_LIST;
       case 26: return RANK_STICKER_SETTING;
+      case 27: return AI_SCRIPT_SETTING;
+      case 28: return GAME_PRANK;
+      case 29: return REF_REVENUE_SCHEMA;
+      case 30: return INTERACTIVE_GAME_PLAY;
+      case 31: return AI_CUE_SETTING;
+      case 32: return LIVE_GOAL_REWARD;
+      case 33: return LIVE_GOAL_PIN;
+      case 34: return INTERACTIVE_GAME_DETAIL;
+      case 35: return GAME_HIGHLIGHT_HYPE;
       default: return null;
     }
   }

@@ -23,6 +23,7 @@ public enum class GameActionType(
   JUMP(1),
   FOLLOW(2),
   COMMENT(3),
+  SWITCH(4),
   ;
 
   public companion object {
@@ -41,6 +42,7 @@ public enum class GameActionType(
       1 -> JUMP
       2 -> FOLLOW
       3 -> COMMENT
+      4 -> SWITCH
       else -> null
     }
   }

@@ -2,12 +2,13 @@
 // Source: webcast.model.message.battle.BattleSetting in webcast/model/message/battle.proto
 package com.eulerstream.webcast.v3.webcast.model.message.battle;
 
-import com.eulerstream.webcast.v3.webcast.model.data.BattleInviteType;
+import com.eulerstream.webcast.v3.webcast.linkmic.battle_common.BattleInviteType;
 import com.eulerstream.webcast.v3.webcast.model.data.BattleScene;
 import com.eulerstream.webcast.v3.webcast.model.data.BattleSettings_BattleStatus;
 import com.eulerstream.webcast.v3.webcast.model.data.BattleType;
 import com.eulerstream.webcast.v3.webcast.model.data.IceShowdownSetting;
 import com.eulerstream.webcast.v3.webcast.model.data.MatchGameplayOption;
+import com.eulerstream.webcast.v3.webcast.model.live.match.BattleSeriesContext;
 import com.eulerstream.webcast.v3.webcast.model.live.match.GiftModeMeta;
 import com.eulerstream.webcast.v3.webcast.model.live.match.GiftModeMetaV2;
 import com.eulerstream.webcast.v3.webcast.model.live.match.GoofyEffectInfo;
@@ -21,6 +22,7 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
@@ -75,7 +77,7 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
 
   @WireField(
       tag = 6,
-      adapter = "com.eulerstream.webcast.v3.webcast.model.data.BattleInviteType#ADAPTER",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.battle_common.BattleInviteType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "inviteType"
   )
@@ -160,6 +162,22 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
   )
   public final GoofyEffectInfo goofy_effect_info;
 
+  @WireField(
+      tag = 17,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.BattleSeriesContext#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "seriesContext"
+  )
+  public final BattleSeriesContext series_context;
+
+  @WireField(
+      tag = 18,
+      adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "isNextRoundAccepted"
+  )
+  public final boolean is_next_round_accepted;
+
   public BattleSetting(Builder builder, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.battle_id = builder.battle_id;
@@ -196,6 +214,8 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
     this.gameplay_option = builder.gameplay_option;
     this.gift_mode_meta_v2 = builder.gift_mode_meta_v2;
     this.goofy_effect_info = builder.goofy_effect_info;
+    this.series_context = builder.series_context;
+    this.is_next_round_accepted = builder.is_next_round_accepted;
   }
 
   @Override
@@ -217,6 +237,8 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
     builder.gameplay_option = gameplay_option;
     builder.gift_mode_meta_v2 = gift_mode_meta_v2;
     builder.goofy_effect_info = goofy_effect_info;
+    builder.series_context = series_context;
+    builder.is_next_round_accepted = is_next_round_accepted;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -242,7 +264,9 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
         && Internal.equals(ice_showdown_setting, o.ice_showdown_setting)
         && Internal.equals(gameplay_option, o.gameplay_option)
         && Internal.equals(gift_mode_meta_v2, o.gift_mode_meta_v2)
-        && Internal.equals(goofy_effect_info, o.goofy_effect_info);
+        && Internal.equals(goofy_effect_info, o.goofy_effect_info)
+        && Internal.equals(series_context, o.series_context)
+        && Internal.equals(is_next_round_accepted, o.is_next_round_accepted);
   }
 
   @Override
@@ -266,6 +290,8 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
       result = result * 37 + (gameplay_option != null ? gameplay_option.hashCode() : 0);
       result = result * 37 + (gift_mode_meta_v2 != null ? gift_mode_meta_v2.hashCode() : 0);
       result = result * 37 + (goofy_effect_info != null ? goofy_effect_info.hashCode() : 0);
+      result = result * 37 + (series_context != null ? series_context.hashCode() : 0);
+      result = result * 37 + Boolean.hashCode(is_next_round_accepted);
       super.hashCode = result;
     }
     return result;
@@ -290,6 +316,8 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
     if (gameplay_option != null) builder.append(", gameplay_option=").append(gameplay_option);
     if (gift_mode_meta_v2 != null) builder.append(", gift_mode_meta_v2=").append(gift_mode_meta_v2);
     if (goofy_effect_info != null) builder.append(", goofy_effect_info=").append(goofy_effect_info);
+    if (series_context != null) builder.append(", series_context=").append(series_context);
+    builder.append(", is_next_round_accepted=").append(is_next_round_accepted);
     return builder.replace(0, 2, "BattleSetting{").append('}').toString();
   }
 
@@ -326,13 +354,17 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
 
     public GoofyEffectInfo goofy_effect_info;
 
+    public BattleSeriesContext series_context;
+
+    public boolean is_next_round_accepted;
+
     public Builder() {
       battle_id = 0L;
       start_time_ms = 0L;
       duration = 0;
       channel_id = 0L;
       status = BattleSettings_BattleStatus.BATTLE_NOT_STARTED;
-      invite_type = BattleInviteType.BATTLE_INVITE_TYPE_NORMAL;
+      invite_type = BattleInviteType.NORMAL;
       battle_type = BattleType.UNKNOWN_BATTLE_TYPE;
       extra_duration_second = 0L;
       end_time_ms = 0L;
@@ -340,6 +372,7 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
       source_type = 0L;
       ice_showdown_setting = IceShowdownSetting.ICE_SHOWDOWN_OFF;
       gameplay_option = MatchGameplayOption.MATCH_OPTION_UNKNOWN;
+      is_next_round_accepted = false;
     }
 
     public Builder battle_id(long battle_id) {
@@ -422,6 +455,16 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
       return this;
     }
 
+    public Builder series_context(BattleSeriesContext series_context) {
+      this.series_context = series_context;
+      return this;
+    }
+
+    public Builder is_next_round_accepted(boolean is_next_round_accepted) {
+      this.is_next_round_accepted = is_next_round_accepted;
+      return this;
+    }
+
     @Override
     public BattleSetting build() {
       return new BattleSetting(this, super.buildUnknownFields());
@@ -451,7 +494,7 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
       if (!Objects.equals(value.status, BattleSettings_BattleStatus.BATTLE_NOT_STARTED)) {
         result += BattleSettings_BattleStatus.ADAPTER.encodedSizeWithTag(5, value.status);
       }
-      if (!Objects.equals(value.invite_type, BattleInviteType.BATTLE_INVITE_TYPE_NORMAL)) {
+      if (!Objects.equals(value.invite_type, BattleInviteType.NORMAL)) {
         result += BattleInviteType.ADAPTER.encodedSizeWithTag(6, value.invite_type);
       }
       if (!Objects.equals(value.gift_mode_meta, null)) {
@@ -484,6 +527,12 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
       if (!Objects.equals(value.goofy_effect_info, null)) {
         result += GoofyEffectInfo.ADAPTER.encodedSizeWithTag(16, value.goofy_effect_info);
       }
+      if (!Objects.equals(value.series_context, null)) {
+        result += BattleSeriesContext.ADAPTER.encodedSizeWithTag(17, value.series_context);
+      }
+      if (!Objects.equals(value.is_next_round_accepted, false)) {
+        result += ProtoAdapter.BOOL.encodedSizeWithTag(18, value.is_next_round_accepted);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -495,7 +544,7 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
       if (!Objects.equals(value.duration, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.duration);
       if (!Objects.equals(value.channel_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.channel_id);
       if (!Objects.equals(value.status, BattleSettings_BattleStatus.BATTLE_NOT_STARTED)) BattleSettings_BattleStatus.ADAPTER.encodeWithTag(writer, 5, value.status);
-      if (!Objects.equals(value.invite_type, BattleInviteType.BATTLE_INVITE_TYPE_NORMAL)) BattleInviteType.ADAPTER.encodeWithTag(writer, 6, value.invite_type);
+      if (!Objects.equals(value.invite_type, BattleInviteType.NORMAL)) BattleInviteType.ADAPTER.encodeWithTag(writer, 6, value.invite_type);
       if (!Objects.equals(value.gift_mode_meta, null)) GiftModeMeta.ADAPTER.encodeWithTag(writer, 7, value.gift_mode_meta);
       if (!Objects.equals(value.battle_type, BattleType.UNKNOWN_BATTLE_TYPE)) BattleType.ADAPTER.encodeWithTag(writer, 8, value.battle_type);
       if (!Objects.equals(value.extra_duration_second, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 9, value.extra_duration_second);
@@ -506,12 +555,16 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
       if (!Objects.equals(value.gameplay_option, MatchGameplayOption.MATCH_OPTION_UNKNOWN)) MatchGameplayOption.ADAPTER.encodeWithTag(writer, 14, value.gameplay_option);
       if (!Objects.equals(value.gift_mode_meta_v2, null)) GiftModeMetaV2.ADAPTER.encodeWithTag(writer, 15, value.gift_mode_meta_v2);
       if (!Objects.equals(value.goofy_effect_info, null)) GoofyEffectInfo.ADAPTER.encodeWithTag(writer, 16, value.goofy_effect_info);
+      if (!Objects.equals(value.series_context, null)) BattleSeriesContext.ADAPTER.encodeWithTag(writer, 17, value.series_context);
+      if (!Objects.equals(value.is_next_round_accepted, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 18, value.is_next_round_accepted);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, BattleSetting value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.is_next_round_accepted, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 18, value.is_next_round_accepted);
+      if (!Objects.equals(value.series_context, null)) BattleSeriesContext.ADAPTER.encodeWithTag(writer, 17, value.series_context);
       if (!Objects.equals(value.goofy_effect_info, null)) GoofyEffectInfo.ADAPTER.encodeWithTag(writer, 16, value.goofy_effect_info);
       if (!Objects.equals(value.gift_mode_meta_v2, null)) GiftModeMetaV2.ADAPTER.encodeWithTag(writer, 15, value.gift_mode_meta_v2);
       if (!Objects.equals(value.gameplay_option, MatchGameplayOption.MATCH_OPTION_UNKNOWN)) MatchGameplayOption.ADAPTER.encodeWithTag(writer, 14, value.gameplay_option);
@@ -522,7 +575,7 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
       if (!Objects.equals(value.extra_duration_second, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 9, value.extra_duration_second);
       if (!Objects.equals(value.battle_type, BattleType.UNKNOWN_BATTLE_TYPE)) BattleType.ADAPTER.encodeWithTag(writer, 8, value.battle_type);
       if (!Objects.equals(value.gift_mode_meta, null)) GiftModeMeta.ADAPTER.encodeWithTag(writer, 7, value.gift_mode_meta);
-      if (!Objects.equals(value.invite_type, BattleInviteType.BATTLE_INVITE_TYPE_NORMAL)) BattleInviteType.ADAPTER.encodeWithTag(writer, 6, value.invite_type);
+      if (!Objects.equals(value.invite_type, BattleInviteType.NORMAL)) BattleInviteType.ADAPTER.encodeWithTag(writer, 6, value.invite_type);
       if (!Objects.equals(value.status, BattleSettings_BattleStatus.BATTLE_NOT_STARTED)) BattleSettings_BattleStatus.ADAPTER.encodeWithTag(writer, 5, value.status);
       if (!Objects.equals(value.channel_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.channel_id);
       if (!Objects.equals(value.duration, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.duration);
@@ -594,6 +647,8 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
           }
           case 15: builder.gift_mode_meta_v2(GiftModeMetaV2.ADAPTER.decode(reader)); break;
           case 16: builder.goofy_effect_info(GoofyEffectInfo.ADAPTER.decode(reader)); break;
+          case 17: builder.series_context(BattleSeriesContext.ADAPTER.decode(reader)); break;
+          case 18: builder.is_next_round_accepted(ProtoAdapter.BOOL.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }
@@ -609,6 +664,7 @@ public final class BattleSetting extends Message<BattleSetting, BattleSetting.Bu
       if (builder.gift_mode_meta != null) builder.gift_mode_meta = GiftModeMeta.ADAPTER.redact(builder.gift_mode_meta);
       if (builder.gift_mode_meta_v2 != null) builder.gift_mode_meta_v2 = GiftModeMetaV2.ADAPTER.redact(builder.gift_mode_meta_v2);
       if (builder.goofy_effect_info != null) builder.goofy_effect_info = GoofyEffectInfo.ADAPTER.redact(builder.goofy_effect_info);
+      if (builder.series_context != null) builder.series_context = BattleSeriesContext.ADAPTER.redact(builder.series_context);
       builder.clearUnknownFields();
       return builder.build();
     }

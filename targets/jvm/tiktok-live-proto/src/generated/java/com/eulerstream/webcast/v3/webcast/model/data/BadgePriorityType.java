@@ -11,15 +11,27 @@ import java.lang.Override;
 public enum BadgePriorityType implements WireEnum {
   BADGE_PRIORITY_TYPE_UNKNOWN(0),
 
+  BADGE_PRIORITY_TYPE_UNKNOWN_1B758C8A(0),
+
   STRONG_RELATION(10),
+
+  BADGE_PRIORITY_TYPE_STRONG_RELATION(10),
 
   PLATFORM(20),
 
+  BADGE_PRIORITY_TYPE_PLATFORM(20),
+
   RELATION(30),
+
+  BADGE_PRIORITY_TYPE_RELATION(30),
 
   ACTIVITY(40),
 
-  RANK_LIST(50);
+  BADGE_PRIORITY_TYPE_ACTIVITY(40),
+
+  RANK_LIST(50),
+
+  BADGE_PRIORITY_TYPE_RANK_LIST(50);
 
   public static final ProtoAdapter<BadgePriorityType> ADAPTER = new ProtoAdapter_BadgePriorityType();
 

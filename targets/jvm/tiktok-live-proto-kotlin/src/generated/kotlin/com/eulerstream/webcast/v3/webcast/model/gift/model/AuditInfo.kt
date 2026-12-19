@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.gift.model
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.Goal_AuditInfo_AuditTaskType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -39,12 +40,13 @@ public class AuditInfo(
   public val violation_id: Long = 0L,
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.Goal_AuditInfo_AuditTaskType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "taskType",
     schemaIndex = 1,
   )
-  public val task_type: Int = 0,
+  public val task_type:
+      Goal_AuditInfo_AuditTaskType = Goal_AuditInfo_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<AuditInfo, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -82,7 +84,7 @@ public class AuditInfo(
 
   public fun copy(
     violation_id: Long = this.violation_id,
-    task_type: Int = this.task_type,
+    task_type: Goal_AuditInfo_AuditTaskType = this.task_type,
     unknownFields: ByteString = this.unknownFields,
   ): AuditInfo = AuditInfo(violation_id, task_type, unknownFields)
 
@@ -101,8 +103,8 @@ public class AuditInfo(
         if (value.violation_id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(1, value.violation_id)
         }
-        if (value.task_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.task_type)
+        if (value.task_type != com.eulerstream.webcast.v3.webcast.model.`data`.Goal_AuditInfo_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT) {
+          size += Goal_AuditInfo_AuditTaskType.ADAPTER.encodedSizeWithTag(2, value.task_type)
         }
         return size
       }
@@ -111,16 +113,16 @@ public class AuditInfo(
         if (value.violation_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 1, value.violation_id)
         }
-        if (value.task_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.task_type)
+        if (value.task_type != com.eulerstream.webcast.v3.webcast.model.`data`.Goal_AuditInfo_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT) {
+          Goal_AuditInfo_AuditTaskType.ADAPTER.encodeWithTag(writer, 2, value.task_type)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: AuditInfo) {
         writer.writeBytes(value.unknownFields)
-        if (value.task_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.task_type)
+        if (value.task_type != com.eulerstream.webcast.v3.webcast.model.`data`.Goal_AuditInfo_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT) {
+          Goal_AuditInfo_AuditTaskType.ADAPTER.encodeWithTag(writer, 2, value.task_type)
         }
         if (value.violation_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 1, value.violation_id)
@@ -129,11 +131,15 @@ public class AuditInfo(
 
       override fun decode(reader: ProtoReader): AuditInfo {
         var violation_id: Long = 0L
-        var task_type: Int = 0
+        var task_type: Goal_AuditInfo_AuditTaskType = Goal_AuditInfo_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> violation_id = ProtoAdapter.INT64.decode(reader)
-            2 -> task_type = ProtoAdapter.INT32.decode(reader)
+            2 -> try {
+              task_type = Goal_AuditInfo_AuditTaskType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

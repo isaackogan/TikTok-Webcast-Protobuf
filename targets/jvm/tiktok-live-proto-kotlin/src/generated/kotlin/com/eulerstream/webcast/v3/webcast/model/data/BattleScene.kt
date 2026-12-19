@@ -21,6 +21,7 @@ public enum class BattleScene(
 ) : WireEnum {
   BATTLE_SCENE_NORMAL(0),
   TEAM_PAIR(1),
+  DIRECT_BATTLE(2),
   ;
 
   public companion object {
@@ -37,6 +38,7 @@ public enum class BattleScene(
     public fun fromValue(`value`: Int): BattleScene? = when (`value`) {
       0 -> BATTLE_SCENE_NORMAL
       1 -> TEAM_PAIR
+      2 -> DIRECT_BATTLE
       else -> null
     }
   }

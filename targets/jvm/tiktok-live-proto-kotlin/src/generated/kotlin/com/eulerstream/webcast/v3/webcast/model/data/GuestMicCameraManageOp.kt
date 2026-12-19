@@ -24,6 +24,8 @@ public enum class GuestMicCameraManageOp(
   CLOSE_MIC(2),
   CLOSE_CAMERA(3),
   CLOSE_MIC_PUNISH(4),
+  CLOSE_ALL_MIC(5),
+  CLOSE_ALL_CAMERA(6),
   ;
 
   public companion object {
@@ -44,6 +46,8 @@ public enum class GuestMicCameraManageOp(
       2 -> CLOSE_MIC
       3 -> CLOSE_CAMERA
       4 -> CLOSE_MIC_PUNISH
+      5 -> CLOSE_ALL_MIC
+      6 -> CLOSE_ALL_CAMERA
       else -> null
     }
   }

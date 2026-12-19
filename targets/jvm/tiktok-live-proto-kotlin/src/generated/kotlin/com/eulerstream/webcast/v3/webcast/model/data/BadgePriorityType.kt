@@ -20,11 +20,17 @@ public enum class BadgePriorityType(
   override val `value`: Int,
 ) : WireEnum {
   BADGE_PRIORITY_TYPE_UNKNOWN(0),
+  BADGE_PRIORITY_TYPE_UNKNOWN_1B758C8A(0),
   STRONG_RELATION(10),
+  BADGE_PRIORITY_TYPE_STRONG_RELATION(10),
   PLATFORM(20),
+  BADGE_PRIORITY_TYPE_PLATFORM(20),
   RELATION(30),
+  BADGE_PRIORITY_TYPE_RELATION(30),
   ACTIVITY(40),
+  BADGE_PRIORITY_TYPE_ACTIVITY(40),
   RANK_LIST(50),
+  BADGE_PRIORITY_TYPE_RANK_LIST(50),
   ;
 
   public companion object {
@@ -40,11 +46,17 @@ public enum class BadgePriorityType(
     @JvmStatic
     public fun fromValue(`value`: Int): BadgePriorityType? = when (`value`) {
       0 -> BADGE_PRIORITY_TYPE_UNKNOWN
+      0 -> BADGE_PRIORITY_TYPE_UNKNOWN_1B758C8A
       10 -> STRONG_RELATION
+      10 -> BADGE_PRIORITY_TYPE_STRONG_RELATION
       20 -> PLATFORM
+      20 -> BADGE_PRIORITY_TYPE_PLATFORM
       30 -> RELATION
+      30 -> BADGE_PRIORITY_TYPE_RELATION
       40 -> ACTIVITY
+      40 -> BADGE_PRIORITY_TYPE_ACTIVITY
       50 -> RANK_LIST
+      50 -> BADGE_PRIORITY_TYPE_RANK_LIST
       else -> null
     }
   }

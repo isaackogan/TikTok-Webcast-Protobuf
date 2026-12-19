@@ -21,6 +21,7 @@ public enum class LinkMicBattlePunishFinish_Reason(
 ) : WireEnum {
   TIME_UP(0),
   CUT_SHORT(1),
+  CUT_SHORT_REMATCH_RECOMMEND(2),
   ;
 
   public companion object {
@@ -38,6 +39,7 @@ public enum class LinkMicBattlePunishFinish_Reason(
     public fun fromValue(`value`: Int): LinkMicBattlePunishFinish_Reason? = when (`value`) {
       0 -> TIME_UP
       1 -> CUT_SHORT
+      2 -> CUT_SHORT_REMATCH_RECOMMEND
       else -> null
     }
   }

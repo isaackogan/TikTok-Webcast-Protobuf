@@ -20,8 +20,11 @@ public enum class UnionAnimationInfoType(
   override val `value`: Int,
 ) : WireEnum {
   NO_UNION_ANIMATION(0),
+  UNION_ANIMATION_INFO_TYPE_NO_UNION_ANIMATION(0),
   LOOP(1),
+  UNION_ANIMATION_INFO_TYPE_LOOP(1),
   LOCK(2),
+  UNION_ANIMATION_INFO_TYPE_LOCK(2),
   ;
 
   public companion object {
@@ -38,8 +41,11 @@ public enum class UnionAnimationInfoType(
     @JvmStatic
     public fun fromValue(`value`: Int): UnionAnimationInfoType? = when (`value`) {
       0 -> NO_UNION_ANIMATION
+      0 -> UNION_ANIMATION_INFO_TYPE_NO_UNION_ANIMATION
       1 -> LOOP
+      1 -> UNION_ANIMATION_INFO_TYPE_LOOP
       2 -> LOCK
+      2 -> UNION_ANIMATION_INFO_TYPE_LOCK
       else -> null
     }
   }

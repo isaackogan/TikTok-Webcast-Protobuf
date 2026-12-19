@@ -4,10 +4,13 @@ package com.eulerstream.webcast.v3.webcast.model.message;
 
 import com.eulerstream.webcast.v3.webcast.im.LinkMicArmies_TriggerReason;
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel;
+import com.eulerstream.webcast.v3.webcast.model.data.MultiplierType;
 import com.eulerstream.webcast.v3.webcast.model.live.match.BattleEffectInfos;
 import com.eulerstream.webcast.v3.webcast.model.live.match.BattleTeamUserArmies;
 import com.eulerstream.webcast.v3.webcast.model.live.match.EnigmaBattleExtraInfo;
 import com.eulerstream.webcast.v3.webcast.model.live.match.HighScoreControlCfg;
+import com.eulerstream.webcast.v3.webcast.model.live.match.MatchProgressBarEffectInfo;
+import com.eulerstream.webcast.v3.webcast.model.live.match.MatchProgressBarGiftEffect;
 import com.eulerstream.webcast.v3.webcast.model.message.battle.BattleSetting;
 import com.eulerstream.webcast.v3.webcast.model.message.battle.BattleUserArmies;
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData;
@@ -206,11 +209,27 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
 
   @WireField(
       tag = 22,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.MultiplierType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "multiplierType"
   )
-  public final int multiplier_type;
+  public final MultiplierType multiplier_type;
+
+  @WireField(
+      tag = 23,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.MatchProgressBarEffectInfo#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "matchProgressBarEffect"
+  )
+  public final MatchProgressBarEffectInfo match_progress_bar_effect;
+
+  @WireField(
+      tag = 24,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.live.match.MatchProgressBarGiftEffect#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "progressBarGiftEffect"
+  )
+  public final MatchProgressBarGiftEffect progress_bar_gift_effect;
 
   public WebcastLinkMicArmies(Builder builder, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
@@ -241,7 +260,12 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
     this.fuzzy_display_config_v2 = builder.fuzzy_display_config_v2;
     this.effect_infos = builder.effect_infos;
     this.enigma_battle_extra_info = builder.enigma_battle_extra_info;
+    if (builder.multiplier_type == null) {
+      throw new IllegalArgumentException("builder.multiplier_type == null");
+    }
     this.multiplier_type = builder.multiplier_type;
+    this.match_progress_bar_effect = builder.match_progress_bar_effect;
+    this.progress_bar_gift_effect = builder.progress_bar_gift_effect;
   }
 
   @Override
@@ -269,6 +293,8 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
     builder.effect_infos = effect_infos;
     builder.enigma_battle_extra_info = enigma_battle_extra_info;
     builder.multiplier_type = multiplier_type;
+    builder.match_progress_bar_effect = match_progress_bar_effect;
+    builder.progress_bar_gift_effect = progress_bar_gift_effect;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -300,7 +326,9 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
         && Internal.equals(fuzzy_display_config_v2, o.fuzzy_display_config_v2)
         && Internal.equals(effect_infos, o.effect_infos)
         && Internal.equals(enigma_battle_extra_info, o.enigma_battle_extra_info)
-        && Internal.equals(multiplier_type, o.multiplier_type);
+        && Internal.equals(multiplier_type, o.multiplier_type)
+        && Internal.equals(match_progress_bar_effect, o.match_progress_bar_effect)
+        && Internal.equals(progress_bar_gift_effect, o.progress_bar_gift_effect);
   }
 
   @Override
@@ -329,7 +357,9 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
       result = result * 37 + (fuzzy_display_config_v2 != null ? fuzzy_display_config_v2.hashCode() : 0);
       result = result * 37 + (effect_infos != null ? effect_infos.hashCode() : 0);
       result = result * 37 + (enigma_battle_extra_info != null ? enigma_battle_extra_info.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(multiplier_type);
+      result = result * 37 + (multiplier_type != null ? multiplier_type.hashCode() : 0);
+      result = result * 37 + (match_progress_bar_effect != null ? match_progress_bar_effect.hashCode() : 0);
+      result = result * 37 + (progress_bar_gift_effect != null ? progress_bar_gift_effect.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -359,7 +389,9 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
     if (fuzzy_display_config_v2 != null) builder.append(", fuzzy_display_config_v2=").append(fuzzy_display_config_v2);
     if (effect_infos != null) builder.append(", effect_infos=").append(effect_infos);
     if (enigma_battle_extra_info != null) builder.append(", enigma_battle_extra_info=").append(enigma_battle_extra_info);
-    builder.append(", multiplier_type=").append(multiplier_type);
+    if (multiplier_type != null) builder.append(", multiplier_type=").append(multiplier_type);
+    if (match_progress_bar_effect != null) builder.append(", match_progress_bar_effect=").append(match_progress_bar_effect);
+    if (progress_bar_gift_effect != null) builder.append(", progress_bar_gift_effect=").append(progress_bar_gift_effect);
     return builder.replace(0, 2, "WebcastLinkMicArmies{").append('}').toString();
   }
 
@@ -406,7 +438,11 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
 
     public EnigmaBattleExtraInfo enigma_battle_extra_info;
 
-    public int multiplier_type;
+    public MultiplierType multiplier_type;
+
+    public MatchProgressBarEffectInfo match_progress_bar_effect;
+
+    public MatchProgressBarGiftEffect progress_bar_gift_effect;
 
     public Builder() {
       battle_id = 0L;
@@ -424,7 +460,7 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
       trigger_critical_strike = false;
       has_team_match_mvp_sfx = false;
       log_id = "";
-      multiplier_type = 0;
+      multiplier_type = MultiplierType.MULTIPLIER_UNKNOWN;
     }
 
     public Builder common(CommonMessageData common) {
@@ -534,8 +570,18 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
       return this;
     }
 
-    public Builder multiplier_type(int multiplier_type) {
+    public Builder multiplier_type(MultiplierType multiplier_type) {
       this.multiplier_type = multiplier_type;
+      return this;
+    }
+
+    public Builder match_progress_bar_effect(MatchProgressBarEffectInfo match_progress_bar_effect) {
+      this.match_progress_bar_effect = match_progress_bar_effect;
+      return this;
+    }
+
+    public Builder progress_bar_gift_effect(MatchProgressBarGiftEffect progress_bar_gift_effect) {
+      this.progress_bar_gift_effect = progress_bar_gift_effect;
       return this;
     }
 
@@ -614,8 +660,14 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
       if (!Objects.equals(value.enigma_battle_extra_info, null)) {
         result += EnigmaBattleExtraInfo.ADAPTER.encodedSizeWithTag(21, value.enigma_battle_extra_info);
       }
-      if (!Objects.equals(value.multiplier_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(22, value.multiplier_type);
+      if (!Objects.equals(value.multiplier_type, MultiplierType.MULTIPLIER_UNKNOWN)) {
+        result += MultiplierType.ADAPTER.encodedSizeWithTag(22, value.multiplier_type);
+      }
+      if (!Objects.equals(value.match_progress_bar_effect, null)) {
+        result += MatchProgressBarEffectInfo.ADAPTER.encodedSizeWithTag(23, value.match_progress_bar_effect);
+      }
+      if (!Objects.equals(value.progress_bar_gift_effect, null)) {
+        result += MatchProgressBarGiftEffect.ADAPTER.encodedSizeWithTag(24, value.progress_bar_gift_effect);
       }
       result += value.unknownFields().size();
       return result;
@@ -644,14 +696,18 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
       if (!Objects.equals(value.fuzzy_display_config_v2, null)) HighScoreControlCfg.ADAPTER.encodeWithTag(writer, 19, value.fuzzy_display_config_v2);
       if (!Objects.equals(value.effect_infos, null)) BattleEffectInfos.ADAPTER.encodeWithTag(writer, 20, value.effect_infos);
       if (!Objects.equals(value.enigma_battle_extra_info, null)) EnigmaBattleExtraInfo.ADAPTER.encodeWithTag(writer, 21, value.enigma_battle_extra_info);
-      if (!Objects.equals(value.multiplier_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 22, value.multiplier_type);
+      if (!Objects.equals(value.multiplier_type, MultiplierType.MULTIPLIER_UNKNOWN)) MultiplierType.ADAPTER.encodeWithTag(writer, 22, value.multiplier_type);
+      if (!Objects.equals(value.match_progress_bar_effect, null)) MatchProgressBarEffectInfo.ADAPTER.encodeWithTag(writer, 23, value.match_progress_bar_effect);
+      if (!Objects.equals(value.progress_bar_gift_effect, null)) MatchProgressBarGiftEffect.ADAPTER.encodeWithTag(writer, 24, value.progress_bar_gift_effect);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, WebcastLinkMicArmies value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.multiplier_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 22, value.multiplier_type);
+      if (!Objects.equals(value.progress_bar_gift_effect, null)) MatchProgressBarGiftEffect.ADAPTER.encodeWithTag(writer, 24, value.progress_bar_gift_effect);
+      if (!Objects.equals(value.match_progress_bar_effect, null)) MatchProgressBarEffectInfo.ADAPTER.encodeWithTag(writer, 23, value.match_progress_bar_effect);
+      if (!Objects.equals(value.multiplier_type, MultiplierType.MULTIPLIER_UNKNOWN)) MultiplierType.ADAPTER.encodeWithTag(writer, 22, value.multiplier_type);
       if (!Objects.equals(value.enigma_battle_extra_info, null)) EnigmaBattleExtraInfo.ADAPTER.encodeWithTag(writer, 21, value.enigma_battle_extra_info);
       if (!Objects.equals(value.effect_infos, null)) BattleEffectInfos.ADAPTER.encodeWithTag(writer, 20, value.effect_infos);
       if (!Objects.equals(value.fuzzy_display_config_v2, null)) HighScoreControlCfg.ADAPTER.encodeWithTag(writer, 19, value.fuzzy_display_config_v2);
@@ -709,7 +765,16 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
           case 19: builder.fuzzy_display_config_v2(HighScoreControlCfg.ADAPTER.decode(reader)); break;
           case 20: builder.effect_infos(BattleEffectInfos.ADAPTER.decode(reader)); break;
           case 21: builder.enigma_battle_extra_info(EnigmaBattleExtraInfo.ADAPTER.decode(reader)); break;
-          case 22: builder.multiplier_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 22: {
+            try {
+              builder.multiplier_type(MultiplierType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 23: builder.match_progress_bar_effect(MatchProgressBarEffectInfo.ADAPTER.decode(reader)); break;
+          case 24: builder.progress_bar_gift_effect(MatchProgressBarGiftEffect.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }
@@ -730,6 +795,8 @@ public final class WebcastLinkMicArmies extends Message<WebcastLinkMicArmies, We
       if (builder.fuzzy_display_config_v2 != null) builder.fuzzy_display_config_v2 = HighScoreControlCfg.ADAPTER.redact(builder.fuzzy_display_config_v2);
       if (builder.effect_infos != null) builder.effect_infos = BattleEffectInfos.ADAPTER.redact(builder.effect_infos);
       if (builder.enigma_battle_extra_info != null) builder.enigma_battle_extra_info = EnigmaBattleExtraInfo.ADAPTER.redact(builder.enigma_battle_extra_info);
+      if (builder.match_progress_bar_effect != null) builder.match_progress_bar_effect = MatchProgressBarEffectInfo.ADAPTER.redact(builder.match_progress_bar_effect);
+      if (builder.progress_bar_gift_effect != null) builder.progress_bar_gift_effect = MatchProgressBarGiftEffect.ADAPTER.redact(builder.progress_bar_gift_effect);
       builder.clearUnknownFields();
       return builder.build();
     }

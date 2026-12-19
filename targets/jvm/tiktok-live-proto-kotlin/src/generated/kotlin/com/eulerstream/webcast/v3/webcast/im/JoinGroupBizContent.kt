@@ -12,7 +12,10 @@ import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.CohostABInfo
 import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.CohostTopic
 import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.RivalsGameTag
 import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.TagV2
+import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.audience.PreferenceMatchOutcome
 import com.eulerstream.webcast.v3.webcast.model.`data`.CohostLayoutMode
+import com.eulerstream.webcast.v3.webcast.model.`data`.ForceInsertType
+import com.eulerstream.webcast.v3.webcast.model.`data`.MatchPreferenceTag
 import com.eulerstream.webcast.v3.webcast.model.message.PerceptionDialogInfo
 import com.eulerstream.webcast.v3.webcast.model.message.PunishEventInfo
 import com.squareup.wire.FieldEncoding
@@ -37,6 +40,7 @@ import kotlin.Long
 import kotlin.Nothing
 import kotlin.String
 import kotlin.Suppress
+import kotlin.collections.List
 import kotlin.collections.Map
 import kotlin.lazy
 import okio.ByteString
@@ -123,12 +127,13 @@ public class JoinGroupBizContent(
   ab_infos: Map<Long, CohostABInfo> = emptyMap(),
   @field:WireField(
     tag = 13,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.MatchPreferenceTag#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "matchedPreferenceTag",
     schemaIndex = 11,
   )
-  public val matched_preference_tag: Int = 0,
+  public val matched_preference_tag:
+      MatchPreferenceTag = MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED,
   @field:WireField(
     tag = 14,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -137,12 +142,29 @@ public class JoinGroupBizContent(
     schemaIndex = 12,
   )
   public val join_session_id: String = "",
+  preference_outcomes: List<PreferenceMatchOutcome> = emptyList(),
+  @field:WireField(
+    tag = 16,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.ForceInsertType#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "forceInsertType",
+    schemaIndex = 14,
+  )
+  public val force_insert_type: ForceInsertType = ForceInsertType.FORCE_INSERT_TYPE_NONE,
+  @field:WireField(
+    tag = 17,
+    adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "isMissedInvite",
+    schemaIndex = 15,
+  )
+  public val is_missed_invite: Boolean = false,
   @field:WireField(
     tag = 101,
     adapter = "com.eulerstream.webcast.v3.webcast.im.JoinGroupMessageExtra#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "joinGroupMsgExtra",
-    schemaIndex = 13,
+    schemaIndex = 16,
   )
   public val join_group_msg_extra: JoinGroupMessageExtra? = null,
   unknownFields: ByteString = ByteString.EMPTY,
@@ -155,6 +177,16 @@ public class JoinGroupBizContent(
     schemaIndex = 10,
   )
   public val ab_infos: Map<Long, CohostABInfo> = immutableCopyOf("ab_infos", ab_infos)
+
+  @field:WireField(
+    tag = 15,
+    adapter = "com.eulerstream.webcast.v3.webcast.chatroom.model.interact.audience.PreferenceMatchOutcome#ADAPTER",
+    label = WireField.Label.REPEATED,
+    jsonName = "preferenceOutcomes",
+    schemaIndex = 13,
+  )
+  public val preference_outcomes: List<PreferenceMatchOutcome> =
+      immutableCopyOf("preference_outcomes", preference_outcomes)
 
   @Deprecated(
     message = "Shouldn't be used in Kotlin",
@@ -179,6 +211,9 @@ public class JoinGroupBizContent(
     if (ab_infos != other.ab_infos) return false
     if (matched_preference_tag != other.matched_preference_tag) return false
     if (join_session_id != other.join_session_id) return false
+    if (preference_outcomes != other.preference_outcomes) return false
+    if (force_insert_type != other.force_insert_type) return false
+    if (is_missed_invite != other.is_missed_invite) return false
     if (join_group_msg_extra != other.join_group_msg_extra) return false
     return true
   }
@@ -200,6 +235,9 @@ public class JoinGroupBizContent(
       result = result * 37 + ab_infos.hashCode()
       result = result * 37 + matched_preference_tag.hashCode()
       result = result * 37 + join_session_id.hashCode()
+      result = result * 37 + preference_outcomes.hashCode()
+      result = result * 37 + force_insert_type.hashCode()
+      result = result * 37 + is_missed_invite.hashCode()
       result = result * 37 + (join_group_msg_extra?.hashCode() ?: 0)
       super.hashCode = result
     }
@@ -221,6 +259,9 @@ public class JoinGroupBizContent(
     if (ab_infos.isNotEmpty()) result += """ab_infos=$ab_infos"""
     result += """matched_preference_tag=$matched_preference_tag"""
     result += """join_session_id=${sanitize(join_session_id)}"""
+    if (preference_outcomes.isNotEmpty()) result += """preference_outcomes=$preference_outcomes"""
+    result += """force_insert_type=$force_insert_type"""
+    result += """is_missed_invite=$is_missed_invite"""
     if (join_group_msg_extra != null) result += """join_group_msg_extra=$join_group_msg_extra"""
     return result.joinToString(prefix = "JoinGroupBizContent{", separator = ", ", postfix = "}")
   }
@@ -237,11 +278,14 @@ public class JoinGroupBizContent(
     game_tag: RivalsGameTag? = this.game_tag,
     new_user_education: String = this.new_user_education,
     ab_infos: Map<Long, CohostABInfo> = this.ab_infos,
-    matched_preference_tag: Int = this.matched_preference_tag,
+    matched_preference_tag: MatchPreferenceTag = this.matched_preference_tag,
     join_session_id: String = this.join_session_id,
+    preference_outcomes: List<PreferenceMatchOutcome> = this.preference_outcomes,
+    force_insert_type: ForceInsertType = this.force_insert_type,
+    is_missed_invite: Boolean = this.is_missed_invite,
     join_group_msg_extra: JoinGroupMessageExtra? = this.join_group_msg_extra,
     unknownFields: ByteString = this.unknownFields,
-  ): JoinGroupBizContent = JoinGroupBizContent(from_room_age_restricted, from_tag, dialog, punish_info, topic_info, algo_request_id, cohost_layout_mode, tag, game_tag, new_user_education, ab_infos, matched_preference_tag, join_session_id, join_group_msg_extra, unknownFields)
+  ): JoinGroupBizContent = JoinGroupBizContent(from_room_age_restricted, from_tag, dialog, punish_info, topic_info, algo_request_id, cohost_layout_mode, tag, game_tag, new_user_education, ab_infos, matched_preference_tag, join_session_id, preference_outcomes, force_insert_type, is_missed_invite, join_group_msg_extra, unknownFields)
 
   public companion object {
     @JvmField
@@ -290,11 +334,18 @@ public class JoinGroupBizContent(
           size += ProtoAdapter.STRING.encodedSizeWithTag(11, value.new_user_education)
         }
         size += ab_infosAdapter.encodedSizeWithTag(12, value.ab_infos)
-        if (value.matched_preference_tag != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(13, value.matched_preference_tag)
+        if (value.matched_preference_tag != com.eulerstream.webcast.v3.webcast.model.`data`.MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED) {
+          size += MatchPreferenceTag.ADAPTER.encodedSizeWithTag(13, value.matched_preference_tag)
         }
         if (value.join_session_id != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(14, value.join_session_id)
+        }
+        size += PreferenceMatchOutcome.ADAPTER.asRepeated().encodedSizeWithTag(15, value.preference_outcomes)
+        if (value.force_insert_type != com.eulerstream.webcast.v3.webcast.model.`data`.ForceInsertType.FORCE_INSERT_TYPE_NONE) {
+          size += ForceInsertType.ADAPTER.encodedSizeWithTag(16, value.force_insert_type)
+        }
+        if (value.is_missed_invite != false) {
+          size += ProtoAdapter.BOOL.encodedSizeWithTag(17, value.is_missed_invite)
         }
         if (value.join_group_msg_extra != null) {
           size += JoinGroupMessageExtra.ADAPTER.encodedSizeWithTag(101, value.join_group_msg_extra)
@@ -334,11 +385,18 @@ public class JoinGroupBizContent(
           ProtoAdapter.STRING.encodeWithTag(writer, 11, value.new_user_education)
         }
         ab_infosAdapter.encodeWithTag(writer, 12, value.ab_infos)
-        if (value.matched_preference_tag != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 13, value.matched_preference_tag)
+        if (value.matched_preference_tag != com.eulerstream.webcast.v3.webcast.model.`data`.MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED) {
+          MatchPreferenceTag.ADAPTER.encodeWithTag(writer, 13, value.matched_preference_tag)
         }
         if (value.join_session_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 14, value.join_session_id)
+        }
+        PreferenceMatchOutcome.ADAPTER.asRepeated().encodeWithTag(writer, 15, value.preference_outcomes)
+        if (value.force_insert_type != com.eulerstream.webcast.v3.webcast.model.`data`.ForceInsertType.FORCE_INSERT_TYPE_NONE) {
+          ForceInsertType.ADAPTER.encodeWithTag(writer, 16, value.force_insert_type)
+        }
+        if (value.is_missed_invite != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 17, value.is_missed_invite)
         }
         if (value.join_group_msg_extra != null) {
           JoinGroupMessageExtra.ADAPTER.encodeWithTag(writer, 101, value.join_group_msg_extra)
@@ -351,11 +409,18 @@ public class JoinGroupBizContent(
         if (value.join_group_msg_extra != null) {
           JoinGroupMessageExtra.ADAPTER.encodeWithTag(writer, 101, value.join_group_msg_extra)
         }
+        if (value.is_missed_invite != false) {
+          ProtoAdapter.BOOL.encodeWithTag(writer, 17, value.is_missed_invite)
+        }
+        if (value.force_insert_type != com.eulerstream.webcast.v3.webcast.model.`data`.ForceInsertType.FORCE_INSERT_TYPE_NONE) {
+          ForceInsertType.ADAPTER.encodeWithTag(writer, 16, value.force_insert_type)
+        }
+        PreferenceMatchOutcome.ADAPTER.asRepeated().encodeWithTag(writer, 15, value.preference_outcomes)
         if (value.join_session_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 14, value.join_session_id)
         }
-        if (value.matched_preference_tag != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 13, value.matched_preference_tag)
+        if (value.matched_preference_tag != com.eulerstream.webcast.v3.webcast.model.`data`.MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED) {
+          MatchPreferenceTag.ADAPTER.encodeWithTag(writer, 13, value.matched_preference_tag)
         }
         ab_infosAdapter.encodeWithTag(writer, 12, value.ab_infos)
         if (value.new_user_education != "") {
@@ -402,8 +467,11 @@ public class JoinGroupBizContent(
         var game_tag: RivalsGameTag? = null
         var new_user_education: String = ""
         val ab_infos = mutableMapOf<Long, CohostABInfo>()
-        var matched_preference_tag: Int = 0
+        var matched_preference_tag: MatchPreferenceTag = MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED
         var join_session_id: String = ""
+        val preference_outcomes = mutableListOf<PreferenceMatchOutcome>()
+        var force_insert_type: ForceInsertType = ForceInsertType.FORCE_INSERT_TYPE_NONE
+        var is_missed_invite: Boolean = false
         var join_group_msg_extra: JoinGroupMessageExtra? = null
         val unknownFields = reader.forEachTag { tag_ ->
           when (tag_) {
@@ -422,8 +490,19 @@ public class JoinGroupBizContent(
             9 -> game_tag = RivalsGameTag.ADAPTER.decode(reader)
             11 -> new_user_education = ProtoAdapter.STRING.decode(reader)
             12 -> ab_infos.putAll(ab_infosAdapter.decode(reader))
-            13 -> matched_preference_tag = ProtoAdapter.INT32.decode(reader)
+            13 -> try {
+              matched_preference_tag = MatchPreferenceTag.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag_, FieldEncoding.VARINT, e.value.toLong())
+            }
             14 -> join_session_id = ProtoAdapter.STRING.decode(reader)
+            15 -> preference_outcomes.add(PreferenceMatchOutcome.ADAPTER.decode(reader))
+            16 -> try {
+              force_insert_type = ForceInsertType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag_, FieldEncoding.VARINT, e.value.toLong())
+            }
+            17 -> is_missed_invite = ProtoAdapter.BOOL.decode(reader)
             101 -> join_group_msg_extra = JoinGroupMessageExtra.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag_)
           }
@@ -442,6 +521,9 @@ public class JoinGroupBizContent(
           ab_infos = ab_infos,
           matched_preference_tag = matched_preference_tag,
           join_session_id = join_session_id,
+          preference_outcomes = preference_outcomes,
+          force_insert_type = force_insert_type,
+          is_missed_invite = is_missed_invite,
           join_group_msg_extra = join_group_msg_extra,
           unknownFields = unknownFields
         )
@@ -455,6 +537,7 @@ public class JoinGroupBizContent(
         tag = value.tag?.let(TagV2.ADAPTER::redact),
         game_tag = value.game_tag?.let(RivalsGameTag.ADAPTER::redact),
         ab_infos = value.ab_infos.redactElements(CohostABInfo.ADAPTER),
+        preference_outcomes = value.preference_outcomes.redactElements(PreferenceMatchOutcome.ADAPTER),
         join_group_msg_extra = value.join_group_msg_extra?.let(JoinGroupMessageExtra.ADAPTER::redact),
         unknownFields = ByteString.EMPTY
       )

@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.gift.model
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.DistributionStrategy_ResourceType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -39,12 +40,13 @@ public class DistributionStrategy(
   public val asset_base: AssetBase? = null,
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.DistributionStrategy_ResourceType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "resourceType",
     schemaIndex = 1,
   )
-  public val resource_type: Int = 0,
+  public val resource_type:
+      DistributionStrategy_ResourceType = DistributionStrategy_ResourceType.RESOURCE_TYPE_UNKNOWN,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<DistributionStrategy, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -82,7 +84,7 @@ public class DistributionStrategy(
 
   public fun copy(
     asset_base: AssetBase? = this.asset_base,
-    resource_type: Int = this.resource_type,
+    resource_type: DistributionStrategy_ResourceType = this.resource_type,
     unknownFields: ByteString = this.unknownFields,
   ): DistributionStrategy = DistributionStrategy(asset_base, resource_type, unknownFields)
 
@@ -102,8 +104,8 @@ public class DistributionStrategy(
         if (value.asset_base != null) {
           size += AssetBase.ADAPTER.encodedSizeWithTag(1, value.asset_base)
         }
-        if (value.resource_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.resource_type)
+        if (value.resource_type != com.eulerstream.webcast.v3.webcast.model.`data`.DistributionStrategy_ResourceType.RESOURCE_TYPE_UNKNOWN) {
+          size += DistributionStrategy_ResourceType.ADAPTER.encodedSizeWithTag(2, value.resource_type)
         }
         return size
       }
@@ -112,16 +114,16 @@ public class DistributionStrategy(
         if (value.asset_base != null) {
           AssetBase.ADAPTER.encodeWithTag(writer, 1, value.asset_base)
         }
-        if (value.resource_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.resource_type)
+        if (value.resource_type != com.eulerstream.webcast.v3.webcast.model.`data`.DistributionStrategy_ResourceType.RESOURCE_TYPE_UNKNOWN) {
+          DistributionStrategy_ResourceType.ADAPTER.encodeWithTag(writer, 2, value.resource_type)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: DistributionStrategy) {
         writer.writeBytes(value.unknownFields)
-        if (value.resource_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.resource_type)
+        if (value.resource_type != com.eulerstream.webcast.v3.webcast.model.`data`.DistributionStrategy_ResourceType.RESOURCE_TYPE_UNKNOWN) {
+          DistributionStrategy_ResourceType.ADAPTER.encodeWithTag(writer, 2, value.resource_type)
         }
         if (value.asset_base != null) {
           AssetBase.ADAPTER.encodeWithTag(writer, 1, value.asset_base)
@@ -130,11 +132,15 @@ public class DistributionStrategy(
 
       override fun decode(reader: ProtoReader): DistributionStrategy {
         var asset_base: AssetBase? = null
-        var resource_type: Int = 0
+        var resource_type: DistributionStrategy_ResourceType = DistributionStrategy_ResourceType.RESOURCE_TYPE_UNKNOWN
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> asset_base = AssetBase.ADAPTER.decode(reader)
-            2 -> resource_type = ProtoAdapter.INT32.decode(reader)
+            2 -> try {
+              resource_type = DistributionStrategy_ResourceType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

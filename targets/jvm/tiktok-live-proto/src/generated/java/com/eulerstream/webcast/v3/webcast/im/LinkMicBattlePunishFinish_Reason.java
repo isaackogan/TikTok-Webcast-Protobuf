@@ -11,7 +11,9 @@ import java.lang.Override;
 public enum LinkMicBattlePunishFinish_Reason implements WireEnum {
   TIME_UP(0),
 
-  CUT_SHORT(1);
+  CUT_SHORT(1),
+
+  CUT_SHORT_REMATCH_RECOMMEND(2);
 
   public static final ProtoAdapter<LinkMicBattlePunishFinish_Reason> ADAPTER = new ProtoAdapter_LinkMicBattlePunishFinish_Reason();
 
@@ -28,6 +30,7 @@ public enum LinkMicBattlePunishFinish_Reason implements WireEnum {
     switch (value) {
       case 0: return TIME_UP;
       case 1: return CUT_SHORT;
+      case 2: return CUT_SHORT_REMATCH_RECOMMEND;
       default: return null;
     }
   }

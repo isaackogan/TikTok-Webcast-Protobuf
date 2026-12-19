@@ -23,6 +23,9 @@ public enum class GamepadTaskType(
   PUBLISHER(1),
   EVENT(2),
   ORG(3),
+  CREATOR_CODE(4),
+  EXTERNAL_GAMEPAD(5),
+  INTERACTIVE_GAME(6),
   ;
 
   public companion object {
@@ -41,6 +44,9 @@ public enum class GamepadTaskType(
       1 -> PUBLISHER
       2 -> EVENT
       3 -> ORG
+      4 -> CREATOR_CODE
+      5 -> EXTERNAL_GAMEPAD
+      6 -> INTERACTIVE_GAME
       else -> null
     }
   }

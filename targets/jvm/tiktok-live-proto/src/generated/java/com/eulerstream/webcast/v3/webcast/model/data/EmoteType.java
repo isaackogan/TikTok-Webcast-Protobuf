@@ -11,9 +11,19 @@ import java.lang.Override;
 public enum EmoteType implements WireEnum {
   EMOTE_TYPE_NORMAL(0),
 
+  EMOTE_TYPE_NORMAL_7C29285F(0),
+
   WITH_STICKER(1),
 
-  EMOTE_TYPE_FANS(2);
+  EMOTE_TYPE_WITH_STICKER(1),
+
+  EMOTE_TYPE_FANS(2),
+
+  EMOTE_TYPE_FANS_9A0CF5ED(2),
+
+  EMOTE_TYPE_SUPER_FAN(3),
+
+  EMOTE_TYPE_SUPER_FAN_4D4F1D91(3);
 
   public static final ProtoAdapter<EmoteType> ADAPTER = new ProtoAdapter_EmoteType();
 
@@ -31,6 +41,7 @@ public enum EmoteType implements WireEnum {
       case 0: return EMOTE_TYPE_NORMAL;
       case 1: return WITH_STICKER;
       case 2: return EMOTE_TYPE_FANS;
+      case 3: return EMOTE_TYPE_SUPER_FAN;
       default: return null;
     }
   }

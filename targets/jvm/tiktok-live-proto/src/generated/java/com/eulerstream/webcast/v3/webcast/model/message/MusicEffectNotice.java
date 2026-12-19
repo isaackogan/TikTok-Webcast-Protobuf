@@ -2,6 +2,7 @@
 // Source: webcast.model.message.MusicEffectNotice in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.MusicEffectTier;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -28,11 +28,11 @@ public final class MusicEffectNotice extends Message<MusicEffectNotice, MusicEff
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.MusicEffectTier#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "effectTier"
   )
-  public final int effect_tier;
+  public final MusicEffectTier effect_tier;
 
   @WireField(
       tag = 2,
@@ -66,14 +66,17 @@ public final class MusicEffectNotice extends Message<MusicEffectNotice, MusicEff
   )
   public final long gift_price;
 
-  public MusicEffectNotice(int effect_tier, long to_anchor_id, long from_user_id, long gift_id,
-      long gift_price) {
+  public MusicEffectNotice(MusicEffectTier effect_tier, long to_anchor_id, long from_user_id,
+      long gift_id, long gift_price) {
     this(effect_tier, to_anchor_id, from_user_id, gift_id, gift_price, ByteString.EMPTY);
   }
 
-  public MusicEffectNotice(int effect_tier, long to_anchor_id, long from_user_id, long gift_id,
-      long gift_price, ByteString unknownFields) {
+  public MusicEffectNotice(MusicEffectTier effect_tier, long to_anchor_id, long from_user_id,
+      long gift_id, long gift_price, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (effect_tier == null) {
+      throw new IllegalArgumentException("effect_tier == null");
+    }
     this.effect_tier = effect_tier;
     this.to_anchor_id = to_anchor_id;
     this.from_user_id = from_user_id;
@@ -111,7 +114,7 @@ public final class MusicEffectNotice extends Message<MusicEffectNotice, MusicEff
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(effect_tier);
+      result = result * 37 + (effect_tier != null ? effect_tier.hashCode() : 0);
       result = result * 37 + Long.hashCode(to_anchor_id);
       result = result * 37 + Long.hashCode(from_user_id);
       result = result * 37 + Long.hashCode(gift_id);
@@ -124,7 +127,7 @@ public final class MusicEffectNotice extends Message<MusicEffectNotice, MusicEff
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", effect_tier=").append(effect_tier);
+    if (effect_tier != null) builder.append(", effect_tier=").append(effect_tier);
     builder.append(", to_anchor_id=").append(to_anchor_id);
     builder.append(", from_user_id=").append(from_user_id);
     builder.append(", gift_id=").append(gift_id);
@@ -133,7 +136,7 @@ public final class MusicEffectNotice extends Message<MusicEffectNotice, MusicEff
   }
 
   public static final class Builder extends Message.Builder<MusicEffectNotice, Builder> {
-    public int effect_tier;
+    public MusicEffectTier effect_tier;
 
     public long to_anchor_id;
 
@@ -144,14 +147,14 @@ public final class MusicEffectNotice extends Message<MusicEffectNotice, MusicEff
     public long gift_price;
 
     public Builder() {
-      effect_tier = 0;
+      effect_tier = MusicEffectTier.UNSPECIFIED;
       to_anchor_id = 0L;
       from_user_id = 0L;
       gift_id = 0L;
       gift_price = 0L;
     }
 
-    public Builder effect_tier(int effect_tier) {
+    public Builder effect_tier(MusicEffectTier effect_tier) {
       this.effect_tier = effect_tier;
       return this;
     }
@@ -190,8 +193,8 @@ public final class MusicEffectNotice extends Message<MusicEffectNotice, MusicEff
     @Override
     public int encodedSize(MusicEffectNotice value) {
       int result = 0;
-      if (!Objects.equals(value.effect_tier, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.effect_tier);
+      if (!Objects.equals(value.effect_tier, MusicEffectTier.UNSPECIFIED)) {
+        result += MusicEffectTier.ADAPTER.encodedSizeWithTag(1, value.effect_tier);
       }
       if (!Objects.equals(value.to_anchor_id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(2, value.to_anchor_id);
@@ -211,7 +214,7 @@ public final class MusicEffectNotice extends Message<MusicEffectNotice, MusicEff
 
     @Override
     public void encode(ProtoWriter writer, MusicEffectNotice value) throws IOException {
-      if (!Objects.equals(value.effect_tier, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.effect_tier);
+      if (!Objects.equals(value.effect_tier, MusicEffectTier.UNSPECIFIED)) MusicEffectTier.ADAPTER.encodeWithTag(writer, 1, value.effect_tier);
       if (!Objects.equals(value.to_anchor_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.to_anchor_id);
       if (!Objects.equals(value.from_user_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.from_user_id);
       if (!Objects.equals(value.gift_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.gift_id);
@@ -226,7 +229,7 @@ public final class MusicEffectNotice extends Message<MusicEffectNotice, MusicEff
       if (!Objects.equals(value.gift_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.gift_id);
       if (!Objects.equals(value.from_user_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.from_user_id);
       if (!Objects.equals(value.to_anchor_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.to_anchor_id);
-      if (!Objects.equals(value.effect_tier, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.effect_tier);
+      if (!Objects.equals(value.effect_tier, MusicEffectTier.UNSPECIFIED)) MusicEffectTier.ADAPTER.encodeWithTag(writer, 1, value.effect_tier);
     }
 
     @Override
@@ -235,7 +238,14 @@ public final class MusicEffectNotice extends Message<MusicEffectNotice, MusicEff
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.effect_tier(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.effect_tier(MusicEffectTier.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.to_anchor_id(ProtoAdapter.INT64.decode(reader)); break;
           case 3: builder.from_user_id(ProtoAdapter.INT64.decode(reader)); break;
           case 4: builder.gift_id(ProtoAdapter.INT64.decode(reader)); break;

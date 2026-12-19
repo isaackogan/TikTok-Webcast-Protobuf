@@ -17,7 +17,11 @@ public enum GuestMicCameraManageOp implements WireEnum {
 
   CLOSE_CAMERA(3),
 
-  CLOSE_MIC_PUNISH(4);
+  CLOSE_MIC_PUNISH(4),
+
+  CLOSE_ALL_MIC(5),
+
+  CLOSE_ALL_CAMERA(6);
 
   public static final ProtoAdapter<GuestMicCameraManageOp> ADAPTER = new ProtoAdapter_GuestMicCameraManageOp();
 
@@ -37,6 +41,8 @@ public enum GuestMicCameraManageOp implements WireEnum {
       case 2: return CLOSE_MIC;
       case 3: return CLOSE_CAMERA;
       case 4: return CLOSE_MIC_PUNISH;
+      case 5: return CLOSE_ALL_MIC;
+      case 6: return CLOSE_ALL_CAMERA;
       default: return null;
     }
   }

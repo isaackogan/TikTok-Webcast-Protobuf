@@ -20,7 +20,9 @@ public enum class HashtagNamespace(
   override val `value`: Int,
 ) : WireEnum {
   GLOBAL(0),
+  HASHTAG_NAMESPACE_GLOBAL(0),
   GAMING(1),
+  HASHTAG_NAMESPACE_GAMING(1),
   ;
 
   public companion object {
@@ -36,7 +38,9 @@ public enum class HashtagNamespace(
     @JvmStatic
     public fun fromValue(`value`: Int): HashtagNamespace? = when (`value`) {
       0 -> GLOBAL
+      0 -> HASHTAG_NAMESPACE_GLOBAL
       1 -> GAMING
+      1 -> HASHTAG_NAMESPACE_GAMING
       else -> null
     }
   }

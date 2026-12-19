@@ -12,7 +12,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,11 +26,11 @@ public final class BackgroundImageInfo extends Message<BackgroundImageInfo, Back
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.MultiGuestBackgroundImageInfoType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "infoType"
   )
-  public final int info_type;
+  public final MultiGuestBackgroundImageInfoType info_type;
 
   @WireField(
       tag = 2,
@@ -41,12 +40,16 @@ public final class BackgroundImageInfo extends Message<BackgroundImageInfo, Back
   )
   public final String image_info;
 
-  public BackgroundImageInfo(int info_type, String image_info) {
+  public BackgroundImageInfo(MultiGuestBackgroundImageInfoType info_type, String image_info) {
     this(info_type, image_info, ByteString.EMPTY);
   }
 
-  public BackgroundImageInfo(int info_type, String image_info, ByteString unknownFields) {
+  public BackgroundImageInfo(MultiGuestBackgroundImageInfoType info_type, String image_info,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (info_type == null) {
+      throw new IllegalArgumentException("info_type == null");
+    }
     this.info_type = info_type;
     if (image_info == null) {
       throw new IllegalArgumentException("image_info == null");
@@ -78,7 +81,7 @@ public final class BackgroundImageInfo extends Message<BackgroundImageInfo, Back
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(info_type);
+      result = result * 37 + (info_type != null ? info_type.hashCode() : 0);
       result = result * 37 + (image_info != null ? image_info.hashCode() : 0);
       super.hashCode = result;
     }
@@ -88,22 +91,22 @@ public final class BackgroundImageInfo extends Message<BackgroundImageInfo, Back
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", info_type=").append(info_type);
+    if (info_type != null) builder.append(", info_type=").append(info_type);
     if (image_info != null) builder.append(", image_info=").append(Internal.sanitize(image_info));
     return builder.replace(0, 2, "BackgroundImageInfo{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<BackgroundImageInfo, Builder> {
-    public int info_type;
+    public MultiGuestBackgroundImageInfoType info_type;
 
     public String image_info;
 
     public Builder() {
-      info_type = 0;
+      info_type = MultiGuestBackgroundImageInfoType.IMAGE_INFO_TYPE_UNKNOWN;
       image_info = "";
     }
 
-    public Builder info_type(int info_type) {
+    public Builder info_type(MultiGuestBackgroundImageInfoType info_type) {
       this.info_type = info_type;
       return this;
     }
@@ -127,8 +130,8 @@ public final class BackgroundImageInfo extends Message<BackgroundImageInfo, Back
     @Override
     public int encodedSize(BackgroundImageInfo value) {
       int result = 0;
-      if (!Objects.equals(value.info_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.info_type);
+      if (!Objects.equals(value.info_type, MultiGuestBackgroundImageInfoType.IMAGE_INFO_TYPE_UNKNOWN)) {
+        result += MultiGuestBackgroundImageInfoType.ADAPTER.encodedSizeWithTag(1, value.info_type);
       }
       if (!Objects.equals(value.image_info, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(2, value.image_info);
@@ -139,7 +142,7 @@ public final class BackgroundImageInfo extends Message<BackgroundImageInfo, Back
 
     @Override
     public void encode(ProtoWriter writer, BackgroundImageInfo value) throws IOException {
-      if (!Objects.equals(value.info_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.info_type);
+      if (!Objects.equals(value.info_type, MultiGuestBackgroundImageInfoType.IMAGE_INFO_TYPE_UNKNOWN)) MultiGuestBackgroundImageInfoType.ADAPTER.encodeWithTag(writer, 1, value.info_type);
       if (!Objects.equals(value.image_info, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.image_info);
       writer.writeBytes(value.unknownFields());
     }
@@ -148,7 +151,7 @@ public final class BackgroundImageInfo extends Message<BackgroundImageInfo, Back
     public void encode(ReverseProtoWriter writer, BackgroundImageInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.image_info, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.image_info);
-      if (!Objects.equals(value.info_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.info_type);
+      if (!Objects.equals(value.info_type, MultiGuestBackgroundImageInfoType.IMAGE_INFO_TYPE_UNKNOWN)) MultiGuestBackgroundImageInfoType.ADAPTER.encodeWithTag(writer, 1, value.info_type);
     }
 
     @Override
@@ -157,7 +160,14 @@ public final class BackgroundImageInfo extends Message<BackgroundImageInfo, Back
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.info_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.info_type(MultiGuestBackgroundImageInfoType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.image_info(ProtoAdapter.STRING.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

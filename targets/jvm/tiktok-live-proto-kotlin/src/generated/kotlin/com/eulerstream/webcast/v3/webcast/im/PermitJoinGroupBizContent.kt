@@ -7,8 +7,10 @@
 
 package com.eulerstream.webcast.v3.webcast.im
 
+import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.audience.PreferenceMatchOutcome
 import com.eulerstream.webcast.v3.webcast.linkmic.common.ReplyStatus
 import com.eulerstream.webcast.v3.webcast.linkmic.common.SourceType
+import com.eulerstream.webcast.v3.webcast.model.`data`.MatchPreferenceTag
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -19,6 +21,7 @@ import com.squareup.wire.Syntax.PROTO_3
 import com.squareup.wire.WireField
 import com.squareup.wire.`internal`.JvmField
 import com.squareup.wire.`internal`.immutableCopyOf
+import com.squareup.wire.`internal`.redactElements
 import com.squareup.wire.`internal`.sanitize
 import kotlin.Any
 import kotlin.AssertionError
@@ -30,6 +33,7 @@ import kotlin.Long
 import kotlin.Nothing
 import kotlin.String
 import kotlin.Suppress
+import kotlin.collections.List
 import kotlin.collections.Map
 import kotlin.lazy
 import okio.ByteString
@@ -61,12 +65,13 @@ public class PermitJoinGroupBizContent(
   public val skip_cancel_match: Boolean = false,
   @field:WireField(
     tag = 4,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.MatchPreferenceTag#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "matchedPreferenceTag",
     schemaIndex = 3,
   )
-  public val matched_preference_tag: Int = 0,
+  public val matched_preference_tag:
+      MatchPreferenceTag = MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED,
   @field:WireField(
     tag = 5,
     adapter = "com.eulerstream.webcast.v3.webcast.im.QuickCohostInviteeUserInfo#ADAPTER",
@@ -84,6 +89,7 @@ public class PermitJoinGroupBizContent(
     schemaIndex = 6,
   )
   public val join_session_id: String = "",
+  preference_outcomes: List<PreferenceMatchOutcome> = emptyList(),
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<PermitJoinGroupBizContent, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
@@ -94,6 +100,16 @@ public class PermitJoinGroupBizContent(
     schemaIndex = 5,
   )
   public val invitee_trace: Map<String, String> = immutableCopyOf("invitee_trace", invitee_trace)
+
+  @field:WireField(
+    tag = 8,
+    adapter = "com.eulerstream.webcast.v3.webcast.chatroom.model.interact.audience.PreferenceMatchOutcome#ADAPTER",
+    label = WireField.Label.REPEATED,
+    jsonName = "preferenceOutcomes",
+    schemaIndex = 7,
+  )
+  public val preference_outcomes: List<PreferenceMatchOutcome> =
+      immutableCopyOf("preference_outcomes", preference_outcomes)
 
   @Deprecated(
     message = "Shouldn't be used in Kotlin",
@@ -112,6 +128,7 @@ public class PermitJoinGroupBizContent(
     if (quick_cohost_invitee_user_info != other.quick_cohost_invitee_user_info) return false
     if (invitee_trace != other.invitee_trace) return false
     if (join_session_id != other.join_session_id) return false
+    if (preference_outcomes != other.preference_outcomes) return false
     return true
   }
 
@@ -126,6 +143,7 @@ public class PermitJoinGroupBizContent(
       result = result * 37 + (quick_cohost_invitee_user_info?.hashCode() ?: 0)
       result = result * 37 + invitee_trace.hashCode()
       result = result * 37 + join_session_id.hashCode()
+      result = result * 37 + preference_outcomes.hashCode()
       super.hashCode = result
     }
     return result
@@ -140,6 +158,7 @@ public class PermitJoinGroupBizContent(
     if (quick_cohost_invitee_user_info != null) result += """quick_cohost_invitee_user_info=$quick_cohost_invitee_user_info"""
     if (invitee_trace.isNotEmpty()) result += """invitee_trace=$invitee_trace"""
     result += """join_session_id=${sanitize(join_session_id)}"""
+    if (preference_outcomes.isNotEmpty()) result += """preference_outcomes=$preference_outcomes"""
     return result.joinToString(prefix = "PermitJoinGroupBizContent{", separator = ", ", postfix = "}")
   }
 
@@ -147,12 +166,13 @@ public class PermitJoinGroupBizContent(
     reply_status: ReplyStatus = this.reply_status,
     source_type: SourceType = this.source_type,
     skip_cancel_match: Boolean = this.skip_cancel_match,
-    matched_preference_tag: Int = this.matched_preference_tag,
+    matched_preference_tag: MatchPreferenceTag = this.matched_preference_tag,
     quick_cohost_invitee_user_info: QuickCohostInviteeUserInfo? = this.quick_cohost_invitee_user_info,
     invitee_trace: Map<String, String> = this.invitee_trace,
     join_session_id: String = this.join_session_id,
+    preference_outcomes: List<PreferenceMatchOutcome> = this.preference_outcomes,
     unknownFields: ByteString = this.unknownFields,
-  ): PermitJoinGroupBizContent = PermitJoinGroupBizContent(reply_status, source_type, skip_cancel_match, matched_preference_tag, quick_cohost_invitee_user_info, invitee_trace, join_session_id, unknownFields)
+  ): PermitJoinGroupBizContent = PermitJoinGroupBizContent(reply_status, source_type, skip_cancel_match, matched_preference_tag, quick_cohost_invitee_user_info, invitee_trace, join_session_id, preference_outcomes, unknownFields)
 
   public companion object {
     @JvmField
@@ -179,8 +199,8 @@ public class PermitJoinGroupBizContent(
         if (value.skip_cancel_match != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(3, value.skip_cancel_match)
         }
-        if (value.matched_preference_tag != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(4, value.matched_preference_tag)
+        if (value.matched_preference_tag != com.eulerstream.webcast.v3.webcast.model.`data`.MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED) {
+          size += MatchPreferenceTag.ADAPTER.encodedSizeWithTag(4, value.matched_preference_tag)
         }
         if (value.quick_cohost_invitee_user_info != null) {
           size += QuickCohostInviteeUserInfo.ADAPTER.encodedSizeWithTag(5, value.quick_cohost_invitee_user_info)
@@ -189,6 +209,7 @@ public class PermitJoinGroupBizContent(
         if (value.join_session_id != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(7, value.join_session_id)
         }
+        size += PreferenceMatchOutcome.ADAPTER.asRepeated().encodedSizeWithTag(8, value.preference_outcomes)
         return size
       }
 
@@ -202,8 +223,8 @@ public class PermitJoinGroupBizContent(
         if (value.skip_cancel_match != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.skip_cancel_match)
         }
-        if (value.matched_preference_tag != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.matched_preference_tag)
+        if (value.matched_preference_tag != com.eulerstream.webcast.v3.webcast.model.`data`.MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED) {
+          MatchPreferenceTag.ADAPTER.encodeWithTag(writer, 4, value.matched_preference_tag)
         }
         if (value.quick_cohost_invitee_user_info != null) {
           QuickCohostInviteeUserInfo.ADAPTER.encodeWithTag(writer, 5, value.quick_cohost_invitee_user_info)
@@ -212,11 +233,13 @@ public class PermitJoinGroupBizContent(
         if (value.join_session_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 7, value.join_session_id)
         }
+        PreferenceMatchOutcome.ADAPTER.asRepeated().encodeWithTag(writer, 8, value.preference_outcomes)
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: PermitJoinGroupBizContent) {
         writer.writeBytes(value.unknownFields)
+        PreferenceMatchOutcome.ADAPTER.asRepeated().encodeWithTag(writer, 8, value.preference_outcomes)
         if (value.join_session_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 7, value.join_session_id)
         }
@@ -224,8 +247,8 @@ public class PermitJoinGroupBizContent(
         if (value.quick_cohost_invitee_user_info != null) {
           QuickCohostInviteeUserInfo.ADAPTER.encodeWithTag(writer, 5, value.quick_cohost_invitee_user_info)
         }
-        if (value.matched_preference_tag != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.matched_preference_tag)
+        if (value.matched_preference_tag != com.eulerstream.webcast.v3.webcast.model.`data`.MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED) {
+          MatchPreferenceTag.ADAPTER.encodeWithTag(writer, 4, value.matched_preference_tag)
         }
         if (value.skip_cancel_match != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.skip_cancel_match)
@@ -242,10 +265,11 @@ public class PermitJoinGroupBizContent(
         var reply_status: ReplyStatus = ReplyStatus.REPLY_STATUS_UNKNOWN
         var source_type: SourceType = SourceType.SOURCE_TYPE_UNKNOWN
         var skip_cancel_match: Boolean = false
-        var matched_preference_tag: Int = 0
+        var matched_preference_tag: MatchPreferenceTag = MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED
         var quick_cohost_invitee_user_info: QuickCohostInviteeUserInfo? = null
         val invitee_trace = mutableMapOf<String, String>()
         var join_session_id: String = ""
+        val preference_outcomes = mutableListOf<PreferenceMatchOutcome>()
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> try {
@@ -259,10 +283,15 @@ public class PermitJoinGroupBizContent(
               reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
             }
             3 -> skip_cancel_match = ProtoAdapter.BOOL.decode(reader)
-            4 -> matched_preference_tag = ProtoAdapter.INT32.decode(reader)
+            4 -> try {
+              matched_preference_tag = MatchPreferenceTag.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             5 -> quick_cohost_invitee_user_info = QuickCohostInviteeUserInfo.ADAPTER.decode(reader)
             6 -> invitee_trace.putAll(invitee_traceAdapter.decode(reader))
             7 -> join_session_id = ProtoAdapter.STRING.decode(reader)
+            8 -> preference_outcomes.add(PreferenceMatchOutcome.ADAPTER.decode(reader))
             else -> reader.readUnknownField(tag)
           }
         }
@@ -274,12 +303,14 @@ public class PermitJoinGroupBizContent(
           quick_cohost_invitee_user_info = quick_cohost_invitee_user_info,
           invitee_trace = invitee_trace,
           join_session_id = join_session_id,
+          preference_outcomes = preference_outcomes,
           unknownFields = unknownFields
         )
       }
 
       override fun redact(`value`: PermitJoinGroupBizContent): PermitJoinGroupBizContent = value.copy(
         quick_cohost_invitee_user_info = value.quick_cohost_invitee_user_info?.let(QuickCohostInviteeUserInfo.ADAPTER::redact),
+        preference_outcomes = value.preference_outcomes.redactElements(PreferenceMatchOutcome.ADAPTER),
         unknownFields = ByteString.EMPTY
       )
     }

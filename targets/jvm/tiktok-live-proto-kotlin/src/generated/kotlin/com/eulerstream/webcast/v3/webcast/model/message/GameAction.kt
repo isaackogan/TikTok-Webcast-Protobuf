@@ -9,6 +9,7 @@ package com.eulerstream.webcast.v3.webcast.model.message
 
 import com.eulerstream.webcast.v3.webcast.im.GameActionType
 import com.eulerstream.webcast.v3.webcast.im.JumpPage
+import com.eulerstream.webcast.v3.webcast.model.base.ImageModel
 import com.eulerstream.webcast.v3.webcast.model.base.user.User
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
@@ -73,6 +74,13 @@ public class GameAction(
     schemaIndex = 4,
   )
   public val action_schema: String = "",
+  @field:WireField(
+    tag = 6,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.base.ImageModel#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    schemaIndex = 5,
+  )
+  public val icon: ImageModel? = null,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<GameAction, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -90,6 +98,7 @@ public class GameAction(
     if (follow_user_id != other.follow_user_id) return false
     if (follow_user_info != other.follow_user_info) return false
     if (action_schema != other.action_schema) return false
+    if (icon != other.icon) return false
     return true
   }
 
@@ -102,6 +111,7 @@ public class GameAction(
       result = result * 37 + follow_user_id.hashCode()
       result = result * 37 + (follow_user_info?.hashCode() ?: 0)
       result = result * 37 + action_schema.hashCode()
+      result = result * 37 + (icon?.hashCode() ?: 0)
       super.hashCode = result
     }
     return result
@@ -114,6 +124,7 @@ public class GameAction(
     result += """follow_user_id=$follow_user_id"""
     if (follow_user_info != null) result += """follow_user_info=$follow_user_info"""
     result += """action_schema=${sanitize(action_schema)}"""
+    if (icon != null) result += """icon=$icon"""
     return result.joinToString(prefix = "GameAction{", separator = ", ", postfix = "}")
   }
 
@@ -123,8 +134,9 @@ public class GameAction(
     follow_user_id: Long = this.follow_user_id,
     follow_user_info: User? = this.follow_user_info,
     action_schema: String = this.action_schema,
+    icon: ImageModel? = this.icon,
     unknownFields: ByteString = this.unknownFields,
-  ): GameAction = GameAction(action_type, jump_page, follow_user_id, follow_user_info, action_schema, unknownFields)
+  ): GameAction = GameAction(action_type, jump_page, follow_user_id, follow_user_info, action_schema, icon, unknownFields)
 
   public companion object {
     @JvmField
@@ -153,6 +165,9 @@ public class GameAction(
         if (value.action_schema != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(5, value.action_schema)
         }
+        if (value.icon != null) {
+          size += ImageModel.ADAPTER.encodedSizeWithTag(6, value.icon)
+        }
         return size
       }
 
@@ -172,11 +187,17 @@ public class GameAction(
         if (value.action_schema != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 5, value.action_schema)
         }
+        if (value.icon != null) {
+          ImageModel.ADAPTER.encodeWithTag(writer, 6, value.icon)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: GameAction) {
         writer.writeBytes(value.unknownFields)
+        if (value.icon != null) {
+          ImageModel.ADAPTER.encodeWithTag(writer, 6, value.icon)
+        }
         if (value.action_schema != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 5, value.action_schema)
         }
@@ -200,6 +221,7 @@ public class GameAction(
         var follow_user_id: Long = 0L
         var follow_user_info: User? = null
         var action_schema: String = ""
+        var icon: ImageModel? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> try {
@@ -215,6 +237,7 @@ public class GameAction(
             3 -> follow_user_id = ProtoAdapter.INT64.decode(reader)
             4 -> follow_user_info = User.ADAPTER.decode(reader)
             5 -> action_schema = ProtoAdapter.STRING.decode(reader)
+            6 -> icon = ImageModel.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }
         }
@@ -224,12 +247,14 @@ public class GameAction(
           follow_user_id = follow_user_id,
           follow_user_info = follow_user_info,
           action_schema = action_schema,
+          icon = icon,
           unknownFields = unknownFields
         )
       }
 
       override fun redact(`value`: GameAction): GameAction = value.copy(
         follow_user_info = value.follow_user_info?.let(User.ADAPTER::redact),
+        icon = value.icon?.let(ImageModel.ADAPTER::redact),
         unknownFields = ByteString.EMPTY
       )
     }

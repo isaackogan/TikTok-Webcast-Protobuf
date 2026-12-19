@@ -43,6 +43,7 @@ public class GiftEffect(
     schemaIndex = 1,
   )
   public val specs: GiftEffectSpecs? = null,
+  inline_resources: List<GiftEffectInlineResource> = emptyList(),
   event_tracking_params: Map<String, String> = emptyMap(),
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<GiftEffect, Nothing>(ADAPTER, unknownFields) {
@@ -55,11 +56,21 @@ public class GiftEffect(
   public val assets: List<AssetsModel> = immutableCopyOf("assets", assets)
 
   @field:WireField(
+    tag = 3,
+    adapter = "com.eulerstream.webcast.v3.webcast.model.gift.model.GiftEffectInlineResource#ADAPTER",
+    label = WireField.Label.REPEATED,
+    jsonName = "inlineResources",
+    schemaIndex = 2,
+  )
+  public val inline_resources: List<GiftEffectInlineResource> =
+      immutableCopyOf("inline_resources", inline_resources)
+
+  @field:WireField(
     tag = 5,
     keyAdapter = "com.squareup.wire.ProtoAdapter#STRING",
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
     jsonName = "eventTrackingParams",
-    schemaIndex = 2,
+    schemaIndex = 3,
   )
   public val event_tracking_params: Map<String, String> =
       immutableCopyOf("event_tracking_params", event_tracking_params)
@@ -76,6 +87,7 @@ public class GiftEffect(
     if (unknownFields != other.unknownFields) return false
     if (assets != other.assets) return false
     if (specs != other.specs) return false
+    if (inline_resources != other.inline_resources) return false
     if (event_tracking_params != other.event_tracking_params) return false
     return true
   }
@@ -86,6 +98,7 @@ public class GiftEffect(
       result = unknownFields.hashCode()
       result = result * 37 + assets.hashCode()
       result = result * 37 + (specs?.hashCode() ?: 0)
+      result = result * 37 + inline_resources.hashCode()
       result = result * 37 + event_tracking_params.hashCode()
       super.hashCode = result
     }
@@ -96,6 +109,7 @@ public class GiftEffect(
     val result = mutableListOf<String>()
     if (assets.isNotEmpty()) result += """assets=$assets"""
     if (specs != null) result += """specs=$specs"""
+    if (inline_resources.isNotEmpty()) result += """inline_resources=$inline_resources"""
     if (event_tracking_params.isNotEmpty()) result += """event_tracking_params=$event_tracking_params"""
     return result.joinToString(prefix = "GiftEffect{", separator = ", ", postfix = "}")
   }
@@ -103,9 +117,10 @@ public class GiftEffect(
   public fun copy(
     assets: List<AssetsModel> = this.assets,
     specs: GiftEffectSpecs? = this.specs,
+    inline_resources: List<GiftEffectInlineResource> = this.inline_resources,
     event_tracking_params: Map<String, String> = this.event_tracking_params,
     unknownFields: ByteString = this.unknownFields,
-  ): GiftEffect = GiftEffect(assets, specs, event_tracking_params, unknownFields)
+  ): GiftEffect = GiftEffect(assets, specs, inline_resources, event_tracking_params, unknownFields)
 
   public companion object {
     @JvmField
@@ -126,6 +141,7 @@ public class GiftEffect(
         if (value.specs != null) {
           size += GiftEffectSpecs.ADAPTER.encodedSizeWithTag(2, value.specs)
         }
+        size += GiftEffectInlineResource.ADAPTER.asRepeated().encodedSizeWithTag(3, value.inline_resources)
         size += event_tracking_paramsAdapter.encodedSizeWithTag(5, value.event_tracking_params)
         return size
       }
@@ -135,6 +151,7 @@ public class GiftEffect(
         if (value.specs != null) {
           GiftEffectSpecs.ADAPTER.encodeWithTag(writer, 2, value.specs)
         }
+        GiftEffectInlineResource.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.inline_resources)
         event_tracking_paramsAdapter.encodeWithTag(writer, 5, value.event_tracking_params)
         writer.writeBytes(value.unknownFields)
       }
@@ -142,6 +159,7 @@ public class GiftEffect(
       override fun encode(writer: ReverseProtoWriter, `value`: GiftEffect) {
         writer.writeBytes(value.unknownFields)
         event_tracking_paramsAdapter.encodeWithTag(writer, 5, value.event_tracking_params)
+        GiftEffectInlineResource.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.inline_resources)
         if (value.specs != null) {
           GiftEffectSpecs.ADAPTER.encodeWithTag(writer, 2, value.specs)
         }
@@ -151,11 +169,13 @@ public class GiftEffect(
       override fun decode(reader: ProtoReader): GiftEffect {
         val assets = mutableListOf<AssetsModel>()
         var specs: GiftEffectSpecs? = null
+        val inline_resources = mutableListOf<GiftEffectInlineResource>()
         val event_tracking_params = mutableMapOf<String, String>()
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> assets.add(AssetsModel.ADAPTER.decode(reader))
             2 -> specs = GiftEffectSpecs.ADAPTER.decode(reader)
+            3 -> inline_resources.add(GiftEffectInlineResource.ADAPTER.decode(reader))
             5 -> event_tracking_params.putAll(event_tracking_paramsAdapter.decode(reader))
             else -> reader.readUnknownField(tag)
           }
@@ -163,6 +183,7 @@ public class GiftEffect(
         return GiftEffect(
           assets = assets,
           specs = specs,
+          inline_resources = inline_resources,
           event_tracking_params = event_tracking_params,
           unknownFields = unknownFields
         )
@@ -171,6 +192,7 @@ public class GiftEffect(
       override fun redact(`value`: GiftEffect): GiftEffect = value.copy(
         assets = value.assets.redactElements(AssetsModel.ADAPTER),
         specs = value.specs?.let(GiftEffectSpecs.ADAPTER::redact),
+        inline_resources = value.inline_resources.redactElements(GiftEffectInlineResource.ADAPTER),
         unknownFields = ByteString.EMPTY
       )
     }

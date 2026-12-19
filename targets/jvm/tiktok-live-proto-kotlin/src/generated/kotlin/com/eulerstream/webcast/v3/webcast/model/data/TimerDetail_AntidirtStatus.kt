@@ -20,7 +20,9 @@ public enum class TimerDetail_AntidirtStatus(
   override val `value`: Int,
 ) : WireEnum {
   TIMER_DETAIL_ANTIDIRT_STATUS_PASS(0),
+  TIMER_DETAIL_ANTIDIRT_STATUS_PASS_470402BD(0),
   TIMER_DETAIL_ANTIDIRT_STATUS_FAILED(1),
+  TIMER_DETAIL_ANTIDIRT_STATUS_FAILED_ECA56917(1),
   ;
 
   public companion object {
@@ -37,7 +39,9 @@ public enum class TimerDetail_AntidirtStatus(
     @JvmStatic
     public fun fromValue(`value`: Int): TimerDetail_AntidirtStatus? = when (`value`) {
       0 -> TIMER_DETAIL_ANTIDIRT_STATUS_PASS
+      0 -> TIMER_DETAIL_ANTIDIRT_STATUS_PASS_470402BD
       1 -> TIMER_DETAIL_ANTIDIRT_STATUS_FAILED
+      1 -> TIMER_DETAIL_ANTIDIRT_STATUS_FAILED_ECA56917
       else -> null
     }
   }

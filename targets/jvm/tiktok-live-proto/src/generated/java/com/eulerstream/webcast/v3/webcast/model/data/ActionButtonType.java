@@ -45,7 +45,15 @@ public enum ActionButtonType implements WireEnum {
 
   PIN_COMMENT(17),
 
-  INVITE_ON_MIC(18);
+  INVITE_ON_MIC(18),
+
+  GALLERY(19),
+
+  E_COMMERCE_APP_PC(20),
+
+  MULTI_GUEST_INVITATION(21),
+
+  MULTI_GUEST_ACCEPTANCE(22);
 
   public static final ProtoAdapter<ActionButtonType> ADAPTER = new ProtoAdapter_ActionButtonType();
 
@@ -79,6 +87,10 @@ public enum ActionButtonType implements WireEnum {
       case 16: return LAUNCH_GAME_QUIZ;
       case 17: return PIN_COMMENT;
       case 18: return INVITE_ON_MIC;
+      case 19: return GALLERY;
+      case 20: return E_COMMERCE_APP_PC;
+      case 21: return MULTI_GUEST_INVITATION;
+      case 22: return MULTI_GUEST_ACCEPTANCE;
       default: return null;
     }
   }

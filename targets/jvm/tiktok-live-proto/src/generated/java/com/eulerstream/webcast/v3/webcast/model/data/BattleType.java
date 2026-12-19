@@ -11,21 +11,43 @@ import java.lang.Override;
 public enum BattleType implements WireEnum {
   UNKNOWN_BATTLE_TYPE(0),
 
+  BATTLE_TYPE_UNKNOWN_BATTLE_TYPE(0),
+
   NORMAL_BATTLE(1),
+
+  BATTLE_TYPE_NORMAL_BATTLE(1),
 
   TEAM_BATTLE(2),
 
+  BATTLE_TYPE_TEAM_BATTLE(2),
+
   INDIVIDUAL_BATTLE(3),
+
+  BATTLE_TYPE_INDIVIDUAL_BATTLE(3),
 
   NUM_1_VN(4),
 
+  BATTLE_TYPE_NUM_1_VN(4),
+
   TAKE_THE_STAGE(51),
+
+  BATTLE_TYPE_TAKE_THE_STAGE(51),
 
   GROUP_SHOW(52),
 
+  BATTLE_TYPE_GROUP_SHOW(52),
+
   BEANS(53),
 
-  GROUP_RANK_LIST(54);
+  BATTLE_TYPE_BEANS(53),
+
+  GROUP_RANK_LIST(54),
+
+  BATTLE_TYPE_GROUP_RANK_LIST(54),
+
+  AGENCY_RANK_LIST(55),
+
+  BATTLE_TYPE_AGENCY_RANK_LIST(55);
 
   public static final ProtoAdapter<BattleType> ADAPTER = new ProtoAdapter_BattleType();
 
@@ -49,6 +71,7 @@ public enum BattleType implements WireEnum {
       case 52: return GROUP_SHOW;
       case 53: return BEANS;
       case 54: return GROUP_RANK_LIST;
+      case 55: return AGENCY_RANK_LIST;
       default: return null;
     }
   }

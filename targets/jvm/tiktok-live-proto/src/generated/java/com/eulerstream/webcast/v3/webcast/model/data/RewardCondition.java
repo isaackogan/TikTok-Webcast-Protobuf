@@ -13,7 +13,9 @@ public enum RewardCondition implements WireEnum {
 
   SUB_WAVE_CUSTOM(1),
 
-  REWARD_CONDITION_FANS_CLUB(2);
+  REWARD_CONDITION_FANS_CLUB(2),
+
+  REWARD_CONDITION_SUPER_FAN(3);
 
   public static final ProtoAdapter<RewardCondition> ADAPTER = new ProtoAdapter_RewardCondition();
 
@@ -31,6 +33,7 @@ public enum RewardCondition implements WireEnum {
       case 0: return REWARD_CONDITION_SUBSCRIPTION;
       case 1: return SUB_WAVE_CUSTOM;
       case 2: return REWARD_CONDITION_FANS_CLUB;
+      case 3: return REWARD_CONDITION_SUPER_FAN;
       default: return null;
     }
   }

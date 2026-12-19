@@ -33,11 +33,12 @@ import okio.ByteString
 public class ResolutionDemandPayload(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.ResolutionDemandPayload_ResolutionDemandActionType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 0,
   )
-  public val action: Int = 0,
+  public val action:
+      ResolutionDemandPayload_ResolutionDemandActionType = ResolutionDemandPayload_ResolutionDemandActionType.RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#DOUBLE",
@@ -159,7 +160,7 @@ public class ResolutionDemandPayload(
   }
 
   public fun copy(
-    action: Int = this.action,
+    action: ResolutionDemandPayload_ResolutionDemandActionType = this.action,
     width_ratio: Double = this.width_ratio,
     height_ratio: Double = this.height_ratio,
     config_id: String = this.config_id,
@@ -184,8 +185,8 @@ public class ResolutionDemandPayload(
     ) {
       override fun encodedSize(`value`: ResolutionDemandPayload): Int {
         var size = value.unknownFields.size
-        if (value.action != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.action)
+        if (value.action != com.eulerstream.webcast.v3.webcast.linkmic.common.ResolutionDemandPayload_ResolutionDemandActionType.RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN) {
+          size += ResolutionDemandPayload_ResolutionDemandActionType.ADAPTER.encodedSizeWithTag(1, value.action)
         }
         if (!value.width_ratio.equals(0.0)) {
           size += ProtoAdapter.DOUBLE.encodedSizeWithTag(2, value.width_ratio)
@@ -215,8 +216,8 @@ public class ResolutionDemandPayload(
       }
 
       override fun encode(writer: ProtoWriter, `value`: ResolutionDemandPayload) {
-        if (value.action != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.action)
+        if (value.action != com.eulerstream.webcast.v3.webcast.linkmic.common.ResolutionDemandPayload_ResolutionDemandActionType.RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN) {
+          ResolutionDemandPayload_ResolutionDemandActionType.ADAPTER.encodeWithTag(writer, 1, value.action)
         }
         if (!value.width_ratio.equals(0.0)) {
           ProtoAdapter.DOUBLE.encodeWithTag(writer, 2, value.width_ratio)
@@ -271,13 +272,13 @@ public class ResolutionDemandPayload(
         if (!value.width_ratio.equals(0.0)) {
           ProtoAdapter.DOUBLE.encodeWithTag(writer, 2, value.width_ratio)
         }
-        if (value.action != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.action)
+        if (value.action != com.eulerstream.webcast.v3.webcast.linkmic.common.ResolutionDemandPayload_ResolutionDemandActionType.RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN) {
+          ResolutionDemandPayload_ResolutionDemandActionType.ADAPTER.encodeWithTag(writer, 1, value.action)
         }
       }
 
       override fun decode(reader: ProtoReader): ResolutionDemandPayload {
-        var action: Int = 0
+        var action: ResolutionDemandPayload_ResolutionDemandActionType = ResolutionDemandPayload_ResolutionDemandActionType.RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN
         var width_ratio: Double = 0.0
         var height_ratio: Double = 0.0
         var config_id: String = ""
@@ -288,7 +289,11 @@ public class ResolutionDemandPayload(
         var timestamp_ms: Long = 0L
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> action = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              action = ResolutionDemandPayload_ResolutionDemandActionType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> width_ratio = ProtoAdapter.DOUBLE.decode(reader)
             3 -> height_ratio = ProtoAdapter.DOUBLE.decode(reader)
             4 -> config_id = ProtoAdapter.STRING.decode(reader)

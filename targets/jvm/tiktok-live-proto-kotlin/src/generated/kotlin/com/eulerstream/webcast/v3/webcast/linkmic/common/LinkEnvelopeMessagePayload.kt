@@ -31,12 +31,13 @@ import okio.ByteString
 public class LinkEnvelopeMessagePayload(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.LinkEnvelopeMessagePayload_LinkEnvelopeMessageType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "messageType",
     schemaIndex = 0,
   )
-  public val message_type: Int = 0,
+  public val message_type:
+      LinkEnvelopeMessagePayload_LinkEnvelopeMessageType = LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN,
   @field:WireField(
     tag = 100,
     adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.ResolutionDemandPayload#ADAPTER",
@@ -81,7 +82,7 @@ public class LinkEnvelopeMessagePayload(
   }
 
   public fun copy(
-    message_type: Int = this.message_type,
+    message_type: LinkEnvelopeMessagePayload_LinkEnvelopeMessageType = this.message_type,
     resolution_demand_payload: ResolutionDemandPayload? = this.resolution_demand_payload,
     unknownFields: ByteString = this.unknownFields,
   ): LinkEnvelopeMessagePayload = LinkEnvelopeMessagePayload(message_type, resolution_demand_payload, unknownFields)
@@ -99,8 +100,8 @@ public class LinkEnvelopeMessagePayload(
     ) {
       override fun encodedSize(`value`: LinkEnvelopeMessagePayload): Int {
         var size = value.unknownFields.size
-        if (value.message_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.message_type)
+        if (value.message_type != com.eulerstream.webcast.v3.webcast.linkmic.common.LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN) {
+          size += LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.ADAPTER.encodedSizeWithTag(1, value.message_type)
         }
         if (value.resolution_demand_payload != null) {
           size += ResolutionDemandPayload.ADAPTER.encodedSizeWithTag(100, value.resolution_demand_payload)
@@ -109,8 +110,8 @@ public class LinkEnvelopeMessagePayload(
       }
 
       override fun encode(writer: ProtoWriter, `value`: LinkEnvelopeMessagePayload) {
-        if (value.message_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.message_type)
+        if (value.message_type != com.eulerstream.webcast.v3.webcast.linkmic.common.LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN) {
+          LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.ADAPTER.encodeWithTag(writer, 1, value.message_type)
         }
         if (value.resolution_demand_payload != null) {
           ResolutionDemandPayload.ADAPTER.encodeWithTag(writer, 100, value.resolution_demand_payload)
@@ -123,17 +124,21 @@ public class LinkEnvelopeMessagePayload(
         if (value.resolution_demand_payload != null) {
           ResolutionDemandPayload.ADAPTER.encodeWithTag(writer, 100, value.resolution_demand_payload)
         }
-        if (value.message_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.message_type)
+        if (value.message_type != com.eulerstream.webcast.v3.webcast.linkmic.common.LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN) {
+          LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.ADAPTER.encodeWithTag(writer, 1, value.message_type)
         }
       }
 
       override fun decode(reader: ProtoReader): LinkEnvelopeMessagePayload {
-        var message_type: Int = 0
+        var message_type: LinkEnvelopeMessagePayload_LinkEnvelopeMessageType = LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN
         var resolution_demand_payload: ResolutionDemandPayload? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> message_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              message_type = LinkEnvelopeMessagePayload_LinkEnvelopeMessageType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             100 -> resolution_demand_payload = ResolutionDemandPayload.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }

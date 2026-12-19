@@ -19,9 +19,10 @@ import kotlin.Suppress
 public enum class PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation(
   override val `value`: Int,
 ) : WireEnum {
-  DISPLAY_LOCATION_FULL_SCREEN(0),
-  DISPLAY_LOCATION_PUBLIC_SCREEN(1),
-  DISPLAY_LOCATION_BOTH(2),
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN(0),
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PUBLIC_SCREEN(1),
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_BOTH(2),
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PC(3),
   ;
 
   public companion object {
@@ -31,16 +32,17 @@ public enum class PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocati
         object : EnumAdapter<PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation>(
       PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation::class, 
       PROTO_3, 
-      PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN
+      PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN
     ) {
       override fun fromValue(`value`: Int): PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation? = PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.fromValue(`value`)
     }
 
     @JvmStatic
     public fun fromValue(`value`: Int): PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation? = when (`value`) {
-      0 -> DISPLAY_LOCATION_FULL_SCREEN
-      1 -> DISPLAY_LOCATION_PUBLIC_SCREEN
-      2 -> DISPLAY_LOCATION_BOTH
+      0 -> PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN
+      1 -> PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PUBLIC_SCREEN
+      2 -> PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_BOTH
+      3 -> PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PC
       else -> null
     }
   }

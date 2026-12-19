@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum SubPinCard_Text_TextType implements WireEnum {
   UNKNOWN_TEXT_TYPE(0),
 
+  SUB_PIN_CARD_TEXT_TEXT_TYPE_UNKNOWN_TEXT_TYPE(0),
+
   ORIGINAL_TEXT(1),
 
-  STARLING_KEY(2);
+  SUB_PIN_CARD_TEXT_TEXT_TYPE_ORIGINAL_TEXT(1),
+
+  STARLING_KEY(2),
+
+  SUB_PIN_CARD_TEXT_TEXT_TYPE_STARLING_KEY(2);
 
   public static final ProtoAdapter<SubPinCard_Text_TextType> ADAPTER = new ProtoAdapter_SubPinCard_Text_TextType();
 

@@ -2,6 +2,7 @@
 // Source: webcast.model.live.match.CohostContentGuideInfo in webcast/model/live_match.proto
 package com.eulerstream.webcast.v3.webcast.model.live.match;
 
+import com.eulerstream.webcast.v3.webcast.model.data.BattleType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,18 +27,21 @@ public final class CohostContentGuideInfo extends Message<CohostContentGuideInfo
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.BattleType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "recommendedBattleType"
   )
-  public final int recommended_battle_type;
+  public final BattleType recommended_battle_type;
 
-  public CohostContentGuideInfo(int recommended_battle_type) {
+  public CohostContentGuideInfo(BattleType recommended_battle_type) {
     this(recommended_battle_type, ByteString.EMPTY);
   }
 
-  public CohostContentGuideInfo(int recommended_battle_type, ByteString unknownFields) {
+  public CohostContentGuideInfo(BattleType recommended_battle_type, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (recommended_battle_type == null) {
+      throw new IllegalArgumentException("recommended_battle_type == null");
+    }
     this.recommended_battle_type = recommended_battle_type;
   }
 
@@ -64,7 +67,7 @@ public final class CohostContentGuideInfo extends Message<CohostContentGuideInfo
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(recommended_battle_type);
+      result = result * 37 + (recommended_battle_type != null ? recommended_battle_type.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -73,18 +76,18 @@ public final class CohostContentGuideInfo extends Message<CohostContentGuideInfo
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", recommended_battle_type=").append(recommended_battle_type);
+    if (recommended_battle_type != null) builder.append(", recommended_battle_type=").append(recommended_battle_type);
     return builder.replace(0, 2, "CohostContentGuideInfo{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<CohostContentGuideInfo, Builder> {
-    public int recommended_battle_type;
+    public BattleType recommended_battle_type;
 
     public Builder() {
-      recommended_battle_type = 0;
+      recommended_battle_type = BattleType.UNKNOWN_BATTLE_TYPE;
     }
 
-    public Builder recommended_battle_type(int recommended_battle_type) {
+    public Builder recommended_battle_type(BattleType recommended_battle_type) {
       this.recommended_battle_type = recommended_battle_type;
       return this;
     }
@@ -103,8 +106,8 @@ public final class CohostContentGuideInfo extends Message<CohostContentGuideInfo
     @Override
     public int encodedSize(CohostContentGuideInfo value) {
       int result = 0;
-      if (!Objects.equals(value.recommended_battle_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.recommended_battle_type);
+      if (!Objects.equals(value.recommended_battle_type, BattleType.UNKNOWN_BATTLE_TYPE)) {
+        result += BattleType.ADAPTER.encodedSizeWithTag(1, value.recommended_battle_type);
       }
       result += value.unknownFields().size();
       return result;
@@ -112,14 +115,14 @@ public final class CohostContentGuideInfo extends Message<CohostContentGuideInfo
 
     @Override
     public void encode(ProtoWriter writer, CohostContentGuideInfo value) throws IOException {
-      if (!Objects.equals(value.recommended_battle_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.recommended_battle_type);
+      if (!Objects.equals(value.recommended_battle_type, BattleType.UNKNOWN_BATTLE_TYPE)) BattleType.ADAPTER.encodeWithTag(writer, 1, value.recommended_battle_type);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, CohostContentGuideInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.recommended_battle_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.recommended_battle_type);
+      if (!Objects.equals(value.recommended_battle_type, BattleType.UNKNOWN_BATTLE_TYPE)) BattleType.ADAPTER.encodeWithTag(writer, 1, value.recommended_battle_type);
     }
 
     @Override
@@ -128,7 +131,14 @@ public final class CohostContentGuideInfo extends Message<CohostContentGuideInfo
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.recommended_battle_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.recommended_battle_type(BattleType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

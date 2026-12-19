@@ -57,20 +57,30 @@ public final class ViewerPickAnchorParam extends Message<ViewerPickAnchorParam, 
   )
   public final boolean integrate_vw_into_liveboard;
 
+  @WireField(
+      tag = 5,
+      adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "liveVwUserTemplateExperienceOpt"
+  )
+  public final boolean live_vw_user_template_experience_opt;
+
   public ViewerPickAnchorParam(boolean viewer_wishes_use_new_setup_process,
       boolean viewer_wishes_queue_mode_enable, boolean viewer_wishes_priority_request_enable,
-      boolean integrate_vw_into_liveboard) {
-    this(viewer_wishes_use_new_setup_process, viewer_wishes_queue_mode_enable, viewer_wishes_priority_request_enable, integrate_vw_into_liveboard, ByteString.EMPTY);
+      boolean integrate_vw_into_liveboard, boolean live_vw_user_template_experience_opt) {
+    this(viewer_wishes_use_new_setup_process, viewer_wishes_queue_mode_enable, viewer_wishes_priority_request_enable, integrate_vw_into_liveboard, live_vw_user_template_experience_opt, ByteString.EMPTY);
   }
 
   public ViewerPickAnchorParam(boolean viewer_wishes_use_new_setup_process,
       boolean viewer_wishes_queue_mode_enable, boolean viewer_wishes_priority_request_enable,
-      boolean integrate_vw_into_liveboard, ByteString unknownFields) {
+      boolean integrate_vw_into_liveboard, boolean live_vw_user_template_experience_opt,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.viewer_wishes_use_new_setup_process = viewer_wishes_use_new_setup_process;
     this.viewer_wishes_queue_mode_enable = viewer_wishes_queue_mode_enable;
     this.viewer_wishes_priority_request_enable = viewer_wishes_priority_request_enable;
     this.integrate_vw_into_liveboard = integrate_vw_into_liveboard;
+    this.live_vw_user_template_experience_opt = live_vw_user_template_experience_opt;
   }
 
   @Override
@@ -80,6 +90,7 @@ public final class ViewerPickAnchorParam extends Message<ViewerPickAnchorParam, 
     builder.viewer_wishes_queue_mode_enable = viewer_wishes_queue_mode_enable;
     builder.viewer_wishes_priority_request_enable = viewer_wishes_priority_request_enable;
     builder.integrate_vw_into_liveboard = integrate_vw_into_liveboard;
+    builder.live_vw_user_template_experience_opt = live_vw_user_template_experience_opt;
     builder.addUnknownFields(unknownFields());
     return builder;
   }
@@ -93,7 +104,8 @@ public final class ViewerPickAnchorParam extends Message<ViewerPickAnchorParam, 
         && Internal.equals(viewer_wishes_use_new_setup_process, o.viewer_wishes_use_new_setup_process)
         && Internal.equals(viewer_wishes_queue_mode_enable, o.viewer_wishes_queue_mode_enable)
         && Internal.equals(viewer_wishes_priority_request_enable, o.viewer_wishes_priority_request_enable)
-        && Internal.equals(integrate_vw_into_liveboard, o.integrate_vw_into_liveboard);
+        && Internal.equals(integrate_vw_into_liveboard, o.integrate_vw_into_liveboard)
+        && Internal.equals(live_vw_user_template_experience_opt, o.live_vw_user_template_experience_opt);
   }
 
   @Override
@@ -105,6 +117,7 @@ public final class ViewerPickAnchorParam extends Message<ViewerPickAnchorParam, 
       result = result * 37 + Boolean.hashCode(viewer_wishes_queue_mode_enable);
       result = result * 37 + Boolean.hashCode(viewer_wishes_priority_request_enable);
       result = result * 37 + Boolean.hashCode(integrate_vw_into_liveboard);
+      result = result * 37 + Boolean.hashCode(live_vw_user_template_experience_opt);
       super.hashCode = result;
     }
     return result;
@@ -117,6 +130,7 @@ public final class ViewerPickAnchorParam extends Message<ViewerPickAnchorParam, 
     builder.append(", viewer_wishes_queue_mode_enable=").append(viewer_wishes_queue_mode_enable);
     builder.append(", viewer_wishes_priority_request_enable=").append(viewer_wishes_priority_request_enable);
     builder.append(", integrate_vw_into_liveboard=").append(integrate_vw_into_liveboard);
+    builder.append(", live_vw_user_template_experience_opt=").append(live_vw_user_template_experience_opt);
     return builder.replace(0, 2, "ViewerPickAnchorParam{").append('}').toString();
   }
 
@@ -129,11 +143,14 @@ public final class ViewerPickAnchorParam extends Message<ViewerPickAnchorParam, 
 
     public boolean integrate_vw_into_liveboard;
 
+    public boolean live_vw_user_template_experience_opt;
+
     public Builder() {
       viewer_wishes_use_new_setup_process = false;
       viewer_wishes_queue_mode_enable = false;
       viewer_wishes_priority_request_enable = false;
       integrate_vw_into_liveboard = false;
+      live_vw_user_template_experience_opt = false;
     }
 
     public Builder viewer_wishes_use_new_setup_process(
@@ -158,9 +175,15 @@ public final class ViewerPickAnchorParam extends Message<ViewerPickAnchorParam, 
       return this;
     }
 
+    public Builder live_vw_user_template_experience_opt(
+        boolean live_vw_user_template_experience_opt) {
+      this.live_vw_user_template_experience_opt = live_vw_user_template_experience_opt;
+      return this;
+    }
+
     @Override
     public ViewerPickAnchorParam build() {
-      return new ViewerPickAnchorParam(viewer_wishes_use_new_setup_process, viewer_wishes_queue_mode_enable, viewer_wishes_priority_request_enable, integrate_vw_into_liveboard, super.buildUnknownFields());
+      return new ViewerPickAnchorParam(viewer_wishes_use_new_setup_process, viewer_wishes_queue_mode_enable, viewer_wishes_priority_request_enable, integrate_vw_into_liveboard, live_vw_user_template_experience_opt, super.buildUnknownFields());
     }
   }
 
@@ -184,6 +207,9 @@ public final class ViewerPickAnchorParam extends Message<ViewerPickAnchorParam, 
       if (!Objects.equals(value.integrate_vw_into_liveboard, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(4, value.integrate_vw_into_liveboard);
       }
+      if (!Objects.equals(value.live_vw_user_template_experience_opt, false)) {
+        result += ProtoAdapter.BOOL.encodedSizeWithTag(5, value.live_vw_user_template_experience_opt);
+      }
       result += value.unknownFields().size();
       return result;
     }
@@ -194,12 +220,14 @@ public final class ViewerPickAnchorParam extends Message<ViewerPickAnchorParam, 
       if (!Objects.equals(value.viewer_wishes_queue_mode_enable, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.viewer_wishes_queue_mode_enable);
       if (!Objects.equals(value.viewer_wishes_priority_request_enable, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.viewer_wishes_priority_request_enable);
       if (!Objects.equals(value.integrate_vw_into_liveboard, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 4, value.integrate_vw_into_liveboard);
+      if (!Objects.equals(value.live_vw_user_template_experience_opt, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 5, value.live_vw_user_template_experience_opt);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, ViewerPickAnchorParam value) throws IOException {
       writer.writeBytes(value.unknownFields());
+      if (!Objects.equals(value.live_vw_user_template_experience_opt, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 5, value.live_vw_user_template_experience_opt);
       if (!Objects.equals(value.integrate_vw_into_liveboard, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 4, value.integrate_vw_into_liveboard);
       if (!Objects.equals(value.viewer_wishes_priority_request_enable, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 3, value.viewer_wishes_priority_request_enable);
       if (!Objects.equals(value.viewer_wishes_queue_mode_enable, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.viewer_wishes_queue_mode_enable);
@@ -216,6 +244,7 @@ public final class ViewerPickAnchorParam extends Message<ViewerPickAnchorParam, 
           case 2: builder.viewer_wishes_queue_mode_enable(ProtoAdapter.BOOL.decode(reader)); break;
           case 3: builder.viewer_wishes_priority_request_enable(ProtoAdapter.BOOL.decode(reader)); break;
           case 4: builder.integrate_vw_into_liveboard(ProtoAdapter.BOOL.decode(reader)); break;
+          case 5: builder.live_vw_user_template_experience_opt(ProtoAdapter.BOOL.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
           }

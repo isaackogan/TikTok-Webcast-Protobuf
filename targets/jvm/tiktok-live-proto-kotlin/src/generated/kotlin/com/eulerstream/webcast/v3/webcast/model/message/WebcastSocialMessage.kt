@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.FollowType
 import com.eulerstream.webcast.v3.webcast.model.base.user.User
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData
 import com.squareup.wire.FieldEncoding
@@ -126,12 +127,12 @@ public class WebcastSocialMessage(
   public val show_duration_ms: Long = 0L,
   @field:WireField(
     tag = 13,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.FollowType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "followType",
     schemaIndex = 12,
   )
-  public val follow_type: Int = 0,
+  public val follow_type: FollowType = FollowType.FOLLOW_ANCHOR,
   @field:WireField(
     tag = 14,
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
@@ -234,7 +235,7 @@ public class WebcastSocialMessage(
     signature: String = this.signature,
     signature_version: String = this.signature_version,
     show_duration_ms: Long = this.show_duration_ms,
-    follow_type: Int = this.follow_type,
+    follow_type: FollowType = this.follow_type,
     target_user_id: Long = this.target_user_id,
     scene: String = this.scene,
     unknownFields: ByteString = this.unknownFields,
@@ -289,8 +290,8 @@ public class WebcastSocialMessage(
         if (value.show_duration_ms != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(12, value.show_duration_ms)
         }
-        if (value.follow_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(13, value.follow_type)
+        if (value.follow_type != com.eulerstream.webcast.v3.webcast.im.FollowType.FOLLOW_ANCHOR) {
+          size += FollowType.ADAPTER.encodedSizeWithTag(13, value.follow_type)
         }
         if (value.target_user_id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(14, value.target_user_id)
@@ -338,8 +339,8 @@ public class WebcastSocialMessage(
         if (value.show_duration_ms != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 12, value.show_duration_ms)
         }
-        if (value.follow_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 13, value.follow_type)
+        if (value.follow_type != com.eulerstream.webcast.v3.webcast.im.FollowType.FOLLOW_ANCHOR) {
+          FollowType.ADAPTER.encodeWithTag(writer, 13, value.follow_type)
         }
         if (value.target_user_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 14, value.target_user_id)
@@ -358,8 +359,8 @@ public class WebcastSocialMessage(
         if (value.target_user_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 14, value.target_user_id)
         }
-        if (value.follow_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 13, value.follow_type)
+        if (value.follow_type != com.eulerstream.webcast.v3.webcast.im.FollowType.FOLLOW_ANCHOR) {
+          FollowType.ADAPTER.encodeWithTag(writer, 13, value.follow_type)
         }
         if (value.show_duration_ms != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 12, value.show_duration_ms)
@@ -412,7 +413,7 @@ public class WebcastSocialMessage(
         var signature: String = ""
         var signature_version: String = ""
         var show_duration_ms: Long = 0L
-        var follow_type: Int = 0
+        var follow_type: FollowType = FollowType.FOLLOW_ANCHOR
         var target_user_id: Long = 0L
         var scene: String = ""
         val unknownFields = reader.forEachTag { tag ->
@@ -429,7 +430,11 @@ public class WebcastSocialMessage(
             10 -> signature = ProtoAdapter.STRING.decode(reader)
             11 -> signature_version = ProtoAdapter.STRING.decode(reader)
             12 -> show_duration_ms = ProtoAdapter.INT64.decode(reader)
-            13 -> follow_type = ProtoAdapter.INT32.decode(reader)
+            13 -> try {
+              follow_type = FollowType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             14 -> target_user_id = ProtoAdapter.INT64.decode(reader)
             15 -> scene = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)

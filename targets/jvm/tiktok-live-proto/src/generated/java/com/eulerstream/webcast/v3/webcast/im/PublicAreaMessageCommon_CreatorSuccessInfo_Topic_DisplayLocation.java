@@ -9,11 +9,13 @@ import com.squareup.wire.WireEnum;
 import java.lang.Override;
 
 public enum PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation implements WireEnum {
-  DISPLAY_LOCATION_FULL_SCREEN(0),
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN(0),
 
-  DISPLAY_LOCATION_PUBLIC_SCREEN(1),
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PUBLIC_SCREEN(1),
 
-  DISPLAY_LOCATION_BOTH(2);
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_BOTH(2),
+
+  PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PC(3);
 
   public static final ProtoAdapter<PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation> ADAPTER = new ProtoAdapter_PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation();
 
@@ -29,9 +31,10 @@ public enum PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation imp
   public static PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation fromValue(
       int value) {
     switch (value) {
-      case 0: return DISPLAY_LOCATION_FULL_SCREEN;
-      case 1: return DISPLAY_LOCATION_PUBLIC_SCREEN;
-      case 2: return DISPLAY_LOCATION_BOTH;
+      case 0: return PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN;
+      case 1: return PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PUBLIC_SCREEN;
+      case 2: return PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_BOTH;
+      case 3: return PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_PC;
       default: return null;
     }
   }
@@ -43,7 +46,7 @@ public enum PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation imp
 
   private static final class ProtoAdapter_PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation extends EnumAdapter<PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation> {
     ProtoAdapter_PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation() {
-      super(PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.class, Syntax.PROTO_3, PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN);
+      super(PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.class, Syntax.PROTO_3, PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN);
     }
 
     @Override

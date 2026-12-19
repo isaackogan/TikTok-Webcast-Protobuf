@@ -11,9 +11,15 @@ import java.lang.Override;
 public enum BarrageMessage_RenderType implements WireEnum {
   RENDER_TYPE_NATIVE(0),
 
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_NATIVE(0),
+
   RENDER_TYPE_HYBRID(1),
 
-  RENDER_TYPE_ALPHA(2);
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_HYBRID(1),
+
+  RENDER_TYPE_ALPHA(2),
+
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_ALPHA(2);
 
   public static final ProtoAdapter<BarrageMessage_RenderType> ADAPTER = new ProtoAdapter_BarrageMessage_RenderType();
 

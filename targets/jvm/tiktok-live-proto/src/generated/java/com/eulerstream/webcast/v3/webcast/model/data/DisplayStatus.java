@@ -11,7 +11,11 @@ import java.lang.Override;
 public enum DisplayStatus implements WireEnum {
   DISPLAY_STATUS_NORMAL(0),
 
-  SHADOW(1);
+  DISPLAY_STATUS_NORMAL_3B12A223(0),
+
+  SHADOW(1),
+
+  DISPLAY_STATUS_SHADOW(1);
 
   public static final ProtoAdapter<DisplayStatus> ADAPTER = new ProtoAdapter_DisplayStatus();
 

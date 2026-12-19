@@ -23,6 +23,8 @@ public enum class EntranceGroupType(
   GIFT(1),
   E_COMMERCE(2),
   ENTRANCE_GROUP_TYPE_GAME(3),
+  CONTENT_SPOTLIGHT(5),
+  FRIEND(6),
   ;
 
   public companion object {
@@ -41,6 +43,8 @@ public enum class EntranceGroupType(
       1 -> GIFT
       2 -> E_COMMERCE
       3 -> ENTRANCE_GROUP_TYPE_GAME
+      5 -> CONTENT_SPOTLIGHT
+      6 -> FRIEND
       else -> null
     }
   }

@@ -7,7 +7,10 @@ import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.CohostABInfo;
 import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.CohostTopic;
 import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.RivalsGameTag;
 import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.TagV2;
+import com.eulerstream.webcast.v3.webcast.chatroom.model.interact.audience.PreferenceMatchOutcome;
 import com.eulerstream.webcast.v3.webcast.model.data.CohostLayoutMode;
+import com.eulerstream.webcast.v3.webcast.model.data.ForceInsertType;
+import com.eulerstream.webcast.v3.webcast.model.data.MatchPreferenceTag;
 import com.eulerstream.webcast.v3.webcast.model.message.PerceptionDialogInfo;
 import com.eulerstream.webcast.v3.webcast.model.message.PunishEventInfo;
 import com.squareup.wire.FieldEncoding;
@@ -20,12 +23,14 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.StringBuilder;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import okio.ByteString;
@@ -123,11 +128,11 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
 
   @WireField(
       tag = 13,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.MatchPreferenceTag#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "matchedPreferenceTag"
   )
-  public final int matched_preference_tag;
+  public final MatchPreferenceTag matched_preference_tag;
 
   @WireField(
       tag = 14,
@@ -138,6 +143,30 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
   public final String join_session_id;
 
   @WireField(
+      tag = 15,
+      adapter = "com.eulerstream.webcast.v3.webcast.chatroom.model.interact.audience.PreferenceMatchOutcome#ADAPTER",
+      label = WireField.Label.REPEATED,
+      jsonName = "preferenceOutcomes"
+  )
+  public final List<PreferenceMatchOutcome> preference_outcomes;
+
+  @WireField(
+      tag = 16,
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.ForceInsertType#ADAPTER",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "forceInsertType"
+  )
+  public final ForceInsertType force_insert_type;
+
+  @WireField(
+      tag = 17,
+      adapter = "com.squareup.wire.ProtoAdapter#BOOL",
+      label = WireField.Label.OMIT_IDENTITY,
+      jsonName = "isMissedInvite"
+  )
+  public final boolean is_missed_invite;
+
+  @WireField(
       tag = 101,
       adapter = "com.eulerstream.webcast.v3.webcast.im.JoinGroupMessageExtra#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
@@ -145,48 +174,43 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
   )
   public final JoinGroupMessageExtra join_group_msg_extra;
 
-  public JoinGroupBizContent(int from_room_age_restricted, Tag from_tag,
-      PerceptionDialogInfo dialog, PunishEventInfo punish_info, CohostTopic topic_info,
-      String algo_request_id, CohostLayoutMode cohost_layout_mode, TagV2 tag,
-      RivalsGameTag game_tag, String new_user_education, Map<Long, CohostABInfo> ab_infos,
-      int matched_preference_tag, String join_session_id,
-      JoinGroupMessageExtra join_group_msg_extra) {
-    this(from_room_age_restricted, from_tag, dialog, punish_info, topic_info, algo_request_id, cohost_layout_mode, tag, game_tag, new_user_education, ab_infos, matched_preference_tag, join_session_id, join_group_msg_extra, ByteString.EMPTY);
-  }
-
-  public JoinGroupBizContent(int from_room_age_restricted, Tag from_tag,
-      PerceptionDialogInfo dialog, PunishEventInfo punish_info, CohostTopic topic_info,
-      String algo_request_id, CohostLayoutMode cohost_layout_mode, TagV2 tag,
-      RivalsGameTag game_tag, String new_user_education, Map<Long, CohostABInfo> ab_infos,
-      int matched_preference_tag, String join_session_id,
-      JoinGroupMessageExtra join_group_msg_extra, ByteString unknownFields) {
+  public JoinGroupBizContent(Builder builder, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
-    this.from_room_age_restricted = from_room_age_restricted;
-    this.from_tag = from_tag;
-    this.dialog = dialog;
-    this.punish_info = punish_info;
-    this.topic_info = topic_info;
-    if (algo_request_id == null) {
-      throw new IllegalArgumentException("algo_request_id == null");
+    this.from_room_age_restricted = builder.from_room_age_restricted;
+    this.from_tag = builder.from_tag;
+    this.dialog = builder.dialog;
+    this.punish_info = builder.punish_info;
+    this.topic_info = builder.topic_info;
+    if (builder.algo_request_id == null) {
+      throw new IllegalArgumentException("builder.algo_request_id == null");
     }
-    this.algo_request_id = algo_request_id;
-    if (cohost_layout_mode == null) {
-      throw new IllegalArgumentException("cohost_layout_mode == null");
+    this.algo_request_id = builder.algo_request_id;
+    if (builder.cohost_layout_mode == null) {
+      throw new IllegalArgumentException("builder.cohost_layout_mode == null");
     }
-    this.cohost_layout_mode = cohost_layout_mode;
-    this.tag = tag;
-    this.game_tag = game_tag;
-    if (new_user_education == null) {
-      throw new IllegalArgumentException("new_user_education == null");
+    this.cohost_layout_mode = builder.cohost_layout_mode;
+    this.tag = builder.tag;
+    this.game_tag = builder.game_tag;
+    if (builder.new_user_education == null) {
+      throw new IllegalArgumentException("builder.new_user_education == null");
     }
-    this.new_user_education = new_user_education;
-    this.ab_infos = Internal.immutableCopyOf("ab_infos", ab_infos);
-    this.matched_preference_tag = matched_preference_tag;
-    if (join_session_id == null) {
-      throw new IllegalArgumentException("join_session_id == null");
+    this.new_user_education = builder.new_user_education;
+    this.ab_infos = Internal.immutableCopyOf("ab_infos", builder.ab_infos);
+    if (builder.matched_preference_tag == null) {
+      throw new IllegalArgumentException("builder.matched_preference_tag == null");
     }
-    this.join_session_id = join_session_id;
-    this.join_group_msg_extra = join_group_msg_extra;
+    this.matched_preference_tag = builder.matched_preference_tag;
+    if (builder.join_session_id == null) {
+      throw new IllegalArgumentException("builder.join_session_id == null");
+    }
+    this.join_session_id = builder.join_session_id;
+    this.preference_outcomes = Internal.immutableCopyOf("preference_outcomes", builder.preference_outcomes);
+    if (builder.force_insert_type == null) {
+      throw new IllegalArgumentException("builder.force_insert_type == null");
+    }
+    this.force_insert_type = builder.force_insert_type;
+    this.is_missed_invite = builder.is_missed_invite;
+    this.join_group_msg_extra = builder.join_group_msg_extra;
   }
 
   @Override
@@ -205,6 +229,9 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
     builder.ab_infos = Internal.copyOf(ab_infos);
     builder.matched_preference_tag = matched_preference_tag;
     builder.join_session_id = join_session_id;
+    builder.preference_outcomes = Internal.copyOf(preference_outcomes);
+    builder.force_insert_type = force_insert_type;
+    builder.is_missed_invite = is_missed_invite;
     builder.join_group_msg_extra = join_group_msg_extra;
     builder.addUnknownFields(unknownFields());
     return builder;
@@ -229,6 +256,9 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
         && ab_infos.equals(o.ab_infos)
         && Internal.equals(matched_preference_tag, o.matched_preference_tag)
         && Internal.equals(join_session_id, o.join_session_id)
+        && preference_outcomes.equals(o.preference_outcomes)
+        && Internal.equals(force_insert_type, o.force_insert_type)
+        && Internal.equals(is_missed_invite, o.is_missed_invite)
         && Internal.equals(join_group_msg_extra, o.join_group_msg_extra);
   }
 
@@ -248,8 +278,11 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
       result = result * 37 + (game_tag != null ? game_tag.hashCode() : 0);
       result = result * 37 + (new_user_education != null ? new_user_education.hashCode() : 0);
       result = result * 37 + ab_infos.hashCode();
-      result = result * 37 + Integer.hashCode(matched_preference_tag);
+      result = result * 37 + (matched_preference_tag != null ? matched_preference_tag.hashCode() : 0);
       result = result * 37 + (join_session_id != null ? join_session_id.hashCode() : 0);
+      result = result * 37 + preference_outcomes.hashCode();
+      result = result * 37 + (force_insert_type != null ? force_insert_type.hashCode() : 0);
+      result = result * 37 + Boolean.hashCode(is_missed_invite);
       result = result * 37 + (join_group_msg_extra != null ? join_group_msg_extra.hashCode() : 0);
       super.hashCode = result;
     }
@@ -270,8 +303,11 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
     if (game_tag != null) builder.append(", game_tag=").append(game_tag);
     if (new_user_education != null) builder.append(", new_user_education=").append(Internal.sanitize(new_user_education));
     if (!ab_infos.isEmpty()) builder.append(", ab_infos=").append(ab_infos);
-    builder.append(", matched_preference_tag=").append(matched_preference_tag);
+    if (matched_preference_tag != null) builder.append(", matched_preference_tag=").append(matched_preference_tag);
     if (join_session_id != null) builder.append(", join_session_id=").append(Internal.sanitize(join_session_id));
+    if (!preference_outcomes.isEmpty()) builder.append(", preference_outcomes=").append(preference_outcomes);
+    if (force_insert_type != null) builder.append(", force_insert_type=").append(force_insert_type);
+    builder.append(", is_missed_invite=").append(is_missed_invite);
     if (join_group_msg_extra != null) builder.append(", join_group_msg_extra=").append(join_group_msg_extra);
     return builder.replace(0, 2, "JoinGroupBizContent{").append('}').toString();
   }
@@ -299,9 +335,15 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
 
     public Map<Long, CohostABInfo> ab_infos;
 
-    public int matched_preference_tag;
+    public MatchPreferenceTag matched_preference_tag;
 
     public String join_session_id;
+
+    public List<PreferenceMatchOutcome> preference_outcomes;
+
+    public ForceInsertType force_insert_type;
+
+    public boolean is_missed_invite;
 
     public JoinGroupMessageExtra join_group_msg_extra;
 
@@ -311,8 +353,11 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
       cohost_layout_mode = CohostLayoutMode.COHOST_LAYOUT_MODE_NORMAL;
       new_user_education = "";
       ab_infos = Internal.newMutableMap();
-      matched_preference_tag = 0;
+      matched_preference_tag = MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED;
       join_session_id = "";
+      preference_outcomes = Internal.newMutableList();
+      force_insert_type = ForceInsertType.FORCE_INSERT_TYPE_NONE;
+      is_missed_invite = false;
     }
 
     public Builder from_room_age_restricted(int from_room_age_restricted) {
@@ -371,13 +416,29 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
       return this;
     }
 
-    public Builder matched_preference_tag(int matched_preference_tag) {
+    public Builder matched_preference_tag(MatchPreferenceTag matched_preference_tag) {
       this.matched_preference_tag = matched_preference_tag;
       return this;
     }
 
     public Builder join_session_id(String join_session_id) {
       this.join_session_id = join_session_id;
+      return this;
+    }
+
+    public Builder preference_outcomes(List<PreferenceMatchOutcome> preference_outcomes) {
+      Internal.checkElementsNotNull(preference_outcomes);
+      this.preference_outcomes = preference_outcomes;
+      return this;
+    }
+
+    public Builder force_insert_type(ForceInsertType force_insert_type) {
+      this.force_insert_type = force_insert_type;
+      return this;
+    }
+
+    public Builder is_missed_invite(boolean is_missed_invite) {
+      this.is_missed_invite = is_missed_invite;
       return this;
     }
 
@@ -388,7 +449,7 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
 
     @Override
     public JoinGroupBizContent build() {
-      return new JoinGroupBizContent(from_room_age_restricted, from_tag, dialog, punish_info, topic_info, algo_request_id, cohost_layout_mode, tag, game_tag, new_user_education, ab_infos, matched_preference_tag, join_session_id, join_group_msg_extra, super.buildUnknownFields());
+      return new JoinGroupBizContent(this, super.buildUnknownFields());
     }
   }
 
@@ -433,11 +494,18 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
         result += ProtoAdapter.STRING.encodedSizeWithTag(11, value.new_user_education);
       }
       result += ab_infosAdapter().encodedSizeWithTag(12, value.ab_infos);
-      if (!Objects.equals(value.matched_preference_tag, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(13, value.matched_preference_tag);
+      if (!Objects.equals(value.matched_preference_tag, MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED)) {
+        result += MatchPreferenceTag.ADAPTER.encodedSizeWithTag(13, value.matched_preference_tag);
       }
       if (!Objects.equals(value.join_session_id, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(14, value.join_session_id);
+      }
+      result += PreferenceMatchOutcome.ADAPTER.asRepeated().encodedSizeWithTag(15, value.preference_outcomes);
+      if (!Objects.equals(value.force_insert_type, ForceInsertType.FORCE_INSERT_TYPE_NONE)) {
+        result += ForceInsertType.ADAPTER.encodedSizeWithTag(16, value.force_insert_type);
+      }
+      if (!Objects.equals(value.is_missed_invite, false)) {
+        result += ProtoAdapter.BOOL.encodedSizeWithTag(17, value.is_missed_invite);
       }
       if (!Objects.equals(value.join_group_msg_extra, null)) {
         result += JoinGroupMessageExtra.ADAPTER.encodedSizeWithTag(101, value.join_group_msg_extra);
@@ -459,8 +527,11 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
       if (!Objects.equals(value.game_tag, null)) RivalsGameTag.ADAPTER.encodeWithTag(writer, 9, value.game_tag);
       if (!Objects.equals(value.new_user_education, "")) ProtoAdapter.STRING.encodeWithTag(writer, 11, value.new_user_education);
       ab_infosAdapter().encodeWithTag(writer, 12, value.ab_infos);
-      if (!Objects.equals(value.matched_preference_tag, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 13, value.matched_preference_tag);
+      if (!Objects.equals(value.matched_preference_tag, MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED)) MatchPreferenceTag.ADAPTER.encodeWithTag(writer, 13, value.matched_preference_tag);
       if (!Objects.equals(value.join_session_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 14, value.join_session_id);
+      PreferenceMatchOutcome.ADAPTER.asRepeated().encodeWithTag(writer, 15, value.preference_outcomes);
+      if (!Objects.equals(value.force_insert_type, ForceInsertType.FORCE_INSERT_TYPE_NONE)) ForceInsertType.ADAPTER.encodeWithTag(writer, 16, value.force_insert_type);
+      if (!Objects.equals(value.is_missed_invite, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 17, value.is_missed_invite);
       if (!Objects.equals(value.join_group_msg_extra, null)) JoinGroupMessageExtra.ADAPTER.encodeWithTag(writer, 101, value.join_group_msg_extra);
       writer.writeBytes(value.unknownFields());
     }
@@ -469,8 +540,11 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
     public void encode(ReverseProtoWriter writer, JoinGroupBizContent value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.join_group_msg_extra, null)) JoinGroupMessageExtra.ADAPTER.encodeWithTag(writer, 101, value.join_group_msg_extra);
+      if (!Objects.equals(value.is_missed_invite, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 17, value.is_missed_invite);
+      if (!Objects.equals(value.force_insert_type, ForceInsertType.FORCE_INSERT_TYPE_NONE)) ForceInsertType.ADAPTER.encodeWithTag(writer, 16, value.force_insert_type);
+      PreferenceMatchOutcome.ADAPTER.asRepeated().encodeWithTag(writer, 15, value.preference_outcomes);
       if (!Objects.equals(value.join_session_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 14, value.join_session_id);
-      if (!Objects.equals(value.matched_preference_tag, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 13, value.matched_preference_tag);
+      if (!Objects.equals(value.matched_preference_tag, MatchPreferenceTag.MATCH_PREFERENCE_TAG_UNSPECIFIED)) MatchPreferenceTag.ADAPTER.encodeWithTag(writer, 13, value.matched_preference_tag);
       ab_infosAdapter().encodeWithTag(writer, 12, value.ab_infos);
       if (!Objects.equals(value.new_user_education, "")) ProtoAdapter.STRING.encodeWithTag(writer, 11, value.new_user_education);
       if (!Objects.equals(value.game_tag, null)) RivalsGameTag.ADAPTER.encodeWithTag(writer, 9, value.game_tag);
@@ -508,8 +582,25 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
           case 9: builder.game_tag(RivalsGameTag.ADAPTER.decode(reader)); break;
           case 11: builder.new_user_education(ProtoAdapter.STRING.decode(reader)); break;
           case 12: builder.ab_infos.putAll(ab_infosAdapter().decode(reader)); break;
-          case 13: builder.matched_preference_tag(ProtoAdapter.INT32.decode(reader)); break;
+          case 13: {
+            try {
+              builder.matched_preference_tag(MatchPreferenceTag.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 14: builder.join_session_id(ProtoAdapter.STRING.decode(reader)); break;
+          case 15: builder.preference_outcomes.add(PreferenceMatchOutcome.ADAPTER.decode(reader)); break;
+          case 16: {
+            try {
+              builder.force_insert_type(ForceInsertType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 17: builder.is_missed_invite(ProtoAdapter.BOOL.decode(reader)); break;
           case 101: builder.join_group_msg_extra(JoinGroupMessageExtra.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);
@@ -530,6 +621,7 @@ public final class JoinGroupBizContent extends Message<JoinGroupBizContent, Join
       if (builder.tag != null) builder.tag = TagV2.ADAPTER.redact(builder.tag);
       if (builder.game_tag != null) builder.game_tag = RivalsGameTag.ADAPTER.redact(builder.game_tag);
       Internal.redactElements(builder.ab_infos, CohostABInfo.ADAPTER);
+      Internal.redactElements(builder.preference_outcomes, PreferenceMatchOutcome.ADAPTER);
       if (builder.join_group_msg_extra != null) builder.join_group_msg_extra = JoinGroupMessageExtra.ADAPTER.redact(builder.join_group_msg_extra);
       builder.clearUnknownFields();
       return builder.build();

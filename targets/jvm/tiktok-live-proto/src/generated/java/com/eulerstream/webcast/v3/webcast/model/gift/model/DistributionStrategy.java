@@ -2,6 +2,7 @@
 // Source: webcast.model.gift.model.DistributionStrategy in webcast/model/gift/model.proto
 package com.eulerstream.webcast.v3.webcast.model.gift.model;
 
+import com.eulerstream.webcast.v3.webcast.model.data.DistributionStrategy_ResourceType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -35,19 +35,24 @@ public final class DistributionStrategy extends Message<DistributionStrategy, Di
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.DistributionStrategy_ResourceType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "resourceType"
   )
-  public final int resource_type;
+  public final DistributionStrategy_ResourceType resource_type;
 
-  public DistributionStrategy(AssetBase asset_base, int resource_type) {
+  public DistributionStrategy(AssetBase asset_base,
+      DistributionStrategy_ResourceType resource_type) {
     this(asset_base, resource_type, ByteString.EMPTY);
   }
 
-  public DistributionStrategy(AssetBase asset_base, int resource_type, ByteString unknownFields) {
+  public DistributionStrategy(AssetBase asset_base, DistributionStrategy_ResourceType resource_type,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.asset_base = asset_base;
+    if (resource_type == null) {
+      throw new IllegalArgumentException("resource_type == null");
+    }
     this.resource_type = resource_type;
   }
 
@@ -76,7 +81,7 @@ public final class DistributionStrategy extends Message<DistributionStrategy, Di
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + (asset_base != null ? asset_base.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(resource_type);
+      result = result * 37 + (resource_type != null ? resource_type.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -86,17 +91,17 @@ public final class DistributionStrategy extends Message<DistributionStrategy, Di
   public String toString() {
     StringBuilder builder = new StringBuilder();
     if (asset_base != null) builder.append(", asset_base=").append(asset_base);
-    builder.append(", resource_type=").append(resource_type);
+    if (resource_type != null) builder.append(", resource_type=").append(resource_type);
     return builder.replace(0, 2, "DistributionStrategy{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<DistributionStrategy, Builder> {
     public AssetBase asset_base;
 
-    public int resource_type;
+    public DistributionStrategy_ResourceType resource_type;
 
     public Builder() {
-      resource_type = 0;
+      resource_type = DistributionStrategy_ResourceType.RESOURCE_TYPE_UNKNOWN;
     }
 
     public Builder asset_base(AssetBase asset_base) {
@@ -104,7 +109,7 @@ public final class DistributionStrategy extends Message<DistributionStrategy, Di
       return this;
     }
 
-    public Builder resource_type(int resource_type) {
+    public Builder resource_type(DistributionStrategy_ResourceType resource_type) {
       this.resource_type = resource_type;
       return this;
     }
@@ -126,8 +131,8 @@ public final class DistributionStrategy extends Message<DistributionStrategy, Di
       if (!Objects.equals(value.asset_base, null)) {
         result += AssetBase.ADAPTER.encodedSizeWithTag(1, value.asset_base);
       }
-      if (!Objects.equals(value.resource_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.resource_type);
+      if (!Objects.equals(value.resource_type, DistributionStrategy_ResourceType.RESOURCE_TYPE_UNKNOWN)) {
+        result += DistributionStrategy_ResourceType.ADAPTER.encodedSizeWithTag(2, value.resource_type);
       }
       result += value.unknownFields().size();
       return result;
@@ -136,14 +141,14 @@ public final class DistributionStrategy extends Message<DistributionStrategy, Di
     @Override
     public void encode(ProtoWriter writer, DistributionStrategy value) throws IOException {
       if (!Objects.equals(value.asset_base, null)) AssetBase.ADAPTER.encodeWithTag(writer, 1, value.asset_base);
-      if (!Objects.equals(value.resource_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.resource_type);
+      if (!Objects.equals(value.resource_type, DistributionStrategy_ResourceType.RESOURCE_TYPE_UNKNOWN)) DistributionStrategy_ResourceType.ADAPTER.encodeWithTag(writer, 2, value.resource_type);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, DistributionStrategy value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.resource_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.resource_type);
+      if (!Objects.equals(value.resource_type, DistributionStrategy_ResourceType.RESOURCE_TYPE_UNKNOWN)) DistributionStrategy_ResourceType.ADAPTER.encodeWithTag(writer, 2, value.resource_type);
       if (!Objects.equals(value.asset_base, null)) AssetBase.ADAPTER.encodeWithTag(writer, 1, value.asset_base);
     }
 
@@ -154,7 +159,14 @@ public final class DistributionStrategy extends Message<DistributionStrategy, Di
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.asset_base(AssetBase.ADAPTER.decode(reader)); break;
-          case 2: builder.resource_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 2: {
+            try {
+              builder.resource_type(DistributionStrategy_ResourceType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

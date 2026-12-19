@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.base.user
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.User_CreatorScoreLevelEnum
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -39,12 +40,13 @@ public class CreatorScoreDisplayInfo(
   public val ecommerce_entrance_label: CreatorScoreLabelInfo? = null,
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.User_CreatorScoreLevelEnum#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "scoreLevel",
     schemaIndex = 1,
   )
-  public val score_level: Int = 0,
+  public val score_level:
+      User_CreatorScoreLevelEnum = User_CreatorScoreLevelEnum.USER_CREATOR_SCORE_LEVEL_ENUM_UNKNOWN,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<CreatorScoreDisplayInfo, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -82,7 +84,7 @@ public class CreatorScoreDisplayInfo(
 
   public fun copy(
     ecommerce_entrance_label: CreatorScoreLabelInfo? = this.ecommerce_entrance_label,
-    score_level: Int = this.score_level,
+    score_level: User_CreatorScoreLevelEnum = this.score_level,
     unknownFields: ByteString = this.unknownFields,
   ): CreatorScoreDisplayInfo = CreatorScoreDisplayInfo(ecommerce_entrance_label, score_level, unknownFields)
 
@@ -102,8 +104,8 @@ public class CreatorScoreDisplayInfo(
         if (value.ecommerce_entrance_label != null) {
           size += CreatorScoreLabelInfo.ADAPTER.encodedSizeWithTag(1, value.ecommerce_entrance_label)
         }
-        if (value.score_level != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.score_level)
+        if (value.score_level != com.eulerstream.webcast.v3.webcast.model.`data`.User_CreatorScoreLevelEnum.USER_CREATOR_SCORE_LEVEL_ENUM_UNKNOWN) {
+          size += User_CreatorScoreLevelEnum.ADAPTER.encodedSizeWithTag(2, value.score_level)
         }
         return size
       }
@@ -112,16 +114,16 @@ public class CreatorScoreDisplayInfo(
         if (value.ecommerce_entrance_label != null) {
           CreatorScoreLabelInfo.ADAPTER.encodeWithTag(writer, 1, value.ecommerce_entrance_label)
         }
-        if (value.score_level != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.score_level)
+        if (value.score_level != com.eulerstream.webcast.v3.webcast.model.`data`.User_CreatorScoreLevelEnum.USER_CREATOR_SCORE_LEVEL_ENUM_UNKNOWN) {
+          User_CreatorScoreLevelEnum.ADAPTER.encodeWithTag(writer, 2, value.score_level)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: CreatorScoreDisplayInfo) {
         writer.writeBytes(value.unknownFields)
-        if (value.score_level != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.score_level)
+        if (value.score_level != com.eulerstream.webcast.v3.webcast.model.`data`.User_CreatorScoreLevelEnum.USER_CREATOR_SCORE_LEVEL_ENUM_UNKNOWN) {
+          User_CreatorScoreLevelEnum.ADAPTER.encodeWithTag(writer, 2, value.score_level)
         }
         if (value.ecommerce_entrance_label != null) {
           CreatorScoreLabelInfo.ADAPTER.encodeWithTag(writer, 1, value.ecommerce_entrance_label)
@@ -130,11 +132,15 @@ public class CreatorScoreDisplayInfo(
 
       override fun decode(reader: ProtoReader): CreatorScoreDisplayInfo {
         var ecommerce_entrance_label: CreatorScoreLabelInfo? = null
-        var score_level: Int = 0
+        var score_level: User_CreatorScoreLevelEnum = User_CreatorScoreLevelEnum.USER_CREATOR_SCORE_LEVEL_ENUM_UNKNOWN
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> ecommerce_entrance_label = CreatorScoreLabelInfo.ADAPTER.decode(reader)
-            2 -> score_level = ProtoAdapter.INT32.decode(reader)
+            2 -> try {
+              score_level = User_CreatorScoreLevelEnum.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

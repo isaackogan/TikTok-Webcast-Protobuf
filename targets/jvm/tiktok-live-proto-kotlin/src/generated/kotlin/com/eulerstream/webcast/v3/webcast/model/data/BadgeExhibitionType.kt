@@ -20,7 +20,9 @@ public enum class BadgeExhibitionType(
   override val `value`: Int,
 ) : WireEnum {
   BADGE(0),
+  BADGE_EXHIBITION_TYPE_BADGE(0),
   IDENTITY_LABEL(1),
+  BADGE_EXHIBITION_TYPE_IDENTITY_LABEL(1),
   ;
 
   public companion object {
@@ -37,7 +39,9 @@ public enum class BadgeExhibitionType(
     @JvmStatic
     public fun fromValue(`value`: Int): BadgeExhibitionType? = when (`value`) {
       0 -> BADGE
+      0 -> BADGE_EXHIBITION_TYPE_BADGE
       1 -> IDENTITY_LABEL
+      1 -> BADGE_EXHIBITION_TYPE_IDENTITY_LABEL
       else -> null
     }
   }

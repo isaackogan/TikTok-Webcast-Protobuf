@@ -36,7 +36,7 @@ public class AnchorLayoutStyleSetting(
     jsonName = "layoutStyle",
     schemaIndex = 0,
   )
-  public val layout_style: LayoutStyle = LayoutStyle.UNDEFINED,
+  public val layout_style: LayoutStyle = LayoutStyle.LAYOUT_STYLE_UNDEFINED,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#INT32",
@@ -99,7 +99,7 @@ public class AnchorLayoutStyleSetting(
     ) {
       override fun encodedSize(`value`: AnchorLayoutStyleSetting): Int {
         var size = value.unknownFields.size
-        if (value.layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           size += LayoutStyle.ADAPTER.encodedSizeWithTag(1, value.layout_style)
         }
         if (value.max_position != 0) {
@@ -109,7 +109,7 @@ public class AnchorLayoutStyleSetting(
       }
 
       override fun encode(writer: ProtoWriter, `value`: AnchorLayoutStyleSetting) {
-        if (value.layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.layout_style)
         }
         if (value.max_position != 0) {
@@ -123,13 +123,13 @@ public class AnchorLayoutStyleSetting(
         if (value.max_position != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 2, value.max_position)
         }
-        if (value.layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.UNDEFINED) {
+        if (value.layout_style != com.eulerstream.webcast.v3.webcast.linkmic.common.LayoutStyle.LAYOUT_STYLE_UNDEFINED) {
           LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.layout_style)
         }
       }
 
       override fun decode(reader: ProtoReader): AnchorLayoutStyleSetting {
-        var layout_style: LayoutStyle = LayoutStyle.UNDEFINED
+        var layout_style: LayoutStyle = LayoutStyle.LAYOUT_STYLE_UNDEFINED
         var max_position: Int = 0
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {

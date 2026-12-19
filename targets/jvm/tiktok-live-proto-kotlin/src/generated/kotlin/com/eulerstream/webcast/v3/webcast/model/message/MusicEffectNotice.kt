@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.MusicEffectTier
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -31,12 +32,12 @@ import okio.ByteString
 public class MusicEffectNotice(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.MusicEffectTier#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "effectTier",
     schemaIndex = 0,
   )
-  public val effect_tier: Int = 0,
+  public val effect_tier: MusicEffectTier = MusicEffectTier.UNSPECIFIED,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
@@ -114,7 +115,7 @@ public class MusicEffectNotice(
   }
 
   public fun copy(
-    effect_tier: Int = this.effect_tier,
+    effect_tier: MusicEffectTier = this.effect_tier,
     to_anchor_id: Long = this.to_anchor_id,
     from_user_id: Long = this.from_user_id,
     gift_id: Long = this.gift_id,
@@ -134,8 +135,8 @@ public class MusicEffectNotice(
     ) {
       override fun encodedSize(`value`: MusicEffectNotice): Int {
         var size = value.unknownFields.size
-        if (value.effect_tier != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.effect_tier)
+        if (value.effect_tier != com.eulerstream.webcast.v3.webcast.im.MusicEffectTier.UNSPECIFIED) {
+          size += MusicEffectTier.ADAPTER.encodedSizeWithTag(1, value.effect_tier)
         }
         if (value.to_anchor_id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(2, value.to_anchor_id)
@@ -153,8 +154,8 @@ public class MusicEffectNotice(
       }
 
       override fun encode(writer: ProtoWriter, `value`: MusicEffectNotice) {
-        if (value.effect_tier != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.effect_tier)
+        if (value.effect_tier != com.eulerstream.webcast.v3.webcast.im.MusicEffectTier.UNSPECIFIED) {
+          MusicEffectTier.ADAPTER.encodeWithTag(writer, 1, value.effect_tier)
         }
         if (value.to_anchor_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.to_anchor_id)
@@ -185,20 +186,24 @@ public class MusicEffectNotice(
         if (value.to_anchor_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.to_anchor_id)
         }
-        if (value.effect_tier != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.effect_tier)
+        if (value.effect_tier != com.eulerstream.webcast.v3.webcast.im.MusicEffectTier.UNSPECIFIED) {
+          MusicEffectTier.ADAPTER.encodeWithTag(writer, 1, value.effect_tier)
         }
       }
 
       override fun decode(reader: ProtoReader): MusicEffectNotice {
-        var effect_tier: Int = 0
+        var effect_tier: MusicEffectTier = MusicEffectTier.UNSPECIFIED
         var to_anchor_id: Long = 0L
         var from_user_id: Long = 0L
         var gift_id: Long = 0L
         var gift_price: Long = 0L
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> effect_tier = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              effect_tier = MusicEffectTier.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> to_anchor_id = ProtoAdapter.INT64.decode(reader)
             3 -> from_user_id = ProtoAdapter.INT64.decode(reader)
             4 -> gift_id = ProtoAdapter.INT64.decode(reader)

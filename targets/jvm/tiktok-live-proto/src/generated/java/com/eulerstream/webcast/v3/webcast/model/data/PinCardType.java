@@ -11,17 +11,41 @@ import java.lang.Override;
 public enum PinCardType implements WireEnum {
   UNKNOWN_PIN_CARD_TYPE(0),
 
+  PIN_CARD_TYPE_UNKNOWN_PIN_CARD_TYPE(0),
+
   CUSTOMIZED_BENEFIT_E_NUM(1),
+
+  CUSTOMIZED_BENEFIT_ENUM(1),
 
   SUB_GOAL_E_NUM(2),
 
+  SUB_GOAL_ENUM(2),
+
   UP_SELL_DM(3),
+
+  UPSELL_DM(3),
 
   UP_SELL_LEAD_SGEN(4),
 
+  UPSELL_LEADS_GEN(4),
+
   SMB_SUB_PLAN(5),
 
-  SMB_COURSE(6);
+  PIN_CARD_TYPE_SMB_SUB_PLAN(5),
+
+  SMB_COURSE(6),
+
+  SERVICE_PLUS_BIO_PAGE(7),
+
+  PIN_CARD_TYPE_SERVICE_PLUS_BIO_PAGE(7),
+
+  CALENDLY(8),
+
+  PIN_CARD_TYPE_CALENDLY(8),
+
+  THIRD_PARTY_LINK(9),
+
+  PIN_CARD_TYPE_THIRD_PARTY_LINK(9);
 
   public static final ProtoAdapter<PinCardType> ADAPTER = new ProtoAdapter_PinCardType();
 
@@ -43,6 +67,9 @@ public enum PinCardType implements WireEnum {
       case 4: return UP_SELL_LEAD_SGEN;
       case 5: return SMB_SUB_PLAN;
       case 6: return SMB_COURSE;
+      case 7: return SERVICE_PLUS_BIO_PAGE;
+      case 8: return CALENDLY;
+      case 9: return THIRD_PARTY_LINK;
       default: return null;
     }
   }

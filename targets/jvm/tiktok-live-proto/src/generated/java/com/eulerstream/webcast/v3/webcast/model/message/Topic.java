@@ -244,7 +244,7 @@ public final class Topic extends Message<Topic, Topic.Builder> {
       topic_action_type = TopicActionType.TOPIC_ACTION_TYPE_UNKNOWN;
       has_button = false;
       tag_type = TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN;
-      display_location = PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN;
+      display_location = PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN;
       event_tracking_fields = Internal.newMutableMap();
       biz_name = "";
       disable_count_frequency_control = false;
@@ -336,7 +336,7 @@ public final class Topic extends Message<Topic, Topic.Builder> {
       if (!Objects.equals(value.tag_type, TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN)) {
         result += TagType.ADAPTER.encodedSizeWithTag(6, value.tag_type);
       }
-      if (!Objects.equals(value.display_location, PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN)) {
+      if (!Objects.equals(value.display_location, PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN)) {
         result += PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.ADAPTER.encodedSizeWithTag(7, value.display_location);
       }
       result += event_tracking_fieldsAdapter().encodedSizeWithTag(8, value.event_tracking_fields);
@@ -358,7 +358,7 @@ public final class Topic extends Message<Topic, Topic.Builder> {
       if (!Objects.equals(value.has_button, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 4, value.has_button);
       if (!Objects.equals(value.action_button, null)) ActionButton.ADAPTER.encodeWithTag(writer, 5, value.action_button);
       if (!Objects.equals(value.tag_type, TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN)) TagType.ADAPTER.encodeWithTag(writer, 6, value.tag_type);
-      if (!Objects.equals(value.display_location, PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN)) PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.ADAPTER.encodeWithTag(writer, 7, value.display_location);
+      if (!Objects.equals(value.display_location, PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN)) PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.ADAPTER.encodeWithTag(writer, 7, value.display_location);
       event_tracking_fieldsAdapter().encodeWithTag(writer, 8, value.event_tracking_fields);
       if (!Objects.equals(value.biz_name, "")) ProtoAdapter.STRING.encodeWithTag(writer, 9, value.biz_name);
       if (!Objects.equals(value.disable_count_frequency_control, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 10, value.disable_count_frequency_control);
@@ -371,7 +371,7 @@ public final class Topic extends Message<Topic, Topic.Builder> {
       if (!Objects.equals(value.disable_count_frequency_control, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 10, value.disable_count_frequency_control);
       if (!Objects.equals(value.biz_name, "")) ProtoAdapter.STRING.encodeWithTag(writer, 9, value.biz_name);
       event_tracking_fieldsAdapter().encodeWithTag(writer, 8, value.event_tracking_fields);
-      if (!Objects.equals(value.display_location, PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.DISPLAY_LOCATION_FULL_SCREEN)) PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.ADAPTER.encodeWithTag(writer, 7, value.display_location);
+      if (!Objects.equals(value.display_location, PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.PUBLIC_AREA_MESSAGE_COMMON_CREATOR_SUCCESS_INFO_TOPIC_DISPLAY_LOCATION_DISPLAY_LOCATION_FULL_SCREEN)) PublicAreaMessageCommon_CreatorSuccessInfo_Topic_DisplayLocation.ADAPTER.encodeWithTag(writer, 7, value.display_location);
       if (!Objects.equals(value.tag_type, TagType.CREATOR_CRM_TAG_TYPE_UNKNOWN)) TagType.ADAPTER.encodeWithTag(writer, 6, value.tag_type);
       if (!Objects.equals(value.action_button, null)) ActionButton.ADAPTER.encodeWithTag(writer, 5, value.action_button);
       if (!Objects.equals(value.has_button, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 4, value.has_button);

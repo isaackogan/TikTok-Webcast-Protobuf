@@ -32,6 +32,10 @@ public enum class BattleCardMsgType(
   USE_TOP_2_CARD(10),
   USE_TOP_3_CARD(11),
   USE_VAULT_GLOVE_CARD(12),
+  USE_MUSIC_CARD(13),
+  MUSIC_AWARD_NOTICE(14),
+  MUSIC_EFFECT_NOTICE(15),
+  ANCHOR_LEFT_CARD_REFUND_NOTICE(16),
   ;
 
   public companion object {
@@ -59,6 +63,10 @@ public enum class BattleCardMsgType(
       10 -> USE_TOP_2_CARD
       11 -> USE_TOP_3_CARD
       12 -> USE_VAULT_GLOVE_CARD
+      13 -> USE_MUSIC_CARD
+      14 -> MUSIC_AWARD_NOTICE
+      15 -> MUSIC_EFFECT_NOTICE
+      16 -> ANCHOR_LEFT_CARD_REFUND_NOTICE
       else -> null
     }
   }

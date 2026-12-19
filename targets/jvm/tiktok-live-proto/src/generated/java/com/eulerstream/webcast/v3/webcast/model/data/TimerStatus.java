@@ -11,13 +11,23 @@ import java.lang.Override;
 public enum TimerStatus implements WireEnum {
   NOT_STARTED(0),
 
+  TIMER_STATUS_NOT_STARTED(0),
+
   RUNNING(1),
+
+  TIMER_STATUS_RUNNING(1),
 
   PAUSED(2),
 
+  TIMER_STATUS_PAUSED(2),
+
   CANCELLED(3),
 
-  TIMER_STATUS_FINISHED(4);
+  TIMER_STATUS_CANCELLED(3),
+
+  TIMER_STATUS_FINISHED(4),
+
+  TIMER_STATUS_FINISHED_C5637E2A(4);
 
   public static final ProtoAdapter<TimerStatus> ADAPTER = new ProtoAdapter_TimerStatus();
 

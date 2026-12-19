@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.goal
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.GoalRewardSource
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -80,12 +81,12 @@ public class GoalReward(
   public val reward_template_id: String = "",
   @field:WireField(
     tag = 7,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.GoalRewardSource#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "rewardSource",
     schemaIndex = 6,
   )
-  public val reward_source: Int = 0,
+  public val reward_source: GoalRewardSource = GoalRewardSource.GOAL_REWARD_SOURCE_DEFAULT,
   @field:WireField(
     tag = 8,
     adapter = "com.squareup.wire.ProtoAdapter#BOOL",
@@ -154,7 +155,7 @@ public class GoalReward(
     audit_status: Int = this.audit_status,
     reward_direct_message: String = this.reward_direct_message,
     reward_template_id: String = this.reward_template_id,
-    reward_source: Int = this.reward_source,
+    reward_source: GoalRewardSource = this.reward_source,
     is_hit_opt_ab: Boolean = this.is_hit_opt_ab,
     unknownFields: ByteString = this.unknownFields,
   ): GoalReward = GoalReward(reward_content, top_n, has_sticker, audit_status, reward_direct_message, reward_template_id, reward_source, is_hit_opt_ab, unknownFields)
@@ -189,8 +190,8 @@ public class GoalReward(
         if (value.reward_template_id != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(6, value.reward_template_id)
         }
-        if (value.reward_source != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(7, value.reward_source)
+        if (value.reward_source != com.eulerstream.webcast.v3.webcast.model.`data`.GoalRewardSource.GOAL_REWARD_SOURCE_DEFAULT) {
+          size += GoalRewardSource.ADAPTER.encodedSizeWithTag(7, value.reward_source)
         }
         if (value.is_hit_opt_ab != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(8, value.is_hit_opt_ab)
@@ -217,8 +218,8 @@ public class GoalReward(
         if (value.reward_template_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 6, value.reward_template_id)
         }
-        if (value.reward_source != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 7, value.reward_source)
+        if (value.reward_source != com.eulerstream.webcast.v3.webcast.model.`data`.GoalRewardSource.GOAL_REWARD_SOURCE_DEFAULT) {
+          GoalRewardSource.ADAPTER.encodeWithTag(writer, 7, value.reward_source)
         }
         if (value.is_hit_opt_ab != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 8, value.is_hit_opt_ab)
@@ -231,8 +232,8 @@ public class GoalReward(
         if (value.is_hit_opt_ab != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 8, value.is_hit_opt_ab)
         }
-        if (value.reward_source != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 7, value.reward_source)
+        if (value.reward_source != com.eulerstream.webcast.v3.webcast.model.`data`.GoalRewardSource.GOAL_REWARD_SOURCE_DEFAULT) {
+          GoalRewardSource.ADAPTER.encodeWithTag(writer, 7, value.reward_source)
         }
         if (value.reward_template_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 6, value.reward_template_id)
@@ -261,7 +262,7 @@ public class GoalReward(
         var audit_status: Int = 0
         var reward_direct_message: String = ""
         var reward_template_id: String = ""
-        var reward_source: Int = 0
+        var reward_source: GoalRewardSource = GoalRewardSource.GOAL_REWARD_SOURCE_DEFAULT
         var is_hit_opt_ab: Boolean = false
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
@@ -271,7 +272,11 @@ public class GoalReward(
             4 -> audit_status = ProtoAdapter.INT32.decode(reader)
             5 -> reward_direct_message = ProtoAdapter.STRING.decode(reader)
             6 -> reward_template_id = ProtoAdapter.STRING.decode(reader)
-            7 -> reward_source = ProtoAdapter.INT32.decode(reader)
+            7 -> try {
+              reward_source = GoalRewardSource.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             8 -> is_hit_opt_ab = ProtoAdapter.BOOL.decode(reader)
             else -> reader.readUnknownField(tag)
           }

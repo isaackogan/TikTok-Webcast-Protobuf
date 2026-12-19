@@ -67,11 +67,11 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
 
   @WireField(
       tag = 6,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.PanelLayoutType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "currentPanelLayoutType"
   )
-  public final int current_panel_layout_type;
+  public final PanelLayoutType current_panel_layout_type;
 
   @WireField(
       tag = 7,
@@ -83,13 +83,14 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
 
   public MultiGuestLayoutExtra(LayoutStyle origin_layout_style, LayoutStyle current_layout_style,
       int origin_max_position, int current_max_position, LayoutEnlargeStatus enlarge_status,
-      int current_panel_layout_type, SocialGameLayoutExtra social_game) {
+      PanelLayoutType current_panel_layout_type, SocialGameLayoutExtra social_game) {
     this(origin_layout_style, current_layout_style, origin_max_position, current_max_position, enlarge_status, current_panel_layout_type, social_game, ByteString.EMPTY);
   }
 
   public MultiGuestLayoutExtra(LayoutStyle origin_layout_style, LayoutStyle current_layout_style,
       int origin_max_position, int current_max_position, LayoutEnlargeStatus enlarge_status,
-      int current_panel_layout_type, SocialGameLayoutExtra social_game, ByteString unknownFields) {
+      PanelLayoutType current_panel_layout_type, SocialGameLayoutExtra social_game,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (origin_layout_style == null) {
       throw new IllegalArgumentException("origin_layout_style == null");
@@ -105,6 +106,9 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
       throw new IllegalArgumentException("enlarge_status == null");
     }
     this.enlarge_status = enlarge_status;
+    if (current_panel_layout_type == null) {
+      throw new IllegalArgumentException("current_panel_layout_type == null");
+    }
     this.current_panel_layout_type = current_panel_layout_type;
     this.social_game = social_game;
   }
@@ -148,7 +152,7 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
       result = result * 37 + Integer.hashCode(origin_max_position);
       result = result * 37 + Integer.hashCode(current_max_position);
       result = result * 37 + (enlarge_status != null ? enlarge_status.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(current_panel_layout_type);
+      result = result * 37 + (current_panel_layout_type != null ? current_panel_layout_type.hashCode() : 0);
       result = result * 37 + (social_game != null ? social_game.hashCode() : 0);
       super.hashCode = result;
     }
@@ -163,7 +167,7 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
     builder.append(", origin_max_position=").append(origin_max_position);
     builder.append(", current_max_position=").append(current_max_position);
     if (enlarge_status != null) builder.append(", enlarge_status=").append(enlarge_status);
-    builder.append(", current_panel_layout_type=").append(current_panel_layout_type);
+    if (current_panel_layout_type != null) builder.append(", current_panel_layout_type=").append(current_panel_layout_type);
     if (social_game != null) builder.append(", social_game=").append(social_game);
     return builder.replace(0, 2, "MultiGuestLayoutExtra{").append('}').toString();
   }
@@ -179,17 +183,17 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
 
     public LayoutEnlargeStatus enlarge_status;
 
-    public int current_panel_layout_type;
+    public PanelLayoutType current_panel_layout_type;
 
     public SocialGameLayoutExtra social_game;
 
     public Builder() {
-      origin_layout_style = LayoutStyle.UNDEFINED;
-      current_layout_style = LayoutStyle.UNDEFINED;
+      origin_layout_style = LayoutStyle.LAYOUT_STYLE_UNDEFINED;
+      current_layout_style = LayoutStyle.LAYOUT_STYLE_UNDEFINED;
       origin_max_position = 0;
       current_max_position = 0;
-      enlarge_status = LayoutEnlargeStatus.NONE;
-      current_panel_layout_type = 0;
+      enlarge_status = LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE;
+      current_panel_layout_type = PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED;
     }
 
     public Builder origin_layout_style(LayoutStyle origin_layout_style) {
@@ -217,7 +221,7 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
       return this;
     }
 
-    public Builder current_panel_layout_type(int current_panel_layout_type) {
+    public Builder current_panel_layout_type(PanelLayoutType current_panel_layout_type) {
       this.current_panel_layout_type = current_panel_layout_type;
       return this;
     }
@@ -241,10 +245,10 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
     @Override
     public int encodedSize(MultiGuestLayoutExtra value) {
       int result = 0;
-      if (!Objects.equals(value.origin_layout_style, LayoutStyle.UNDEFINED)) {
+      if (!Objects.equals(value.origin_layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) {
         result += LayoutStyle.ADAPTER.encodedSizeWithTag(1, value.origin_layout_style);
       }
-      if (!Objects.equals(value.current_layout_style, LayoutStyle.UNDEFINED)) {
+      if (!Objects.equals(value.current_layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) {
         result += LayoutStyle.ADAPTER.encodedSizeWithTag(2, value.current_layout_style);
       }
       if (!Objects.equals(value.origin_max_position, 0)) {
@@ -253,11 +257,11 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
       if (!Objects.equals(value.current_max_position, 0)) {
         result += ProtoAdapter.INT32.encodedSizeWithTag(4, value.current_max_position);
       }
-      if (!Objects.equals(value.enlarge_status, LayoutEnlargeStatus.NONE)) {
+      if (!Objects.equals(value.enlarge_status, LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE)) {
         result += LayoutEnlargeStatus.ADAPTER.encodedSizeWithTag(5, value.enlarge_status);
       }
-      if (!Objects.equals(value.current_panel_layout_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(6, value.current_panel_layout_type);
+      if (!Objects.equals(value.current_panel_layout_type, PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED)) {
+        result += PanelLayoutType.ADAPTER.encodedSizeWithTag(6, value.current_panel_layout_type);
       }
       if (!Objects.equals(value.social_game, null)) {
         result += SocialGameLayoutExtra.ADAPTER.encodedSizeWithTag(7, value.social_game);
@@ -268,12 +272,12 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
 
     @Override
     public void encode(ProtoWriter writer, MultiGuestLayoutExtra value) throws IOException {
-      if (!Objects.equals(value.origin_layout_style, LayoutStyle.UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.origin_layout_style);
-      if (!Objects.equals(value.current_layout_style, LayoutStyle.UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 2, value.current_layout_style);
+      if (!Objects.equals(value.origin_layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.origin_layout_style);
+      if (!Objects.equals(value.current_layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 2, value.current_layout_style);
       if (!Objects.equals(value.origin_max_position, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.origin_max_position);
       if (!Objects.equals(value.current_max_position, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.current_max_position);
-      if (!Objects.equals(value.enlarge_status, LayoutEnlargeStatus.NONE)) LayoutEnlargeStatus.ADAPTER.encodeWithTag(writer, 5, value.enlarge_status);
-      if (!Objects.equals(value.current_panel_layout_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.current_panel_layout_type);
+      if (!Objects.equals(value.enlarge_status, LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE)) LayoutEnlargeStatus.ADAPTER.encodeWithTag(writer, 5, value.enlarge_status);
+      if (!Objects.equals(value.current_panel_layout_type, PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED)) PanelLayoutType.ADAPTER.encodeWithTag(writer, 6, value.current_panel_layout_type);
       if (!Objects.equals(value.social_game, null)) SocialGameLayoutExtra.ADAPTER.encodeWithTag(writer, 7, value.social_game);
       writer.writeBytes(value.unknownFields());
     }
@@ -282,12 +286,12 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
     public void encode(ReverseProtoWriter writer, MultiGuestLayoutExtra value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.social_game, null)) SocialGameLayoutExtra.ADAPTER.encodeWithTag(writer, 7, value.social_game);
-      if (!Objects.equals(value.current_panel_layout_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.current_panel_layout_type);
-      if (!Objects.equals(value.enlarge_status, LayoutEnlargeStatus.NONE)) LayoutEnlargeStatus.ADAPTER.encodeWithTag(writer, 5, value.enlarge_status);
+      if (!Objects.equals(value.current_panel_layout_type, PanelLayoutType.PANEL_LAYOUT_TYPE_UNDEFINED)) PanelLayoutType.ADAPTER.encodeWithTag(writer, 6, value.current_panel_layout_type);
+      if (!Objects.equals(value.enlarge_status, LayoutEnlargeStatus.LAYOUT_ENLARGE_STATUS_NONE)) LayoutEnlargeStatus.ADAPTER.encodeWithTag(writer, 5, value.enlarge_status);
       if (!Objects.equals(value.current_max_position, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.current_max_position);
       if (!Objects.equals(value.origin_max_position, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.origin_max_position);
-      if (!Objects.equals(value.current_layout_style, LayoutStyle.UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 2, value.current_layout_style);
-      if (!Objects.equals(value.origin_layout_style, LayoutStyle.UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.origin_layout_style);
+      if (!Objects.equals(value.current_layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 2, value.current_layout_style);
+      if (!Objects.equals(value.origin_layout_style, LayoutStyle.LAYOUT_STYLE_UNDEFINED)) LayoutStyle.ADAPTER.encodeWithTag(writer, 1, value.origin_layout_style);
     }
 
     @Override
@@ -322,7 +326,14 @@ public final class MultiGuestLayoutExtra extends Message<MultiGuestLayoutExtra, 
             }
             break;
           }
-          case 6: builder.current_panel_layout_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 6: {
+            try {
+              builder.current_panel_layout_type(PanelLayoutType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 7: builder.social_game(SocialGameLayoutExtra.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

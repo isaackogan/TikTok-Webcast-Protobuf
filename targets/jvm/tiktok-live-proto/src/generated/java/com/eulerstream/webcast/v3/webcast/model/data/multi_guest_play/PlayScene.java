@@ -33,7 +33,17 @@ public enum PlayScene implements WireEnum {
 
   PLAY_BOOK(11),
 
-  GUEST_SHOWDOWN(12);
+  GUEST_SHOWDOWN(12),
+
+  TOP_GUEST(13),
+
+  ENLARGE_GUEST(14),
+
+  TEXT_HEADER(15),
+
+  VI_BING_SHOW(16),
+
+  JUST_DANCE(1000);
 
   public static final ProtoAdapter<PlayScene> ADAPTER = new ProtoAdapter_PlayScene();
 
@@ -61,6 +71,11 @@ public enum PlayScene implements WireEnum {
       case 10: return NOTICE_BOARD;
       case 11: return PLAY_BOOK;
       case 12: return GUEST_SHOWDOWN;
+      case 13: return TOP_GUEST;
+      case 14: return ENLARGE_GUEST;
+      case 15: return TEXT_HEADER;
+      case 16: return VI_BING_SHOW;
+      case 1000: return JUST_DANCE;
       default: return null;
     }
   }

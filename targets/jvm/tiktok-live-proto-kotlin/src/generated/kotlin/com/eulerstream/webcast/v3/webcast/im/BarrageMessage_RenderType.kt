@@ -20,8 +20,11 @@ public enum class BarrageMessage_RenderType(
   override val `value`: Int,
 ) : WireEnum {
   RENDER_TYPE_NATIVE(0),
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_NATIVE(0),
   RENDER_TYPE_HYBRID(1),
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_HYBRID(1),
   RENDER_TYPE_ALPHA(2),
+  BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_ALPHA(2),
   ;
 
   public companion object {
@@ -38,8 +41,11 @@ public enum class BarrageMessage_RenderType(
     @JvmStatic
     public fun fromValue(`value`: Int): BarrageMessage_RenderType? = when (`value`) {
       0 -> RENDER_TYPE_NATIVE
+      0 -> BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_NATIVE
       1 -> RENDER_TYPE_HYBRID
+      1 -> BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_HYBRID
       2 -> RENDER_TYPE_ALPHA
+      2 -> BARRAGE_MESSAGE_RENDER_TYPE_RENDER_TYPE_ALPHA
       else -> null
     }
   }

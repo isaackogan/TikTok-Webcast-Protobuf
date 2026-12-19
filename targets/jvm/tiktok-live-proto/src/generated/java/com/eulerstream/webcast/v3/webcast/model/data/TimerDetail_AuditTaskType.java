@@ -9,9 +9,9 @@ import com.squareup.wire.WireEnum;
 import java.lang.Override;
 
 public enum TimerDetail_AuditTaskType implements WireEnum {
-  AUDIT_TASK_TYPE_DEFAULT(0),
+  TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT(0),
 
-  AUDIT_TASK_TYPE_APPEAL(1);
+  TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL(1);
 
   public static final ProtoAdapter<TimerDetail_AuditTaskType> ADAPTER = new ProtoAdapter_TimerDetail_AuditTaskType();
 
@@ -26,8 +26,8 @@ public enum TimerDetail_AuditTaskType implements WireEnum {
    */
   public static TimerDetail_AuditTaskType fromValue(int value) {
     switch (value) {
-      case 0: return AUDIT_TASK_TYPE_DEFAULT;
-      case 1: return AUDIT_TASK_TYPE_APPEAL;
+      case 0: return TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT;
+      case 1: return TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL;
       default: return null;
     }
   }
@@ -39,7 +39,7 @@ public enum TimerDetail_AuditTaskType implements WireEnum {
 
   private static final class ProtoAdapter_TimerDetail_AuditTaskType extends EnumAdapter<TimerDetail_AuditTaskType> {
     ProtoAdapter_TimerDetail_AuditTaskType() {
-      super(TimerDetail_AuditTaskType.class, Syntax.PROTO_3, TimerDetail_AuditTaskType.AUDIT_TASK_TYPE_DEFAULT);
+      super(TimerDetail_AuditTaskType.class, Syntax.PROTO_3, TimerDetail_AuditTaskType.TIMER_DETAIL_AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT);
     }
 
     @Override

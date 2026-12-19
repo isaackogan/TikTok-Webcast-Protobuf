@@ -2,6 +2,7 @@
 // Source: webcast.model.goal.GoalReward in webcast/model/goal.proto
 package com.eulerstream.webcast.v3.webcast.model.goal;
 
+import com.eulerstream.webcast.v3.webcast.model.data.GoalRewardSource;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -76,11 +77,11 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
 
   @WireField(
       tag = 7,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.GoalRewardSource#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "rewardSource"
   )
-  public final int reward_source;
+  public final GoalRewardSource reward_source;
 
   @WireField(
       tag = 8,
@@ -91,13 +92,13 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
   public final boolean is_hit_opt_ab;
 
   public GoalReward(String reward_content, int top_n, boolean has_sticker, int audit_status,
-      String reward_direct_message, String reward_template_id, int reward_source,
+      String reward_direct_message, String reward_template_id, GoalRewardSource reward_source,
       boolean is_hit_opt_ab) {
     this(reward_content, top_n, has_sticker, audit_status, reward_direct_message, reward_template_id, reward_source, is_hit_opt_ab, ByteString.EMPTY);
   }
 
   public GoalReward(String reward_content, int top_n, boolean has_sticker, int audit_status,
-      String reward_direct_message, String reward_template_id, int reward_source,
+      String reward_direct_message, String reward_template_id, GoalRewardSource reward_source,
       boolean is_hit_opt_ab, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (reward_content == null) {
@@ -115,6 +116,9 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
       throw new IllegalArgumentException("reward_template_id == null");
     }
     this.reward_template_id = reward_template_id;
+    if (reward_source == null) {
+      throw new IllegalArgumentException("reward_source == null");
+    }
     this.reward_source = reward_source;
     this.is_hit_opt_ab = is_hit_opt_ab;
   }
@@ -161,7 +165,7 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
       result = result * 37 + Integer.hashCode(audit_status);
       result = result * 37 + (reward_direct_message != null ? reward_direct_message.hashCode() : 0);
       result = result * 37 + (reward_template_id != null ? reward_template_id.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(reward_source);
+      result = result * 37 + (reward_source != null ? reward_source.hashCode() : 0);
       result = result * 37 + Boolean.hashCode(is_hit_opt_ab);
       super.hashCode = result;
     }
@@ -177,7 +181,7 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
     builder.append(", audit_status=").append(audit_status);
     if (reward_direct_message != null) builder.append(", reward_direct_message=").append(Internal.sanitize(reward_direct_message));
     if (reward_template_id != null) builder.append(", reward_template_id=").append(Internal.sanitize(reward_template_id));
-    builder.append(", reward_source=").append(reward_source);
+    if (reward_source != null) builder.append(", reward_source=").append(reward_source);
     builder.append(", is_hit_opt_ab=").append(is_hit_opt_ab);
     return builder.replace(0, 2, "GoalReward{").append('}').toString();
   }
@@ -195,7 +199,7 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
 
     public String reward_template_id;
 
-    public int reward_source;
+    public GoalRewardSource reward_source;
 
     public boolean is_hit_opt_ab;
 
@@ -206,7 +210,7 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
       audit_status = 0;
       reward_direct_message = "";
       reward_template_id = "";
-      reward_source = 0;
+      reward_source = GoalRewardSource.GOAL_REWARD_SOURCE_DEFAULT;
       is_hit_opt_ab = false;
     }
 
@@ -240,7 +244,7 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
       return this;
     }
 
-    public Builder reward_source(int reward_source) {
+    public Builder reward_source(GoalRewardSource reward_source) {
       this.reward_source = reward_source;
       return this;
     }
@@ -282,8 +286,8 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
       if (!Objects.equals(value.reward_template_id, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(6, value.reward_template_id);
       }
-      if (!Objects.equals(value.reward_source, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(7, value.reward_source);
+      if (!Objects.equals(value.reward_source, GoalRewardSource.GOAL_REWARD_SOURCE_DEFAULT)) {
+        result += GoalRewardSource.ADAPTER.encodedSizeWithTag(7, value.reward_source);
       }
       if (!Objects.equals(value.is_hit_opt_ab, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(8, value.is_hit_opt_ab);
@@ -300,7 +304,7 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
       if (!Objects.equals(value.audit_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.audit_status);
       if (!Objects.equals(value.reward_direct_message, "")) ProtoAdapter.STRING.encodeWithTag(writer, 5, value.reward_direct_message);
       if (!Objects.equals(value.reward_template_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 6, value.reward_template_id);
-      if (!Objects.equals(value.reward_source, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 7, value.reward_source);
+      if (!Objects.equals(value.reward_source, GoalRewardSource.GOAL_REWARD_SOURCE_DEFAULT)) GoalRewardSource.ADAPTER.encodeWithTag(writer, 7, value.reward_source);
       if (!Objects.equals(value.is_hit_opt_ab, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 8, value.is_hit_opt_ab);
       writer.writeBytes(value.unknownFields());
     }
@@ -309,7 +313,7 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
     public void encode(ReverseProtoWriter writer, GoalReward value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.is_hit_opt_ab, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 8, value.is_hit_opt_ab);
-      if (!Objects.equals(value.reward_source, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 7, value.reward_source);
+      if (!Objects.equals(value.reward_source, GoalRewardSource.GOAL_REWARD_SOURCE_DEFAULT)) GoalRewardSource.ADAPTER.encodeWithTag(writer, 7, value.reward_source);
       if (!Objects.equals(value.reward_template_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 6, value.reward_template_id);
       if (!Objects.equals(value.reward_direct_message, "")) ProtoAdapter.STRING.encodeWithTag(writer, 5, value.reward_direct_message);
       if (!Objects.equals(value.audit_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.audit_status);
@@ -330,7 +334,14 @@ public final class GoalReward extends Message<GoalReward, GoalReward.Builder> {
           case 4: builder.audit_status(ProtoAdapter.INT32.decode(reader)); break;
           case 5: builder.reward_direct_message(ProtoAdapter.STRING.decode(reader)); break;
           case 6: builder.reward_template_id(ProtoAdapter.STRING.decode(reader)); break;
-          case 7: builder.reward_source(ProtoAdapter.INT32.decode(reader)); break;
+          case 7: {
+            try {
+              builder.reward_source(GoalRewardSource.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 8: builder.is_hit_opt_ab(ProtoAdapter.BOOL.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

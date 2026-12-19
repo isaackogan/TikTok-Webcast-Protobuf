@@ -38,6 +38,14 @@ public class PosIdentityExtra(
     schemaIndex = 0,
   )
   public val content_linkmic_i_d: String = "",
+  @field:WireField(
+    tag = 2,
+    adapter = "com.eulerstream.webcast.v3.webcast.linkmic.common.GuestSubscribeMode#ADAPTER",
+    label = WireField.Label.OMIT_IDENTITY,
+    jsonName = "guestSubscribeMode",
+    schemaIndex = 1,
+  )
+  public val guest_subscribe_mode: GuestSubscribeMode = GuestSubscribeMode.UNDEFINED,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<PosIdentityExtra, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -51,6 +59,7 @@ public class PosIdentityExtra(
     if (other !is PosIdentityExtra) return false
     if (unknownFields != other.unknownFields) return false
     if (content_linkmic_i_d != other.content_linkmic_i_d) return false
+    if (guest_subscribe_mode != other.guest_subscribe_mode) return false
     return true
   }
 
@@ -59,6 +68,7 @@ public class PosIdentityExtra(
     if (result == 0) {
       result = unknownFields.hashCode()
       result = result * 37 + content_linkmic_i_d.hashCode()
+      result = result * 37 + guest_subscribe_mode.hashCode()
       super.hashCode = result
     }
     return result
@@ -67,10 +77,15 @@ public class PosIdentityExtra(
   override fun toString(): String {
     val result = mutableListOf<String>()
     result += """content_linkmic_i_d=${sanitize(content_linkmic_i_d)}"""
+    result += """guest_subscribe_mode=$guest_subscribe_mode"""
     return result.joinToString(prefix = "PosIdentityExtra{", separator = ", ", postfix = "}")
   }
 
-  public fun copy(content_linkmic_i_d: String = this.content_linkmic_i_d, unknownFields: ByteString = this.unknownFields): PosIdentityExtra = PosIdentityExtra(content_linkmic_i_d, unknownFields)
+  public fun copy(
+    content_linkmic_i_d: String = this.content_linkmic_i_d,
+    guest_subscribe_mode: GuestSubscribeMode = this.guest_subscribe_mode,
+    unknownFields: ByteString = this.unknownFields,
+  ): PosIdentityExtra = PosIdentityExtra(content_linkmic_i_d, guest_subscribe_mode, unknownFields)
 
   public companion object {
     @JvmField
@@ -87,6 +102,9 @@ public class PosIdentityExtra(
         if (value.content_linkmic_i_d != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(1, value.content_linkmic_i_d)
         }
+        if (value.guest_subscribe_mode != com.eulerstream.webcast.v3.webcast.linkmic.common.GuestSubscribeMode.UNDEFINED) {
+          size += GuestSubscribeMode.ADAPTER.encodedSizeWithTag(2, value.guest_subscribe_mode)
+        }
         return size
       }
 
@@ -94,11 +112,17 @@ public class PosIdentityExtra(
         if (value.content_linkmic_i_d != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 1, value.content_linkmic_i_d)
         }
+        if (value.guest_subscribe_mode != com.eulerstream.webcast.v3.webcast.linkmic.common.GuestSubscribeMode.UNDEFINED) {
+          GuestSubscribeMode.ADAPTER.encodeWithTag(writer, 2, value.guest_subscribe_mode)
+        }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: PosIdentityExtra) {
         writer.writeBytes(value.unknownFields)
+        if (value.guest_subscribe_mode != com.eulerstream.webcast.v3.webcast.linkmic.common.GuestSubscribeMode.UNDEFINED) {
+          GuestSubscribeMode.ADAPTER.encodeWithTag(writer, 2, value.guest_subscribe_mode)
+        }
         if (value.content_linkmic_i_d != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 1, value.content_linkmic_i_d)
         }
@@ -106,14 +130,21 @@ public class PosIdentityExtra(
 
       override fun decode(reader: ProtoReader): PosIdentityExtra {
         var content_linkmic_i_d: String = ""
+        var guest_subscribe_mode: GuestSubscribeMode = GuestSubscribeMode.UNDEFINED
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> content_linkmic_i_d = ProtoAdapter.STRING.decode(reader)
+            2 -> try {
+              guest_subscribe_mode = GuestSubscribeMode.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }
         return PosIdentityExtra(
           content_linkmic_i_d = content_linkmic_i_d,
+          guest_subscribe_mode = guest_subscribe_mode,
           unknownFields = unknownFields
         )
       }
