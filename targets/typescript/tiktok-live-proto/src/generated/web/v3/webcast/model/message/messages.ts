@@ -12,8 +12,9 @@ import {
   CohostListUser,
   GiftGalleryBadgeInfo,
   GiftGalleryBadgeSection,
-} from "../../chatroom/model/interact_messages.js";
+} from "../../chatroom/model/interact/messages.js";
 import {
+  AwardReason,
   BarrageMessageBarrageType,
   BarrageMessageIconDisplayType,
   BarrageMessageRenderType,
@@ -23,6 +24,7 @@ import {
   BizType,
   DisplayStyle,
   ExhibitionType,
+  FollowType,
   GameActionType,
   GameRankNotifyMessageMsgType,
   GiftMessageIgnoreConfig,
@@ -31,20 +33,22 @@ import {
   HitABStatus,
   JumpPage,
   LinkMicArmiesTriggerReason,
-  LinkMicBattleBattleAction,
   LinkMicBattlePunishFinishReason,
   MessageDisplayStyle,
   MessageType,
+  MusicEffectTier,
   OldSubscribeStatus,
   OpType,
   PartnershipDropsUpdateMessageChangeMode,
   PartnershipGameOfflineMessageOfflineGameInfoOfflineType,
   PinMessageActionType,
+  PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation,
   PublicAreaMessageCommonCreatorSuccessInfoTopicDisplayLocation,
   PublicAreaMessageCommonPortraitInfoUserMetricsUserMetricsType,
   RankTextMessageRankTestMessageScene,
   ScoreType,
   ShowType,
+  SpecialEffectType,
   SubPinEventMessageActionType,
   SubscribeType,
   SubscribingStatus,
@@ -52,11 +56,12 @@ import {
   UnionAnimationInfoType,
 } from "../../im.js";
 import { LayoutData, LinkerMediaChangeOperator } from "../../linkmic/common.js";
-import { DisplayControl, RankUserEnigmaInfo } from "../../message_proto.js";
+import { DisplayControl, RankUserEnigmaInfo, UserSummary } from "../../message_proto.js";
 import { PerceptionSheetInfo } from "../../message_proto_perception_sheet_info.js";
+import { OperationInfo as OperationInfo2 } from "../../shared/merged.js";
 import { CommonMessageData } from "../../shared/message.js";
-import { EnhancementTextInfo } from "../../shared/messages.js";
-import { CommentTag, ControlAction, MemberMessageAction } from "../../synthetic_enums.js";
+import { EnhancementTextInfo, MessageDisplayInfo as MessageDisplayInfo1 } from "../../shared/messages.js";
+import { CommentTag, ControlAction, LinkMicBattleBattleAction, MemberMessageAction } from "../../synthetic_enums.js";
 import { EmoteModel, EmoteWithIndex } from "../base/emoji.js";
 import { ImageModel } from "../base/messages.js";
 import { BadgeStruct, PrivilegeLogExtra } from "../base/user.js";
@@ -74,6 +79,7 @@ import {
   LinkmicGiftExpressionStrategy,
   LinkmicReplyType,
   MsgFilter,
+  MultiplierType,
   PerceptionDialogIconType,
   PollAppealStatus,
   PollEndType,
@@ -112,6 +118,8 @@ import {
   ExtraTimeCardInfo,
   HighScoreControlCfg,
   LeagueScoreInfo,
+  MatchProgressBarEffectInfo,
+  MatchProgressBarGiftEffect,
   MatchPunishExtraInfo,
   MatchThemeDisplayResource,
   MusicCardInfo,
@@ -232,6 +240,12 @@ export interface Background {
   mUri: string;
 }
 
+export interface Backoff {
+  minIntervalMs: number;
+  maxRefreshPerSceneWindow: number;
+  skipIfPanelOpen: boolean;
+}
+
 export interface BarrageEvent {
   eventName: string;
   params: { [key: string]: string };
@@ -338,6 +352,13 @@ export interface CapsuleBizParams {
   moderatorGuideInfo: CapsuleBizParamsModeratorGuide | undefined;
   multiGuestApplyGuide: CapsuleBizParamsMultiGuestApplyGuide | undefined;
   ecom: CapsuleBizParamsEcom | undefined;
+  activityInfo: CapsuleBizParamsActivity | undefined;
+}
+
+export interface CapsuleBizParamsActivity {
+  activityId: string;
+  nextPageUrl: string;
+  activityRecommentType: string;
 }
 
 export interface CapsuleBizParamsAnchorPinPerk {
@@ -410,6 +431,14 @@ export interface CapsuleBizParamsMultiGuestApplyGuide {
   applyNoticeGuide: LinkmicAudienceApplyGuide | undefined;
 }
 
+export interface CapsuleBizParamsMultiGuestApplyGuideV2 {
+  applyUser: UserSummary | undefined;
+  displayStrategy: number;
+  linkmicAudienceApplyNoticeReason: string;
+  noticeType: number;
+  applyNoticeGuide: LinkmicAudienceApplyGuideV2 | undefined;
+}
+
 export interface CapsuleBizParamsMultiGuestInviteGuide {
   inviteeUser: User | undefined;
   displayStrategy: number;
@@ -417,6 +446,16 @@ export interface CapsuleBizParamsMultiGuestInviteGuide {
   noticeType: number;
   turnOnGuide: LinkMicAudienceTurnOnGuide | undefined;
   noticeGuide: LinkMicAudienceInviteGuide | undefined;
+  groupChatMemberInviteGuide: LinkmicAudienceInviteGroupChatMemberGuide | undefined;
+}
+
+export interface CapsuleBizParamsMultiGuestInviteGuideV2 {
+  inviteeUser: UserSummary | undefined;
+  displayStrategy: number;
+  linkmicAudienceInviteNoticeReason: string;
+  noticeType: number;
+  turnOnGuide: LinkMicAudienceTurnOnGuide | undefined;
+  noticeGuide: LinkmicAudienceInviteGuideV2 | undefined;
   groupChatMemberInviteGuide: LinkmicAudienceInviteGroupChatMemberGuide | undefined;
 }
 
@@ -433,6 +472,12 @@ export interface CapsuleBizParamsRandomGift {
   gift: Gift | undefined;
   type: string;
   filterHost: boolean;
+}
+
+export interface CapsuleBizParamsV2 {
+  multiGuestInviteGuide: CapsuleBizParamsMultiGuestInviteGuideV2 | undefined;
+  multiGuestApplyGuide: CapsuleBizParamsMultiGuestApplyGuideV2 | undefined;
+  activityInfo: CapsuleBizParamsActivity | undefined;
 }
 
 export interface CaptionContent {
@@ -537,6 +582,11 @@ export interface FanTicketRoomNoticeContent {
   scoreType: ScoreType;
 }
 
+export interface Filter {
+  type: number;
+  value: string;
+}
+
 export interface FlashSaleAtmosphere {
   status: number;
   startTime: string;
@@ -592,6 +642,7 @@ export interface GameAction {
   followUserId: string;
   followUserInfo: User | undefined;
   actionSchema: string;
+  icon: ImageModel | undefined;
 }
 
 export interface GiftIMPriority {
@@ -664,6 +715,7 @@ export interface LinkMicAudienceInviteGuide {
   displayStrategy: number;
   linkmicAudienceInviteNoticeReason: string;
   linkerSessionId: string;
+  matchTicketId: string;
 }
 
 export interface LinkMicAudienceNoticeText {
@@ -725,10 +777,33 @@ export interface LinkmicAudienceApplyGuide {
   linkerSessionId: string;
 }
 
+export interface LinkmicAudienceApplyGuideV2 {
+  content: LinkMicAudienceNoticeText | undefined;
+  buttonContent: LinkMicAudienceNoticeText | undefined;
+  user: UserSummary | undefined;
+  displayStrategy: number;
+  linkmicAudienceApplyNoticeReason: string;
+  displayPosition: string;
+  triggerType: string;
+  requestId: string;
+  linkmicId: string;
+  linkerSessionId: string;
+}
+
 export interface LinkmicAudienceInviteGroupChatMemberGuide {
   content: LinkMicAudienceNoticeText | undefined;
   buttonContent: LinkMicAudienceNoticeText | undefined;
   groupMemberUserIds: string[];
+}
+
+export interface LinkmicAudienceInviteGuideV2 {
+  content: LinkMicAudienceNoticeText | undefined;
+  buttonContent: LinkMicAudienceNoticeText | undefined;
+  user: UserSummary | undefined;
+  displayStrategy: number;
+  linkmicAudienceInviteNoticeReason: string;
+  linkerSessionId: string;
+  matchTicketId: string;
 }
 
 export interface LinkmicUserToastContent {
@@ -761,7 +836,7 @@ export interface MusicAwardNotice {
 }
 
 export interface MusicEffectNotice {
-  effectTier: number;
+  effectTier: MusicEffectTier;
   toAnchorId: string;
   fromUserId: string;
   giftId: string;
@@ -905,6 +980,19 @@ export interface PublicAreaMessageCommon {
   dynamicDisplayText: Text | undefined;
 }
 
+export interface PublicAreaMessageCommonV2 {
+  displayInfo: MessageDisplayInfo1 | undefined;
+  adminFoldType: string;
+  operationInfo: OperationInfo2 | undefined;
+  releaseToScrollArea: boolean;
+  anchorReleaseToScrollArea: boolean;
+  scrollGapCount: string;
+  anchorScrollGapCount: string;
+  hideAboveScrollArea: boolean;
+  isAnchorMarked: boolean;
+  dynamicDisplayText: Text | undefined;
+}
+
 export interface Question {
   questionId: string;
   content: string;
@@ -995,7 +1083,7 @@ export interface SpecialEffectNotice {
   fromUserId: string;
   toAnchorId: string;
   affectedAnchorPairs: AnchorPair[];
-  effectType: number;
+  effectType: SpecialEffectType;
   communityHeartMeInfo: CommunityHeartMeInfo | undefined;
   communityHeartMeInfoStr: string;
 }
@@ -1020,7 +1108,7 @@ export interface TagItem {
   tagType: TagType;
   tagText: Text | undefined;
   tagValue: string;
-  displayLocation: number;
+  displayLocation: PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation;
   eventTrackingFields: { [key: string]: string };
   bizName: string;
   disableCountFrequencyControl: boolean;
@@ -1057,6 +1145,12 @@ export interface TimeInfo {
   apiSendToGoimMs: string;
 }
 
+export interface Timing {
+  delayMinMs: number;
+  delayMaxMs: number;
+  validForMs: string;
+}
+
 export interface TitleData {
   goalCount: string;
   currentSponsorId: string;
@@ -1090,7 +1184,7 @@ export interface TriggerCondition {
 
 export interface UnionAnimationInfo {
   unionType: UnionAnimationInfoType;
-  rankTypeArray: number[];
+  rankTypeArray: ProfitRankType[];
   supportedVersion: string;
 }
 
@@ -1129,7 +1223,7 @@ export interface UseSpecialEffectCard {
   anchorId: string;
   displayContent: Text | undefined;
   affectedAnchorPairs: AnchorPair[];
-  effectType: number;
+  effectType: SpecialEffectType;
   communityHeartMeInfo: CommunityHeartMeInfo | undefined;
   communityHeartMeInfoStr: string;
 }
@@ -1218,7 +1312,7 @@ export interface UserPlayInfo {
 
 export interface ValidRanks {
   isEffect: boolean;
-  rankTypes: number[];
+  rankTypes: ProfitRankType[];
 }
 
 export interface Voucher {
@@ -1322,6 +1416,9 @@ export interface WebcastCaptionMessage {
   sentenceId: string;
   sequenceId: string;
   definite: boolean;
+  speakerUserId: string;
+  speakerUserName: string;
+  roundId: string;
 }
 
 export interface WebcastChatMessage {
@@ -1474,6 +1571,23 @@ export interface WebcastGiftPromptMessage {
   popUpSchema: string;
 }
 
+export interface WebcastGiftRefreshMessage {
+  common: CommonMessageData | undefined;
+  schemaVersion: number;
+  refreshScene: number;
+  eventTsMs: string;
+  sceneCtx: { [key: string]: string };
+  filters: Filter[];
+  timing: Timing | undefined;
+  backoff: Backoff | undefined;
+  fetchScene: number;
+}
+
+export interface WebcastGiftRefreshMessage_SceneCtxEntry {
+  key: string;
+  value: string;
+}
+
 export interface WebcastGuideMessage {
   common: CommonMessageData | undefined;
   guideType: string;
@@ -1571,7 +1685,9 @@ export interface WebcastLinkMicArmies {
   fuzzyDisplayConfigV2: HighScoreControlCfg | undefined;
   effectInfos: BattleEffectInfos | undefined;
   enigmaBattleExtraInfo: EnigmaBattleExtraInfo | undefined;
-  multiplierType: number;
+  multiplierType: MultiplierType;
+  matchProgressBarEffect: MatchProgressBarEffectInfo | undefined;
+  progressBarGiftEffect: MatchProgressBarGiftEffect | undefined;
 }
 
 export interface WebcastLinkMicArmies_ArmiesEntry {
@@ -1586,6 +1702,7 @@ export interface WebcastLinkMicBattle {
   action: LinkMicBattleBattleAction;
   battleResult: { [key: string]: BattleResult };
   fuzzyDisplayConfig: BattleDisplayConfig | undefined;
+  battleCombo: Uint8Array;
   inviteeGiftPermissionType: GiftPermissionType;
   armies: UserArmiesWrapper[];
   anchorsInfo: BattleUserInfoWrapper[];
@@ -1657,7 +1774,7 @@ export interface WebcastLinkMicBattleItemCard {
   useTop2Card: UseTop2Card | undefined;
   useTop3Card: UseTop3Card | undefined;
   useVaultGloveCard: UseVaultGloveCard | undefined;
-  awardReason: number;
+  awardReason: AwardReason;
   useMusicCard: UseMusicCard | undefined;
   musicAwardNotice: MusicAwardNotice | undefined;
   musicEffectNotice: MusicEffectNotice | undefined;
@@ -1747,6 +1864,22 @@ export interface WebcastLinkmicBattleTaskMessage {
   taskSettle: BattleTaskSettle | undefined;
   reward: BattleRewardSettle | undefined;
   battleId: string;
+}
+
+export interface WebcastLiveCapsuleMessage {
+  common: CommonMessageData | undefined;
+  icon: ImageModel | undefined;
+  desc: Text | undefined;
+  buttonText: Text | undefined;
+  schema: string;
+  type: number;
+  scene: string;
+  subScene: string;
+  style: number;
+  skipFc: boolean;
+  reportAction: boolean;
+  bizParams: CapsuleBizParamsV2 | undefined;
+  publicAreaMessageCommon: PublicAreaMessageCommonV2 | undefined;
 }
 
 export interface WebcastLiveGameIntroMessage {
@@ -1998,7 +2131,7 @@ export interface WebcastSocialMessage {
   signature: string;
   signatureVersion: string;
   showDurationMs: string;
-  followType: number;
+  followType: FollowType;
   targetUserId: string;
   scene: string;
 }
@@ -2777,6 +2910,65 @@ export const Background: MessageFns<Background> = {
           }
 
           message.mUri = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBackoff(): Backoff {
+  return { minIntervalMs: 0, maxRefreshPerSceneWindow: 0, skipIfPanelOpen: false };
+}
+
+export const Backoff: MessageFns<Backoff> = {
+  encode(message: Backoff, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.minIntervalMs !== 0) {
+      writer.uint32(8).int32(message.minIntervalMs);
+    }
+    if (message.maxRefreshPerSceneWindow !== 0) {
+      writer.uint32(16).int32(message.maxRefreshPerSceneWindow);
+    }
+    if (message.skipIfPanelOpen !== false) {
+      writer.uint32(24).bool(message.skipIfPanelOpen);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Backoff {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBackoff();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.minIntervalMs = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.maxRefreshPerSceneWindow = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.skipIfPanelOpen = reader.bool();
           continue;
         }
       }
@@ -3745,6 +3937,7 @@ function createBaseCapsuleBizParams(): CapsuleBizParams {
     moderatorGuideInfo: undefined,
     multiGuestApplyGuide: undefined,
     ecom: undefined,
+    activityInfo: undefined,
   };
 }
 
@@ -3791,6 +3984,9 @@ export const CapsuleBizParams: MessageFns<CapsuleBizParams> = {
     }
     if (message.ecom !== undefined) {
       CapsuleBizParamsEcom.encode(message.ecom, writer.uint32(106).fork()).join();
+    }
+    if (message.activityInfo !== undefined) {
+      CapsuleBizParamsActivity.encode(message.activityInfo, writer.uint32(114).fork()).join();
     }
     return writer;
   },
@@ -3902,6 +4098,73 @@ export const CapsuleBizParams: MessageFns<CapsuleBizParams> = {
           }
 
           message.ecom = CapsuleBizParamsEcom.decode(reader, reader.uint32());
+          continue;
+        }
+        case 14: {
+          if (tag !== 114) {
+            break;
+          }
+
+          message.activityInfo = CapsuleBizParamsActivity.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseCapsuleBizParamsActivity(): CapsuleBizParamsActivity {
+  return { activityId: "", nextPageUrl: "", activityRecommentType: "" };
+}
+
+export const CapsuleBizParamsActivity: MessageFns<CapsuleBizParamsActivity> = {
+  encode(message: CapsuleBizParamsActivity, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.activityId !== "") {
+      writer.uint32(10).string(message.activityId);
+    }
+    if (message.nextPageUrl !== "") {
+      writer.uint32(18).string(message.nextPageUrl);
+    }
+    if (message.activityRecommentType !== "") {
+      writer.uint32(26).string(message.activityRecommentType);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): CapsuleBizParamsActivity {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseCapsuleBizParamsActivity();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.activityId = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.nextPageUrl = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.activityRecommentType = reader.string();
           continue;
         }
       }
@@ -4661,6 +4924,93 @@ export const CapsuleBizParamsMultiGuestApplyGuide: MessageFns<CapsuleBizParamsMu
   },
 };
 
+function createBaseCapsuleBizParamsMultiGuestApplyGuideV2(): CapsuleBizParamsMultiGuestApplyGuideV2 {
+  return {
+    applyUser: undefined,
+    displayStrategy: 0,
+    linkmicAudienceApplyNoticeReason: "",
+    noticeType: 0,
+    applyNoticeGuide: undefined,
+  };
+}
+
+export const CapsuleBizParamsMultiGuestApplyGuideV2: MessageFns<CapsuleBizParamsMultiGuestApplyGuideV2> = {
+  encode(message: CapsuleBizParamsMultiGuestApplyGuideV2, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.applyUser !== undefined) {
+      UserSummary.encode(message.applyUser, writer.uint32(10).fork()).join();
+    }
+    if (message.displayStrategy !== 0) {
+      writer.uint32(16).int32(message.displayStrategy);
+    }
+    if (message.linkmicAudienceApplyNoticeReason !== "") {
+      writer.uint32(26).string(message.linkmicAudienceApplyNoticeReason);
+    }
+    if (message.noticeType !== 0) {
+      writer.uint32(32).int32(message.noticeType);
+    }
+    if (message.applyNoticeGuide !== undefined) {
+      LinkmicAudienceApplyGuideV2.encode(message.applyNoticeGuide, writer.uint32(42).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): CapsuleBizParamsMultiGuestApplyGuideV2 {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseCapsuleBizParamsMultiGuestApplyGuideV2();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.applyUser = UserSummary.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.displayStrategy = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.linkmicAudienceApplyNoticeReason = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.noticeType = reader.int32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.applyNoticeGuide = LinkmicAudienceApplyGuideV2.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseCapsuleBizParamsMultiGuestInviteGuide(): CapsuleBizParamsMultiGuestInviteGuide {
   return {
     inviteeUser: undefined,
@@ -4753,6 +5103,121 @@ export const CapsuleBizParamsMultiGuestInviteGuide: MessageFns<CapsuleBizParamsM
           }
 
           message.noticeGuide = LinkMicAudienceInviteGuide.decode(reader, reader.uint32());
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.groupChatMemberInviteGuide = LinkmicAudienceInviteGroupChatMemberGuide.decode(
+            reader,
+            reader.uint32(),
+          );
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseCapsuleBizParamsMultiGuestInviteGuideV2(): CapsuleBizParamsMultiGuestInviteGuideV2 {
+  return {
+    inviteeUser: undefined,
+    displayStrategy: 0,
+    linkmicAudienceInviteNoticeReason: "",
+    noticeType: 0,
+    turnOnGuide: undefined,
+    noticeGuide: undefined,
+    groupChatMemberInviteGuide: undefined,
+  };
+}
+
+export const CapsuleBizParamsMultiGuestInviteGuideV2: MessageFns<CapsuleBizParamsMultiGuestInviteGuideV2> = {
+  encode(message: CapsuleBizParamsMultiGuestInviteGuideV2, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.inviteeUser !== undefined) {
+      UserSummary.encode(message.inviteeUser, writer.uint32(10).fork()).join();
+    }
+    if (message.displayStrategy !== 0) {
+      writer.uint32(16).int32(message.displayStrategy);
+    }
+    if (message.linkmicAudienceInviteNoticeReason !== "") {
+      writer.uint32(26).string(message.linkmicAudienceInviteNoticeReason);
+    }
+    if (message.noticeType !== 0) {
+      writer.uint32(32).int32(message.noticeType);
+    }
+    if (message.turnOnGuide !== undefined) {
+      LinkMicAudienceTurnOnGuide.encode(message.turnOnGuide, writer.uint32(42).fork()).join();
+    }
+    if (message.noticeGuide !== undefined) {
+      LinkmicAudienceInviteGuideV2.encode(message.noticeGuide, writer.uint32(50).fork()).join();
+    }
+    if (message.groupChatMemberInviteGuide !== undefined) {
+      LinkmicAudienceInviteGroupChatMemberGuide.encode(message.groupChatMemberInviteGuide, writer.uint32(58).fork())
+        .join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): CapsuleBizParamsMultiGuestInviteGuideV2 {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseCapsuleBizParamsMultiGuestInviteGuideV2();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.inviteeUser = UserSummary.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.displayStrategy = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.linkmicAudienceInviteNoticeReason = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.noticeType = reader.int32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.turnOnGuide = LinkMicAudienceTurnOnGuide.decode(reader, reader.uint32());
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.noticeGuide = LinkmicAudienceInviteGuideV2.decode(reader, reader.uint32());
           continue;
         }
         case 7: {
@@ -4915,6 +5380,65 @@ export const CapsuleBizParamsRandomGift: MessageFns<CapsuleBizParamsRandomGift> 
           }
 
           message.filterHost = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseCapsuleBizParamsV2(): CapsuleBizParamsV2 {
+  return { multiGuestInviteGuide: undefined, multiGuestApplyGuide: undefined, activityInfo: undefined };
+}
+
+export const CapsuleBizParamsV2: MessageFns<CapsuleBizParamsV2> = {
+  encode(message: CapsuleBizParamsV2, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.multiGuestInviteGuide !== undefined) {
+      CapsuleBizParamsMultiGuestInviteGuideV2.encode(message.multiGuestInviteGuide, writer.uint32(10).fork()).join();
+    }
+    if (message.multiGuestApplyGuide !== undefined) {
+      CapsuleBizParamsMultiGuestApplyGuideV2.encode(message.multiGuestApplyGuide, writer.uint32(18).fork()).join();
+    }
+    if (message.activityInfo !== undefined) {
+      CapsuleBizParamsActivity.encode(message.activityInfo, writer.uint32(26).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): CapsuleBizParamsV2 {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseCapsuleBizParamsV2();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.multiGuestInviteGuide = CapsuleBizParamsMultiGuestInviteGuideV2.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.multiGuestApplyGuide = CapsuleBizParamsMultiGuestApplyGuideV2.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.activityInfo = CapsuleBizParamsActivity.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -5986,6 +6510,54 @@ export const FanTicketRoomNoticeContent: MessageFns<FanTicketRoomNoticeContent> 
   },
 };
 
+function createBaseFilter(): Filter {
+  return { type: 0, value: "0" };
+}
+
+export const Filter: MessageFns<Filter> = {
+  encode(message: Filter, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.type !== 0) {
+      writer.uint32(8).int32(message.type);
+    }
+    if (message.value !== "0") {
+      writer.uint32(16).int64(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Filter {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseFilter();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.type = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.value = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseFlashSaleAtmosphere(): FlashSaleAtmosphere {
   return { status: 0, startTime: "0", endTime: "0", preheatTime: "0", enhancementInfo: undefined, pdpViewerCount: 0 };
 }
@@ -6488,7 +7060,14 @@ export const GalleryData_ProgressEntry: MessageFns<GalleryData_ProgressEntry> = 
 };
 
 function createBaseGameAction(): GameAction {
-  return { actionType: 0, jumpPage: 0, followUserId: "0", followUserInfo: undefined, actionSchema: "" };
+  return {
+    actionType: 0,
+    jumpPage: 0,
+    followUserId: "0",
+    followUserInfo: undefined,
+    actionSchema: "",
+    icon: undefined,
+  };
 }
 
 export const GameAction: MessageFns<GameAction> = {
@@ -6507,6 +7086,9 @@ export const GameAction: MessageFns<GameAction> = {
     }
     if (message.actionSchema !== "") {
       writer.uint32(42).string(message.actionSchema);
+    }
+    if (message.icon !== undefined) {
+      ImageModel.encode(message.icon, writer.uint32(50).fork()).join();
     }
     return writer;
   },
@@ -6556,6 +7138,14 @@ export const GameAction: MessageFns<GameAction> = {
           }
 
           message.actionSchema = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.icon = ImageModel.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -7240,6 +7830,7 @@ function createBaseLinkMicAudienceInviteGuide(): LinkMicAudienceInviteGuide {
     displayStrategy: 0,
     linkmicAudienceInviteNoticeReason: "",
     linkerSessionId: "",
+    matchTicketId: "",
   };
 }
 
@@ -7262,6 +7853,9 @@ export const LinkMicAudienceInviteGuide: MessageFns<LinkMicAudienceInviteGuide> 
     }
     if (message.linkerSessionId !== "") {
       writer.uint32(50).string(message.linkerSessionId);
+    }
+    if (message.matchTicketId !== "") {
+      writer.uint32(58).string(message.matchTicketId);
     }
     return writer;
   },
@@ -7319,6 +7913,14 @@ export const LinkMicAudienceInviteGuide: MessageFns<LinkMicAudienceInviteGuide> 
           }
 
           message.linkerSessionId = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.matchTicketId = reader.string();
           continue;
         }
       }
@@ -7924,6 +8526,153 @@ export const LinkmicAudienceApplyGuide: MessageFns<LinkmicAudienceApplyGuide> = 
   },
 };
 
+function createBaseLinkmicAudienceApplyGuideV2(): LinkmicAudienceApplyGuideV2 {
+  return {
+    content: undefined,
+    buttonContent: undefined,
+    user: undefined,
+    displayStrategy: 0,
+    linkmicAudienceApplyNoticeReason: "",
+    displayPosition: "0",
+    triggerType: "",
+    requestId: "",
+    linkmicId: "",
+    linkerSessionId: "",
+  };
+}
+
+export const LinkmicAudienceApplyGuideV2: MessageFns<LinkmicAudienceApplyGuideV2> = {
+  encode(message: LinkmicAudienceApplyGuideV2, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.content !== undefined) {
+      LinkMicAudienceNoticeText.encode(message.content, writer.uint32(10).fork()).join();
+    }
+    if (message.buttonContent !== undefined) {
+      LinkMicAudienceNoticeText.encode(message.buttonContent, writer.uint32(18).fork()).join();
+    }
+    if (message.user !== undefined) {
+      UserSummary.encode(message.user, writer.uint32(26).fork()).join();
+    }
+    if (message.displayStrategy !== 0) {
+      writer.uint32(32).int32(message.displayStrategy);
+    }
+    if (message.linkmicAudienceApplyNoticeReason !== "") {
+      writer.uint32(42).string(message.linkmicAudienceApplyNoticeReason);
+    }
+    if (message.displayPosition !== "0") {
+      writer.uint32(48).int64(message.displayPosition);
+    }
+    if (message.triggerType !== "") {
+      writer.uint32(58).string(message.triggerType);
+    }
+    if (message.requestId !== "") {
+      writer.uint32(66).string(message.requestId);
+    }
+    if (message.linkmicId !== "") {
+      writer.uint32(74).string(message.linkmicId);
+    }
+    if (message.linkerSessionId !== "") {
+      writer.uint32(82).string(message.linkerSessionId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LinkmicAudienceApplyGuideV2 {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLinkmicAudienceApplyGuideV2();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.content = LinkMicAudienceNoticeText.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.buttonContent = LinkMicAudienceNoticeText.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.user = UserSummary.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.displayStrategy = reader.int32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.linkmicAudienceApplyNoticeReason = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.displayPosition = reader.int64().toString();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.triggerType = reader.string();
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.requestId = reader.string();
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.linkmicId = reader.string();
+          continue;
+        }
+        case 10: {
+          if (tag !== 82) {
+            break;
+          }
+
+          message.linkerSessionId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseLinkmicAudienceInviteGroupChatMemberGuide(): LinkmicAudienceInviteGroupChatMemberGuide {
   return { content: undefined, buttonContent: undefined, groupMemberUserIds: [] };
 }
@@ -7984,6 +8733,117 @@ export const LinkmicAudienceInviteGroupChatMemberGuide: MessageFns<LinkmicAudien
           }
 
           break;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLinkmicAudienceInviteGuideV2(): LinkmicAudienceInviteGuideV2 {
+  return {
+    content: undefined,
+    buttonContent: undefined,
+    user: undefined,
+    displayStrategy: 0,
+    linkmicAudienceInviteNoticeReason: "",
+    linkerSessionId: "",
+    matchTicketId: "",
+  };
+}
+
+export const LinkmicAudienceInviteGuideV2: MessageFns<LinkmicAudienceInviteGuideV2> = {
+  encode(message: LinkmicAudienceInviteGuideV2, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.content !== undefined) {
+      LinkMicAudienceNoticeText.encode(message.content, writer.uint32(10).fork()).join();
+    }
+    if (message.buttonContent !== undefined) {
+      LinkMicAudienceNoticeText.encode(message.buttonContent, writer.uint32(18).fork()).join();
+    }
+    if (message.user !== undefined) {
+      UserSummary.encode(message.user, writer.uint32(26).fork()).join();
+    }
+    if (message.displayStrategy !== 0) {
+      writer.uint32(32).int32(message.displayStrategy);
+    }
+    if (message.linkmicAudienceInviteNoticeReason !== "") {
+      writer.uint32(42).string(message.linkmicAudienceInviteNoticeReason);
+    }
+    if (message.linkerSessionId !== "") {
+      writer.uint32(50).string(message.linkerSessionId);
+    }
+    if (message.matchTicketId !== "") {
+      writer.uint32(58).string(message.matchTicketId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LinkmicAudienceInviteGuideV2 {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLinkmicAudienceInviteGuideV2();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.content = LinkMicAudienceNoticeText.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.buttonContent = LinkMicAudienceNoticeText.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.user = UserSummary.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.displayStrategy = reader.int32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.linkmicAudienceInviteNoticeReason = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.linkerSessionId = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.matchTicketId = reader.string();
+          continue;
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -8315,7 +9175,7 @@ export const MusicEffectNotice: MessageFns<MusicEffectNotice> = {
             break;
           }
 
-          message.effectTier = reader.int32();
+          message.effectTier = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -9769,6 +10629,153 @@ export const PublicAreaMessageCommon: MessageFns<PublicAreaMessageCommon> = {
   },
 };
 
+function createBasePublicAreaMessageCommonV2(): PublicAreaMessageCommonV2 {
+  return {
+    displayInfo: undefined,
+    adminFoldType: "0",
+    operationInfo: undefined,
+    releaseToScrollArea: false,
+    anchorReleaseToScrollArea: false,
+    scrollGapCount: "0",
+    anchorScrollGapCount: "0",
+    hideAboveScrollArea: false,
+    isAnchorMarked: false,
+    dynamicDisplayText: undefined,
+  };
+}
+
+export const PublicAreaMessageCommonV2: MessageFns<PublicAreaMessageCommonV2> = {
+  encode(message: PublicAreaMessageCommonV2, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.displayInfo !== undefined) {
+      MessageDisplayInfo1.encode(message.displayInfo, writer.uint32(10).fork()).join();
+    }
+    if (message.adminFoldType !== "0") {
+      writer.uint32(16).int64(message.adminFoldType);
+    }
+    if (message.operationInfo !== undefined) {
+      OperationInfo2.encode(message.operationInfo, writer.uint32(26).fork()).join();
+    }
+    if (message.releaseToScrollArea !== false) {
+      writer.uint32(32).bool(message.releaseToScrollArea);
+    }
+    if (message.anchorReleaseToScrollArea !== false) {
+      writer.uint32(40).bool(message.anchorReleaseToScrollArea);
+    }
+    if (message.scrollGapCount !== "0") {
+      writer.uint32(48).int64(message.scrollGapCount);
+    }
+    if (message.anchorScrollGapCount !== "0") {
+      writer.uint32(56).int64(message.anchorScrollGapCount);
+    }
+    if (message.hideAboveScrollArea !== false) {
+      writer.uint32(64).bool(message.hideAboveScrollArea);
+    }
+    if (message.isAnchorMarked !== false) {
+      writer.uint32(72).bool(message.isAnchorMarked);
+    }
+    if (message.dynamicDisplayText !== undefined) {
+      Text.encode(message.dynamicDisplayText, writer.uint32(82).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PublicAreaMessageCommonV2 {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePublicAreaMessageCommonV2();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.displayInfo = MessageDisplayInfo1.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.adminFoldType = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.operationInfo = OperationInfo2.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.releaseToScrollArea = reader.bool();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.anchorReleaseToScrollArea = reader.bool();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.scrollGapCount = reader.int64().toString();
+          continue;
+        }
+        case 7: {
+          if (tag !== 56) {
+            break;
+          }
+
+          message.anchorScrollGapCount = reader.int64().toString();
+          continue;
+        }
+        case 8: {
+          if (tag !== 64) {
+            break;
+          }
+
+          message.hideAboveScrollArea = reader.bool();
+          continue;
+        }
+        case 9: {
+          if (tag !== 72) {
+            break;
+          }
+
+          message.isAnchorMarked = reader.bool();
+          continue;
+        }
+        case 10: {
+          if (tag !== 82) {
+            break;
+          }
+
+          message.dynamicDisplayText = Text.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseQuestion(): Question {
   return {
     questionId: "0",
@@ -10742,7 +11749,7 @@ export const SpecialEffectNotice: MessageFns<SpecialEffectNotice> = {
             break;
           }
 
-          message.effectType = reader.int32();
+          message.effectType = reader.int32() as any;
           continue;
         }
         case 6: {
@@ -11020,7 +12027,7 @@ export const TagItem: MessageFns<TagItem> = {
             break;
           }
 
-          message.displayLocation = reader.int32();
+          message.displayLocation = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -11363,6 +12370,65 @@ export const TimeInfo: MessageFns<TimeInfo> = {
           }
 
           message.apiSendToGoimMs = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTiming(): Timing {
+  return { delayMinMs: 0, delayMaxMs: 0, validForMs: "0" };
+}
+
+export const Timing: MessageFns<Timing> = {
+  encode(message: Timing, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.delayMinMs !== 0) {
+      writer.uint32(8).int32(message.delayMinMs);
+    }
+    if (message.delayMaxMs !== 0) {
+      writer.uint32(16).int32(message.delayMaxMs);
+    }
+    if (message.validForMs !== "0") {
+      writer.uint32(24).int64(message.validForMs);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Timing {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTiming();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.delayMinMs = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.delayMaxMs = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.validForMs = reader.int64().toString();
           continue;
         }
       }
@@ -11745,7 +12811,7 @@ export const UnionAnimationInfo: MessageFns<UnionAnimationInfo> = {
         }
         case 2: {
           if (tag === 16) {
-            message.rankTypeArray.push(reader.int32());
+            message.rankTypeArray.push(reader.int32() as any);
 
             continue;
           }
@@ -11753,7 +12819,7 @@ export const UnionAnimationInfo: MessageFns<UnionAnimationInfo> = {
           if (tag === 18) {
             const end2 = reader.uint32() + reader.pos;
             while (reader.pos < end2) {
-              message.rankTypeArray.push(reader.int32());
+              message.rankTypeArray.push(reader.int32() as any);
             }
 
             continue;
@@ -12156,7 +13222,7 @@ export const UseSpecialEffectCard: MessageFns<UseSpecialEffectCard> = {
             break;
           }
 
-          message.effectType = reader.int32();
+          message.effectType = reader.int32() as any;
           continue;
         }
         case 6: {
@@ -13059,7 +14125,7 @@ export const ValidRanks: MessageFns<ValidRanks> = {
         }
         case 2: {
           if (tag === 16) {
-            message.rankTypes.push(reader.int32());
+            message.rankTypes.push(reader.int32() as any);
 
             continue;
           }
@@ -13067,7 +14133,7 @@ export const ValidRanks: MessageFns<ValidRanks> = {
           if (tag === 18) {
             const end2 = reader.uint32() + reader.pos;
             while (reader.pos < end2) {
-              message.rankTypes.push(reader.int32());
+              message.rankTypes.push(reader.int32() as any);
             }
 
             continue;
@@ -14135,6 +15201,9 @@ function createBaseWebcastCaptionMessage(): WebcastCaptionMessage {
     sentenceId: "0",
     sequenceId: "0",
     definite: false,
+    speakerUserId: "0",
+    speakerUserName: "",
+    roundId: "0",
   };
 }
 
@@ -14160,6 +15229,15 @@ export const WebcastCaptionMessage: MessageFns<WebcastCaptionMessage> = {
     }
     if (message.definite !== false) {
       writer.uint32(56).bool(message.definite);
+    }
+    if (message.speakerUserId !== "0") {
+      writer.uint32(64).int64(message.speakerUserId);
+    }
+    if (message.speakerUserName !== "") {
+      writer.uint32(74).string(message.speakerUserName);
+    }
+    if (message.roundId !== "0") {
+      writer.uint32(80).int64(message.roundId);
     }
     return writer;
   },
@@ -14225,6 +15303,30 @@ export const WebcastCaptionMessage: MessageFns<WebcastCaptionMessage> = {
           }
 
           message.definite = reader.bool();
+          continue;
+        }
+        case 8: {
+          if (tag !== 64) {
+            break;
+          }
+
+          message.speakerUserId = reader.int64().toString();
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.speakerUserName = reader.string();
+          continue;
+        }
+        case 10: {
+          if (tag !== 80) {
+            break;
+          }
+
+          message.roundId = reader.int64().toString();
           continue;
         }
       }
@@ -15962,6 +17064,192 @@ export const WebcastGiftPromptMessage: MessageFns<WebcastGiftPromptMessage> = {
   },
 };
 
+function createBaseWebcastGiftRefreshMessage(): WebcastGiftRefreshMessage {
+  return {
+    common: undefined,
+    schemaVersion: 0,
+    refreshScene: 0,
+    eventTsMs: "0",
+    sceneCtx: {},
+    filters: [],
+    timing: undefined,
+    backoff: undefined,
+    fetchScene: 0,
+  };
+}
+
+export const WebcastGiftRefreshMessage: MessageFns<WebcastGiftRefreshMessage> = {
+  encode(message: WebcastGiftRefreshMessage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.common !== undefined) {
+      CommonMessageData.encode(message.common, writer.uint32(10).fork()).join();
+    }
+    if (message.schemaVersion !== 0) {
+      writer.uint32(16).int32(message.schemaVersion);
+    }
+    if (message.refreshScene !== 0) {
+      writer.uint32(24).int32(message.refreshScene);
+    }
+    if (message.eventTsMs !== "0") {
+      writer.uint32(32).int64(message.eventTsMs);
+    }
+    globalThis.Object.entries(message.sceneCtx).forEach(([key, value]: [string, string]) => {
+      WebcastGiftRefreshMessage_SceneCtxEntry.encode({ key: key as any, value }, writer.uint32(42).fork()).join();
+    });
+    for (const v of message.filters) {
+      Filter.encode(v!, writer.uint32(50).fork()).join();
+    }
+    if (message.timing !== undefined) {
+      Timing.encode(message.timing, writer.uint32(58).fork()).join();
+    }
+    if (message.backoff !== undefined) {
+      Backoff.encode(message.backoff, writer.uint32(66).fork()).join();
+    }
+    if (message.fetchScene !== 0) {
+      writer.uint32(72).int32(message.fetchScene);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): WebcastGiftRefreshMessage {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseWebcastGiftRefreshMessage();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.common = CommonMessageData.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.schemaVersion = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.refreshScene = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.eventTsMs = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          const entry5 = WebcastGiftRefreshMessage_SceneCtxEntry.decode(reader, reader.uint32());
+          if (entry5.value !== undefined) {
+            message.sceneCtx[entry5.key] = entry5.value;
+          }
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.filters.push(Filter.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.timing = Timing.decode(reader, reader.uint32());
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.backoff = Backoff.decode(reader, reader.uint32());
+          continue;
+        }
+        case 9: {
+          if (tag !== 72) {
+            break;
+          }
+
+          message.fetchScene = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseWebcastGiftRefreshMessage_SceneCtxEntry(): WebcastGiftRefreshMessage_SceneCtxEntry {
+  return { key: "", value: "" };
+}
+
+export const WebcastGiftRefreshMessage_SceneCtxEntry: MessageFns<WebcastGiftRefreshMessage_SceneCtxEntry> = {
+  encode(message: WebcastGiftRefreshMessage_SceneCtxEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    if (message.value !== "") {
+      writer.uint32(18).string(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): WebcastGiftRefreshMessage_SceneCtxEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseWebcastGiftRefreshMessage_SceneCtxEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.key = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.value = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseWebcastGuideMessage(): WebcastGuideMessage {
   return {
     common: undefined,
@@ -16847,6 +18135,8 @@ function createBaseWebcastLinkMicArmies(): WebcastLinkMicArmies {
     effectInfos: undefined,
     enigmaBattleExtraInfo: undefined,
     multiplierType: 0,
+    matchProgressBarEffect: undefined,
+    progressBarGiftEffect: undefined,
   };
 }
 
@@ -16917,6 +18207,12 @@ export const WebcastLinkMicArmies: MessageFns<WebcastLinkMicArmies> = {
     }
     if (message.multiplierType !== 0) {
       writer.uint32(176).int32(message.multiplierType);
+    }
+    if (message.matchProgressBarEffect !== undefined) {
+      MatchProgressBarEffectInfo.encode(message.matchProgressBarEffect, writer.uint32(186).fork()).join();
+    }
+    if (message.progressBarGiftEffect !== undefined) {
+      MatchProgressBarGiftEffect.encode(message.progressBarGiftEffect, writer.uint32(194).fork()).join();
     }
     return writer;
   },
@@ -17104,7 +18400,23 @@ export const WebcastLinkMicArmies: MessageFns<WebcastLinkMicArmies> = {
             break;
           }
 
-          message.multiplierType = reader.int32();
+          message.multiplierType = reader.int32() as any;
+          continue;
+        }
+        case 23: {
+          if (tag !== 186) {
+            break;
+          }
+
+          message.matchProgressBarEffect = MatchProgressBarEffectInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 24: {
+          if (tag !== 194) {
+            break;
+          }
+
+          message.progressBarGiftEffect = MatchProgressBarGiftEffect.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -17173,6 +18485,7 @@ function createBaseWebcastLinkMicBattle(): WebcastLinkMicBattle {
     action: 0,
     battleResult: {},
     fuzzyDisplayConfig: undefined,
+    battleCombo: new Uint8Array(0),
     inviteeGiftPermissionType: 0,
     armies: [],
     anchorsInfo: [],
@@ -17218,6 +18531,9 @@ export const WebcastLinkMicBattle: MessageFns<WebcastLinkMicBattle> = {
     });
     if (message.fuzzyDisplayConfig !== undefined) {
       BattleDisplayConfig.encode(message.fuzzyDisplayConfig, writer.uint32(50).fork()).join();
+    }
+    if (message.battleCombo.length !== 0) {
+      writer.uint32(58).bytes(message.battleCombo);
     }
     if (message.inviteeGiftPermissionType !== 0) {
       writer.uint32(64).int32(message.inviteeGiftPermissionType);
@@ -17348,6 +18664,14 @@ export const WebcastLinkMicBattle: MessageFns<WebcastLinkMicBattle> = {
           }
 
           message.fuzzyDisplayConfig = BattleDisplayConfig.decode(reader, reader.uint32());
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.battleCombo = reader.bytes();
           continue;
         }
         case 8: {
@@ -18081,7 +19405,7 @@ export const WebcastLinkMicBattleItemCard: MessageFns<WebcastLinkMicBattleItemCa
             break;
           }
 
-          message.awardReason = reader.int32();
+          message.awardReason = reader.int32() as any;
           continue;
         }
         case 17: {
@@ -19087,6 +20411,189 @@ export const WebcastLinkmicBattleTaskMessage: MessageFns<WebcastLinkmicBattleTas
           }
 
           message.battleId = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseWebcastLiveCapsuleMessage(): WebcastLiveCapsuleMessage {
+  return {
+    common: undefined,
+    icon: undefined,
+    desc: undefined,
+    buttonText: undefined,
+    schema: "",
+    type: 0,
+    scene: "",
+    subScene: "",
+    style: 0,
+    skipFc: false,
+    reportAction: false,
+    bizParams: undefined,
+    publicAreaMessageCommon: undefined,
+  };
+}
+
+export const WebcastLiveCapsuleMessage: MessageFns<WebcastLiveCapsuleMessage> = {
+  encode(message: WebcastLiveCapsuleMessage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.common !== undefined) {
+      CommonMessageData.encode(message.common, writer.uint32(10).fork()).join();
+    }
+    if (message.icon !== undefined) {
+      ImageModel.encode(message.icon, writer.uint32(18).fork()).join();
+    }
+    if (message.desc !== undefined) {
+      Text.encode(message.desc, writer.uint32(26).fork()).join();
+    }
+    if (message.buttonText !== undefined) {
+      Text.encode(message.buttonText, writer.uint32(34).fork()).join();
+    }
+    if (message.schema !== "") {
+      writer.uint32(42).string(message.schema);
+    }
+    if (message.type !== 0) {
+      writer.uint32(48).int32(message.type);
+    }
+    if (message.scene !== "") {
+      writer.uint32(58).string(message.scene);
+    }
+    if (message.subScene !== "") {
+      writer.uint32(66).string(message.subScene);
+    }
+    if (message.style !== 0) {
+      writer.uint32(72).int32(message.style);
+    }
+    if (message.skipFc !== false) {
+      writer.uint32(80).bool(message.skipFc);
+    }
+    if (message.reportAction !== false) {
+      writer.uint32(88).bool(message.reportAction);
+    }
+    if (message.bizParams !== undefined) {
+      CapsuleBizParamsV2.encode(message.bizParams, writer.uint32(98).fork()).join();
+    }
+    if (message.publicAreaMessageCommon !== undefined) {
+      PublicAreaMessageCommonV2.encode(message.publicAreaMessageCommon, writer.uint32(106).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): WebcastLiveCapsuleMessage {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseWebcastLiveCapsuleMessage();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.common = CommonMessageData.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.icon = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.desc = Text.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.buttonText = Text.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.schema = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.type = reader.int32();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.scene = reader.string();
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.subScene = reader.string();
+          continue;
+        }
+        case 9: {
+          if (tag !== 72) {
+            break;
+          }
+
+          message.style = reader.int32();
+          continue;
+        }
+        case 10: {
+          if (tag !== 80) {
+            break;
+          }
+
+          message.skipFc = reader.bool();
+          continue;
+        }
+        case 11: {
+          if (tag !== 88) {
+            break;
+          }
+
+          message.reportAction = reader.bool();
+          continue;
+        }
+        case 12: {
+          if (tag !== 98) {
+            break;
+          }
+
+          message.bizParams = CapsuleBizParamsV2.decode(reader, reader.uint32());
+          continue;
+        }
+        case 13: {
+          if (tag !== 106) {
+            break;
+          }
+
+          message.publicAreaMessageCommon = PublicAreaMessageCommonV2.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -21904,7 +23411,7 @@ export const WebcastSocialMessage: MessageFns<WebcastSocialMessage> = {
             break;
           }
 
-          message.followType = reader.int32();
+          message.followType = reader.int32() as any;
           continue;
         }
         case 14: {

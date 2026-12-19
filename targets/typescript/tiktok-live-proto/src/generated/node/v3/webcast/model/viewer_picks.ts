@@ -152,6 +152,7 @@ export interface ViewerPickAnchorParam {
   viewerWishesQueueModeEnable: boolean;
   viewerWishesPriorityRequestEnable: boolean;
   integrateVwIntoLiveboard: boolean;
+  liveVwUserTemplateExperienceOpt: boolean;
 }
 
 export interface ViewerPicksHeaderImage {
@@ -1554,6 +1555,7 @@ function createBaseViewerPickAnchorParam(): ViewerPickAnchorParam {
     viewerWishesQueueModeEnable: false,
     viewerWishesPriorityRequestEnable: false,
     integrateVwIntoLiveboard: false,
+    liveVwUserTemplateExperienceOpt: false,
   };
 }
 
@@ -1570,6 +1572,9 @@ export const ViewerPickAnchorParam: MessageFns<ViewerPickAnchorParam> = {
     }
     if (message.integrateVwIntoLiveboard !== false) {
       writer.uint32(32).bool(message.integrateVwIntoLiveboard);
+    }
+    if (message.liveVwUserTemplateExperienceOpt !== false) {
+      writer.uint32(40).bool(message.liveVwUserTemplateExperienceOpt);
     }
     return writer;
   },
@@ -1611,6 +1616,14 @@ export const ViewerPickAnchorParam: MessageFns<ViewerPickAnchorParam> = {
           }
 
           message.integrateVwIntoLiveboard = reader.bool();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.liveVwUserTemplateExperienceOpt = reader.bool();
           continue;
         }
       }

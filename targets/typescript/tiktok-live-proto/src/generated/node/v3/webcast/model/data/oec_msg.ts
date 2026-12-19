@@ -154,6 +154,7 @@ export interface MsgMeta {
   sourceOperateMs: string;
   serverSendMs: string;
   reasons: string[];
+  traceTimeMap: string;
 }
 
 export interface OecLiveShoppingMessageV2 {
@@ -245,6 +246,7 @@ export interface UserInfo {
   nickName: string;
   avatar: ImageModel | undefined;
   isWinner: boolean;
+  userIdStr: string;
 }
 
 export interface VoucherItem {
@@ -1757,7 +1759,7 @@ export const LiveFlashSaleInfo: MessageFns<LiveFlashSaleInfo> = {
 };
 
 function createBaseMsgMeta(): MsgMeta {
-  return { sourceOperateMs: "0", serverSendMs: "0", reasons: [] };
+  return { sourceOperateMs: "0", serverSendMs: "0", reasons: [], traceTimeMap: "" };
 }
 
 export const MsgMeta: MessageFns<MsgMeta> = {
@@ -1770,6 +1772,9 @@ export const MsgMeta: MessageFns<MsgMeta> = {
     }
     for (const v of message.reasons) {
       writer.uint32(26).string(v!);
+    }
+    if (message.traceTimeMap !== "") {
+      writer.uint32(34).string(message.traceTimeMap);
     }
     return writer;
   },
@@ -1803,6 +1808,14 @@ export const MsgMeta: MessageFns<MsgMeta> = {
           }
 
           message.reasons.push(reader.string());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.traceTimeMap = reader.string();
           continue;
         }
       }
@@ -2692,7 +2705,7 @@ export const Title: MessageFns<Title> = {
 };
 
 function createBaseUserInfo(): UserInfo {
-  return { userId: "0", nickName: "", avatar: undefined, isWinner: false };
+  return { userId: "0", nickName: "", avatar: undefined, isWinner: false, userIdStr: "" };
 }
 
 export const UserInfo: MessageFns<UserInfo> = {
@@ -2708,6 +2721,9 @@ export const UserInfo: MessageFns<UserInfo> = {
     }
     if (message.isWinner !== false) {
       writer.uint32(32).bool(message.isWinner);
+    }
+    if (message.userIdStr !== "") {
+      writer.uint32(42).string(message.userIdStr);
     }
     return writer;
   },
@@ -2749,6 +2765,14 @@ export const UserInfo: MessageFns<UserInfo> = {
           }
 
           message.isWinner = reader.bool();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.userIdStr = reader.string();
           continue;
         }
       }

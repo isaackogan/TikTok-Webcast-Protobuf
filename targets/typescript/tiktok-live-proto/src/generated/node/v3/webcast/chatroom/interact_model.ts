@@ -9,6 +9,7 @@ import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import {
   CohostLayoutMode,
   DetailBlockReason,
+  ForceInsertType,
   LinkmicPlayType,
   ReserveReplyStatus,
   RivalExtraInfoAnchorLayer,
@@ -27,7 +28,7 @@ import {
   TagV2,
   TopHostInfo,
   UserSuggestionInfo,
-} from "./model/interact_messages.js";
+} from "./model/interact/messages.js";
 
 export const protobufPackage = "webcast.chatroom.interact.model";
 
@@ -105,6 +106,8 @@ export interface RivalExtraInfo {
   userSuggestionInfo: UserSuggestionInfo | undefined;
   friendSuggestionInfo: UserSuggestionInfo | undefined;
   activityBadgeInfo: ActivityBadgeInfo | undefined;
+  forceInsertType: ForceInsertType;
+  isMissedInvite: boolean;
 }
 
 export interface Tag {
@@ -673,6 +676,8 @@ function createBaseRivalExtraInfo(): RivalExtraInfo {
     userSuggestionInfo: undefined,
     friendSuggestionInfo: undefined,
     activityBadgeInfo: undefined,
+    forceInsertType: 0,
+    isMissedInvite: false,
   };
 }
 
@@ -749,6 +754,12 @@ export const RivalExtraInfo: MessageFns<RivalExtraInfo> = {
     }
     if (message.activityBadgeInfo !== undefined) {
       ActivityBadgeInfo.encode(message.activityBadgeInfo, writer.uint32(194).fork()).join();
+    }
+    if (message.forceInsertType !== 0) {
+      writer.uint32(200).int32(message.forceInsertType);
+    }
+    if (message.isMissedInvite !== false) {
+      writer.uint32(208).bool(message.isMissedInvite);
     }
     return writer;
   },
@@ -950,6 +961,22 @@ export const RivalExtraInfo: MessageFns<RivalExtraInfo> = {
           }
 
           message.activityBadgeInfo = ActivityBadgeInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 25: {
+          if (tag !== 200) {
+            break;
+          }
+
+          message.forceInsertType = reader.int32() as any;
+          continue;
+        }
+        case 26: {
+          if (tag !== 208) {
+            break;
+          }
+
+          message.isMissedInvite = reader.bool();
           continue;
         }
       }

@@ -25,6 +25,25 @@ export interface EnhancementTextInfo {
   enhancementTexts: EnhancementText[];
 }
 
+export interface FollowInfo {
+  followingCount: string;
+  followerCount: string;
+  followStatus: string;
+  pushStatus: string;
+}
+
+export interface MessageDisplayInfo {
+  durationType: number;
+  showDurationMs: string;
+  incrDurationMs: string;
+  stayStyle: number;
+}
+
+export interface OwnRoom {
+  roomIds: string[];
+  roomIdsStr: string[];
+}
+
 export interface PlaceholderInfo {
   placeholder: string;
   value: string;
@@ -179,6 +198,206 @@ export const EnhancementTextInfo: MessageFns<EnhancementTextInfo> = {
           }
 
           message.enhancementTexts.push(EnhancementText.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseFollowInfo(): FollowInfo {
+  return { followingCount: "0", followerCount: "0", followStatus: "0", pushStatus: "0" };
+}
+
+export const FollowInfo: MessageFns<FollowInfo> = {
+  encode(message: FollowInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.followingCount !== "0") {
+      writer.uint32(8).int64(message.followingCount);
+    }
+    if (message.followerCount !== "0") {
+      writer.uint32(16).int64(message.followerCount);
+    }
+    if (message.followStatus !== "0") {
+      writer.uint32(24).int64(message.followStatus);
+    }
+    if (message.pushStatus !== "0") {
+      writer.uint32(32).int64(message.pushStatus);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): FollowInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseFollowInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.followingCount = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.followerCount = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.followStatus = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.pushStatus = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseMessageDisplayInfo(): MessageDisplayInfo {
+  return { durationType: 0, showDurationMs: "0", incrDurationMs: "0", stayStyle: 0 };
+}
+
+export const MessageDisplayInfo: MessageFns<MessageDisplayInfo> = {
+  encode(message: MessageDisplayInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.durationType !== 0) {
+      writer.uint32(8).int32(message.durationType);
+    }
+    if (message.showDurationMs !== "0") {
+      writer.uint32(16).int64(message.showDurationMs);
+    }
+    if (message.incrDurationMs !== "0") {
+      writer.uint32(24).int64(message.incrDurationMs);
+    }
+    if (message.stayStyle !== 0) {
+      writer.uint32(32).int32(message.stayStyle);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MessageDisplayInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMessageDisplayInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.durationType = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.showDurationMs = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.incrDurationMs = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.stayStyle = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseOwnRoom(): OwnRoom {
+  return { roomIds: [], roomIdsStr: [] };
+}
+
+export const OwnRoom: MessageFns<OwnRoom> = {
+  encode(message: OwnRoom, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    writer.uint32(10).fork();
+    for (const v of message.roomIds) {
+      writer.int64(v);
+    }
+    writer.join();
+    for (const v of message.roomIdsStr) {
+      writer.uint32(18).string(v!);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): OwnRoom {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseOwnRoom();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag === 8) {
+            message.roomIds.push(reader.int64().toString());
+
+            continue;
+          }
+
+          if (tag === 10) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.roomIds.push(reader.int64().toString());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.roomIdsStr.push(reader.string());
           continue;
         }
       }

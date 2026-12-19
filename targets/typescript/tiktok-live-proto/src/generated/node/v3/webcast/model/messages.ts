@@ -142,6 +142,13 @@ export interface GiftBoxInfo {
   giftInfosInBox: GiftInfoInBox[];
 }
 
+export interface GiftInfo {
+  giftId: string;
+  giftName: string;
+  giftPrice: string;
+  giftImage: ImageModel | undefined;
+}
+
 export interface GiftInfoInBox {
   giftId: string;
   effectId: string;
@@ -157,6 +164,11 @@ export interface GiftLockInfo {
   highlightEnabled: boolean;
   unlockButtonText: string;
   unlockSchema: string;
+}
+
+export interface GiftPickerInfo {
+  gifts: GiftInfo[];
+  moreSchemeLink: string;
 }
 
 export interface GiftRandomEffectInfo {
@@ -1637,6 +1649,76 @@ export const GiftBoxInfo: MessageFns<GiftBoxInfo> = {
   },
 };
 
+function createBaseGiftInfo(): GiftInfo {
+  return { giftId: "0", giftName: "", giftPrice: "0", giftImage: undefined };
+}
+
+export const GiftInfo: MessageFns<GiftInfo> = {
+  encode(message: GiftInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.giftId !== "0") {
+      writer.uint32(8).int64(message.giftId);
+    }
+    if (message.giftName !== "") {
+      writer.uint32(18).string(message.giftName);
+    }
+    if (message.giftPrice !== "0") {
+      writer.uint32(24).int64(message.giftPrice);
+    }
+    if (message.giftImage !== undefined) {
+      ImageModel.encode(message.giftImage, writer.uint32(34).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GiftInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGiftInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.giftId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.giftName = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.giftPrice = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.giftImage = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseGiftInfoInBox(): GiftInfoInBox {
   return { giftId: "0", effectId: "0", colorId: "0", remainTimes: 0, asset: undefined };
 }
@@ -1798,6 +1880,54 @@ export const GiftLockInfo: MessageFns<GiftLockInfo> = {
           }
 
           message.unlockSchema = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGiftPickerInfo(): GiftPickerInfo {
+  return { gifts: [], moreSchemeLink: "" };
+}
+
+export const GiftPickerInfo: MessageFns<GiftPickerInfo> = {
+  encode(message: GiftPickerInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.gifts) {
+      GiftInfo.encode(v!, writer.uint32(10).fork()).join();
+    }
+    if (message.moreSchemeLink !== "") {
+      writer.uint32(18).string(message.moreSchemeLink);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GiftPickerInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGiftPickerInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.gifts.push(GiftInfo.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.moreSchemeLink = reader.string();
           continue;
         }
       }

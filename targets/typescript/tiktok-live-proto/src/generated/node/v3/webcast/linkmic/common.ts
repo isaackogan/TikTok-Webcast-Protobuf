@@ -24,6 +24,7 @@ export enum ContentPositionType {
   STREAM = 1,
   LIVE_STUDIO_STREAM_PORTRAIT = 2,
   LIVE_STUDIO_STREAM_LANDSCAPE = 3,
+  JUST_DANCE = 5,
   UNRECOGNIZED = -1,
 }
 
@@ -31,6 +32,15 @@ export enum GroupStatus {
   GROUP_STATUS_UNKNOWN = 0,
   WAITING = 1,
   LINKED = 3,
+  UNRECOGNIZED = -1,
+}
+
+export enum GuestSubscribeMode {
+  UNDEFINED = 0,
+  NONE = 1,
+  AUDIO_ONLY = 2,
+  VIDEO_ONLY = 3,
+  AUDIO_AND_VIDEO = 4,
   UNRECOGNIZED = -1,
 }
 
@@ -59,14 +69,14 @@ export enum KickoutReason {
 }
 
 export enum LayoutEnlargeStatus {
-  NONE = 0,
+  LAYOUT_ENLARGE_STATUS_NONE = 0,
   SINGLE_ENLARGED = 1,
   DOUBLE_ENLARGED = 2,
   UNRECOGNIZED = -1,
 }
 
 export enum LayoutStyle {
-  UNDEFINED = 0,
+  LAYOUT_STYLE_UNDEFINED = 0,
   OVERLAPPING_FLOW = 1,
   OVERLAPPING_FIXED = 2,
   GRID_FLOW = 3,
@@ -74,10 +84,22 @@ export enum LayoutStyle {
   UNRECOGNIZED = -1,
 }
 
+export enum LinkEnvelopeMessagePayloadLinkEnvelopeMessageType {
+  LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN = 0,
+  LINK_ENVELOPE_MESSAGE_TYPE_RESOLUTION_DEMAND = 1,
+  UNRECOGNIZED = -1,
+}
+
 export enum LinkMicUserAdminType {
   UNDEFINED_TYPE = 0,
   MANAGER_TYPE = 1,
   HOST_TYPE = 2,
+  UNRECOGNIZED = -1,
+}
+
+export enum LinkedSubReason {
+  LINKED_SUB_REASON_UNKNOWN = 0,
+  REJECT_RETRY_AUTO_PERMIT = 1,
   UNRECOGNIZED = -1,
 }
 
@@ -105,6 +127,24 @@ export enum MediaState {
   UNRECOGNIZED = -1,
 }
 
+export enum MigrateType {
+  DEFAULT = 0,
+  MIGRATE_GROUP = 1,
+  PERMIT_JOIN_MERGE = 2,
+  JOIN_DIRECT_MERGE = 3,
+  LEAVE_GROUP_SPLITED = 4,
+  PERMIT_JOIN_FALLBACK_GROUP_CHANGED = 5,
+  UNRECOGNIZED = -1,
+}
+
+export enum MultiGuestBackgroundImageInfoType {
+  IMAGE_INFO_TYPE_UNKNOWN = 0,
+  IMAGE_INFO_TYPE_AIGC_BACKGROUND = 1,
+  IMAGE_INFO_TYPE_AIGC_WALLPAPER = 2,
+  IMAGE_INFO_TYPE_STICKER_ID = 3,
+  UNRECOGNIZED = -1,
+}
+
 export enum NetworkState {
   STATE_NETWORK_UNDEFINED = 0,
   STATE_NETWORK_EXCELLENT = 1,
@@ -120,6 +160,23 @@ export enum OnlineUserState {
   STATE_UNDEFINED = 0,
   STATE_NORMAL = 1,
   STATE_PAUSED = 2,
+  UNRECOGNIZED = -1,
+}
+
+export enum PanelLayoutType {
+  PANEL_LAYOUT_TYPE_UNDEFINED = 0,
+  FULL_SCREEN = 1,
+  PANEL_LAYOUT_TYPE_OVERLAPPING_FLOW = 2,
+  PANEL_LAYOUT_TYPE_OVERLAPPING_FIXED = 3,
+  PANEL_LAYOUT_TYPE_GRID_FLOW = 4,
+  PANEL_LAYOUT_TYPE_GRID_FIXED = 5,
+  GRID_FIXED_DOUBLE_LARGE = 6,
+  OVERLAPPING_FIXED_DOUBLE_CAMP = 7,
+  UGC = 8,
+  AUDIO_FIXED_GRID = 9,
+  AUDIO_SPOTLIGHT = 10,
+  THEATER = 11,
+  ROUND_TABLE = 12,
   UNRECOGNIZED = -1,
 }
 
@@ -164,6 +221,15 @@ export enum ReplyStatus {
   REFUSE_IN_CATCH_BEANS_PROCESSING = 29,
   REFUSE_IN_VIEWER_WISHES_PROCESSING = 30,
   REFUSE_IN_COHOST_WITH_GUEST = 31,
+  REFUSE_SERVER_IN_COHOST_WITH_GUEST = 33,
+  REFUSE_SERVER_EXCEPTION = 34,
+  UNRECOGNIZED = -1,
+}
+
+export enum ResolutionDemandPayloadResolutionDemandActionType {
+  RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN = 0,
+  RESOLUTION_DEMAND_ACTION_TYPE_DEMAND = 1,
+  RESOLUTION_DEMAND_ACTION_TYPE_CANCEL = 2,
   UNRECOGNIZED = -1,
 }
 
@@ -178,6 +244,47 @@ export enum Scene {
   SCENE_UNKNOWN = 0,
   CO_HOST = 2,
   MULTI_LIVE = 4,
+  UNRECOGNIZED = -1,
+}
+
+export enum SocialGameID {
+  SOCIAL_GAME_ID_NONE = 0,
+  SOCIAL_GAME_ID_JUST_DANCE = 1000,
+  LUDO = 1001,
+  UNRECOGNIZED = -1,
+}
+
+export enum SocialGameJustDanceStatus {
+  SOCIAL_GAME_JUST_DANCE_STATUS_NONE = 0,
+  PREPARE = 1,
+  START = 2,
+  FINISH = 3,
+  PREPARE_LAYOUT = 6,
+  DATA_INVALID = 99,
+  UNRECOGNIZED = -1,
+}
+
+export enum SocialGameJustDanceUserStatus {
+  SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE = 0,
+  SOCIAL_GAME_JUST_DANCE_USER_STATUS_PREPARE = 1,
+  READY = 2,
+  UNRECOGNIZED = -1,
+}
+
+export enum SocialGameStatus {
+  SOCIAL_GAME_STATUS_NONE = 0,
+  SOCIAL_GAME_STATUS_PREPARE = 1,
+  SOCIAL_GAME_STATUS_START = 2,
+  SOCIAL_GAME_STATUS_FINISH = 3,
+  SOCIAL_GAME_STATUS_PREPARE_LAYOUT = 6,
+  SOCIAL_GAME_STATUS_DATA_INVALID = 99,
+  UNRECOGNIZED = -1,
+}
+
+export enum SocialGameUserStatus {
+  SOCIAL_GAME_USER_STATUS_NONE = 0,
+  SOCIAL_GAME_USER_STATUS_PREPARE = 1,
+  SOCIAL_GAME_USER_STATUS_READY = 2,
   UNRECOGNIZED = -1,
 }
 
@@ -198,6 +305,8 @@ export enum SourceType {
   TOPIC_QUICK_PAIR = 13,
   TOPIC_QUICK_RECOMMEND = 14,
   ONLINE_FRIEND_CAPSULE = 15,
+  NR_SELF_LOSS_CAPSULE = 16,
+  NR_OPPONENT_LOSS_CAPSULE = 17,
   WEEKLY_RANK = 20,
   HOURLY_RANK = 21,
   WEEKLY_RISING = 23,
@@ -240,6 +349,30 @@ export enum SourceType {
   CCPK_ACTIVITY_PAGE = 61,
   CCPK_QUICK_PAIR = 62,
   CCPK_QUICK_RE_COMMAND = 63,
+  LEAGUE_MATCH_DIRECT_BATTLE_ACTIVITY_PAGE = 64,
+  LEAGUE_MATCH_DIRECT_BATTLE_QUICK_PAIR = 65,
+  LEAGUE_MATCH_DIRECT_BATTLE_QUICK_RE_COMMAND = 66,
+  LEAGUE_MATCH_DIRECT_BATTLE_ACTIVITY_PAGE_PROFILE = 67,
+  LEAGUE_MATCH_DIRECT_BATTLE_RANK_LIST_PROFILE = 68,
+  MUSIC_SPOTLIGHT = 69,
+  FRIEND_RANK_LIST_PAGE = 70,
+  FRIEND_SUGGESTION_CAPSULE = 71,
+  SEARCH_FRIEND_SECTION = 72,
+  COMPANION_QUICK_COHOST = 73,
+  COMPANION_FRIEND_COHOST = 74,
+  COMPANION_QUICK_COHOST_QUICK_RE_COMMAND = 75,
+  CCPK_MATCH_MANIA_INVITE = 76,
+  CCPK_MATCH_MANIA_QUICK_PAIR = 77,
+  CCPK_MATCH_MANIA_QUICK_RECOMMEND = 78,
+  MUSIC_ON_STAGE_DIRECT_BATTLE_INVITE = 79,
+  MUSIC_ON_STAGE_DIRECT_BATTLE_QUICK_PAIR = 80,
+  MUSIC_ON_STAGE_DIRECT_BATTLE_QUICK_RECOMMEND = 81,
+  BI_INVITATION_CAPSULE = 82,
+  QUICK_INVITE_CAPSULE_QUICK_PAIR = 83,
+  QUICK_INVITE_CAPSULE_QUICK_RECOMMEND = 84,
+  QUICK_INVITE_CAPSULE_QUICK_RECOMMEND_DURING_COHOST = 85,
+  MATCH_CAMPAIGN_DIRECT_BATTLE_ACTIVITY_PAGE = 86,
+  FRIEND_RANK_LIST_PAGE_RECOMMEND = 87,
   UNRECOGNIZED = -1,
 }
 
@@ -271,7 +404,7 @@ export interface AnchorLayoutStyleSetting {
 }
 
 export interface AnchorPanelLayoutTypeSetting {
-  panelLayoutType: number;
+  panelLayoutType: PanelLayoutType;
   maxPosition: number;
 }
 
@@ -284,7 +417,7 @@ export interface BackGroundImageState {
 }
 
 export interface BackgroundImageInfo {
-  infoType: number;
+  infoType: MultiGuestBackgroundImageInfoType;
   imageInfo: string;
 }
 
@@ -313,7 +446,7 @@ export interface CohostTypeLayoutNonSeiExtra {
 
 export interface CohostTypeSpotExtra {
   isEnlarged: boolean;
-  contentType: number;
+  contentType: ContentPositionType;
   preEnlargeSpotId: number;
 }
 
@@ -375,10 +508,11 @@ export interface LayoutState {
   multiGuestLayoutNonSeiExtra: MultiGuestLayoutNonSeiExtra | undefined;
   cohostLayoutExtra: CohostTypeLayoutExtra | undefined;
   cohostLayoutNonSeiExtra: CohostTypeLayoutNonSeiExtra | undefined;
+  fromSource: string;
 }
 
 export interface LinkEnvelopeMessagePayload {
-  messageType: number;
+  messageType: LinkEnvelopeMessagePayloadLinkEnvelopeMessageType;
   resolutionDemandPayload: ResolutionDemandPayload | undefined;
 }
 
@@ -417,6 +551,7 @@ export interface MigrationDetails {
   isMigrate: boolean;
   sourceGroupChannelId: string;
   targetGroupChannelId: string;
+  migrateType: MigrateType;
 }
 
 export interface MultiGuestLayoutExtra {
@@ -425,12 +560,13 @@ export interface MultiGuestLayoutExtra {
   originMaxPosition: number;
   currentMaxPosition: number;
   enlargeStatus: LayoutEnlargeStatus;
-  currentPanelLayoutType: number;
+  currentPanelLayoutType: PanelLayoutType;
   socialGame: SocialGameLayoutExtra | undefined;
 }
 
 export interface MultiGuestLayoutNonSeiExtra {
   socialGame: SocialGameLayoutNonSeiExtra | undefined;
+  enableSharebgShow: boolean;
 }
 
 export interface MultiGuestSpotExtra {
@@ -439,7 +575,7 @@ export interface MultiGuestSpotExtra {
   isDoubleZoomEnabled: boolean;
   isSwitchSpotEnabled: boolean;
   spotRank: number;
-  contentPositionType: number;
+  contentPositionType: ContentPositionType;
   socialGameUser: SocialGameUserSpotExtra | undefined;
 }
 
@@ -454,10 +590,11 @@ export interface PosIdentity {
 
 export interface PosIdentityExtra {
   contentLinkmicID: string;
+  guestSubscribeMode: GuestSubscribeMode;
 }
 
 export interface ResolutionDemandPayload {
-  action: number;
+  action: ResolutionDemandPayloadResolutionDemandActionType;
   widthRatio: number;
   heightRatio: number;
   configId: string;
@@ -469,14 +606,22 @@ export interface ResolutionDemandPayload {
 }
 
 export interface SocialGameLayoutExtra {
-  gameId: number;
-  gameJustDanceStatus: number;
+  gameId: SocialGameID;
+  gameJustDanceStatus: SocialGameJustDanceStatus;
   gameSessionId: string;
   gameStartPlayMs: string;
   gameOptionId: string;
   lokiPanelName: string;
   requiredLokiResourceId: string;
   optionalLokiResourceId: string;
+  lokiUpdateTs: string;
+  externalRoomId: string;
+  externalRoundId: string;
+  socialGameId: string;
+  gameProviderId: string;
+  externalGameId: string;
+  streamId: string;
+  gameStatus: SocialGameStatus;
 }
 
 export interface SocialGameLayoutNonSeiExtra {
@@ -484,9 +629,11 @@ export interface SocialGameLayoutNonSeiExtra {
 }
 
 export interface SocialGameUserSpotExtra {
-  gameJustDanceUserStatus: number;
+  gameJustDanceUserStatus: SocialGameJustDanceUserStatus;
   isEnlarged: boolean;
   isMainContent: boolean;
+  renderType: string;
+  gameUserStatus: SocialGameUserStatus;
 }
 
 export interface SocialGameUserSpotNonSeiExtra {
@@ -637,7 +784,7 @@ export const AnchorPanelLayoutTypeSetting: MessageFns<AnchorPanelLayoutTypeSetti
             break;
           }
 
-          message.panelLayoutType = reader.int32();
+          message.panelLayoutType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -759,7 +906,7 @@ export const BackgroundImageInfo: MessageFns<BackgroundImageInfo> = {
             break;
           }
 
-          message.infoType = reader.int32();
+          message.infoType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -1052,7 +1199,7 @@ export const CohostTypeSpotExtra: MessageFns<CohostTypeSpotExtra> = {
             break;
           }
 
-          message.contentType = reader.int32();
+          message.contentType = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -1623,6 +1770,7 @@ function createBaseLayoutState(): LayoutState {
     multiGuestLayoutNonSeiExtra: undefined,
     cohostLayoutExtra: undefined,
     cohostLayoutNonSeiExtra: undefined,
+    fromSource: "",
   };
 }
 
@@ -1645,6 +1793,9 @@ export const LayoutState: MessageFns<LayoutState> = {
     }
     if (message.cohostLayoutNonSeiExtra !== undefined) {
       CohostTypeLayoutNonSeiExtra.encode(message.cohostLayoutNonSeiExtra, writer.uint32(50).fork()).join();
+    }
+    if (message.fromSource !== "") {
+      writer.uint32(58).string(message.fromSource);
     }
     return writer;
   },
@@ -1704,6 +1855,14 @@ export const LayoutState: MessageFns<LayoutState> = {
           message.cohostLayoutNonSeiExtra = CohostTypeLayoutNonSeiExtra.decode(reader, reader.uint32());
           continue;
         }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.fromSource = reader.string();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -1741,7 +1900,7 @@ export const LinkEnvelopeMessagePayload: MessageFns<LinkEnvelopeMessagePayload> 
             break;
           }
 
-          message.messageType = reader.int32();
+          message.messageType = reader.int32() as any;
           continue;
         }
         case 100: {
@@ -2088,7 +2247,7 @@ export const LinkerMediaChangeOperator: MessageFns<LinkerMediaChangeOperator> = 
 };
 
 function createBaseMigrationDetails(): MigrationDetails {
-  return { isMigrate: false, sourceGroupChannelId: "0", targetGroupChannelId: "0" };
+  return { isMigrate: false, sourceGroupChannelId: "0", targetGroupChannelId: "0", migrateType: 0 };
 }
 
 export const MigrationDetails: MessageFns<MigrationDetails> = {
@@ -2101,6 +2260,9 @@ export const MigrationDetails: MessageFns<MigrationDetails> = {
     }
     if (message.targetGroupChannelId !== "0") {
       writer.uint32(24).int64(message.targetGroupChannelId);
+    }
+    if (message.migrateType !== 0) {
+      writer.uint32(32).int32(message.migrateType);
     }
     return writer;
   },
@@ -2134,6 +2296,14 @@ export const MigrationDetails: MessageFns<MigrationDetails> = {
           }
 
           message.targetGroupChannelId = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.migrateType = reader.int32() as any;
           continue;
         }
       }
@@ -2236,7 +2406,7 @@ export const MultiGuestLayoutExtra: MessageFns<MultiGuestLayoutExtra> = {
             break;
           }
 
-          message.currentPanelLayoutType = reader.int32();
+          message.currentPanelLayoutType = reader.int32() as any;
           continue;
         }
         case 7: {
@@ -2258,13 +2428,16 @@ export const MultiGuestLayoutExtra: MessageFns<MultiGuestLayoutExtra> = {
 };
 
 function createBaseMultiGuestLayoutNonSeiExtra(): MultiGuestLayoutNonSeiExtra {
-  return { socialGame: undefined };
+  return { socialGame: undefined, enableSharebgShow: false };
 }
 
 export const MultiGuestLayoutNonSeiExtra: MessageFns<MultiGuestLayoutNonSeiExtra> = {
   encode(message: MultiGuestLayoutNonSeiExtra, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
     if (message.socialGame !== undefined) {
       SocialGameLayoutNonSeiExtra.encode(message.socialGame, writer.uint32(10).fork()).join();
+    }
+    if (message.enableSharebgShow !== false) {
+      writer.uint32(16).bool(message.enableSharebgShow);
     }
     return writer;
   },
@@ -2282,6 +2455,14 @@ export const MultiGuestLayoutNonSeiExtra: MessageFns<MultiGuestLayoutNonSeiExtra
           }
 
           message.socialGame = SocialGameLayoutNonSeiExtra.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.enableSharebgShow = reader.bool();
           continue;
         }
       }
@@ -2384,7 +2565,7 @@ export const MultiGuestSpotExtra: MessageFns<MultiGuestSpotExtra> = {
             break;
           }
 
-          message.contentPositionType = reader.int32();
+          message.contentPositionType = reader.int32() as any;
           continue;
         }
         case 7: {
@@ -2491,13 +2672,16 @@ export const PosIdentity: MessageFns<PosIdentity> = {
 };
 
 function createBasePosIdentityExtra(): PosIdentityExtra {
-  return { contentLinkmicID: "" };
+  return { contentLinkmicID: "", guestSubscribeMode: 0 };
 }
 
 export const PosIdentityExtra: MessageFns<PosIdentityExtra> = {
   encode(message: PosIdentityExtra, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
     if (message.contentLinkmicID !== "") {
       writer.uint32(10).string(message.contentLinkmicID);
+    }
+    if (message.guestSubscribeMode !== 0) {
+      writer.uint32(16).int32(message.guestSubscribeMode);
     }
     return writer;
   },
@@ -2515,6 +2699,14 @@ export const PosIdentityExtra: MessageFns<PosIdentityExtra> = {
           }
 
           message.contentLinkmicID = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.guestSubscribeMode = reader.int32() as any;
           continue;
         }
       }
@@ -2585,7 +2777,7 @@ export const ResolutionDemandPayload: MessageFns<ResolutionDemandPayload> = {
             break;
           }
 
-          message.action = reader.int32();
+          message.action = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -2672,6 +2864,14 @@ function createBaseSocialGameLayoutExtra(): SocialGameLayoutExtra {
     lokiPanelName: "",
     requiredLokiResourceId: "",
     optionalLokiResourceId: "",
+    lokiUpdateTs: "0",
+    externalRoomId: "",
+    externalRoundId: "",
+    socialGameId: "0",
+    gameProviderId: "0",
+    externalGameId: "0",
+    streamId: "",
+    gameStatus: 0,
   };
 }
 
@@ -2701,6 +2901,30 @@ export const SocialGameLayoutExtra: MessageFns<SocialGameLayoutExtra> = {
     if (message.optionalLokiResourceId !== "") {
       writer.uint32(66).string(message.optionalLokiResourceId);
     }
+    if (message.lokiUpdateTs !== "0") {
+      writer.uint32(72).int64(message.lokiUpdateTs);
+    }
+    if (message.externalRoomId !== "") {
+      writer.uint32(82).string(message.externalRoomId);
+    }
+    if (message.externalRoundId !== "") {
+      writer.uint32(90).string(message.externalRoundId);
+    }
+    if (message.socialGameId !== "0") {
+      writer.uint32(96).int64(message.socialGameId);
+    }
+    if (message.gameProviderId !== "0") {
+      writer.uint32(104).int64(message.gameProviderId);
+    }
+    if (message.externalGameId !== "0") {
+      writer.uint32(112).int64(message.externalGameId);
+    }
+    if (message.streamId !== "") {
+      writer.uint32(122).string(message.streamId);
+    }
+    if (message.gameStatus !== 0) {
+      writer.uint32(128).int32(message.gameStatus);
+    }
     return writer;
   },
 
@@ -2716,7 +2940,7 @@ export const SocialGameLayoutExtra: MessageFns<SocialGameLayoutExtra> = {
             break;
           }
 
-          message.gameId = reader.int32();
+          message.gameId = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -2724,7 +2948,7 @@ export const SocialGameLayoutExtra: MessageFns<SocialGameLayoutExtra> = {
             break;
           }
 
-          message.gameJustDanceStatus = reader.int32();
+          message.gameJustDanceStatus = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -2775,6 +2999,70 @@ export const SocialGameLayoutExtra: MessageFns<SocialGameLayoutExtra> = {
           message.optionalLokiResourceId = reader.string();
           continue;
         }
+        case 9: {
+          if (tag !== 72) {
+            break;
+          }
+
+          message.lokiUpdateTs = reader.int64().toString();
+          continue;
+        }
+        case 10: {
+          if (tag !== 82) {
+            break;
+          }
+
+          message.externalRoomId = reader.string();
+          continue;
+        }
+        case 11: {
+          if (tag !== 90) {
+            break;
+          }
+
+          message.externalRoundId = reader.string();
+          continue;
+        }
+        case 12: {
+          if (tag !== 96) {
+            break;
+          }
+
+          message.socialGameId = reader.int64().toString();
+          continue;
+        }
+        case 13: {
+          if (tag !== 104) {
+            break;
+          }
+
+          message.gameProviderId = reader.int64().toString();
+          continue;
+        }
+        case 14: {
+          if (tag !== 112) {
+            break;
+          }
+
+          message.externalGameId = reader.int64().toString();
+          continue;
+        }
+        case 15: {
+          if (tag !== 122) {
+            break;
+          }
+
+          message.streamId = reader.string();
+          continue;
+        }
+        case 16: {
+          if (tag !== 128) {
+            break;
+          }
+
+          message.gameStatus = reader.int32() as any;
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -2823,7 +3111,7 @@ export const SocialGameLayoutNonSeiExtra: MessageFns<SocialGameLayoutNonSeiExtra
 };
 
 function createBaseSocialGameUserSpotExtra(): SocialGameUserSpotExtra {
-  return { gameJustDanceUserStatus: 0, isEnlarged: false, isMainContent: false };
+  return { gameJustDanceUserStatus: 0, isEnlarged: false, isMainContent: false, renderType: "0", gameUserStatus: 0 };
 }
 
 export const SocialGameUserSpotExtra: MessageFns<SocialGameUserSpotExtra> = {
@@ -2836,6 +3124,12 @@ export const SocialGameUserSpotExtra: MessageFns<SocialGameUserSpotExtra> = {
     }
     if (message.isMainContent !== false) {
       writer.uint32(24).bool(message.isMainContent);
+    }
+    if (message.renderType !== "0") {
+      writer.uint32(32).int64(message.renderType);
+    }
+    if (message.gameUserStatus !== 0) {
+      writer.uint32(40).int32(message.gameUserStatus);
     }
     return writer;
   },
@@ -2852,7 +3146,7 @@ export const SocialGameUserSpotExtra: MessageFns<SocialGameUserSpotExtra> = {
             break;
           }
 
-          message.gameJustDanceUserStatus = reader.int32();
+          message.gameJustDanceUserStatus = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -2869,6 +3163,22 @@ export const SocialGameUserSpotExtra: MessageFns<SocialGameUserSpotExtra> = {
           }
 
           message.isMainContent = reader.bool();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.renderType = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.gameUserStatus = reader.int32() as any;
           continue;
         }
       }

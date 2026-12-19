@@ -10,6 +10,7 @@ import { ImageModel } from "../model/base/messages.js";
 import {
   AuditTaskType,
   PinCardType,
+  PinSource,
   SOVLockInfoType,
   SOVMaskInfoType,
   SOVStatus,
@@ -77,7 +78,7 @@ export interface SubPinCard {
   extraInfo: SubPinCardExtra | undefined;
   highlightTextNum: string;
   icons: ImageModel[];
-  pinSource: number;
+  pinSource: PinSource;
 }
 
 export interface SubPinCardExtra {
@@ -724,7 +725,7 @@ export const SubPinCard: MessageFns<SubPinCard> = {
             break;
           }
 
-          message.pinSource = reader.int32();
+          message.pinSource = reader.int32() as any;
           continue;
         }
       }

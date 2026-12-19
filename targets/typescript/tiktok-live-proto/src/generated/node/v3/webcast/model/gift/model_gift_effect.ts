@@ -7,13 +7,14 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { AssetsModel } from "./assets.js";
-import { GiftEffectSpecs } from "./model.js";
+import { GiftEffectInlineResource, GiftEffectSpecs } from "./model.js";
 
 export const protobufPackage = "webcast.model.gift.model";
 
 export interface GiftEffect {
   assets: AssetsModel[];
   specs: GiftEffectSpecs | undefined;
+  inlineResources: GiftEffectInlineResource[];
   eventTrackingParams: { [key: string]: string };
 }
 
@@ -23,7 +24,7 @@ export interface GiftEffect_EventTrackingParamsEntry {
 }
 
 function createBaseGiftEffect(): GiftEffect {
-  return { assets: [], specs: undefined, eventTrackingParams: {} };
+  return { assets: [], specs: undefined, inlineResources: [], eventTrackingParams: {} };
 }
 
 export const GiftEffect: MessageFns<GiftEffect> = {
@@ -33,6 +34,9 @@ export const GiftEffect: MessageFns<GiftEffect> = {
     }
     if (message.specs !== undefined) {
       GiftEffectSpecs.encode(message.specs, writer.uint32(18).fork()).join();
+    }
+    for (const v of message.inlineResources) {
+      GiftEffectInlineResource.encode(v!, writer.uint32(26).fork()).join();
     }
     globalThis.Object.entries(message.eventTrackingParams).forEach(([key, value]: [string, string]) => {
       GiftEffect_EventTrackingParamsEntry.encode({ key: key as any, value }, writer.uint32(42).fork()).join();
@@ -61,6 +65,14 @@ export const GiftEffect: MessageFns<GiftEffect> = {
           }
 
           message.specs = GiftEffectSpecs.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.inlineResources.push(GiftEffectInlineResource.decode(reader, reader.uint32()));
           continue;
         }
         case 5: {

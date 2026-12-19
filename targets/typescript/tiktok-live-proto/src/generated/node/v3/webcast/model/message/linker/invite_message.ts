@@ -7,7 +7,7 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { Tag } from "../../../chatroom/interact_model.js";
-import { CohostABTestSetting, CohostTopic, OptPairInfo } from "../../../chatroom/model/interact_messages.js";
+import { CohostABTestSetting, CohostTopic, OptPairInfo } from "../../../chatroom/model/interact/messages.js";
 import { MultiLiveAnchorPanelSettings } from "../../../chatroom/model/multilive.js";
 import { AuthenticationInfo } from "../../../shared/messages.js";
 import { ImageModel } from "../../base/messages.js";

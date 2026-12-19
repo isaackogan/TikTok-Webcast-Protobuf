@@ -8,8 +8,10 @@
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import {
   LinkmicApplierSortSetting,
+  LinkmicUserSettingDisableGuestOpenCamera,
   LinkmicUserSettingDisableVideoLinkmic,
   LinkmicUserSettingLayout,
+  LinkmicUserSettingMultiGuestAllowCohostInvitation,
   LinkmicUserSettingMultiGuestApplyAutoApprove,
   LinkmicUserSettingShowAction,
 } from "../../model/data/messages.js";
@@ -31,11 +33,11 @@ export interface MultiLiveAnchorPanelSettings {
   disableVideoLinkmic: LinkmicUserSettingDisableVideoLinkmic;
   multiGuestApplyAutoApprove: LinkmicUserSettingMultiGuestApplyAutoApprove;
   multiGuestShareRevenueInfoVersion: string;
-  showAvailableSpot: number;
-  saveAsDefaultLayout: number;
-  multiGuestAllowCohostInvitation: number;
-  multiGuestAllowCohostInvitationOnce: number;
-  disableGuestOpenCamera: number;
+  showAvailableSpot: LinkmicUserSettingShowAction;
+  saveAsDefaultLayout: LinkmicUserSettingShowAction;
+  multiGuestAllowCohostInvitation: LinkmicUserSettingMultiGuestAllowCohostInvitation;
+  multiGuestAllowCohostInvitationOnce: LinkmicUserSettingMultiGuestAllowCohostInvitation;
+  disableGuestOpenCamera: LinkmicUserSettingDisableGuestOpenCamera;
 }
 
 function createBaseMultiLiveAnchorPanelSettings(): MultiLiveAnchorPanelSettings {
@@ -248,7 +250,7 @@ export const MultiLiveAnchorPanelSettings: MessageFns<MultiLiveAnchorPanelSettin
             break;
           }
 
-          message.showAvailableSpot = reader.int32();
+          message.showAvailableSpot = reader.int32() as any;
           continue;
         }
         case 17: {
@@ -256,7 +258,7 @@ export const MultiLiveAnchorPanelSettings: MessageFns<MultiLiveAnchorPanelSettin
             break;
           }
 
-          message.saveAsDefaultLayout = reader.int32();
+          message.saveAsDefaultLayout = reader.int32() as any;
           continue;
         }
         case 18: {
@@ -264,7 +266,7 @@ export const MultiLiveAnchorPanelSettings: MessageFns<MultiLiveAnchorPanelSettin
             break;
           }
 
-          message.multiGuestAllowCohostInvitation = reader.int32();
+          message.multiGuestAllowCohostInvitation = reader.int32() as any;
           continue;
         }
         case 19: {
@@ -272,7 +274,7 @@ export const MultiLiveAnchorPanelSettings: MessageFns<MultiLiveAnchorPanelSettin
             break;
           }
 
-          message.multiGuestAllowCohostInvitationOnce = reader.int32();
+          message.multiGuestAllowCohostInvitationOnce = reader.int32() as any;
           continue;
         }
         case 20: {
@@ -280,7 +282,7 @@ export const MultiLiveAnchorPanelSettings: MessageFns<MultiLiveAnchorPanelSettin
             break;
           }
 
-          message.disableGuestOpenCamera = reader.int32();
+          message.disableGuestOpenCamera = reader.int32() as any;
           continue;
         }
       }

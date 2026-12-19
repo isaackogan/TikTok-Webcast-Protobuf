@@ -22,6 +22,11 @@ export enum PlayScene {
   NOTICE_BOARD = 10,
   PLAY_BOOK = 11,
   GUEST_SHOWDOWN = 12,
+  TOP_GUEST = 13,
+  ENLARGE_GUEST = 14,
+  TEXT_HEADER = 15,
+  VI_BING_SHOW = 16,
+  JUST_DANCE = 1000,
   UNRECOGNIZED = -1,
 }
 

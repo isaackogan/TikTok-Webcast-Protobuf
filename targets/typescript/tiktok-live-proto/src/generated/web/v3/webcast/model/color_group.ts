@@ -7,6 +7,7 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { ImageModel } from "./base/messages.js";
+import { GiftTrayBackgroundAnimationStyle } from "./data/messages.js";
 import { GiftColorInfo, GiftPanelBeaconBubble, GiftResource } from "./gift/model.js";
 import { Text } from "./message/common.js";
 import {
@@ -15,6 +16,7 @@ import {
   CrossScreenEffectInfo,
   GiftBoxInfo,
   GiftLockInfo,
+  GiftPickerInfo,
   GiftRandomEffectInfo,
   GiftSeriesInfo,
   GiftSkin,
@@ -83,6 +85,9 @@ export interface Gift {
   colorPickerInfo: ColorPickerInfo | undefined;
   musicInfo: MusicGiftInfo | undefined;
   giftBottomRightLabelIcon: ImageModel | undefined;
+  galleryGiftType: string;
+  giftPickerInfo: GiftPickerInfo | undefined;
+  isGalleryTeamUpGift: boolean;
   strategyEvent: string;
 }
 
@@ -126,6 +131,11 @@ export interface GiftTrayInfo {
   trayDescTextColor: string;
   rightTagJumpSchema: string;
   giftTrayJumpSchema: string;
+  trayTextureImg: ImageModel | undefined;
+  trayEntranceAnimation: ImageModel | undefined;
+  backgroundAnimationStyle: GiftTrayBackgroundAnimationStyle;
+  trayScene: string;
+  postAnimation: ImageModel | undefined;
 }
 
 function createBaseGift(): Gift {
@@ -183,6 +193,9 @@ function createBaseGift(): Gift {
     colorPickerInfo: undefined,
     musicInfo: undefined,
     giftBottomRightLabelIcon: undefined,
+    galleryGiftType: "",
+    giftPickerInfo: undefined,
+    isGalleryTeamUpGift: false,
     strategyEvent: "",
   };
 }
@@ -349,6 +362,15 @@ export const Gift: MessageFns<Gift> = {
     }
     if (message.giftBottomRightLabelIcon !== undefined) {
       ImageModel.encode(message.giftBottomRightLabelIcon, writer.uint32(1130).fork()).join();
+    }
+    if (message.galleryGiftType !== "") {
+      writer.uint32(1138).string(message.galleryGiftType);
+    }
+    if (message.giftPickerInfo !== undefined) {
+      GiftPickerInfo.encode(message.giftPickerInfo, writer.uint32(1146).fork()).join();
+    }
+    if (message.isGalleryTeamUpGift !== false) {
+      writer.uint32(1152).bool(message.isGalleryTeamUpGift);
     }
     if (message.strategyEvent !== "") {
       writer.uint32(1610).string(message.strategyEvent);
@@ -806,6 +828,30 @@ export const Gift: MessageFns<Gift> = {
           message.giftBottomRightLabelIcon = ImageModel.decode(reader, reader.uint32());
           continue;
         }
+        case 142: {
+          if (tag !== 1138) {
+            break;
+          }
+
+          message.galleryGiftType = reader.string();
+          continue;
+        }
+        case 143: {
+          if (tag !== 1146) {
+            break;
+          }
+
+          message.giftPickerInfo = GiftPickerInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 144: {
+          if (tag !== 1152) {
+            break;
+          }
+
+          message.isGalleryTeamUpGift = reader.bool();
+          continue;
+        }
         case 201: {
           if (tag !== 1610) {
             break;
@@ -1106,6 +1152,11 @@ function createBaseGiftTrayInfo(): GiftTrayInfo {
     trayDescTextColor: "",
     rightTagJumpSchema: "",
     giftTrayJumpSchema: "",
+    trayTextureImg: undefined,
+    trayEntranceAnimation: undefined,
+    backgroundAnimationStyle: 0,
+    trayScene: "",
+    postAnimation: undefined,
   };
 }
 
@@ -1149,6 +1200,21 @@ export const GiftTrayInfo: MessageFns<GiftTrayInfo> = {
     }
     if (message.giftTrayJumpSchema !== "") {
       writer.uint32(106).string(message.giftTrayJumpSchema);
+    }
+    if (message.trayTextureImg !== undefined) {
+      ImageModel.encode(message.trayTextureImg, writer.uint32(114).fork()).join();
+    }
+    if (message.trayEntranceAnimation !== undefined) {
+      ImageModel.encode(message.trayEntranceAnimation, writer.uint32(122).fork()).join();
+    }
+    if (message.backgroundAnimationStyle !== 0) {
+      writer.uint32(128).int32(message.backgroundAnimationStyle);
+    }
+    if (message.trayScene !== "") {
+      writer.uint32(138).string(message.trayScene);
+    }
+    if (message.postAnimation !== undefined) {
+      ImageModel.encode(message.postAnimation, writer.uint32(146).fork()).join();
     }
     return writer;
   },
@@ -1262,6 +1328,46 @@ export const GiftTrayInfo: MessageFns<GiftTrayInfo> = {
           }
 
           message.giftTrayJumpSchema = reader.string();
+          continue;
+        }
+        case 14: {
+          if (tag !== 114) {
+            break;
+          }
+
+          message.trayTextureImg = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+        case 15: {
+          if (tag !== 122) {
+            break;
+          }
+
+          message.trayEntranceAnimation = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+        case 16: {
+          if (tag !== 128) {
+            break;
+          }
+
+          message.backgroundAnimationStyle = reader.int32() as any;
+          continue;
+        }
+        case 17: {
+          if (tag !== 138) {
+            break;
+          }
+
+          message.trayScene = reader.string();
+          continue;
+        }
+        case 18: {
+          if (tag !== 146) {
+            break;
+          }
+
+          message.postAnimation = ImageModel.decode(reader, reader.uint32());
           continue;
         }
       }

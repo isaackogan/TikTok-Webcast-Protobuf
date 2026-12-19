@@ -17,6 +17,8 @@ import {
   HorizontalPaddingRule,
   Position,
   SubSplitStatus,
+  UserAvatarHashInfoAvatarHashType,
+  UserCreatorScoreLevelEnum,
   UserSubscribeInfoPayStatus,
   VerticalPaddingRule,
 } from "../data/messages.js";
@@ -29,7 +31,7 @@ export interface ArrowConfig {
 }
 
 export interface AvatarHashInfo {
-  avatarHashType: number;
+  avatarHashType: UserAvatarHashInfoAvatarHashType;
   avatarHash: string;
 }
 
@@ -92,7 +94,7 @@ export interface ComboBadgeInfo {
 
 export interface CreatorScoreDisplayInfo {
   ecommerceEntranceLabel: CreatorScoreLabelInfo | undefined;
-  scoreLevel: number;
+  scoreLevel: UserCreatorScoreLevelEnum;
 }
 
 export interface CreatorScoreLabelInfo {
@@ -327,7 +329,7 @@ export const AvatarHashInfo: MessageFns<AvatarHashInfo> = {
             break;
           }
 
-          message.avatarHashType = reader.int32();
+          message.avatarHashType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -1015,7 +1017,7 @@ export const CreatorScoreDisplayInfo: MessageFns<CreatorScoreDisplayInfo> = {
             break;
           }
 
-          message.scoreLevel = reader.int32();
+          message.scoreLevel = reader.int32() as any;
           continue;
         }
       }

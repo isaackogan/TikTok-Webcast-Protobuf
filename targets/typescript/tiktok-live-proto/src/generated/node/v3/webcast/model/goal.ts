@@ -6,6 +6,7 @@
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
+import { GoalRewardSource } from "./data/messages.js";
 
 export const protobufPackage = "webcast.model.goal";
 
@@ -29,7 +30,7 @@ export interface GoalReward {
   auditStatus: number;
   rewardDirectMessage: string;
   rewardTemplateId: string;
-  rewardSource: number;
+  rewardSource: GoalRewardSource;
   isHitOptAb: boolean;
 }
 
@@ -282,7 +283,7 @@ export const GoalReward: MessageFns<GoalReward> = {
             break;
           }
 
-          message.rewardSource = reader.int32();
+          message.rewardSource = reader.int32() as any;
           continue;
         }
         case 8: {

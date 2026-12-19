@@ -7,9 +7,9 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { BattleRewardSettleRewardStatus, BattleTaskSettleResult } from "../../im.js";
+import { BattleInviteType } from "../../linkmic/battle_common.js";
 import { ImageModel } from "../base/messages.js";
 import {
-  BattleInviteType,
   BattleResultResult,
   BattleScene,
   BattleSettingsBattleStatus,
@@ -20,6 +20,7 @@ import {
 import {
   BattleBonusConfig,
   BattlePrompt,
+  BattleSeriesContext,
   BattleUserInfo,
   GiftModeMeta,
   GiftModeMetaV2,
@@ -67,6 +68,8 @@ export interface BattleSetting {
   gameplayOption: MatchGameplayOption;
   giftModeMetaV2: GiftModeMetaV2 | undefined;
   goofyEffectInfo: GoofyEffectInfo | undefined;
+  seriesContext: BattleSeriesContext | undefined;
+  isNextRoundAccepted: boolean;
 }
 
 export interface BattleTaskSettle {
@@ -364,6 +367,8 @@ function createBaseBattleSetting(): BattleSetting {
     gameplayOption: 0,
     giftModeMetaV2: undefined,
     goofyEffectInfo: undefined,
+    seriesContext: undefined,
+    isNextRoundAccepted: false,
   };
 }
 
@@ -416,6 +421,12 @@ export const BattleSetting: MessageFns<BattleSetting> = {
     }
     if (message.goofyEffectInfo !== undefined) {
       GoofyEffectInfo.encode(message.goofyEffectInfo, writer.uint32(130).fork()).join();
+    }
+    if (message.seriesContext !== undefined) {
+      BattleSeriesContext.encode(message.seriesContext, writer.uint32(138).fork()).join();
+    }
+    if (message.isNextRoundAccepted !== false) {
+      writer.uint32(144).bool(message.isNextRoundAccepted);
     }
     return writer;
   },
@@ -553,6 +564,22 @@ export const BattleSetting: MessageFns<BattleSetting> = {
           }
 
           message.goofyEffectInfo = GoofyEffectInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 17: {
+          if (tag !== 138) {
+            break;
+          }
+
+          message.seriesContext = BattleSeriesContext.decode(reader, reader.uint32());
+          continue;
+        }
+        case 18: {
+          if (tag !== 144) {
+            break;
+          }
+
+          message.isNextRoundAccepted = reader.bool();
           continue;
         }
       }

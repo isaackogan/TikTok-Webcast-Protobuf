@@ -33,6 +33,11 @@ export interface EnvelopeRewardPool {
   rewards: EnvelopeReward[];
 }
 
+export interface EnvelopeRushThresholdSelected {
+  thresholdType: number;
+  thresholdValue: string;
+}
+
 function createBaseEnvelopeEnigmaInfo(): EnvelopeEnigmaInfo {
   return { isEnigmaMaskOn: false };
 }
@@ -235,6 +240,54 @@ export const EnvelopeRewardPool: MessageFns<EnvelopeRewardPool> = {
           }
 
           message.rewards.push(EnvelopeReward.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseEnvelopeRushThresholdSelected(): EnvelopeRushThresholdSelected {
+  return { thresholdType: 0, thresholdValue: "0" };
+}
+
+export const EnvelopeRushThresholdSelected: MessageFns<EnvelopeRushThresholdSelected> = {
+  encode(message: EnvelopeRushThresholdSelected, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.thresholdType !== 0) {
+      writer.uint32(8).int32(message.thresholdType);
+    }
+    if (message.thresholdValue !== "0") {
+      writer.uint32(16).int64(message.thresholdValue);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): EnvelopeRushThresholdSelected {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseEnvelopeRushThresholdSelected();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.thresholdType = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.thresholdValue = reader.int64().toString();
           continue;
         }
       }

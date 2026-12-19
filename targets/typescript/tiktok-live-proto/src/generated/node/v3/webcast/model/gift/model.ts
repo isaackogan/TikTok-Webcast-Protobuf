@@ -8,7 +8,12 @@
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { ImageModel } from "../base/messages.js";
 import { EnigmaInfo } from "../base/user.js";
-import { GiftPanelBeaconBubbleType, MatchInfoMultiplierType } from "../data/messages.js";
+import {
+  DistributionStrategyResourceType,
+  GiftPanelBeaconBubbleType,
+  GoalAuditInfoAuditTaskType,
+  MatchInfoMultiplierType,
+} from "../data/messages.js";
 import { GoalReward, GoalStats, SubGoalContribution, SubGoalPinInfo } from "../goal.js";
 import { FaceRecognitionMeta } from "./assets_face_recognition_meta.js";
 
@@ -26,7 +31,7 @@ export interface AssetExtra {
 
 export interface AuditInfo {
   violationId: string;
-  taskType: number;
+  taskType: GoalAuditInfoAuditTaskType;
 }
 
 export interface BEFViewRenderSize {
@@ -36,7 +41,7 @@ export interface BEFViewRenderSize {
 
 export interface DistributionStrategy {
   assetBase: AssetBase | undefined;
-  resourceType: number;
+  resourceType: DistributionStrategyResourceType;
 }
 
 export interface DynamicRestriction {
@@ -64,6 +69,16 @@ export interface GiftColorInfo {
   giftDescribe: string;
 }
 
+export interface GiftEffectAnimaxSpec {
+  templateAssetId: string;
+  slots: { [key: string]: string };
+}
+
+export interface GiftEffectAnimaxSpec_SlotsEntry {
+  key: string;
+  value: string;
+}
+
 export interface GiftEffectCrossScreenStickerSpec {
   singleActionAssetIds: { [key: string]: number };
   actionAssetIds: { [key: string]: number };
@@ -83,6 +98,11 @@ export interface GiftEffectCrossScreenStickerSpec_ActionAssetIdsEntry {
 export interface GiftEffectCrossScreenStickerSpec_ReactionAssetIdsEntry {
   key: string;
   value: number;
+}
+
+export interface GiftEffectInlineResource {
+  id: string;
+  image: ImageModel | undefined;
 }
 
 export interface GiftEffectLiveGenSpec {
@@ -112,6 +132,7 @@ export interface GiftEffectSpecs {
   serialSpec: GiftEffectSerialSpec | undefined;
   streamEffectSpec: GiftEffectStreamSpec | undefined;
   liveGenEffectSpec: GiftEffectLiveGenSpec | undefined;
+  animaxSpec: GiftEffectAnimaxSpec | undefined;
 }
 
 export interface GiftEffectStreamSpec {
@@ -193,6 +214,7 @@ export interface LiveStreamSubGoalGift {
   icon: ImageModel | undefined;
   diamondCount: string;
   type: number;
+  teamUpModeGift: boolean;
 }
 
 export interface LokiExtraContent {
@@ -381,7 +403,7 @@ export const AuditInfo: MessageFns<AuditInfo> = {
             break;
           }
 
-          message.taskType = reader.int32();
+          message.taskType = reader.int32() as any;
           continue;
         }
       }
@@ -477,7 +499,7 @@ export const DistributionStrategy: MessageFns<DistributionStrategy> = {
             break;
           }
 
-          message.resourceType = reader.int32();
+          message.resourceType = reader.int32() as any;
           continue;
         }
       }
@@ -756,6 +778,105 @@ export const GiftColorInfo: MessageFns<GiftColorInfo> = {
   },
 };
 
+function createBaseGiftEffectAnimaxSpec(): GiftEffectAnimaxSpec {
+  return { templateAssetId: "0", slots: {} };
+}
+
+export const GiftEffectAnimaxSpec: MessageFns<GiftEffectAnimaxSpec> = {
+  encode(message: GiftEffectAnimaxSpec, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.templateAssetId !== "0") {
+      writer.uint32(8).int64(message.templateAssetId);
+    }
+    globalThis.Object.entries(message.slots).forEach(([key, value]: [string, string]) => {
+      GiftEffectAnimaxSpec_SlotsEntry.encode({ key: key as any, value }, writer.uint32(18).fork()).join();
+    });
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GiftEffectAnimaxSpec {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGiftEffectAnimaxSpec();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.templateAssetId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          const entry2 = GiftEffectAnimaxSpec_SlotsEntry.decode(reader, reader.uint32());
+          if (entry2.value !== undefined) {
+            message.slots[entry2.key] = entry2.value;
+          }
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGiftEffectAnimaxSpec_SlotsEntry(): GiftEffectAnimaxSpec_SlotsEntry {
+  return { key: "", value: "0" };
+}
+
+export const GiftEffectAnimaxSpec_SlotsEntry: MessageFns<GiftEffectAnimaxSpec_SlotsEntry> = {
+  encode(message: GiftEffectAnimaxSpec_SlotsEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    if (message.value !== "0") {
+      writer.uint32(16).int64(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GiftEffectAnimaxSpec_SlotsEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGiftEffectAnimaxSpec_SlotsEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.key = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.value = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseGiftEffectCrossScreenStickerSpec(): GiftEffectCrossScreenStickerSpec {
   return { singleActionAssetIds: {}, actionAssetIds: {}, reactionAssetIds: {} };
 }
@@ -981,6 +1102,54 @@ export const GiftEffectCrossScreenStickerSpec_ReactionAssetIdsEntry: MessageFns<
           }
 
           message.value = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGiftEffectInlineResource(): GiftEffectInlineResource {
+  return { id: "0", image: undefined };
+}
+
+export const GiftEffectInlineResource: MessageFns<GiftEffectInlineResource> = {
+  encode(message: GiftEffectInlineResource, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== "0") {
+      writer.uint32(8).int64(message.id);
+    }
+    if (message.image !== undefined) {
+      ImageModel.encode(message.image, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GiftEffectInlineResource {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGiftEffectInlineResource();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.id = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.image = ImageModel.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -1229,6 +1398,7 @@ function createBaseGiftEffectSpecs(): GiftEffectSpecs {
     serialSpec: undefined,
     streamEffectSpec: undefined,
     liveGenEffectSpec: undefined,
+    animaxSpec: undefined,
   };
 }
 
@@ -1251,6 +1421,9 @@ export const GiftEffectSpecs: MessageFns<GiftEffectSpecs> = {
     }
     if (message.liveGenEffectSpec !== undefined) {
       GiftEffectLiveGenSpec.encode(message.liveGenEffectSpec, writer.uint32(50).fork()).join();
+    }
+    if (message.animaxSpec !== undefined) {
+      GiftEffectAnimaxSpec.encode(message.animaxSpec, writer.uint32(58).fork()).join();
     }
     return writer;
   },
@@ -1308,6 +1481,14 @@ export const GiftEffectSpecs: MessageFns<GiftEffectSpecs> = {
           }
 
           message.liveGenEffectSpec = GiftEffectLiveGenSpec.decode(reader, reader.uint32());
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.animaxSpec = GiftEffectAnimaxSpec.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -2144,7 +2325,7 @@ export const LiveStreamSubGoal: MessageFns<LiveStreamSubGoal> = {
 };
 
 function createBaseLiveStreamSubGoalGift(): LiveStreamSubGoalGift {
-  return { name: "", icon: undefined, diamondCount: "0", type: 0 };
+  return { name: "", icon: undefined, diamondCount: "0", type: 0, teamUpModeGift: false };
 }
 
 export const LiveStreamSubGoalGift: MessageFns<LiveStreamSubGoalGift> = {
@@ -2160,6 +2341,9 @@ export const LiveStreamSubGoalGift: MessageFns<LiveStreamSubGoalGift> = {
     }
     if (message.type !== 0) {
       writer.uint32(32).int32(message.type);
+    }
+    if (message.teamUpModeGift !== false) {
+      writer.uint32(40).bool(message.teamUpModeGift);
     }
     return writer;
   },
@@ -2201,6 +2385,14 @@ export const LiveStreamSubGoalGift: MessageFns<LiveStreamSubGoalGift> = {
           }
 
           message.type = reader.int32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.teamUpModeGift = reader.bool();
           continue;
         }
       }

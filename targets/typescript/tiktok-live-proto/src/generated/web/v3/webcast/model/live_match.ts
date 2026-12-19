@@ -7,7 +7,24 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { ImageModel } from "./base/messages.js";
-import { BattleABTestType, EffectStruct } from "./data/messages.js";
+import {
+  BattleABTestType,
+  BattleItemCardQueueType,
+  BattleItemCardType,
+  BattleSeriesFormat,
+  BattleSeriesPhase,
+  BattleSeriesSideType,
+  BattleSeriesTerminationReason,
+  BattleType,
+  CommunitySlotType,
+  EffectStruct,
+  MatchProgressBarEffectLevel,
+  MatchTheme,
+  MatchTitleBarTriggerType,
+  MusicCardDetectionResult,
+  ProgressBarGiftDisplayScope,
+  ProgressBarGiftEffectLevel,
+} from "./data/messages.js";
 import { Text } from "./message/common.js";
 
 export const protobufPackage = "webcast.model.live.match";
@@ -106,6 +123,61 @@ export interface BattleRivalTag {
   content: string;
 }
 
+export interface BattleSeriesConfig {
+  format: BattleSeriesFormat;
+  transitionDurationSec: number;
+}
+
+export interface BattleSeriesContext {
+  seriesId: string;
+  config: BattleSeriesConfig | undefined;
+  phase: BattleSeriesPhase;
+  currentRound: number;
+  currentBattleId: string;
+  sides: BattleSeriesSide[];
+  winCountBySideId: { [key: string]: number };
+  lastRound: BattleSeriesRoundSnapshot | undefined;
+  finalResult: BattleSeriesFinalResult | undefined;
+  nextBattleStartTimeMs: string;
+  version: string;
+  terminationReason: BattleSeriesTerminationReason;
+  interruptedSideId: string;
+  interruptedUserId: string;
+  maxRoundCount: number;
+}
+
+export interface BattleSeriesContext_WinCountBySideIdEntry {
+  key: string;
+  value: number;
+}
+
+export interface BattleSeriesFinalResult {
+  sideOutcome: { [key: string]: number };
+  completedRoundCount: number;
+  finalBattleId: string;
+}
+
+export interface BattleSeriesFinalResult_SideOutcomeEntry {
+  key: string;
+  value: number;
+}
+
+export interface BattleSeriesRoundSnapshot {
+  roundNo: number;
+  battleId: string;
+  sideOutcome: { [key: string]: number };
+}
+
+export interface BattleSeriesRoundSnapshot_SideOutcomeEntry {
+  key: string;
+  value: number;
+}
+
+export interface BattleSeriesSide {
+  sideId: string;
+  sideType: BattleSeriesSideType;
+}
+
 export interface BattleTaskGiftAmountGuide {
   guidePrompt: BattlePrompt | undefined;
   promptType: number;
@@ -144,7 +216,7 @@ export interface BestTeammateRelation {
 }
 
 export interface CohostContentGuideInfo {
-  recommendedBattleType: number;
+  recommendedBattleType: BattleType;
 }
 
 export interface CommonCardInfo {
@@ -161,7 +233,7 @@ export interface CommonCardInfo {
 
 export interface CommunityActiveDecoration {
   decorationId: string;
-  slotType: number;
+  slotType: CommunitySlotType;
   images: { [key: number]: ImageModel };
 }
 
@@ -198,8 +270,8 @@ export interface CriticalStrikeCardInfo {
 }
 
 export interface EffectingCardQueue {
-  queueType: number;
-  validCardTypes: number[];
+  queueType: BattleItemCardQueueType;
+  validCardTypes: BattleItemCardType[];
   cardQueue: EffectingCardQueueItem[];
   queueVersion: string;
 }
@@ -281,7 +353,7 @@ export interface LeagueScoreInfo {
   contentText: Text | undefined;
   classOptOut: boolean;
   contentTextOpen: Text | undefined;
-  matchTheme: number;
+  matchTheme: MatchTheme;
   leftIcon: ImageModel | undefined;
   rightIcon: ImageModel | undefined;
   rightSchemaJumpLink: string;
@@ -298,6 +370,22 @@ export interface MatchInvitePanelConfig {
 
 export interface MatchOpeningAnimationConfig {
   startAnimationRule: string;
+  startAnimationRules: string[];
+}
+
+export interface MatchProgressBarEffectInfo {
+  effectLevel: MatchProgressBarEffectLevel;
+  leadingAnchorId: string;
+  enigmaLeadingAnchorId: string;
+  enigmaEffectLevel: MatchProgressBarEffectLevel;
+}
+
+export interface MatchProgressBarGiftEffect {
+  scoreDelta: string;
+  displayScope: ProgressBarGiftDisplayScope;
+  targetUserId: string;
+  effectLevel: ProgressBarGiftEffectLevel;
+  senderAvatarThumb: ImageModel | undefined;
 }
 
 export interface MatchPunishEffectInfo {
@@ -322,7 +410,7 @@ export interface MatchPunishExtraInfo {
 }
 
 export interface MatchThemeDisplayResource {
-  matchTheme: number;
+  matchTheme: MatchTheme;
   matchOpeningAnimationConfig: MatchOpeningAnimationConfig | undefined;
   matchTitleBarConfig: MatchTitleBarConfig | undefined;
   matchInvitePanelConfig: MatchInvitePanelConfig | undefined;
@@ -338,7 +426,7 @@ export interface MatchTitleBarDisplayRule {
 }
 
 export interface MatchTitleBarTrigger {
-  type: number;
+  type: MatchTitleBarTriggerType;
 }
 
 export interface MusicCardInfo {
@@ -347,7 +435,7 @@ export interface MusicCardInfo {
   multiple: string;
   criticalStrikeRateLow: string;
   criticalStrikeRateHigh: string;
-  detectionResult: number;
+  detectionResult: MusicCardDetectionResult;
 }
 
 export interface PlaybookBizExtra {
@@ -1427,6 +1515,580 @@ export const BattleRivalTag: MessageFns<BattleRivalTag> = {
   },
 };
 
+function createBaseBattleSeriesConfig(): BattleSeriesConfig {
+  return { format: 0, transitionDurationSec: 0 };
+}
+
+export const BattleSeriesConfig: MessageFns<BattleSeriesConfig> = {
+  encode(message: BattleSeriesConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.format !== 0) {
+      writer.uint32(8).int32(message.format);
+    }
+    if (message.transitionDurationSec !== 0) {
+      writer.uint32(24).int32(message.transitionDurationSec);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BattleSeriesConfig {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBattleSeriesConfig();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.format = reader.int32() as any;
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.transitionDurationSec = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBattleSeriesContext(): BattleSeriesContext {
+  return {
+    seriesId: "0",
+    config: undefined,
+    phase: 0,
+    currentRound: 0,
+    currentBattleId: "0",
+    sides: [],
+    winCountBySideId: {},
+    lastRound: undefined,
+    finalResult: undefined,
+    nextBattleStartTimeMs: "0",
+    version: "0",
+    terminationReason: 0,
+    interruptedSideId: "0",
+    interruptedUserId: "0",
+    maxRoundCount: 0,
+  };
+}
+
+export const BattleSeriesContext: MessageFns<BattleSeriesContext> = {
+  encode(message: BattleSeriesContext, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.seriesId !== "0") {
+      writer.uint32(8).int64(message.seriesId);
+    }
+    if (message.config !== undefined) {
+      BattleSeriesConfig.encode(message.config, writer.uint32(18).fork()).join();
+    }
+    if (message.phase !== 0) {
+      writer.uint32(24).int32(message.phase);
+    }
+    if (message.currentRound !== 0) {
+      writer.uint32(32).int32(message.currentRound);
+    }
+    if (message.currentBattleId !== "0") {
+      writer.uint32(40).int64(message.currentBattleId);
+    }
+    for (const v of message.sides) {
+      BattleSeriesSide.encode(v!, writer.uint32(50).fork()).join();
+    }
+    globalThis.Object.entries(message.winCountBySideId).forEach(([key, value]: [string, number]) => {
+      BattleSeriesContext_WinCountBySideIdEntry.encode({ key: key as any, value }, writer.uint32(58).fork()).join();
+    });
+    if (message.lastRound !== undefined) {
+      BattleSeriesRoundSnapshot.encode(message.lastRound, writer.uint32(66).fork()).join();
+    }
+    if (message.finalResult !== undefined) {
+      BattleSeriesFinalResult.encode(message.finalResult, writer.uint32(74).fork()).join();
+    }
+    if (message.nextBattleStartTimeMs !== "0") {
+      writer.uint32(80).int64(message.nextBattleStartTimeMs);
+    }
+    if (message.version !== "0") {
+      writer.uint32(88).int64(message.version);
+    }
+    if (message.terminationReason !== 0) {
+      writer.uint32(96).int32(message.terminationReason);
+    }
+    if (message.interruptedSideId !== "0") {
+      writer.uint32(104).int64(message.interruptedSideId);
+    }
+    if (message.interruptedUserId !== "0") {
+      writer.uint32(112).int64(message.interruptedUserId);
+    }
+    if (message.maxRoundCount !== 0) {
+      writer.uint32(120).int32(message.maxRoundCount);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BattleSeriesContext {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBattleSeriesContext();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.seriesId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.config = BattleSeriesConfig.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.phase = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.currentRound = reader.int32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.currentBattleId = reader.int64().toString();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.sides.push(BattleSeriesSide.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          const entry7 = BattleSeriesContext_WinCountBySideIdEntry.decode(reader, reader.uint32());
+          if (entry7.value !== undefined) {
+            message.winCountBySideId[entry7.key] = entry7.value;
+          }
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.lastRound = BattleSeriesRoundSnapshot.decode(reader, reader.uint32());
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.finalResult = BattleSeriesFinalResult.decode(reader, reader.uint32());
+          continue;
+        }
+        case 10: {
+          if (tag !== 80) {
+            break;
+          }
+
+          message.nextBattleStartTimeMs = reader.int64().toString();
+          continue;
+        }
+        case 11: {
+          if (tag !== 88) {
+            break;
+          }
+
+          message.version = reader.int64().toString();
+          continue;
+        }
+        case 12: {
+          if (tag !== 96) {
+            break;
+          }
+
+          message.terminationReason = reader.int32() as any;
+          continue;
+        }
+        case 13: {
+          if (tag !== 104) {
+            break;
+          }
+
+          message.interruptedSideId = reader.int64().toString();
+          continue;
+        }
+        case 14: {
+          if (tag !== 112) {
+            break;
+          }
+
+          message.interruptedUserId = reader.int64().toString();
+          continue;
+        }
+        case 15: {
+          if (tag !== 120) {
+            break;
+          }
+
+          message.maxRoundCount = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBattleSeriesContext_WinCountBySideIdEntry(): BattleSeriesContext_WinCountBySideIdEntry {
+  return { key: "0", value: 0 };
+}
+
+export const BattleSeriesContext_WinCountBySideIdEntry: MessageFns<BattleSeriesContext_WinCountBySideIdEntry> = {
+  encode(message: BattleSeriesContext_WinCountBySideIdEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "0") {
+      writer.uint32(8).int64(message.key);
+    }
+    if (message.value !== 0) {
+      writer.uint32(16).int32(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BattleSeriesContext_WinCountBySideIdEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBattleSeriesContext_WinCountBySideIdEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.key = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.value = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBattleSeriesFinalResult(): BattleSeriesFinalResult {
+  return { sideOutcome: {}, completedRoundCount: 0, finalBattleId: "0" };
+}
+
+export const BattleSeriesFinalResult: MessageFns<BattleSeriesFinalResult> = {
+  encode(message: BattleSeriesFinalResult, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    globalThis.Object.entries(message.sideOutcome).forEach(([key, value]: [string, number]) => {
+      BattleSeriesFinalResult_SideOutcomeEntry.encode({ key: key as any, value }, writer.uint32(10).fork()).join();
+    });
+    if (message.completedRoundCount !== 0) {
+      writer.uint32(16).int32(message.completedRoundCount);
+    }
+    if (message.finalBattleId !== "0") {
+      writer.uint32(24).int64(message.finalBattleId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BattleSeriesFinalResult {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBattleSeriesFinalResult();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          const entry1 = BattleSeriesFinalResult_SideOutcomeEntry.decode(reader, reader.uint32());
+          if (entry1.value !== undefined) {
+            message.sideOutcome[entry1.key] = entry1.value;
+          }
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.completedRoundCount = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.finalBattleId = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBattleSeriesFinalResult_SideOutcomeEntry(): BattleSeriesFinalResult_SideOutcomeEntry {
+  return { key: "0", value: 0 };
+}
+
+export const BattleSeriesFinalResult_SideOutcomeEntry: MessageFns<BattleSeriesFinalResult_SideOutcomeEntry> = {
+  encode(message: BattleSeriesFinalResult_SideOutcomeEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "0") {
+      writer.uint32(8).int64(message.key);
+    }
+    if (message.value !== 0) {
+      writer.uint32(16).int32(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BattleSeriesFinalResult_SideOutcomeEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBattleSeriesFinalResult_SideOutcomeEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.key = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.value = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBattleSeriesRoundSnapshot(): BattleSeriesRoundSnapshot {
+  return { roundNo: 0, battleId: "0", sideOutcome: {} };
+}
+
+export const BattleSeriesRoundSnapshot: MessageFns<BattleSeriesRoundSnapshot> = {
+  encode(message: BattleSeriesRoundSnapshot, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.roundNo !== 0) {
+      writer.uint32(8).int32(message.roundNo);
+    }
+    if (message.battleId !== "0") {
+      writer.uint32(16).int64(message.battleId);
+    }
+    globalThis.Object.entries(message.sideOutcome).forEach(([key, value]: [string, number]) => {
+      BattleSeriesRoundSnapshot_SideOutcomeEntry.encode({ key: key as any, value }, writer.uint32(26).fork()).join();
+    });
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BattleSeriesRoundSnapshot {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBattleSeriesRoundSnapshot();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.roundNo = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.battleId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          const entry3 = BattleSeriesRoundSnapshot_SideOutcomeEntry.decode(reader, reader.uint32());
+          if (entry3.value !== undefined) {
+            message.sideOutcome[entry3.key] = entry3.value;
+          }
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBattleSeriesRoundSnapshot_SideOutcomeEntry(): BattleSeriesRoundSnapshot_SideOutcomeEntry {
+  return { key: "0", value: 0 };
+}
+
+export const BattleSeriesRoundSnapshot_SideOutcomeEntry: MessageFns<BattleSeriesRoundSnapshot_SideOutcomeEntry> = {
+  encode(message: BattleSeriesRoundSnapshot_SideOutcomeEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "0") {
+      writer.uint32(8).int64(message.key);
+    }
+    if (message.value !== 0) {
+      writer.uint32(16).int32(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BattleSeriesRoundSnapshot_SideOutcomeEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBattleSeriesRoundSnapshot_SideOutcomeEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.key = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.value = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBattleSeriesSide(): BattleSeriesSide {
+  return { sideId: "0", sideType: 0 };
+}
+
+export const BattleSeriesSide: MessageFns<BattleSeriesSide> = {
+  encode(message: BattleSeriesSide, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.sideId !== "0") {
+      writer.uint32(8).int64(message.sideId);
+    }
+    if (message.sideType !== 0) {
+      writer.uint32(16).int32(message.sideType);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BattleSeriesSide {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBattleSeriesSide();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.sideId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.sideType = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseBattleTaskGiftAmountGuide(): BattleTaskGiftAmountGuide {
   return {
     guidePrompt: undefined,
@@ -1832,7 +2494,7 @@ export const CohostContentGuideInfo: MessageFns<CohostContentGuideInfo> = {
             break;
           }
 
-          message.recommendedBattleType = reader.int32();
+          message.recommendedBattleType = reader.int32() as any;
           continue;
         }
       }
@@ -2018,7 +2680,7 @@ export const CommunityActiveDecoration: MessageFns<CommunityActiveDecoration> = 
             break;
           }
 
-          message.slotType = reader.int32();
+          message.slotType = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -2418,12 +3080,12 @@ export const EffectingCardQueue: MessageFns<EffectingCardQueue> = {
             break;
           }
 
-          message.queueType = reader.int32();
+          message.queueType = reader.int32() as any;
           continue;
         }
         case 2: {
           if (tag === 16) {
-            message.validCardTypes.push(reader.int32());
+            message.validCardTypes.push(reader.int32() as any);
 
             continue;
           }
@@ -2431,7 +3093,7 @@ export const EffectingCardQueue: MessageFns<EffectingCardQueue> = {
           if (tag === 18) {
             const end2 = reader.uint32() + reader.pos;
             while (reader.pos < end2) {
-              message.validCardTypes.push(reader.int32());
+              message.validCardTypes.push(reader.int32() as any);
             }
 
             continue;
@@ -3336,7 +3998,7 @@ export const LeagueScoreInfo: MessageFns<LeagueScoreInfo> = {
             break;
           }
 
-          message.matchTheme = reader.int32();
+          message.matchTheme = reader.int32() as any;
           continue;
         }
         case 8: {
@@ -3473,13 +4135,16 @@ export const MatchInvitePanelConfig: MessageFns<MatchInvitePanelConfig> = {
 };
 
 function createBaseMatchOpeningAnimationConfig(): MatchOpeningAnimationConfig {
-  return { startAnimationRule: "" };
+  return { startAnimationRule: "", startAnimationRules: [] };
 }
 
 export const MatchOpeningAnimationConfig: MessageFns<MatchOpeningAnimationConfig> = {
   encode(message: MatchOpeningAnimationConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
     if (message.startAnimationRule !== "") {
       writer.uint32(10).string(message.startAnimationRule);
+    }
+    for (const v of message.startAnimationRules) {
+      writer.uint32(18).string(v!);
     }
     return writer;
   },
@@ -3497,6 +4162,165 @@ export const MatchOpeningAnimationConfig: MessageFns<MatchOpeningAnimationConfig
           }
 
           message.startAnimationRule = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.startAnimationRules.push(reader.string());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseMatchProgressBarEffectInfo(): MatchProgressBarEffectInfo {
+  return { effectLevel: 0, leadingAnchorId: "0", enigmaLeadingAnchorId: "0", enigmaEffectLevel: 0 };
+}
+
+export const MatchProgressBarEffectInfo: MessageFns<MatchProgressBarEffectInfo> = {
+  encode(message: MatchProgressBarEffectInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.effectLevel !== 0) {
+      writer.uint32(8).int32(message.effectLevel);
+    }
+    if (message.leadingAnchorId !== "0") {
+      writer.uint32(16).int64(message.leadingAnchorId);
+    }
+    if (message.enigmaLeadingAnchorId !== "0") {
+      writer.uint32(24).int64(message.enigmaLeadingAnchorId);
+    }
+    if (message.enigmaEffectLevel !== 0) {
+      writer.uint32(32).int32(message.enigmaEffectLevel);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MatchProgressBarEffectInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMatchProgressBarEffectInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.effectLevel = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.leadingAnchorId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.enigmaLeadingAnchorId = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.enigmaEffectLevel = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseMatchProgressBarGiftEffect(): MatchProgressBarGiftEffect {
+  return { scoreDelta: "0", displayScope: 0, targetUserId: "0", effectLevel: 0, senderAvatarThumb: undefined };
+}
+
+export const MatchProgressBarGiftEffect: MessageFns<MatchProgressBarGiftEffect> = {
+  encode(message: MatchProgressBarGiftEffect, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.scoreDelta !== "0") {
+      writer.uint32(8).int64(message.scoreDelta);
+    }
+    if (message.displayScope !== 0) {
+      writer.uint32(16).int32(message.displayScope);
+    }
+    if (message.targetUserId !== "0") {
+      writer.uint32(24).int64(message.targetUserId);
+    }
+    if (message.effectLevel !== 0) {
+      writer.uint32(32).int32(message.effectLevel);
+    }
+    if (message.senderAvatarThumb !== undefined) {
+      ImageModel.encode(message.senderAvatarThumb, writer.uint32(42).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MatchProgressBarGiftEffect {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMatchProgressBarGiftEffect();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.scoreDelta = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.displayScope = reader.int32() as any;
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.targetUserId = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.effectLevel = reader.int32() as any;
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.senderAvatarThumb = ImageModel.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -3762,7 +4586,7 @@ export const MatchThemeDisplayResource: MessageFns<MatchThemeDisplayResource> = 
             break;
           }
 
-          message.matchTheme = reader.int32();
+          message.matchTheme = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -3908,7 +4732,7 @@ export const MatchTitleBarTrigger: MessageFns<MatchTitleBarTrigger> = {
             break;
           }
 
-          message.type = reader.int32();
+          message.type = reader.int32() as any;
           continue;
         }
       }
@@ -4007,7 +4831,7 @@ export const MusicCardInfo: MessageFns<MusicCardInfo> = {
             break;
           }
 
-          message.detectionResult = reader.int32();
+          message.detectionResult = reader.int32() as any;
           continue;
         }
       }

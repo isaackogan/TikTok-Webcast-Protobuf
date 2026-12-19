@@ -7,14 +7,16 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { CohostContent, ContentInviteSource, JoinRoomDirectBizContent, KickOutBizContent } from "../../im.js";
-import { LinkMicUserAdminType } from "../../linkmic/common.js";
+import { LinkedSubReason, LinkMicUserAdminType } from "../../linkmic/common.js";
 import { User } from "../../model/base/user_2.js";
 import {
   LinkmicShareRevenueSetting,
   LinkUserType,
+  MGMatchType,
+  MGSourceRole,
   MultiGuestOutsideRoomInviteSource,
 } from "../../model/data/messages.js";
-import { LinkmicShareRevenueSettingStruct } from "./interact_messages.js";
+import { LinkmicShareRevenueSettingStruct } from "./interact/messages.js";
 import { MultiLiveAnchorPanelSettings } from "./multilive.js";
 
 export const protobufPackage = "webcast.chatroom.model.multiguestv3";
@@ -43,7 +45,7 @@ export interface JoinDirectBizContent {
   replyImMsgId: string;
   outsideRoomInviteSource: MultiGuestOutsideRoomInviteSource;
   isFullPositionPreApproved: boolean;
-  mgSourceRole: number;
+  mgSourceRole: MGSourceRole;
 }
 
 export interface MultiLiveContent {
@@ -66,8 +68,8 @@ export interface PermitBizContent {
   linkTypePermission: string;
   isFullPositionPreApproved: boolean;
   isQuickCallAutoApproved: boolean;
-  mgMatchType: number;
-  linkedSubReason: number;
+  mgMatchType: MGMatchType;
+  linkedSubReason: LinkedSubReason;
 }
 
 export interface ReplyBizContent {
@@ -341,7 +343,7 @@ export const JoinDirectBizContent: MessageFns<JoinDirectBizContent> = {
             break;
           }
 
-          message.mgSourceRole = reader.int32();
+          message.mgSourceRole = reader.int32() as any;
           continue;
         }
       }
@@ -603,7 +605,7 @@ export const PermitBizContent: MessageFns<PermitBizContent> = {
             break;
           }
 
-          message.mgMatchType = reader.int32();
+          message.mgMatchType = reader.int32() as any;
           continue;
         }
         case 11: {
@@ -611,7 +613,7 @@ export const PermitBizContent: MessageFns<PermitBizContent> = {
             break;
           }
 
-          message.linkedSubReason = reader.int32();
+          message.linkedSubReason = reader.int32() as any;
           continue;
         }
       }
