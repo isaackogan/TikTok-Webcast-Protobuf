@@ -39,6 +39,7 @@ export interface ClickAction {
 export interface DisplayPosition {
   marginTop: string;
   alignment: number;
+  displayMode: number;
 }
 
 export interface HostBoard {
@@ -71,6 +72,9 @@ export interface MultiHostBoard {
   hostBoardList: HostBoard[];
   foldable: boolean;
   position: DisplayPosition | undefined;
+  curBoardId: string;
+  boardStyle: number;
+  version: string;
 }
 
 export interface NavigateToAppRoute {
@@ -373,7 +377,7 @@ export const ClickAction: MessageFns<ClickAction> = {
 };
 
 function createBaseDisplayPosition(): DisplayPosition {
-  return { marginTop: "0", alignment: 0 };
+  return { marginTop: "0", alignment: 0, displayMode: 0 };
 }
 
 export const DisplayPosition: MessageFns<DisplayPosition> = {
@@ -383,6 +387,9 @@ export const DisplayPosition: MessageFns<DisplayPosition> = {
     }
     if (message.alignment !== 0) {
       writer.uint32(16).int32(message.alignment);
+    }
+    if (message.displayMode !== 0) {
+      writer.uint32(24).int32(message.displayMode);
     }
     return writer;
   },
@@ -408,6 +415,14 @@ export const DisplayPosition: MessageFns<DisplayPosition> = {
           }
 
           message.alignment = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.displayMode = reader.int32();
           continue;
         }
       }
@@ -708,7 +723,7 @@ export const ImageStyle: MessageFns<ImageStyle> = {
 };
 
 function createBaseMultiHostBoard(): MultiHostBoard {
-  return { hostBoardList: [], foldable: false, position: undefined };
+  return { hostBoardList: [], foldable: false, position: undefined, curBoardId: "", boardStyle: 0, version: "0" };
 }
 
 export const MultiHostBoard: MessageFns<MultiHostBoard> = {
@@ -721,6 +736,15 @@ export const MultiHostBoard: MessageFns<MultiHostBoard> = {
     }
     if (message.position !== undefined) {
       DisplayPosition.encode(message.position, writer.uint32(26).fork()).join();
+    }
+    if (message.curBoardId !== "") {
+      writer.uint32(34).string(message.curBoardId);
+    }
+    if (message.boardStyle !== 0) {
+      writer.uint32(40).int32(message.boardStyle);
+    }
+    if (message.version !== "0") {
+      writer.uint32(48).int64(message.version);
     }
     return writer;
   },
@@ -754,6 +778,30 @@ export const MultiHostBoard: MessageFns<MultiHostBoard> = {
           }
 
           message.position = DisplayPosition.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.curBoardId = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.boardStyle = reader.int32();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.version = reader.int64().toString();
           continue;
         }
       }

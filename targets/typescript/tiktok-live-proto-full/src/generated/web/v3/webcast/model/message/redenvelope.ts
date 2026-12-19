@@ -6,7 +6,12 @@
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { EnvelopeEnigmaInfo, EnvelopeGift, EnvelopeRewardPool } from "../../envelope_model.js";
+import {
+  EnvelopeEnigmaInfo,
+  EnvelopeGift,
+  EnvelopeRewardPool,
+  EnvelopeRushThresholdSelected,
+} from "../../envelope_model.js";
 import { CommonMessageData } from "../../shared/message.js";
 import { ImageModel } from "../base/messages.js";
 import { EnvelopeBusinessType, EnvelopeDisplay, EnvelopeFollowShowStatus } from "../data/messages.js";
@@ -33,6 +38,7 @@ export interface MessageRedEnvelopInfo {
   superFanCount: number;
   rewardPool: EnvelopeRewardPool | undefined;
   giftInfos: EnvelopeGift[];
+  rushThreshold: EnvelopeRushThresholdSelected | undefined;
 }
 
 export interface WebcastEnvelopeMessage {
@@ -62,6 +68,7 @@ function createBaseMessageRedEnvelopInfo(): MessageRedEnvelopInfo {
     superFanCount: 0,
     rewardPool: undefined,
     giftInfos: [],
+    rushThreshold: undefined,
   };
 }
 
@@ -120,6 +127,9 @@ export const MessageRedEnvelopInfo: MessageFns<MessageRedEnvelopInfo> = {
     }
     for (const v of message.giftInfos) {
       EnvelopeGift.encode(v!, writer.uint32(146).fork()).join();
+    }
+    if (message.rushThreshold !== undefined) {
+      EnvelopeRushThresholdSelected.encode(message.rushThreshold, writer.uint32(154).fork()).join();
     }
     return writer;
   },
@@ -273,6 +283,14 @@ export const MessageRedEnvelopInfo: MessageFns<MessageRedEnvelopInfo> = {
           }
 
           message.giftInfos.push(EnvelopeGift.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 19: {
+          if (tag !== 154) {
+            break;
+          }
+
+          message.rushThreshold = EnvelopeRushThresholdSelected.decode(reader, reader.uint32());
           continue;
         }
       }

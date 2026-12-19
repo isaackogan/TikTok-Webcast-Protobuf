@@ -7,7 +7,7 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { EcommerceEntrance } from "../../message_proto.js";
-import { FollowInfo } from "../../shared/anchor_info.js";
+import { FollowInfo, OwnRoom } from "../../shared/messages.js";
 import { LinkmicStatus } from "../data/messages.js";
 import {
   ActivityRewardInfo,
@@ -22,15 +22,7 @@ import {
   UserHonor,
 } from "../messages.js";
 import { ImageModel } from "./messages.js";
-import {
-  AvatarHashInfo,
-  BadgeStruct,
-  ComboBadgeInfo,
-  EnigmaInfo,
-  FansClubInfo,
-  OwnRoom,
-  SubscribeInfo,
-} from "./user.js";
+import { AvatarHashInfo, BadgeStruct, ComboBadgeInfo, EnigmaInfo, FansClubInfo, SubscribeInfo } from "./user.js";
 
 export const protobufPackage = "webcast.model.base.user";
 

@@ -17,6 +17,8 @@ import {
   HorizontalPaddingRule,
   Position,
   SubSplitStatus,
+  UserAvatarHashInfoAvatarHashType,
+  UserCreatorScoreLevelEnum,
   UserSubscribeInfoPayStatus,
   VerticalPaddingRule,
 } from "../data/messages.js";
@@ -29,7 +31,7 @@ export interface ArrowConfig {
 }
 
 export interface AvatarHashInfo {
-  avatarHashType: number;
+  avatarHashType: UserAvatarHashInfoAvatarHashType;
   avatarHash: string;
 }
 
@@ -92,7 +94,7 @@ export interface ComboBadgeInfo {
 
 export interface CreatorScoreDisplayInfo {
   ecommerceEntranceLabel: CreatorScoreLabelInfo | undefined;
-  scoreLevel: number;
+  scoreLevel: UserCreatorScoreLevelEnum;
 }
 
 export interface CreatorScoreLabelInfo {
@@ -156,11 +158,6 @@ export interface NumberConfig {
   number: string;
   fontStyle: FontStyle | undefined;
   background: CombineBadgeBackground | undefined;
-}
-
-export interface OwnRoom {
-  roomIds: string[];
-  roomIdsStr: string[];
 }
 
 export interface PaddingInfo {
@@ -320,7 +317,7 @@ export const AvatarHashInfo: MessageFns<AvatarHashInfo> = {
             break;
           }
 
-          message.avatarHashType = reader.int32();
+          message.avatarHashType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -1008,7 +1005,7 @@ export const CreatorScoreDisplayInfo: MessageFns<CreatorScoreDisplayInfo> = {
             break;
           }
 
-          message.scoreLevel = reader.int32();
+          message.scoreLevel = reader.int32() as any;
           continue;
         }
       }
@@ -1642,66 +1639,6 @@ export const NumberConfig: MessageFns<NumberConfig> = {
           }
 
           message.background = CombineBadgeBackground.decode(reader, reader.uint32());
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-};
-
-function createBaseOwnRoom(): OwnRoom {
-  return { roomIds: [], roomIdsStr: [] };
-}
-
-export const OwnRoom: MessageFns<OwnRoom> = {
-  encode(message: OwnRoom, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    writer.uint32(10).fork();
-    for (const v of message.roomIds) {
-      writer.int64(v);
-    }
-    writer.join();
-    for (const v of message.roomIdsStr) {
-      writer.uint32(18).string(v!);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): OwnRoom {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseOwnRoom();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag === 8) {
-            message.roomIds.push(reader.int64().toString());
-
-            continue;
-          }
-
-          if (tag === 10) {
-            const end2 = reader.uint32() + reader.pos;
-            while (reader.pos < end2) {
-              message.roomIds.push(reader.int64().toString());
-            }
-
-            continue;
-          }
-
-          break;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.roomIdsStr.push(reader.string());
           continue;
         }
       }

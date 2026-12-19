@@ -19,6 +19,13 @@ export interface ActionButton {
   buttonSchema: string;
 }
 
+export interface FrequencyControlRule {
+  windowType: number;
+  windowSeconds: string;
+  maxCount: string;
+  reason: string;
+}
+
 export interface LiveGoalParam {
   giftInfo: Gift | undefined;
   giftNum: string;
@@ -87,6 +94,76 @@ export const ActionButton: MessageFns<ActionButton> = {
           }
 
           message.buttonSchema = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseFrequencyControlRule(): FrequencyControlRule {
+  return { windowType: 0, windowSeconds: "0", maxCount: "0", reason: "" };
+}
+
+export const FrequencyControlRule: MessageFns<FrequencyControlRule> = {
+  encode(message: FrequencyControlRule, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.windowType !== 0) {
+      writer.uint32(8).int32(message.windowType);
+    }
+    if (message.windowSeconds !== "0") {
+      writer.uint32(16).int64(message.windowSeconds);
+    }
+    if (message.maxCount !== "0") {
+      writer.uint32(24).int64(message.maxCount);
+    }
+    if (message.reason !== "") {
+      writer.uint32(34).string(message.reason);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): FrequencyControlRule {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseFrequencyControlRule();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.windowType = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.windowSeconds = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.maxCount = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.reason = reader.string();
           continue;
         }
       }

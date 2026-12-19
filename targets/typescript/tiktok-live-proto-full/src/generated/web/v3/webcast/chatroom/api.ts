@@ -10,21 +10,26 @@ import { EmoteModel } from "../model/base/emoji.js";
 import { ImageModel } from "../model/base/messages.js";
 import { BadgeStruct } from "../model/base/user.js";
 import {
+  AuditStatus,
   BillingType,
   PayChannel,
   PayStatus,
   PinCardType,
+  PinSource,
   SOVLockInfoType,
   SOVMaskInfoType,
   SOVStatus,
   SubOperationType,
   SubPinCardTextTextType,
+  SubQueueStatus,
+  SubQueueType,
   SubTimerStickerChangeType,
   SubWaveImMsgType,
   TimerOpType,
   TimerStatus,
   WaveStatus,
 } from "../model/data/messages.js";
+import { SubQueueAuditInfo } from "./api_audit_info_2.js";
 
 export const protobufPackage = "webcast.chatroom.api";
 
@@ -160,7 +165,7 @@ export interface SubPinCard {
   extraInfo: SubPinCardExtra | undefined;
   highlightTextNum: string;
   icons: ImageModel[];
-  pinSource: number;
+  pinSource: PinSource;
 }
 
 export interface SubPinCardExtra {
@@ -174,15 +179,16 @@ export interface SubPinCardText {
 
 export interface SubQueue {
   id: string;
-  type: number;
-  status: number;
-  auditStatus: number;
+  type: SubQueueType;
+  status: SubQueueStatus;
+  auditStatus: AuditStatus;
   anchorId: string;
   roomId: string;
   createTimeSec: string;
   title: string;
   waitingCount: string;
   totalCount: string;
+  violationInfo: SubQueueAuditInfo | undefined;
 }
 
 export interface SubTimerSticker {
@@ -1680,7 +1686,7 @@ export const SubPinCard: MessageFns<SubPinCard> = {
             break;
           }
 
-          message.pinSource = reader.int32();
+          message.pinSource = reader.int32() as any;
           continue;
         }
       }
@@ -1790,6 +1796,7 @@ function createBaseSubQueue(): SubQueue {
     title: "",
     waitingCount: "0",
     totalCount: "0",
+    violationInfo: undefined,
   };
 }
 
@@ -1825,6 +1832,9 @@ export const SubQueue: MessageFns<SubQueue> = {
     if (message.totalCount !== "0") {
       writer.uint32(80).int64(message.totalCount);
     }
+    if (message.violationInfo !== undefined) {
+      SubQueueAuditInfo.encode(message.violationInfo, writer.uint32(90).fork()).join();
+    }
     return writer;
   },
 
@@ -1848,7 +1858,7 @@ export const SubQueue: MessageFns<SubQueue> = {
             break;
           }
 
-          message.type = reader.int32();
+          message.type = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -1856,7 +1866,7 @@ export const SubQueue: MessageFns<SubQueue> = {
             break;
           }
 
-          message.status = reader.int32();
+          message.status = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -1864,7 +1874,7 @@ export const SubQueue: MessageFns<SubQueue> = {
             break;
           }
 
-          message.auditStatus = reader.int32();
+          message.auditStatus = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -1913,6 +1923,14 @@ export const SubQueue: MessageFns<SubQueue> = {
           }
 
           message.totalCount = reader.int64().toString();
+          continue;
+        }
+        case 11: {
+          if (tag !== 90) {
+            break;
+          }
+
+          message.violationInfo = SubQueueAuditInfo.decode(reader, reader.uint32());
           continue;
         }
       }

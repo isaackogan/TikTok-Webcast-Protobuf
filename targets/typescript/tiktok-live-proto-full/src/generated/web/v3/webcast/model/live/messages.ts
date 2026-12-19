@@ -6,10 +6,51 @@
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
+import { LayoutState, SpotInfo } from "../../linkmic/common.js";
 import { VideoMetaInfo } from "../../replay_proto.js";
+import { OwnRoom } from "../../shared/messages.js";
 import { ImageModel } from "../base/messages.js";
-import { FansClubInfo, OwnRoom, SubscribeInfo } from "../base/user.js";
-import { AILiveSummary, PaidEventPaidType } from "../data/messages.js";
+import { FansClubInfo, SubscribeInfo } from "../base/user.js";
+import {
+  ActivityStatus,
+  ActivityType,
+  AgeIntervalEnum,
+  AgeRestrictedSource,
+  AILiveSummary,
+  BattleType,
+  BoardSource,
+  CaptionInfoCaptionLocation,
+  CaptionInfoCaptionShowType,
+  CustomTabTabSchemaType,
+  EcommerceRoomTagEcommerceRoomTagType,
+  GamepadPinStatus,
+  GamepadShowStatus,
+  GamepadTaskType,
+  LandscapeEnlargeView,
+  MsgNotifyComponentType,
+  MsgNotifySubComponentType,
+  NotifyBiz,
+  NotifyComponent,
+  NotifyScene,
+  PaidEventPaidType,
+  PortraitEnlargeView,
+  RoomAuthStatusAnchorLevelPermissionSwitch,
+  ShowStatus,
+  SmartFollowUpContactType,
+  SMBIndustryType,
+  SMBLivePreviewPreviewType,
+  SMBOptInSource,
+  SMBOptInStatus,
+  SMBServiceType,
+  StreamUrlDrmType,
+  SubQueueJoinStatus,
+  SubQueueStatus,
+  TogglePosition,
+  TopFrameBannerType,
+  UpsellMethod,
+  WatchReasonV2ItemType,
+} from "../data/messages.js";
+import { PerformCountdown } from "../live_interact/competition_model.js";
 import { RTCExtraInfo } from "../message/linkcore.js";
 
 export const protobufPackage = "webcast.model.live";
@@ -31,41 +72,41 @@ export interface ActivityToggleInfo {
 
 export interface AgeRestricted {
   restricted: boolean;
-  ageinterval: number;
-  source: number;
+  ageinterval: AgeIntervalEnum;
+  source: AgeRestrictedSource;
 }
 
 export interface AnchorLevelPermission {
-  beauty: number;
-  effects: number;
-  share: number;
-  moderatorSetting: number;
-  commentSetting: number;
-  commentFilter: number;
-  pauseLive: number;
-  flip: number;
-  mirror: number;
-  hearYourOwnVoice: number;
-  donationSticker: number;
-  fullScreenMode: number;
-  liveCenter: number;
-  topic: number;
-  sticker: number;
-  voiceEffect: number;
-  liveIntro: number;
-  interactionquestion: number;
-  poll: number;
-  pin: number;
-  pictionary: number;
-  viewerRankList: number;
-  promote: number;
-  customizablePoll: number;
-  goodyBag: number;
-  karaoke: number;
-  treasureBox: number;
-  portal: number;
-  liveBackground: number;
-  playTogether: number;
+  beauty: RoomAuthStatusAnchorLevelPermissionSwitch;
+  effects: RoomAuthStatusAnchorLevelPermissionSwitch;
+  share: RoomAuthStatusAnchorLevelPermissionSwitch;
+  moderatorSetting: RoomAuthStatusAnchorLevelPermissionSwitch;
+  commentSetting: RoomAuthStatusAnchorLevelPermissionSwitch;
+  commentFilter: RoomAuthStatusAnchorLevelPermissionSwitch;
+  pauseLive: RoomAuthStatusAnchorLevelPermissionSwitch;
+  flip: RoomAuthStatusAnchorLevelPermissionSwitch;
+  mirror: RoomAuthStatusAnchorLevelPermissionSwitch;
+  hearYourOwnVoice: RoomAuthStatusAnchorLevelPermissionSwitch;
+  donationSticker: RoomAuthStatusAnchorLevelPermissionSwitch;
+  fullScreenMode: RoomAuthStatusAnchorLevelPermissionSwitch;
+  liveCenter: RoomAuthStatusAnchorLevelPermissionSwitch;
+  topic: RoomAuthStatusAnchorLevelPermissionSwitch;
+  sticker: RoomAuthStatusAnchorLevelPermissionSwitch;
+  voiceEffect: RoomAuthStatusAnchorLevelPermissionSwitch;
+  liveIntro: RoomAuthStatusAnchorLevelPermissionSwitch;
+  interactionquestion: RoomAuthStatusAnchorLevelPermissionSwitch;
+  poll: RoomAuthStatusAnchorLevelPermissionSwitch;
+  pin: RoomAuthStatusAnchorLevelPermissionSwitch;
+  pictionary: RoomAuthStatusAnchorLevelPermissionSwitch;
+  viewerRankList: RoomAuthStatusAnchorLevelPermissionSwitch;
+  promote: RoomAuthStatusAnchorLevelPermissionSwitch;
+  customizablePoll: RoomAuthStatusAnchorLevelPermissionSwitch;
+  goodyBag: RoomAuthStatusAnchorLevelPermissionSwitch;
+  karaoke: RoomAuthStatusAnchorLevelPermissionSwitch;
+  treasureBox: RoomAuthStatusAnchorLevelPermissionSwitch;
+  portal: RoomAuthStatusAnchorLevelPermissionSwitch;
+  liveBackground: RoomAuthStatusAnchorLevelPermissionSwitch;
+  playTogether: RoomAuthStatusAnchorLevelPermissionSwitch;
 }
 
 export interface AudienceLinkmicRelation {
@@ -86,20 +127,22 @@ export interface BcToggleInfo {
   ecomBcToggle: number;
   bcToggleText: string;
   bcToggleShowInterval: number;
-  position: number;
+  position: TogglePosition;
 }
 
 export interface BoardUsingInfo {
   usingBoard: string;
-  recommendSource: number;
+  recommendSource: BoardSource;
 }
 
 export interface CaptionInfo {
   open: boolean;
   alignStream: boolean;
   supportLang: string[];
-  location: number;
-  showType: number;
+  location: CaptionInfoCaptionLocation;
+  showType: CaptionInfoCaptionShowType;
+  captionScene: string;
+  allTransLanguages: string[];
 }
 
 export interface ChannelInfo {
@@ -152,13 +195,16 @@ export interface CreateLinkmicInfo {
   info: RTCExtraInfo | undefined;
   selfLinkMicId: string;
   isResume: number;
+  layout: LayoutState | undefined;
+  spotList: SpotInfo[];
+  multiGuestRespExtra: Uint8Array;
 }
 
 export interface CustomTab {
   id: string;
   tabTitle: string;
   tabSchema: string;
-  tabSchemaType: number;
+  tabSchemaType: CustomTabTabSchemaType;
   tabPriority: string;
   tabBizName: string;
 }
@@ -207,8 +253,8 @@ export interface EPIFeatureValue_StringFeatureEntry {
 
 export interface EcommerceActivityInfo {
   activityId: string;
-  activityStatus: number;
-  activityType: number;
+  activityStatus: ActivityStatus;
+  activityType: ActivityType;
   mainTitle: SimpleText | undefined;
   subTitle: SimpleText | undefined;
   shareTitle: SimpleText | undefined;
@@ -224,7 +270,7 @@ export interface EcommerceRoomHeadTag {
 
 export interface EcommerceRoomTag {
   tagName: string;
-  tagType: number;
+  tagType: EcommerceRoomTagEcommerceRoomTagType;
   tagShowTime: string;
   daInfo: string;
   tagIconLight: ImageModel | undefined;
@@ -241,8 +287,8 @@ export interface EffectInfo {
 
 export interface EnlargeViewInfo {
   enablerEnlargeView: boolean;
-  landscapeView: number;
-  portraitView: number;
+  landscapeView: LandscapeEnlargeView;
+  portraitView: PortraitEnlargeView;
   inEnlargeBlacklist: boolean;
   abResult: boolean;
 }
@@ -312,6 +358,23 @@ export interface GiftSuspension {
   endTimeV2: string;
 }
 
+export interface GroupLiveAgencyRankListInfo {
+  competitionId: string;
+  competitionIdStr: string;
+  competitionType: BattleType;
+  startTimestamp: string;
+  endTimestamp: string;
+  performCountdown: PerformCountdown | undefined;
+}
+
+export interface GroupLiveGroupRankListInfo {
+  competitionId: string;
+  competitionIdStr: string;
+  competitionType: BattleType;
+  startTimestamp: string;
+  endTimestamp: string;
+}
+
 export interface GroupLiveMember {
   userId: string;
   nickname: string;
@@ -322,6 +385,7 @@ export interface GroupLiveSession {
   isGroupLiveSession: boolean;
   lastVisitTime: string;
   groupLiveMembers: GroupLiveMember[];
+  memberScope: string;
 }
 
 export interface GuestInfo {
@@ -335,7 +399,7 @@ export interface HighlightFragmentInfo {
 }
 
 export interface HighlightToolbarComInfo {
-  highlightComTypes: number[];
+  highlightComTypes: MsgNotifySubComponentType[];
   priority: string;
 }
 
@@ -398,8 +462,8 @@ export interface MsgNotifyComAvoidConfig {
 }
 
 export interface MsgNotifyComponentAvoidRuleV2 {
-  componentType: number;
-  subComponentType: number;
+  componentType: MsgNotifyComponentType;
+  subComponentType: MsgNotifySubComponentType;
   canBeInterrupt: boolean;
   firstRecoverInfo: MsgNotifyComponentRecoverInfo | undefined;
   interruptRecoverInfo: MsgNotifyComponentRecoverInfo | undefined;
@@ -417,7 +481,7 @@ export interface MsgNotifyComponentRecoverInfo {
 }
 
 export interface MsgNotifyQuota {
-  componentType: number;
+  componentType: MsgNotifyComponentType;
   positionCountMap: { [key: string]: string };
   defaultCount: string;
 }
@@ -428,13 +492,13 @@ export interface MsgNotifyQuota_PositionCountMapEntry {
 }
 
 export interface MsgNotifyWatchContinuousQuota {
-  componentType: number;
+  componentType: MsgNotifyComponentType;
   coutinuousRoomCnt: string;
   count: string;
 }
 
 export interface MsgNotifyWatchEarlyQuota {
-  componentType: number;
+  componentType: MsgNotifyComponentType;
   watchMillSeconds: string;
   count: string;
 }
@@ -446,7 +510,7 @@ export interface MusicInfo {
   coverMediumUrl: MusicUrlStruct | undefined;
   coverLargeUrl: MusicUrlStruct | undefined;
   coverThumbUrl: MusicUrlStruct | undefined;
-  status: number;
+  status: ShowStatus;
   title: string;
 }
 
@@ -465,10 +529,10 @@ export interface NotifyFCConfig {
 }
 
 export interface NotifyPublicCommonParams {
-  component: number;
+  component: NotifyComponent;
   userType: number;
-  biz: number;
-  scene: number;
+  biz: NotifyBiz;
+  scene: NotifyScene;
 }
 
 export interface NotifyQuota {
@@ -509,9 +573,9 @@ export interface ParallelPullStreamInfo {
 }
 
 export interface PartnershipGameInfo {
-  taskType: number;
-  pinStatus: number;
-  showStatus: number;
+  taskType: GamepadTaskType;
+  pinStatus: GamepadPinStatus;
+  showStatus: GamepadShowStatus;
   gameId: string;
   taskId: string;
 }
@@ -524,8 +588,8 @@ export interface PartnershipInfo {
   showTaskId: string;
   promotingDropsId: string;
   promotingRoom: boolean;
-  promotingTaskType: number;
-  showTaskType: number;
+  promotingTaskType: GamepadTaskType;
+  showTaskType: GamepadTaskType;
   gameInfoList: PartnershipGameInfo[];
 }
 
@@ -557,7 +621,7 @@ export interface PreviewCardCommentBox {
 }
 
 export interface PreviewItem {
-  type: number;
+  type: SMBLivePreviewPreviewType;
   title: string;
   content: string;
   iconToken: string;
@@ -599,17 +663,19 @@ export interface PushData_ResolutionParamsEntry {
 export interface Quality {
   name: string;
   sdkKey: string;
+  vCodec: string;
+  resolution: string;
   level: number;
   iconType: number;
 }
 
 export interface QueueInfo {
   queueId: string;
-  status: number;
+  status: SubQueueStatus;
   queueTitle: string;
   memberCount: string;
   currentUserId: string;
-  joinStatus: number;
+  joinStatus: SubQueueJoinStatus;
 }
 
 export interface QuickGift {
@@ -658,19 +724,21 @@ export interface RoomCreateUserInfo {
 
 export interface SMBIndustryInfo {
   industryId: string;
-  type: number;
+  type: SMBIndustryType;
 }
 
 export interface SMBInfo {
-  optInStatus: number;
+  optInStatus: SMBOptInStatus;
   activeSkuCount: string;
   publicRoomParam: { [key: string]: string };
-  smbOptInSource: number;
+  smbOptInSource: SMBOptInSource;
   allSkuCount: string;
   creatorServicePlusSwitch: boolean;
-  activeSkuTypeList: number[];
-  allSkuTypeList: number[];
+  activeSkuTypeList: SMBServiceType[];
+  allSkuTypeList: SMBServiceType[];
   creatorSingleSkuSchema: string;
+  smartFollowupEnabled: boolean;
+  smartFollowupContactType: SmartFollowUpContactType;
 }
 
 export interface SMBInfo_PublicRoomParamEntry {
@@ -702,6 +770,15 @@ export interface SecondaryPageInfo {
   introduction: string;
 }
 
+export interface ShowRoomInfo {
+  introduction: ShowRoomIntroduction | undefined;
+}
+
+export interface ShowRoomIntroduction {
+  title: string;
+  content: string;
+}
+
 export interface SimpleText {
   text: string;
   highlightText: string;
@@ -721,6 +798,7 @@ export interface SkinDrawerEntrance {
 }
 
 export interface SkinHostAccount {
+  style: string;
   bgImage: ImageModel | undefined;
 }
 
@@ -779,13 +857,14 @@ export interface StreamUrl {
   hlsPullUrlMap: { [key: string]: string };
   completePushUrls: string[];
   streamControlType: number;
+  vrType: number;
   streamDelayMs: string;
   pushResolution: string;
   streamAppId: string;
   aliveTimestamp: string;
   streamSizeWidth: string;
   streamSizeHeight: string;
-  drmType: number;
+  drmType: StreamUrlDrmType;
   streamLanguage: string;
   defaultAudioTrackLang: string[];
   mediaTrackEnable: boolean;
@@ -832,14 +911,22 @@ export interface StreamUrlExtra {
 }
 
 export interface SubUpsellInfo {
-  upsellMethod: number;
+  upsellMethod: UpsellMethod;
   schema: string;
+}
+
+export interface TTLSFeedDefaultInfo {
+  title: string;
+  subTitle: string;
+  iconType: string;
 }
 
 export interface TTLSRoomInfo {
   cartLink: string;
   productCount: number;
   pinProductId: string;
+  extra: string;
+  preloadShelf: boolean;
 }
 
 export interface TaxonomyTagInfo {
@@ -853,7 +940,7 @@ export interface ToolbarConfig {
 
 export interface TopFrameBannerInfo {
   title: string;
-  type: number;
+  type: TopFrameBannerType;
   logoList: TopFrameBannerLogo[];
 }
 
@@ -866,7 +953,7 @@ export interface WatchReasonV2 {
 }
 
 export interface WatchReasonV2Item {
-  type: number;
+  type: WatchReasonV2ItemType;
   content: string;
   tagIds: number[];
   watchReasonIds: number[];
@@ -1055,7 +1142,7 @@ export const AgeRestricted: MessageFns<AgeRestricted> = {
             break;
           }
 
-          message.ageinterval = reader.int32();
+          message.ageinterval = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -1063,7 +1150,7 @@ export const AgeRestricted: MessageFns<AgeRestricted> = {
             break;
           }
 
-          message.source = reader.int32();
+          message.source = reader.int32() as any;
           continue;
         }
       }
@@ -1218,7 +1305,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.beauty = reader.int32();
+          message.beauty = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -1226,7 +1313,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.effects = reader.int32();
+          message.effects = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -1234,7 +1321,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.share = reader.int32();
+          message.share = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -1242,7 +1329,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.moderatorSetting = reader.int32();
+          message.moderatorSetting = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -1250,7 +1337,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.commentSetting = reader.int32();
+          message.commentSetting = reader.int32() as any;
           continue;
         }
         case 6: {
@@ -1258,7 +1345,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.commentFilter = reader.int32();
+          message.commentFilter = reader.int32() as any;
           continue;
         }
         case 7: {
@@ -1266,7 +1353,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.pauseLive = reader.int32();
+          message.pauseLive = reader.int32() as any;
           continue;
         }
         case 8: {
@@ -1274,7 +1361,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.flip = reader.int32();
+          message.flip = reader.int32() as any;
           continue;
         }
         case 9: {
@@ -1282,7 +1369,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.mirror = reader.int32();
+          message.mirror = reader.int32() as any;
           continue;
         }
         case 10: {
@@ -1290,7 +1377,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.hearYourOwnVoice = reader.int32();
+          message.hearYourOwnVoice = reader.int32() as any;
           continue;
         }
         case 11: {
@@ -1298,7 +1385,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.donationSticker = reader.int32();
+          message.donationSticker = reader.int32() as any;
           continue;
         }
         case 12: {
@@ -1306,7 +1393,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.fullScreenMode = reader.int32();
+          message.fullScreenMode = reader.int32() as any;
           continue;
         }
         case 13: {
@@ -1314,7 +1401,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.liveCenter = reader.int32();
+          message.liveCenter = reader.int32() as any;
           continue;
         }
         case 14: {
@@ -1322,7 +1409,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.topic = reader.int32();
+          message.topic = reader.int32() as any;
           continue;
         }
         case 15: {
@@ -1330,7 +1417,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.sticker = reader.int32();
+          message.sticker = reader.int32() as any;
           continue;
         }
         case 16: {
@@ -1338,7 +1425,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.voiceEffect = reader.int32();
+          message.voiceEffect = reader.int32() as any;
           continue;
         }
         case 17: {
@@ -1346,7 +1433,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.liveIntro = reader.int32();
+          message.liveIntro = reader.int32() as any;
           continue;
         }
         case 18: {
@@ -1354,7 +1441,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.interactionquestion = reader.int32();
+          message.interactionquestion = reader.int32() as any;
           continue;
         }
         case 19: {
@@ -1362,7 +1449,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.poll = reader.int32();
+          message.poll = reader.int32() as any;
           continue;
         }
         case 20: {
@@ -1370,7 +1457,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.pin = reader.int32();
+          message.pin = reader.int32() as any;
           continue;
         }
         case 21: {
@@ -1378,7 +1465,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.pictionary = reader.int32();
+          message.pictionary = reader.int32() as any;
           continue;
         }
         case 22: {
@@ -1386,7 +1473,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.viewerRankList = reader.int32();
+          message.viewerRankList = reader.int32() as any;
           continue;
         }
         case 23: {
@@ -1394,7 +1481,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.promote = reader.int32();
+          message.promote = reader.int32() as any;
           continue;
         }
         case 24: {
@@ -1402,7 +1489,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.customizablePoll = reader.int32();
+          message.customizablePoll = reader.int32() as any;
           continue;
         }
         case 25: {
@@ -1410,7 +1497,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.goodyBag = reader.int32();
+          message.goodyBag = reader.int32() as any;
           continue;
         }
         case 26: {
@@ -1418,7 +1505,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.karaoke = reader.int32();
+          message.karaoke = reader.int32() as any;
           continue;
         }
         case 27: {
@@ -1426,7 +1513,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.treasureBox = reader.int32();
+          message.treasureBox = reader.int32() as any;
           continue;
         }
         case 28: {
@@ -1434,7 +1521,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.portal = reader.int32();
+          message.portal = reader.int32() as any;
           continue;
         }
         case 29: {
@@ -1442,7 +1529,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.liveBackground = reader.int32();
+          message.liveBackground = reader.int32() as any;
           continue;
         }
         case 30: {
@@ -1450,7 +1537,7 @@ export const AnchorLevelPermission: MessageFns<AnchorLevelPermission> = {
             break;
           }
 
-          message.playTogether = reader.int32();
+          message.playTogether = reader.int32() as any;
           continue;
         }
       }
@@ -1656,7 +1743,7 @@ export const BcToggleInfo: MessageFns<BcToggleInfo> = {
             break;
           }
 
-          message.position = reader.int32();
+          message.position = reader.int32() as any;
           continue;
         }
       }
@@ -1704,7 +1791,7 @@ export const BoardUsingInfo: MessageFns<BoardUsingInfo> = {
             break;
           }
 
-          message.recommendSource = reader.int32();
+          message.recommendSource = reader.int32() as any;
           continue;
         }
       }
@@ -1718,7 +1805,15 @@ export const BoardUsingInfo: MessageFns<BoardUsingInfo> = {
 };
 
 function createBaseCaptionInfo(): CaptionInfo {
-  return { open: false, alignStream: false, supportLang: [], location: 0, showType: 0 };
+  return {
+    open: false,
+    alignStream: false,
+    supportLang: [],
+    location: 0,
+    showType: 0,
+    captionScene: "",
+    allTransLanguages: [],
+  };
 }
 
 export const CaptionInfo: MessageFns<CaptionInfo> = {
@@ -1737,6 +1832,12 @@ export const CaptionInfo: MessageFns<CaptionInfo> = {
     }
     if (message.showType !== 0) {
       writer.uint32(40).int32(message.showType);
+    }
+    if (message.captionScene !== "") {
+      writer.uint32(50).string(message.captionScene);
+    }
+    for (const v of message.allTransLanguages) {
+      writer.uint32(58).string(v!);
     }
     return writer;
   },
@@ -1777,7 +1878,7 @@ export const CaptionInfo: MessageFns<CaptionInfo> = {
             break;
           }
 
-          message.location = reader.int32();
+          message.location = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -1785,7 +1886,23 @@ export const CaptionInfo: MessageFns<CaptionInfo> = {
             break;
           }
 
-          message.showType = reader.int32();
+          message.showType = reader.int32() as any;
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.captionScene = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.allTransLanguages.push(reader.string());
           continue;
         }
       }
@@ -2267,7 +2384,15 @@ export const ContentSpotlightRankInfo: MessageFns<ContentSpotlightRankInfo> = {
 };
 
 function createBaseCreateLinkmicInfo(): CreateLinkmicInfo {
-  return { channelId: "0", info: undefined, selfLinkMicId: "", isResume: 0 };
+  return {
+    channelId: "0",
+    info: undefined,
+    selfLinkMicId: "",
+    isResume: 0,
+    layout: undefined,
+    spotList: [],
+    multiGuestRespExtra: new Uint8Array(0),
+  };
 }
 
 export const CreateLinkmicInfo: MessageFns<CreateLinkmicInfo> = {
@@ -2283,6 +2408,15 @@ export const CreateLinkmicInfo: MessageFns<CreateLinkmicInfo> = {
     }
     if (message.isResume !== 0) {
       writer.uint32(32).int32(message.isResume);
+    }
+    if (message.layout !== undefined) {
+      LayoutState.encode(message.layout, writer.uint32(42).fork()).join();
+    }
+    for (const v of message.spotList) {
+      SpotInfo.encode(v!, writer.uint32(50).fork()).join();
+    }
+    if (message.multiGuestRespExtra.length !== 0) {
+      writer.uint32(76218).bytes(message.multiGuestRespExtra);
     }
     return writer;
   },
@@ -2324,6 +2458,30 @@ export const CreateLinkmicInfo: MessageFns<CreateLinkmicInfo> = {
           }
 
           message.isResume = reader.int32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.layout = LayoutState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.spotList.push(SpotInfo.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 9527: {
+          if (tag !== 76218) {
+            break;
+          }
+
+          message.multiGuestRespExtra = reader.bytes();
           continue;
         }
       }
@@ -2399,7 +2557,7 @@ export const CustomTab: MessageFns<CustomTab> = {
             break;
           }
 
-          message.tabSchemaType = reader.int32();
+          message.tabSchemaType = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -2912,7 +3070,7 @@ export const EcommerceActivityInfo: MessageFns<EcommerceActivityInfo> = {
             break;
           }
 
-          message.activityStatus = reader.int32();
+          message.activityStatus = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -2920,7 +3078,7 @@ export const EcommerceActivityInfo: MessageFns<EcommerceActivityInfo> = {
             break;
           }
 
-          message.activityType = reader.int32();
+          message.activityType = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -3094,7 +3252,7 @@ export const EcommerceRoomTag: MessageFns<EcommerceRoomTag> = {
             break;
           }
 
-          message.tagType = reader.int32();
+          message.tagType = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -3258,7 +3416,7 @@ export const EnlargeViewInfo: MessageFns<EnlargeViewInfo> = {
             break;
           }
 
-          message.landscapeView = reader.int32();
+          message.landscapeView = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -3266,7 +3424,7 @@ export const EnlargeViewInfo: MessageFns<EnlargeViewInfo> = {
             break;
           }
 
-          message.portraitView = reader.int32();
+          message.portraitView = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -3962,6 +4120,186 @@ export const GiftSuspension: MessageFns<GiftSuspension> = {
   },
 };
 
+function createBaseGroupLiveAgencyRankListInfo(): GroupLiveAgencyRankListInfo {
+  return {
+    competitionId: "0",
+    competitionIdStr: "",
+    competitionType: 0,
+    startTimestamp: "0",
+    endTimestamp: "0",
+    performCountdown: undefined,
+  };
+}
+
+export const GroupLiveAgencyRankListInfo: MessageFns<GroupLiveAgencyRankListInfo> = {
+  encode(message: GroupLiveAgencyRankListInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.competitionId !== "0") {
+      writer.uint32(8).int64(message.competitionId);
+    }
+    if (message.competitionIdStr !== "") {
+      writer.uint32(18).string(message.competitionIdStr);
+    }
+    if (message.competitionType !== 0) {
+      writer.uint32(24).int32(message.competitionType);
+    }
+    if (message.startTimestamp !== "0") {
+      writer.uint32(32).int64(message.startTimestamp);
+    }
+    if (message.endTimestamp !== "0") {
+      writer.uint32(40).int64(message.endTimestamp);
+    }
+    if (message.performCountdown !== undefined) {
+      PerformCountdown.encode(message.performCountdown, writer.uint32(50).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GroupLiveAgencyRankListInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGroupLiveAgencyRankListInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.competitionId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.competitionIdStr = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.competitionType = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.startTimestamp = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.endTimestamp = reader.int64().toString();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.performCountdown = PerformCountdown.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGroupLiveGroupRankListInfo(): GroupLiveGroupRankListInfo {
+  return { competitionId: "0", competitionIdStr: "", competitionType: 0, startTimestamp: "0", endTimestamp: "0" };
+}
+
+export const GroupLiveGroupRankListInfo: MessageFns<GroupLiveGroupRankListInfo> = {
+  encode(message: GroupLiveGroupRankListInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.competitionId !== "0") {
+      writer.uint32(8).int64(message.competitionId);
+    }
+    if (message.competitionIdStr !== "") {
+      writer.uint32(18).string(message.competitionIdStr);
+    }
+    if (message.competitionType !== 0) {
+      writer.uint32(24).int32(message.competitionType);
+    }
+    if (message.startTimestamp !== "0") {
+      writer.uint32(32).int64(message.startTimestamp);
+    }
+    if (message.endTimestamp !== "0") {
+      writer.uint32(40).int64(message.endTimestamp);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GroupLiveGroupRankListInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGroupLiveGroupRankListInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.competitionId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.competitionIdStr = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.competitionType = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.startTimestamp = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.endTimestamp = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseGroupLiveMember(): GroupLiveMember {
   return { userId: "0", nickname: "", avatar: undefined };
 }
@@ -4022,7 +4360,7 @@ export const GroupLiveMember: MessageFns<GroupLiveMember> = {
 };
 
 function createBaseGroupLiveSession(): GroupLiveSession {
-  return { isGroupLiveSession: false, lastVisitTime: "0", groupLiveMembers: [] };
+  return { isGroupLiveSession: false, lastVisitTime: "0", groupLiveMembers: [], memberScope: "0" };
 }
 
 export const GroupLiveSession: MessageFns<GroupLiveSession> = {
@@ -4035,6 +4373,9 @@ export const GroupLiveSession: MessageFns<GroupLiveSession> = {
     }
     for (const v of message.groupLiveMembers) {
       GroupLiveMember.encode(v!, writer.uint32(26).fork()).join();
+    }
+    if (message.memberScope !== "0") {
+      writer.uint32(32).int64(message.memberScope);
     }
     return writer;
   },
@@ -4068,6 +4409,14 @@ export const GroupLiveSession: MessageFns<GroupLiveSession> = {
           }
 
           message.groupLiveMembers.push(GroupLiveMember.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.memberScope = reader.int64().toString();
           continue;
         }
       }
@@ -4202,7 +4551,7 @@ export const HighlightToolbarComInfo: MessageFns<HighlightToolbarComInfo> = {
       switch (tag >>> 3) {
         case 1: {
           if (tag === 8) {
-            message.highlightComTypes.push(reader.int32());
+            message.highlightComTypes.push(reader.int32() as any);
 
             continue;
           }
@@ -4210,7 +4559,7 @@ export const HighlightToolbarComInfo: MessageFns<HighlightToolbarComInfo> = {
           if (tag === 10) {
             const end2 = reader.uint32() + reader.pos;
             while (reader.pos < end2) {
-              message.highlightComTypes.push(reader.int32());
+              message.highlightComTypes.push(reader.int32() as any);
             }
 
             continue;
@@ -4870,7 +5219,7 @@ export const MsgNotifyComponentAvoidRuleV2: MessageFns<MsgNotifyComponentAvoidRu
             break;
           }
 
-          message.componentType = reader.int32();
+          message.componentType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -4878,7 +5227,7 @@ export const MsgNotifyComponentAvoidRuleV2: MessageFns<MsgNotifyComponentAvoidRu
             break;
           }
 
-          message.subComponentType = reader.int32();
+          message.subComponentType = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -5041,7 +5390,7 @@ export const MsgNotifyQuota: MessageFns<MsgNotifyQuota> = {
             break;
           }
 
-          message.componentType = reader.int32();
+          message.componentType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -5151,7 +5500,7 @@ export const MsgNotifyWatchContinuousQuota: MessageFns<MsgNotifyWatchContinuousQ
             break;
           }
 
-          message.componentType = reader.int32();
+          message.componentType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -5210,7 +5559,7 @@ export const MsgNotifyWatchEarlyQuota: MessageFns<MsgNotifyWatchEarlyQuota> = {
             break;
           }
 
-          message.componentType = reader.int32();
+          message.componentType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -5341,7 +5690,7 @@ export const MusicInfo: MessageFns<MusicInfo> = {
             break;
           }
 
-          message.status = reader.int32();
+          message.status = reader.int32() as any;
           continue;
         }
         case 8: {
@@ -5528,7 +5877,7 @@ export const NotifyPublicCommonParams: MessageFns<NotifyPublicCommonParams> = {
             break;
           }
 
-          message.component = reader.int32();
+          message.component = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -5544,7 +5893,7 @@ export const NotifyPublicCommonParams: MessageFns<NotifyPublicCommonParams> = {
             break;
           }
 
-          message.biz = reader.int32();
+          message.biz = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -5552,7 +5901,7 @@ export const NotifyPublicCommonParams: MessageFns<NotifyPublicCommonParams> = {
             break;
           }
 
-          message.scene = reader.int32();
+          message.scene = reader.int32() as any;
           continue;
         }
       }
@@ -5991,7 +6340,7 @@ export const PartnershipGameInfo: MessageFns<PartnershipGameInfo> = {
             break;
           }
 
-          message.taskType = reader.int32();
+          message.taskType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -5999,7 +6348,7 @@ export const PartnershipGameInfo: MessageFns<PartnershipGameInfo> = {
             break;
           }
 
-          message.pinStatus = reader.int32();
+          message.pinStatus = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -6007,7 +6356,7 @@ export const PartnershipGameInfo: MessageFns<PartnershipGameInfo> = {
             break;
           }
 
-          message.showStatus = reader.int32();
+          message.showStatus = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -6154,7 +6503,7 @@ export const PartnershipInfo: MessageFns<PartnershipInfo> = {
             break;
           }
 
-          message.promotingTaskType = reader.int32();
+          message.promotingTaskType = reader.int32() as any;
           continue;
         }
         case 9: {
@@ -6162,7 +6511,7 @@ export const PartnershipInfo: MessageFns<PartnershipInfo> = {
             break;
           }
 
-          message.showTaskType = reader.int32();
+          message.showTaskType = reader.int32() as any;
           continue;
         }
         case 10: {
@@ -6478,7 +6827,7 @@ export const PreviewItem: MessageFns<PreviewItem> = {
             break;
           }
 
-          message.type = reader.int32();
+          message.type = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -6839,7 +7188,7 @@ export const PushData_ResolutionParamsEntry: MessageFns<PushData_ResolutionParam
 };
 
 function createBaseQuality(): Quality {
-  return { name: "", sdkKey: "", level: 0, iconType: 0 };
+  return { name: "", sdkKey: "", vCodec: "", resolution: "", level: 0, iconType: 0 };
 }
 
 export const Quality: MessageFns<Quality> = {
@@ -6849,6 +7198,12 @@ export const Quality: MessageFns<Quality> = {
     }
     if (message.sdkKey !== "") {
       writer.uint32(18).string(message.sdkKey);
+    }
+    if (message.vCodec !== "") {
+      writer.uint32(26).string(message.vCodec);
+    }
+    if (message.resolution !== "") {
+      writer.uint32(34).string(message.resolution);
     }
     if (message.level !== 0) {
       writer.uint32(40).int32(message.level);
@@ -6880,6 +7235,22 @@ export const Quality: MessageFns<Quality> = {
           }
 
           message.sdkKey = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.vCodec = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.resolution = reader.string();
           continue;
         }
         case 5: {
@@ -6955,7 +7326,7 @@ export const QueueInfo: MessageFns<QueueInfo> = {
             break;
           }
 
-          message.status = reader.int32();
+          message.status = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -6987,7 +7358,7 @@ export const QueueInfo: MessageFns<QueueInfo> = {
             break;
           }
 
-          message.joinStatus = reader.int32();
+          message.joinStatus = reader.int32() as any;
           continue;
         }
       }
@@ -7488,7 +7859,7 @@ export const SMBIndustryInfo: MessageFns<SMBIndustryInfo> = {
             break;
           }
 
-          message.type = reader.int32();
+          message.type = reader.int32() as any;
           continue;
         }
       }
@@ -7512,6 +7883,8 @@ function createBaseSMBInfo(): SMBInfo {
     activeSkuTypeList: [],
     allSkuTypeList: [],
     creatorSingleSkuSchema: "",
+    smartFollowupEnabled: false,
+    smartFollowupContactType: 0,
   };
 }
 
@@ -7548,6 +7921,12 @@ export const SMBInfo: MessageFns<SMBInfo> = {
     if (message.creatorSingleSkuSchema !== "") {
       writer.uint32(74).string(message.creatorSingleSkuSchema);
     }
+    if (message.smartFollowupEnabled !== false) {
+      writer.uint32(80).bool(message.smartFollowupEnabled);
+    }
+    if (message.smartFollowupContactType !== 0) {
+      writer.uint32(88).int32(message.smartFollowupContactType);
+    }
     return writer;
   },
 
@@ -7563,7 +7942,7 @@ export const SMBInfo: MessageFns<SMBInfo> = {
             break;
           }
 
-          message.optInStatus = reader.int32();
+          message.optInStatus = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -7590,7 +7969,7 @@ export const SMBInfo: MessageFns<SMBInfo> = {
             break;
           }
 
-          message.smbOptInSource = reader.int32();
+          message.smbOptInSource = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -7611,7 +7990,7 @@ export const SMBInfo: MessageFns<SMBInfo> = {
         }
         case 7: {
           if (tag === 56) {
-            message.activeSkuTypeList.push(reader.int32());
+            message.activeSkuTypeList.push(reader.int32() as any);
 
             continue;
           }
@@ -7619,7 +7998,7 @@ export const SMBInfo: MessageFns<SMBInfo> = {
           if (tag === 58) {
             const end2 = reader.uint32() + reader.pos;
             while (reader.pos < end2) {
-              message.activeSkuTypeList.push(reader.int32());
+              message.activeSkuTypeList.push(reader.int32() as any);
             }
 
             continue;
@@ -7629,7 +8008,7 @@ export const SMBInfo: MessageFns<SMBInfo> = {
         }
         case 8: {
           if (tag === 64) {
-            message.allSkuTypeList.push(reader.int32());
+            message.allSkuTypeList.push(reader.int32() as any);
 
             continue;
           }
@@ -7637,7 +8016,7 @@ export const SMBInfo: MessageFns<SMBInfo> = {
           if (tag === 66) {
             const end2 = reader.uint32() + reader.pos;
             while (reader.pos < end2) {
-              message.allSkuTypeList.push(reader.int32());
+              message.allSkuTypeList.push(reader.int32() as any);
             }
 
             continue;
@@ -7651,6 +8030,22 @@ export const SMBInfo: MessageFns<SMBInfo> = {
           }
 
           message.creatorSingleSkuSchema = reader.string();
+          continue;
+        }
+        case 10: {
+          if (tag !== 80) {
+            break;
+          }
+
+          message.smartFollowupEnabled = reader.bool();
+          continue;
+        }
+        case 11: {
+          if (tag !== 88) {
+            break;
+          }
+
+          message.smartFollowupContactType = reader.int32() as any;
           continue;
         }
       }
@@ -7962,6 +8357,91 @@ export const SecondaryPageInfo: MessageFns<SecondaryPageInfo> = {
   },
 };
 
+function createBaseShowRoomInfo(): ShowRoomInfo {
+  return { introduction: undefined };
+}
+
+export const ShowRoomInfo: MessageFns<ShowRoomInfo> = {
+  encode(message: ShowRoomInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.introduction !== undefined) {
+      ShowRoomIntroduction.encode(message.introduction, writer.uint32(10).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ShowRoomInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseShowRoomInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.introduction = ShowRoomIntroduction.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseShowRoomIntroduction(): ShowRoomIntroduction {
+  return { title: "", content: "" };
+}
+
+export const ShowRoomIntroduction: MessageFns<ShowRoomIntroduction> = {
+  encode(message: ShowRoomIntroduction, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.title !== "") {
+      writer.uint32(10).string(message.title);
+    }
+    if (message.content !== "") {
+      writer.uint32(18).string(message.content);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ShowRoomIntroduction {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseShowRoomIntroduction();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.title = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.content = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseSimpleText(): SimpleText {
   return { text: "", highlightText: "" };
 }
@@ -8140,11 +8620,14 @@ export const SkinDrawerEntrance: MessageFns<SkinDrawerEntrance> = {
 };
 
 function createBaseSkinHostAccount(): SkinHostAccount {
-  return { bgImage: undefined };
+  return { style: "0", bgImage: undefined };
 }
 
 export const SkinHostAccount: MessageFns<SkinHostAccount> = {
   encode(message: SkinHostAccount, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.style !== "0") {
+      writer.uint32(8).int64(message.style);
+    }
     if (message.bgImage !== undefined) {
       ImageModel.encode(message.bgImage, writer.uint32(18).fork()).join();
     }
@@ -8158,6 +8641,14 @@ export const SkinHostAccount: MessageFns<SkinHostAccount> = {
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.style = reader.int64().toString();
+          continue;
+        }
         case 2: {
           if (tag !== 18) {
             break;
@@ -8537,6 +9028,7 @@ function createBaseStreamUrl(): StreamUrl {
     hlsPullUrlMap: {},
     completePushUrls: [],
     streamControlType: 0,
+    vrType: 0,
     streamDelayMs: "0",
     pushResolution: "",
     streamAppId: "0",
@@ -8611,6 +9103,9 @@ export const StreamUrl: MessageFns<StreamUrl> = {
     }
     if (message.streamControlType !== 0) {
       writer.uint32(160).int32(message.streamControlType);
+    }
+    if (message.vrType !== 0) {
+      writer.uint32(168).int32(message.vrType);
     }
     if (message.streamDelayMs !== "0") {
       writer.uint32(176).int64(message.streamDelayMs);
@@ -8824,6 +9319,14 @@ export const StreamUrl: MessageFns<StreamUrl> = {
           message.streamControlType = reader.int32();
           continue;
         }
+        case 21: {
+          if (tag !== 168) {
+            break;
+          }
+
+          message.vrType = reader.int32();
+          continue;
+        }
         case 22: {
           if (tag !== 176) {
             break;
@@ -8877,7 +9380,7 @@ export const StreamUrl: MessageFns<StreamUrl> = {
             break;
           }
 
-          message.drmType = reader.int32();
+          message.drmType = reader.int32() as any;
           continue;
         }
         case 29: {
@@ -9364,7 +9867,7 @@ export const SubUpsellInfo: MessageFns<SubUpsellInfo> = {
             break;
           }
 
-          message.upsellMethod = reader.int32();
+          message.upsellMethod = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -9385,8 +9888,67 @@ export const SubUpsellInfo: MessageFns<SubUpsellInfo> = {
   },
 };
 
+function createBaseTTLSFeedDefaultInfo(): TTLSFeedDefaultInfo {
+  return { title: "", subTitle: "", iconType: "" };
+}
+
+export const TTLSFeedDefaultInfo: MessageFns<TTLSFeedDefaultInfo> = {
+  encode(message: TTLSFeedDefaultInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.title !== "") {
+      writer.uint32(10).string(message.title);
+    }
+    if (message.subTitle !== "") {
+      writer.uint32(18).string(message.subTitle);
+    }
+    if (message.iconType !== "") {
+      writer.uint32(26).string(message.iconType);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TTLSFeedDefaultInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTTLSFeedDefaultInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.title = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.subTitle = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.iconType = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseTTLSRoomInfo(): TTLSRoomInfo {
-  return { cartLink: "", productCount: 0, pinProductId: "" };
+  return { cartLink: "", productCount: 0, pinProductId: "", extra: "", preloadShelf: false };
 }
 
 export const TTLSRoomInfo: MessageFns<TTLSRoomInfo> = {
@@ -9399,6 +9961,12 @@ export const TTLSRoomInfo: MessageFns<TTLSRoomInfo> = {
     }
     if (message.pinProductId !== "") {
       writer.uint32(26).string(message.pinProductId);
+    }
+    if (message.extra !== "") {
+      writer.uint32(34).string(message.extra);
+    }
+    if (message.preloadShelf !== false) {
+      writer.uint32(40).bool(message.preloadShelf);
     }
     return writer;
   },
@@ -9432,6 +10000,22 @@ export const TTLSRoomInfo: MessageFns<TTLSRoomInfo> = {
           }
 
           message.pinProductId = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.extra = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.preloadShelf = reader.bool();
           continue;
         }
       }
@@ -9567,7 +10151,7 @@ export const TopFrameBannerInfo: MessageFns<TopFrameBannerInfo> = {
             break;
           }
 
-          message.type = reader.int32();
+          message.type = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -9702,7 +10286,7 @@ export const WatchReasonV2Item: MessageFns<WatchReasonV2Item> = {
             break;
           }
 
-          message.type = reader.int32();
+          message.type = reader.int32() as any;
           continue;
         }
         case 2: {

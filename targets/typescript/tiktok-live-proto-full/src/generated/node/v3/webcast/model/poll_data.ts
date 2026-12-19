@@ -7,7 +7,7 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { User } from "./base/user_2.js";
-import { PollEndType, PollKind, PollStatus } from "./data/messages.js";
+import { PollBusinessScene, PollEndType, PollKind, PollStatus } from "./data/messages.js";
 import { Gift } from "./merged.js";
 import { PollOptionInfo } from "./message/messages.js";
 import { PollVoteLimit, UserVoteInfo } from "./messages.js";
@@ -38,7 +38,7 @@ export interface PollData {
   suggestedQuestionKey: string;
   isSuggestedQuestion: boolean;
   originalPollDurationMs: string;
-  businessScene: number;
+  businessScene: PollBusinessScene;
 }
 
 function createBasePollData(): PollData {
@@ -343,7 +343,7 @@ export const PollData: MessageFns<PollData> = {
             break;
           }
 
-          message.businessScene = reader.int32();
+          message.businessScene = reader.int32() as any;
           continue;
         }
       }

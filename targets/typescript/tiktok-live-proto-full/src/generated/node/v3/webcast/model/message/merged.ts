@@ -7,15 +7,17 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { SubPinCard } from "../../chatroom/api.js";
-import { GiftGalleryBadgeInfo, RivalOptPairLinkmicStatus } from "../../chatroom/model/interact_messages.js";
-import { RivalLinkmicStatus } from "../../chatroom/model/interact_messages_rival_linkmic_status.js";
+import { RivalLinkmicStatus } from "../../chatroom/model/interact/merged.js";
+import { RivalOptPairLinkmicStatus } from "../../chatroom/model/interact/messages.js";
 import {
   AudienceReserveType,
+  AwardReason,
   BarrageMessageBarrageType,
   BarrageMessageIconDisplayType,
   BarrageMessageRenderType,
   BarrageMessageShowType,
   BattleCardMsgType,
+  BattleGameplayMessageMatchGameplayUpdateType,
   BattleNoticeType,
   BattleTaskMessageType,
   BeansBombBombType,
@@ -26,9 +28,11 @@ import {
   EntranceGuidanceType,
   ExhibitionType,
   FansEventType,
+  FollowType,
   GameActionType,
   GameMomentMessageType,
   GameRankNotifyMessageMsgType,
+  GiftGalleryMsgType,
   GiftMessageIgnoreConfig,
   GiftMessageVersion,
   GiftSource,
@@ -36,13 +40,13 @@ import {
   HitABStatus,
   JumpPage,
   LinkMicArmiesTriggerReason,
-  LinkMicBattleBattleAction,
   LinkMicBattlePunishFinishReason,
   LinkScreenChangeMessageType,
   LiveInfoAuditContentType,
   LiveInfoAuditStatus,
   MessageDisplayStyle,
   MessageType,
+  MusicEffectTier,
   OldSubscribeStatus,
   OpType,
   PartnershipDropsUpdateMessageChangeMode,
@@ -50,11 +54,13 @@ import {
   PinMessageActionType,
   PlayTogetherMessageType,
   PreviewGameInfoType,
+  PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation,
   PublicAreaMessageCommonCreatorSuccessInfoTopicDisplayLocation,
   PublicAreaMessageCommonPortraitInfoUserMetricsUserMetricsType,
   RankTextMessageRankTestMessageScene,
   ScoreType,
   ShowType,
+  SpecialEffectType,
   StarCommentAction,
   SubPinEventMessageActionType,
   SubscribeType,
@@ -67,8 +73,9 @@ import {
 import { LayoutData } from "../../linkmic/common.js";
 import { DisplayControl, RankUserEnigmaInfo } from "../../message_proto.js";
 import { MinuteGameGameplay } from "../../minute_game_model.js";
+import { EmoteWithIndex as EmoteWithIndex1, OperationInfo, RightLabel } from "../../shared/merged.js";
 import { CommonMessageData } from "../../shared/message.js";
-import { EmoteWithIndex as EmoteWithIndex1, RightLabel } from "../../shared/messages.js";
+import { MessageDisplayInfo } from "../../shared/messages.js";
 import { CommentTag, MemberMessageAction } from "../../synthetic_enums.js";
 import { EmoteWithIndex } from "../base/emoji.js";
 import { ImageModel } from "../base/messages.js";
@@ -79,9 +86,10 @@ import {
   EntranceGroupType,
   FansLevelUpgradeInfo,
   GamepadTaskType,
-  GiftPermissionType,
   LinkmicGiftExpressionStrategy,
+  MatchGameplayOption,
   MsgFilter,
+  MultiplierType,
   PerceptionDialogIconType,
   ProfitRankType,
   TagType,
@@ -106,24 +114,22 @@ import { AssetsModel } from "../gift/assets.js";
 import { FlyingMicResources, LynxGiftExtra, MatchInfo, SecondaryEffectInfo } from "../gift/model.js";
 import { AssetBundle } from "../gift/model_asset_bundle.js";
 import { GiftEffect } from "../gift/model_gift_effect.js";
-import { GoodyBagBaseInfo, GoodyBagSkin, GoodyBagWinnerInfo } from "../goody_bag.js";
+import { GoodyBagBaseInfo, GoodyBagShortTouch, GoodyBagSkin, GoodyBagWinnerInfo } from "../goody_bag.js";
 import { MultiLiveUpdateUserSettingContent } from "../linksetting.js";
 import {
-  AnchorMatchSettings,
-  BattleABTestSetting,
-  BattleComboInfo,
   BattleEffectInfos,
-  BattleFeatureFlags,
-  BattleTeamResult,
   BattleTeamUserArmies,
+  ChallengeInfo,
+  CommunityHeartMeInfo,
   EffectingCardQueue,
   EnigmaBattleExtraInfo,
-  EnigmaBattleSetting,
+  GoofyEffectInfo,
   HighScoreControlCfg,
-  LeagueScoreInfo,
+  IceShowdownInfo,
+  MatchProgressBarEffectInfo,
+  MatchProgressBarGiftEffect,
   MatchPunishExtraInfo,
-  MatchThemeDisplayResource,
-  TeamMatchCampaign,
+  SpecialEffectCardInfo,
 } from "../live/match.js";
 import { Room } from "../live/merged.js";
 import {
@@ -132,31 +138,26 @@ import {
   CompetitionInitiate,
   CompetitionReply,
   CompetitionResultsTeamInfo,
-  CompetitionSettleEnd,
   CompetitionSettleStart,
   CompetitionSwitchTurn,
 } from "../live_interact/competition_model.js";
+import { CompetitionSettleEnd } from "../live_interact/competition_model_competition_settle_end.js";
 import { Gift, GiftTrayInfo } from "../merged.js";
 import { GiftsBoxInfo, LikeEffect, UnifyBaseActionData } from "../messages.js";
 import { RankTabInfo } from "../rank.js";
 import {
-  BattleDisplayConfig,
   BattleNoticeAnchorGiftGuide,
   BattleNoticeAnchorGuide,
   BattleNoticeBubbleGuide,
   BattleNoticeRuleGuide,
   BattleNoticeToast,
-  BattleResult,
   BattleTaskUpdate,
   BattleUserArmies,
-  SupportedActionsWrapper,
-  UserArmiesWrapper,
 } from "./battle.js";
 import { BattleRewardSettle } from "./battle_reward_settle.js";
 import { BattleSetting } from "./battle_setting.js";
 import { BattleTaskSettle } from "./battle_task_settle.js";
 import { BattleTaskStart } from "./battle_task_start.js";
-import { BattleUserInfoWrapper } from "./battle_user_info_wrapper.js";
 import { Text } from "./common.js";
 import { LinkerInviteContent } from "./linker/invite_message.js";
 import { LinkedListChangeContent } from "./linker/linked_list_change_message.js";
@@ -175,6 +176,7 @@ import { LinkerReplyContent } from "./linker/reply_message.js";
 import {
   ActionButton,
   AnchorLeftCardRefundNotice,
+  AnchorPair,
   AnimationData,
   AudienceCancelContent,
   AudienceRejectContent,
@@ -187,12 +189,12 @@ import {
   BarrageTypeFansLevelParam,
   BarrageTypeGiftGalleryParam,
   BarrageTypeUserGradeParam,
-  BattleInviteeGiftPermission,
   BattleNoticeAnchorMatchSettings,
   BattleNoticeCommonGuide,
   BattleNoticeExtremeHighScoreNotice,
   BeansArtifacts,
   BeansAvatar,
+  CapsuleBizParamsActivity,
   CapsuleBizParamsAnchorPinPerk,
   CapsuleBizParamsCohost,
   CapsuleBizParamsCommentFlaggedPrompt,
@@ -218,6 +220,7 @@ import {
   FrequencyControl,
   GalleryGoalData,
   GalleryMiddleTouchMessage,
+  GameRevenueTipButton,
   GetUnclaimedPoints,
   GiftGalleryMessageGiftInfo,
   GiftIMPriority,
@@ -231,12 +234,9 @@ import {
   LinkerUpdateUserContent,
   LinkerWaitingListChangeContent,
   LinkmicUserToastContent,
-  MessageDisplayInfo,
   MultiLangContent,
   MusicAwardNotice,
-  MusicEffectNotice,
   NewFansData,
-  OperationInfo,
   PersonalisedGift,
   PlayTogetherPermitNoticeContent,
   PortraitTag,
@@ -246,7 +246,6 @@ import {
   RankUpdate,
   RecommendComment,
   RoomNotifyMessageEventTracking,
-  SpecialEffectNotice,
   SpecifiedDisplayText,
   SponsorshipInfo,
   StarCommentMessage,
@@ -255,10 +254,8 @@ import {
   SubGoalData,
   SubQueueData,
   SubWaveData,
-  TagItem,
   TaskCompleteData,
   TeamRankUpdate,
-  TeamUsersInfo,
   TextEffect,
   UnifiedGoalData,
   UseCriticalStrikeCard,
@@ -268,7 +265,6 @@ import {
   UserFanTicket,
   UserInteractionInfo,
   UseSmokeCard,
-  UseSpecialEffectCard,
   UseTop2Card,
   UseTop3Card,
   UseVaultGloveCard,
@@ -304,6 +300,7 @@ export interface CapsuleBizParams {
   moderatorGuideInfo: CapsuleBizParamsModeratorGuide | undefined;
   multiGuestApplyGuide: CapsuleBizParamsMultiGuestApplyGuide | undefined;
   ecom: CapsuleBizParamsEcom | undefined;
+  activityInfo: CapsuleBizParamsActivity | undefined;
 }
 
 export interface CapsuleBizParamsGamingModeratorsCommentGuide {
@@ -369,6 +366,7 @@ export interface GameAction {
   followUserId: string;
   followUserInfo: User | undefined;
   actionSchema: string;
+  icon: ImageModel | undefined;
 }
 
 export interface GuessWidgetsData {
@@ -394,6 +392,14 @@ export interface MiddleTouchExtra {
   galleryGoalData: GalleryGoalData | undefined;
   unifiedGoalData: UnifiedGoalData | undefined;
   galleryMiddleTouchMessage: GalleryMiddleTouchMessage | undefined;
+}
+
+export interface MusicEffectNotice {
+  effectTier: MusicEffectTier;
+  toAnchorId: string;
+  fromUserId: string;
+  giftId: string;
+  giftPrice: string;
 }
 
 export interface OfflineGameInfo {
@@ -456,6 +462,32 @@ export interface PublicAreaMessageCommon {
   dynamicDisplayText: Text | undefined;
 }
 
+export interface SpecialEffectNotice {
+  score: string;
+  fromUserId: string;
+  toAnchorId: string;
+  affectedAnchorPairs: AnchorPair[];
+  effectType: SpecialEffectType;
+  communityHeartMeInfo: CommunityHeartMeInfo | undefined;
+  communityHeartMeInfoStr: string;
+}
+
+export interface TagItem {
+  tagType: TagType;
+  tagText: Text | undefined;
+  tagValue: string;
+  displayLocation: PublicAreaMessageCommonCreatorSuccessInfoTagItemDisplayLocation;
+  eventTrackingFields: { [key: string]: string };
+  bizName: string;
+  disableCountFrequencyControl: boolean;
+  disableCrmClick: boolean;
+}
+
+export interface TagItem_EventTrackingFieldsEntry {
+  key: string;
+  value: string;
+}
+
 export interface TimedPropData {
   giftMessage: WebcastGiftMessage | undefined;
 }
@@ -480,7 +512,7 @@ export interface Topic_EventTrackingFieldsEntry {
 
 export interface UnionAnimationInfo {
   unionType: UnionAnimationInfoType;
-  rankTypeArray: number[];
+  rankTypeArray: ProfitRankType[];
   supportedVersion: string;
 }
 
@@ -504,6 +536,16 @@ export interface UpdatedRivals_RoomInfoMapEntry {
 export interface UpdatedRivals_OptPairLinkmicStatusEntry {
   key: string;
   value: RivalOptPairLinkmicStatus | undefined;
+}
+
+export interface UseSpecialEffectCard {
+  cardInfo: SpecialEffectCardInfo | undefined;
+  anchorId: string;
+  displayContent: Text | undefined;
+  affectedAnchorPairs: AnchorPair[];
+  effectType: SpecialEffectType;
+  communityHeartMeInfo: CommunityHeartMeInfo | undefined;
+  communityHeartMeInfoStr: string;
 }
 
 export interface UserMetrics {
@@ -575,6 +617,17 @@ export interface WebcastBarrageMessage {
   giftGalleryParams: BarrageTypeGiftGalleryParam | undefined;
   publicAreaMessageCommon: PublicAreaMessageCommon | undefined;
   ecomLiveParam: BarrageTypeEcomLiveParam | undefined;
+}
+
+export interface WebcastBattleGameplayMessage {
+  common: CommonMessageData | undefined;
+  battleId: string;
+  gameplayType: MatchGameplayOption;
+  updateType: BattleGameplayMessageMatchGameplayUpdateType;
+  iceShowdownInfo: IceShowdownInfo | undefined;
+  isMatchChallenge: boolean;
+  goofyEffectInfo: GoofyEffectInfo | undefined;
+  challengeInfo: ChallengeInfo | undefined;
 }
 
 export interface WebcastBottomMessage {
@@ -742,6 +795,8 @@ export interface WebcastGameRevenueTipsMessage {
   buttonText: Text | undefined;
   titleText: Text | undefined;
   extra: { [key: string]: string };
+  categoryId: string;
+  buttons: GameRevenueTipButton[];
   common: CommonMessageData | undefined;
 }
 
@@ -760,7 +815,7 @@ export interface WebcastGiftGalleryMessage {
   giftInfo: GiftGalleryMessageGiftInfo | undefined;
   user: User | undefined;
   toUser: User | undefined;
-  msgType: number;
+  msgType: GiftGalleryMsgType;
   allSponsored: boolean;
   priority: GiftIMPriority | undefined;
   logId: string;
@@ -833,6 +888,7 @@ export interface WebcastGoodyBagMessage {
   winners: GoodyBagWinnerInfo[];
   type: GoodyBagMessageType;
   goodyBagSkin: GoodyBagSkin | undefined;
+  shortTouchInfo: GoodyBagShortTouch | undefined;
 }
 
 export interface WebcastGuessQuestionAuditMessage {
@@ -915,74 +971,14 @@ export interface WebcastLinkMicArmies {
   fuzzyDisplayConfigV2: HighScoreControlCfg | undefined;
   effectInfos: BattleEffectInfos | undefined;
   enigmaBattleExtraInfo: EnigmaBattleExtraInfo | undefined;
-  multiplierType: number;
+  multiplierType: MultiplierType;
+  matchProgressBarEffect: MatchProgressBarEffectInfo | undefined;
+  progressBarGiftEffect: MatchProgressBarGiftEffect | undefined;
 }
 
 export interface WebcastLinkMicArmies_ArmiesEntry {
   key: string;
   value: BattleUserArmies | undefined;
-}
-
-export interface WebcastLinkMicBattle {
-  common: CommonMessageData | undefined;
-  battleId: string;
-  battleSettings: BattleSetting | undefined;
-  action: LinkMicBattleBattleAction;
-  battleResult: { [key: string]: BattleResult };
-  fuzzyDisplayConfig: BattleDisplayConfig | undefined;
-  inviteeGiftPermissionType: GiftPermissionType;
-  armies: UserArmiesWrapper[];
-  anchorsInfo: BattleUserInfoWrapper[];
-  bubbleText: string;
-  supportedActions: SupportedActionsWrapper[];
-  battleComboV2: { [key: string]: BattleComboInfo };
-  teamMember: TeamUsersInfo[];
-  inviteesGiftPermissionType: BattleInviteeGiftPermission[];
-  actionByUserId: string;
-  teamBattleResult: BattleTeamResult[];
-  teamArmies: BattleTeamUserArmies[];
-  abTestSetting: BattleABTestSetting[];
-  teamMatchCampaign: TeamMatchCampaign | undefined;
-  fuzzyDisplayConfigV2: HighScoreControlCfg | undefined;
-  leagueInfoMap: { [key: string]: GiftGalleryBadgeInfo };
-  leagueScoreInfoMap: { [key: string]: LeagueScoreInfo };
-  matchPunishExtraInfo: MatchPunishExtraInfo | undefined;
-  enigmaBattleSetting: EnigmaBattleSetting | undefined;
-  anchorMatchSettings: { [key: string]: AnchorMatchSettings };
-  battleFeatureFlags: BattleFeatureFlags | undefined;
-  crossRoomLayout: LayoutData | undefined;
-  trackingExtra: { [key: string]: string };
-  matchThemeDisplayResource: MatchThemeDisplayResource | undefined;
-}
-
-export interface WebcastLinkMicBattle_BattleResultEntry {
-  key: string;
-  value: BattleResult | undefined;
-}
-
-export interface WebcastLinkMicBattle_BattleComboV2Entry {
-  key: string;
-  value: BattleComboInfo | undefined;
-}
-
-export interface WebcastLinkMicBattle_LeagueInfoMapEntry {
-  key: string;
-  value: GiftGalleryBadgeInfo | undefined;
-}
-
-export interface WebcastLinkMicBattle_LeagueScoreInfoMapEntry {
-  key: string;
-  value: LeagueScoreInfo | undefined;
-}
-
-export interface WebcastLinkMicBattle_AnchorMatchSettingsEntry {
-  key: string;
-  value: AnchorMatchSettings | undefined;
-}
-
-export interface WebcastLinkMicBattle_TrackingExtraEntry {
-  key: string;
-  value: string;
 }
 
 export interface WebcastLinkMicBattleItemCard {
@@ -1001,7 +997,7 @@ export interface WebcastLinkMicBattleItemCard {
   useTop2Card: UseTop2Card | undefined;
   useTop3Card: UseTop3Card | undefined;
   useVaultGloveCard: UseVaultGloveCard | undefined;
-  awardReason: number;
+  awardReason: AwardReason;
   useMusicCard: UseMusicCard | undefined;
   musicAwardNotice: MusicAwardNotice | undefined;
   musicEffectNotice: MusicEffectNotice | undefined;
@@ -1232,7 +1228,7 @@ export interface WebcastSocialMessage {
   signature: string;
   signatureVersion: string;
   showDurationMs: string;
-  followType: number;
+  followType: FollowType;
   targetUserId: string;
   scene: string;
 }
@@ -1427,6 +1423,7 @@ function createBaseCapsuleBizParams(): CapsuleBizParams {
     moderatorGuideInfo: undefined,
     multiGuestApplyGuide: undefined,
     ecom: undefined,
+    activityInfo: undefined,
   };
 }
 
@@ -1473,6 +1470,9 @@ export const CapsuleBizParams: MessageFns<CapsuleBizParams> = {
     }
     if (message.ecom !== undefined) {
       CapsuleBizParamsEcom.encode(message.ecom, writer.uint32(106).fork()).join();
+    }
+    if (message.activityInfo !== undefined) {
+      CapsuleBizParamsActivity.encode(message.activityInfo, writer.uint32(114).fork()).join();
     }
     return writer;
   },
@@ -1584,6 +1584,14 @@ export const CapsuleBizParams: MessageFns<CapsuleBizParams> = {
           }
 
           message.ecom = CapsuleBizParamsEcom.decode(reader, reader.uint32());
+          continue;
+        }
+        case 14: {
+          if (tag !== 114) {
+            break;
+          }
+
+          message.activityInfo = CapsuleBizParamsActivity.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -2226,7 +2234,14 @@ export const FansEventData: MessageFns<FansEventData> = {
 };
 
 function createBaseGameAction(): GameAction {
-  return { actionType: 0, jumpPage: 0, followUserId: "0", followUserInfo: undefined, actionSchema: "" };
+  return {
+    actionType: 0,
+    jumpPage: 0,
+    followUserId: "0",
+    followUserInfo: undefined,
+    actionSchema: "",
+    icon: undefined,
+  };
 }
 
 export const GameAction: MessageFns<GameAction> = {
@@ -2245,6 +2260,9 @@ export const GameAction: MessageFns<GameAction> = {
     }
     if (message.actionSchema !== "") {
       writer.uint32(42).string(message.actionSchema);
+    }
+    if (message.icon !== undefined) {
+      ImageModel.encode(message.icon, writer.uint32(50).fork()).join();
     }
     return writer;
   },
@@ -2294,6 +2312,14 @@ export const GameAction: MessageFns<GameAction> = {
           }
 
           message.actionSchema = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.icon = ImageModel.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -2565,6 +2591,87 @@ export const MiddleTouchExtra: MessageFns<MiddleTouchExtra> = {
           }
 
           message.galleryMiddleTouchMessage = GalleryMiddleTouchMessage.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseMusicEffectNotice(): MusicEffectNotice {
+  return { effectTier: 0, toAnchorId: "0", fromUserId: "0", giftId: "0", giftPrice: "0" };
+}
+
+export const MusicEffectNotice: MessageFns<MusicEffectNotice> = {
+  encode(message: MusicEffectNotice, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.effectTier !== 0) {
+      writer.uint32(8).int32(message.effectTier);
+    }
+    if (message.toAnchorId !== "0") {
+      writer.uint32(16).int64(message.toAnchorId);
+    }
+    if (message.fromUserId !== "0") {
+      writer.uint32(24).int64(message.fromUserId);
+    }
+    if (message.giftId !== "0") {
+      writer.uint32(32).int64(message.giftId);
+    }
+    if (message.giftPrice !== "0") {
+      writer.uint32(40).int64(message.giftPrice);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MusicEffectNotice {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMusicEffectNotice();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.effectTier = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.toAnchorId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.fromUserId = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.giftId = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.giftPrice = reader.int64().toString();
           continue;
         }
       }
@@ -3211,6 +3318,291 @@ export const PublicAreaMessageCommon: MessageFns<PublicAreaMessageCommon> = {
   },
 };
 
+function createBaseSpecialEffectNotice(): SpecialEffectNotice {
+  return {
+    score: "0",
+    fromUserId: "0",
+    toAnchorId: "0",
+    affectedAnchorPairs: [],
+    effectType: 0,
+    communityHeartMeInfo: undefined,
+    communityHeartMeInfoStr: "",
+  };
+}
+
+export const SpecialEffectNotice: MessageFns<SpecialEffectNotice> = {
+  encode(message: SpecialEffectNotice, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.score !== "0") {
+      writer.uint32(8).int64(message.score);
+    }
+    if (message.fromUserId !== "0") {
+      writer.uint32(16).int64(message.fromUserId);
+    }
+    if (message.toAnchorId !== "0") {
+      writer.uint32(24).int64(message.toAnchorId);
+    }
+    for (const v of message.affectedAnchorPairs) {
+      AnchorPair.encode(v!, writer.uint32(34).fork()).join();
+    }
+    if (message.effectType !== 0) {
+      writer.uint32(40).int32(message.effectType);
+    }
+    if (message.communityHeartMeInfo !== undefined) {
+      CommunityHeartMeInfo.encode(message.communityHeartMeInfo, writer.uint32(50).fork()).join();
+    }
+    if (message.communityHeartMeInfoStr !== "") {
+      writer.uint32(58).string(message.communityHeartMeInfoStr);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): SpecialEffectNotice {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseSpecialEffectNotice();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.score = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.fromUserId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.toAnchorId = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.affectedAnchorPairs.push(AnchorPair.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.effectType = reader.int32() as any;
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.communityHeartMeInfo = CommunityHeartMeInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.communityHeartMeInfoStr = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTagItem(): TagItem {
+  return {
+    tagType: 0,
+    tagText: undefined,
+    tagValue: "0",
+    displayLocation: 0,
+    eventTrackingFields: {},
+    bizName: "",
+    disableCountFrequencyControl: false,
+    disableCrmClick: false,
+  };
+}
+
+export const TagItem: MessageFns<TagItem> = {
+  encode(message: TagItem, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.tagType !== 0) {
+      writer.uint32(8).int32(message.tagType);
+    }
+    if (message.tagText !== undefined) {
+      Text.encode(message.tagText, writer.uint32(18).fork()).join();
+    }
+    if (message.tagValue !== "0") {
+      writer.uint32(24).int64(message.tagValue);
+    }
+    if (message.displayLocation !== 0) {
+      writer.uint32(32).int32(message.displayLocation);
+    }
+    globalThis.Object.entries(message.eventTrackingFields).forEach(([key, value]: [string, string]) => {
+      TagItem_EventTrackingFieldsEntry.encode({ key: key as any, value }, writer.uint32(42).fork()).join();
+    });
+    if (message.bizName !== "") {
+      writer.uint32(50).string(message.bizName);
+    }
+    if (message.disableCountFrequencyControl !== false) {
+      writer.uint32(80).bool(message.disableCountFrequencyControl);
+    }
+    if (message.disableCrmClick !== false) {
+      writer.uint32(88).bool(message.disableCrmClick);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TagItem {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTagItem();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.tagType = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.tagText = Text.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.tagValue = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.displayLocation = reader.int32() as any;
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          const entry5 = TagItem_EventTrackingFieldsEntry.decode(reader, reader.uint32());
+          if (entry5.value !== undefined) {
+            message.eventTrackingFields[entry5.key] = entry5.value;
+          }
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.bizName = reader.string();
+          continue;
+        }
+        case 10: {
+          if (tag !== 80) {
+            break;
+          }
+
+          message.disableCountFrequencyControl = reader.bool();
+          continue;
+        }
+        case 11: {
+          if (tag !== 88) {
+            break;
+          }
+
+          message.disableCrmClick = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTagItem_EventTrackingFieldsEntry(): TagItem_EventTrackingFieldsEntry {
+  return { key: "", value: "" };
+}
+
+export const TagItem_EventTrackingFieldsEntry: MessageFns<TagItem_EventTrackingFieldsEntry> = {
+  encode(message: TagItem_EventTrackingFieldsEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    if (message.value !== "") {
+      writer.uint32(18).string(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TagItem_EventTrackingFieldsEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTagItem_EventTrackingFieldsEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.key = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.value = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseTimedPropData(): TimedPropData {
   return { giftMessage: undefined };
 }
@@ -3483,7 +3875,7 @@ export const UnionAnimationInfo: MessageFns<UnionAnimationInfo> = {
         }
         case 2: {
           if (tag === 16) {
-            message.rankTypeArray.push(reader.int32());
+            message.rankTypeArray.push(reader.int32() as any);
 
             continue;
           }
@@ -3491,7 +3883,7 @@ export const UnionAnimationInfo: MessageFns<UnionAnimationInfo> = {
           if (tag === 18) {
             const end2 = reader.uint32() + reader.pos;
             while (reader.pos < end2) {
-              message.rankTypeArray.push(reader.int32());
+              message.rankTypeArray.push(reader.int32() as any);
             }
 
             continue;
@@ -3730,6 +4122,117 @@ export const UpdatedRivals_OptPairLinkmicStatusEntry: MessageFns<UpdatedRivals_O
           }
 
           message.value = RivalOptPairLinkmicStatus.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseUseSpecialEffectCard(): UseSpecialEffectCard {
+  return {
+    cardInfo: undefined,
+    anchorId: "0",
+    displayContent: undefined,
+    affectedAnchorPairs: [],
+    effectType: 0,
+    communityHeartMeInfo: undefined,
+    communityHeartMeInfoStr: "",
+  };
+}
+
+export const UseSpecialEffectCard: MessageFns<UseSpecialEffectCard> = {
+  encode(message: UseSpecialEffectCard, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.cardInfo !== undefined) {
+      SpecialEffectCardInfo.encode(message.cardInfo, writer.uint32(10).fork()).join();
+    }
+    if (message.anchorId !== "0") {
+      writer.uint32(16).int64(message.anchorId);
+    }
+    if (message.displayContent !== undefined) {
+      Text.encode(message.displayContent, writer.uint32(26).fork()).join();
+    }
+    for (const v of message.affectedAnchorPairs) {
+      AnchorPair.encode(v!, writer.uint32(34).fork()).join();
+    }
+    if (message.effectType !== 0) {
+      writer.uint32(40).int32(message.effectType);
+    }
+    if (message.communityHeartMeInfo !== undefined) {
+      CommunityHeartMeInfo.encode(message.communityHeartMeInfo, writer.uint32(50).fork()).join();
+    }
+    if (message.communityHeartMeInfoStr !== "") {
+      writer.uint32(58).string(message.communityHeartMeInfoStr);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): UseSpecialEffectCard {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseUseSpecialEffectCard();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.cardInfo = SpecialEffectCardInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.anchorId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.displayContent = Text.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.affectedAnchorPairs.push(AnchorPair.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.effectType = reader.int32() as any;
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.communityHeartMeInfo = CommunityHeartMeInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.communityHeartMeInfoStr = reader.string();
           continue;
         }
       }
@@ -4531,6 +5034,129 @@ export const WebcastBarrageMessage: MessageFns<WebcastBarrageMessage> = {
           }
 
           message.ecomLiveParam = BarrageTypeEcomLiveParam.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseWebcastBattleGameplayMessage(): WebcastBattleGameplayMessage {
+  return {
+    common: undefined,
+    battleId: "0",
+    gameplayType: 0,
+    updateType: 0,
+    iceShowdownInfo: undefined,
+    isMatchChallenge: false,
+    goofyEffectInfo: undefined,
+    challengeInfo: undefined,
+  };
+}
+
+export const WebcastBattleGameplayMessage: MessageFns<WebcastBattleGameplayMessage> = {
+  encode(message: WebcastBattleGameplayMessage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.common !== undefined) {
+      CommonMessageData.encode(message.common, writer.uint32(10).fork()).join();
+    }
+    if (message.battleId !== "0") {
+      writer.uint32(16).int64(message.battleId);
+    }
+    if (message.gameplayType !== 0) {
+      writer.uint32(24).int32(message.gameplayType);
+    }
+    if (message.updateType !== 0) {
+      writer.uint32(32).int32(message.updateType);
+    }
+    if (message.iceShowdownInfo !== undefined) {
+      IceShowdownInfo.encode(message.iceShowdownInfo, writer.uint32(42).fork()).join();
+    }
+    if (message.isMatchChallenge !== false) {
+      writer.uint32(48).bool(message.isMatchChallenge);
+    }
+    if (message.goofyEffectInfo !== undefined) {
+      GoofyEffectInfo.encode(message.goofyEffectInfo, writer.uint32(58).fork()).join();
+    }
+    if (message.challengeInfo !== undefined) {
+      ChallengeInfo.encode(message.challengeInfo, writer.uint32(66).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): WebcastBattleGameplayMessage {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseWebcastBattleGameplayMessage();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.common = CommonMessageData.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.battleId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.gameplayType = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.updateType = reader.int32() as any;
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.iceShowdownInfo = IceShowdownInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.isMatchChallenge = reader.bool();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.goofyEffectInfo = GoofyEffectInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.challengeInfo = ChallengeInfo.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -6287,6 +6913,8 @@ function createBaseWebcastGameRevenueTipsMessage(): WebcastGameRevenueTipsMessag
     buttonText: undefined,
     titleText: undefined,
     extra: {},
+    categoryId: "",
+    buttons: [],
     common: undefined,
   };
 }
@@ -6323,6 +6951,12 @@ export const WebcastGameRevenueTipsMessage: MessageFns<WebcastGameRevenueTipsMes
     globalThis.Object.entries(message.extra).forEach(([key, value]: [string, string]) => {
       WebcastGameRevenueTipsMessage_ExtraEntry.encode({ key: key as any, value }, writer.uint32(82).fork()).join();
     });
+    if (message.categoryId !== "") {
+      writer.uint32(90).string(message.categoryId);
+    }
+    for (const v of message.buttons) {
+      GameRevenueTipButton.encode(v!, writer.uint32(98).fork()).join();
+    }
     if (message.common !== undefined) {
       CommonMessageData.encode(message.common, writer.uint32(802).fork()).join();
     }
@@ -6417,6 +7051,22 @@ export const WebcastGameRevenueTipsMessage: MessageFns<WebcastGameRevenueTipsMes
           if (entry10.value !== undefined) {
             message.extra[entry10.key] = entry10.value;
           }
+          continue;
+        }
+        case 11: {
+          if (tag !== 90) {
+            break;
+          }
+
+          message.categoryId = reader.string();
+          continue;
+        }
+        case 12: {
+          if (tag !== 98) {
+            break;
+          }
+
+          message.buttons.push(GameRevenueTipButton.decode(reader, reader.uint32()));
           continue;
         }
         case 100: {
@@ -6623,7 +7273,7 @@ export const WebcastGiftGalleryMessage: MessageFns<WebcastGiftGalleryMessage> = 
             break;
           }
 
-          message.msgType = reader.int32();
+          message.msgType = reader.int32() as any;
           continue;
         }
         case 21: {
@@ -7380,7 +8030,14 @@ export const WebcastGiftMessage: MessageFns<WebcastGiftMessage> = {
 };
 
 function createBaseWebcastGoodyBagMessage(): WebcastGoodyBagMessage {
-  return { common: undefined, baseInfo: undefined, winners: [], type: 0, goodyBagSkin: undefined };
+  return {
+    common: undefined,
+    baseInfo: undefined,
+    winners: [],
+    type: 0,
+    goodyBagSkin: undefined,
+    shortTouchInfo: undefined,
+  };
 }
 
 export const WebcastGoodyBagMessage: MessageFns<WebcastGoodyBagMessage> = {
@@ -7399,6 +8056,9 @@ export const WebcastGoodyBagMessage: MessageFns<WebcastGoodyBagMessage> = {
     }
     if (message.goodyBagSkin !== undefined) {
       GoodyBagSkin.encode(message.goodyBagSkin, writer.uint32(42).fork()).join();
+    }
+    if (message.shortTouchInfo !== undefined) {
+      GoodyBagShortTouch.encode(message.shortTouchInfo, writer.uint32(970).fork()).join();
     }
     return writer;
   },
@@ -7448,6 +8108,14 @@ export const WebcastGoodyBagMessage: MessageFns<WebcastGoodyBagMessage> = {
           }
 
           message.goodyBagSkin = GoodyBagSkin.decode(reader, reader.uint32());
+          continue;
+        }
+        case 121: {
+          if (tag !== 970) {
+            break;
+          }
+
+          message.shortTouchInfo = GoodyBagShortTouch.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -8138,6 +8806,8 @@ function createBaseWebcastLinkMicArmies(): WebcastLinkMicArmies {
     effectInfos: undefined,
     enigmaBattleExtraInfo: undefined,
     multiplierType: 0,
+    matchProgressBarEffect: undefined,
+    progressBarGiftEffect: undefined,
   };
 }
 
@@ -8208,6 +8878,12 @@ export const WebcastLinkMicArmies: MessageFns<WebcastLinkMicArmies> = {
     }
     if (message.multiplierType !== 0) {
       writer.uint32(176).int32(message.multiplierType);
+    }
+    if (message.matchProgressBarEffect !== undefined) {
+      MatchProgressBarEffectInfo.encode(message.matchProgressBarEffect, writer.uint32(186).fork()).join();
+    }
+    if (message.progressBarGiftEffect !== undefined) {
+      MatchProgressBarGiftEffect.encode(message.progressBarGiftEffect, writer.uint32(194).fork()).join();
     }
     return writer;
   },
@@ -8395,7 +9071,23 @@ export const WebcastLinkMicArmies: MessageFns<WebcastLinkMicArmies> = {
             break;
           }
 
-          message.multiplierType = reader.int32();
+          message.multiplierType = reader.int32() as any;
+          continue;
+        }
+        case 23: {
+          if (tag !== 186) {
+            break;
+          }
+
+          message.matchProgressBarEffect = MatchProgressBarEffectInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 24: {
+          if (tag !== 194) {
+            break;
+          }
+
+          message.progressBarGiftEffect = MatchProgressBarGiftEffect.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -8444,695 +9136,6 @@ export const WebcastLinkMicArmies_ArmiesEntry: MessageFns<WebcastLinkMicArmies_A
           }
 
           message.value = BattleUserArmies.decode(reader, reader.uint32());
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-};
-
-function createBaseWebcastLinkMicBattle(): WebcastLinkMicBattle {
-  return {
-    common: undefined,
-    battleId: "0",
-    battleSettings: undefined,
-    action: 0,
-    battleResult: {},
-    fuzzyDisplayConfig: undefined,
-    inviteeGiftPermissionType: 0,
-    armies: [],
-    anchorsInfo: [],
-    bubbleText: "",
-    supportedActions: [],
-    battleComboV2: {},
-    teamMember: [],
-    inviteesGiftPermissionType: [],
-    actionByUserId: "0",
-    teamBattleResult: [],
-    teamArmies: [],
-    abTestSetting: [],
-    teamMatchCampaign: undefined,
-    fuzzyDisplayConfigV2: undefined,
-    leagueInfoMap: {},
-    leagueScoreInfoMap: {},
-    matchPunishExtraInfo: undefined,
-    enigmaBattleSetting: undefined,
-    anchorMatchSettings: {},
-    battleFeatureFlags: undefined,
-    crossRoomLayout: undefined,
-    trackingExtra: {},
-    matchThemeDisplayResource: undefined,
-  };
-}
-
-export const WebcastLinkMicBattle: MessageFns<WebcastLinkMicBattle> = {
-  encode(message: WebcastLinkMicBattle, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.common !== undefined) {
-      CommonMessageData.encode(message.common, writer.uint32(10).fork()).join();
-    }
-    if (message.battleId !== "0") {
-      writer.uint32(16).int64(message.battleId);
-    }
-    if (message.battleSettings !== undefined) {
-      BattleSetting.encode(message.battleSettings, writer.uint32(26).fork()).join();
-    }
-    if (message.action !== 0) {
-      writer.uint32(32).int32(message.action);
-    }
-    globalThis.Object.entries(message.battleResult).forEach(([key, value]: [string, BattleResult]) => {
-      WebcastLinkMicBattle_BattleResultEntry.encode({ key: key as any, value }, writer.uint32(42).fork()).join();
-    });
-    if (message.fuzzyDisplayConfig !== undefined) {
-      BattleDisplayConfig.encode(message.fuzzyDisplayConfig, writer.uint32(50).fork()).join();
-    }
-    if (message.inviteeGiftPermissionType !== 0) {
-      writer.uint32(64).int32(message.inviteeGiftPermissionType);
-    }
-    for (const v of message.armies) {
-      UserArmiesWrapper.encode(v!, writer.uint32(74).fork()).join();
-    }
-    for (const v of message.anchorsInfo) {
-      BattleUserInfoWrapper.encode(v!, writer.uint32(82).fork()).join();
-    }
-    if (message.bubbleText !== "") {
-      writer.uint32(90).string(message.bubbleText);
-    }
-    for (const v of message.supportedActions) {
-      SupportedActionsWrapper.encode(v!, writer.uint32(98).fork()).join();
-    }
-    globalThis.Object.entries(message.battleComboV2).forEach(([key, value]: [string, BattleComboInfo]) => {
-      WebcastLinkMicBattle_BattleComboV2Entry.encode({ key: key as any, value }, writer.uint32(106).fork()).join();
-    });
-    for (const v of message.teamMember) {
-      TeamUsersInfo.encode(v!, writer.uint32(114).fork()).join();
-    }
-    for (const v of message.inviteesGiftPermissionType) {
-      BattleInviteeGiftPermission.encode(v!, writer.uint32(122).fork()).join();
-    }
-    if (message.actionByUserId !== "0") {
-      writer.uint32(128).int64(message.actionByUserId);
-    }
-    for (const v of message.teamBattleResult) {
-      BattleTeamResult.encode(v!, writer.uint32(138).fork()).join();
-    }
-    for (const v of message.teamArmies) {
-      BattleTeamUserArmies.encode(v!, writer.uint32(146).fork()).join();
-    }
-    for (const v of message.abTestSetting) {
-      BattleABTestSetting.encode(v!, writer.uint32(154).fork()).join();
-    }
-    if (message.teamMatchCampaign !== undefined) {
-      TeamMatchCampaign.encode(message.teamMatchCampaign, writer.uint32(162).fork()).join();
-    }
-    if (message.fuzzyDisplayConfigV2 !== undefined) {
-      HighScoreControlCfg.encode(message.fuzzyDisplayConfigV2, writer.uint32(170).fork()).join();
-    }
-    globalThis.Object.entries(message.leagueInfoMap).forEach(([key, value]: [string, GiftGalleryBadgeInfo]) => {
-      WebcastLinkMicBattle_LeagueInfoMapEntry.encode({ key: key as any, value }, writer.uint32(178).fork()).join();
-    });
-    globalThis.Object.entries(message.leagueScoreInfoMap).forEach(([key, value]: [string, LeagueScoreInfo]) => {
-      WebcastLinkMicBattle_LeagueScoreInfoMapEntry.encode({ key: key as any, value }, writer.uint32(186).fork()).join();
-    });
-    if (message.matchPunishExtraInfo !== undefined) {
-      MatchPunishExtraInfo.encode(message.matchPunishExtraInfo, writer.uint32(194).fork()).join();
-    }
-    if (message.enigmaBattleSetting !== undefined) {
-      EnigmaBattleSetting.encode(message.enigmaBattleSetting, writer.uint32(202).fork()).join();
-    }
-    globalThis.Object.entries(message.anchorMatchSettings).forEach(([key, value]: [string, AnchorMatchSettings]) => {
-      WebcastLinkMicBattle_AnchorMatchSettingsEntry.encode({ key: key as any, value }, writer.uint32(210).fork())
-        .join();
-    });
-    if (message.battleFeatureFlags !== undefined) {
-      BattleFeatureFlags.encode(message.battleFeatureFlags, writer.uint32(218).fork()).join();
-    }
-    if (message.crossRoomLayout !== undefined) {
-      LayoutData.encode(message.crossRoomLayout, writer.uint32(226).fork()).join();
-    }
-    globalThis.Object.entries(message.trackingExtra).forEach(([key, value]: [string, string]) => {
-      WebcastLinkMicBattle_TrackingExtraEntry.encode({ key: key as any, value }, writer.uint32(234).fork()).join();
-    });
-    if (message.matchThemeDisplayResource !== undefined) {
-      MatchThemeDisplayResource.encode(message.matchThemeDisplayResource, writer.uint32(242).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): WebcastLinkMicBattle {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseWebcastLinkMicBattle();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.common = CommonMessageData.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 16) {
-            break;
-          }
-
-          message.battleId = reader.int64().toString();
-          continue;
-        }
-        case 3: {
-          if (tag !== 26) {
-            break;
-          }
-
-          message.battleSettings = BattleSetting.decode(reader, reader.uint32());
-          continue;
-        }
-        case 4: {
-          if (tag !== 32) {
-            break;
-          }
-
-          message.action = reader.int32() as any;
-          continue;
-        }
-        case 5: {
-          if (tag !== 42) {
-            break;
-          }
-
-          const entry5 = WebcastLinkMicBattle_BattleResultEntry.decode(reader, reader.uint32());
-          if (entry5.value !== undefined) {
-            message.battleResult[entry5.key] = entry5.value;
-          }
-          continue;
-        }
-        case 6: {
-          if (tag !== 50) {
-            break;
-          }
-
-          message.fuzzyDisplayConfig = BattleDisplayConfig.decode(reader, reader.uint32());
-          continue;
-        }
-        case 8: {
-          if (tag !== 64) {
-            break;
-          }
-
-          message.inviteeGiftPermissionType = reader.int32() as any;
-          continue;
-        }
-        case 9: {
-          if (tag !== 74) {
-            break;
-          }
-
-          message.armies.push(UserArmiesWrapper.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 10: {
-          if (tag !== 82) {
-            break;
-          }
-
-          message.anchorsInfo.push(BattleUserInfoWrapper.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 11: {
-          if (tag !== 90) {
-            break;
-          }
-
-          message.bubbleText = reader.string();
-          continue;
-        }
-        case 12: {
-          if (tag !== 98) {
-            break;
-          }
-
-          message.supportedActions.push(SupportedActionsWrapper.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 13: {
-          if (tag !== 106) {
-            break;
-          }
-
-          const entry13 = WebcastLinkMicBattle_BattleComboV2Entry.decode(reader, reader.uint32());
-          if (entry13.value !== undefined) {
-            message.battleComboV2[entry13.key] = entry13.value;
-          }
-          continue;
-        }
-        case 14: {
-          if (tag !== 114) {
-            break;
-          }
-
-          message.teamMember.push(TeamUsersInfo.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 15: {
-          if (tag !== 122) {
-            break;
-          }
-
-          message.inviteesGiftPermissionType.push(BattleInviteeGiftPermission.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 16: {
-          if (tag !== 128) {
-            break;
-          }
-
-          message.actionByUserId = reader.int64().toString();
-          continue;
-        }
-        case 17: {
-          if (tag !== 138) {
-            break;
-          }
-
-          message.teamBattleResult.push(BattleTeamResult.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 18: {
-          if (tag !== 146) {
-            break;
-          }
-
-          message.teamArmies.push(BattleTeamUserArmies.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 19: {
-          if (tag !== 154) {
-            break;
-          }
-
-          message.abTestSetting.push(BattleABTestSetting.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 20: {
-          if (tag !== 162) {
-            break;
-          }
-
-          message.teamMatchCampaign = TeamMatchCampaign.decode(reader, reader.uint32());
-          continue;
-        }
-        case 21: {
-          if (tag !== 170) {
-            break;
-          }
-
-          message.fuzzyDisplayConfigV2 = HighScoreControlCfg.decode(reader, reader.uint32());
-          continue;
-        }
-        case 22: {
-          if (tag !== 178) {
-            break;
-          }
-
-          const entry22 = WebcastLinkMicBattle_LeagueInfoMapEntry.decode(reader, reader.uint32());
-          if (entry22.value !== undefined) {
-            message.leagueInfoMap[entry22.key] = entry22.value;
-          }
-          continue;
-        }
-        case 23: {
-          if (tag !== 186) {
-            break;
-          }
-
-          const entry23 = WebcastLinkMicBattle_LeagueScoreInfoMapEntry.decode(reader, reader.uint32());
-          if (entry23.value !== undefined) {
-            message.leagueScoreInfoMap[entry23.key] = entry23.value;
-          }
-          continue;
-        }
-        case 24: {
-          if (tag !== 194) {
-            break;
-          }
-
-          message.matchPunishExtraInfo = MatchPunishExtraInfo.decode(reader, reader.uint32());
-          continue;
-        }
-        case 25: {
-          if (tag !== 202) {
-            break;
-          }
-
-          message.enigmaBattleSetting = EnigmaBattleSetting.decode(reader, reader.uint32());
-          continue;
-        }
-        case 26: {
-          if (tag !== 210) {
-            break;
-          }
-
-          const entry26 = WebcastLinkMicBattle_AnchorMatchSettingsEntry.decode(reader, reader.uint32());
-          if (entry26.value !== undefined) {
-            message.anchorMatchSettings[entry26.key] = entry26.value;
-          }
-          continue;
-        }
-        case 27: {
-          if (tag !== 218) {
-            break;
-          }
-
-          message.battleFeatureFlags = BattleFeatureFlags.decode(reader, reader.uint32());
-          continue;
-        }
-        case 28: {
-          if (tag !== 226) {
-            break;
-          }
-
-          message.crossRoomLayout = LayoutData.decode(reader, reader.uint32());
-          continue;
-        }
-        case 29: {
-          if (tag !== 234) {
-            break;
-          }
-
-          const entry29 = WebcastLinkMicBattle_TrackingExtraEntry.decode(reader, reader.uint32());
-          if (entry29.value !== undefined) {
-            message.trackingExtra[entry29.key] = entry29.value;
-          }
-          continue;
-        }
-        case 30: {
-          if (tag !== 242) {
-            break;
-          }
-
-          message.matchThemeDisplayResource = MatchThemeDisplayResource.decode(reader, reader.uint32());
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-};
-
-function createBaseWebcastLinkMicBattle_BattleResultEntry(): WebcastLinkMicBattle_BattleResultEntry {
-  return { key: "0", value: undefined };
-}
-
-export const WebcastLinkMicBattle_BattleResultEntry: MessageFns<WebcastLinkMicBattle_BattleResultEntry> = {
-  encode(message: WebcastLinkMicBattle_BattleResultEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.key !== "0") {
-      writer.uint32(8).int64(message.key);
-    }
-    if (message.value !== undefined) {
-      BattleResult.encode(message.value, writer.uint32(18).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): WebcastLinkMicBattle_BattleResultEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseWebcastLinkMicBattle_BattleResultEntry();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 8) {
-            break;
-          }
-
-          message.key = reader.int64().toString();
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.value = BattleResult.decode(reader, reader.uint32());
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-};
-
-function createBaseWebcastLinkMicBattle_BattleComboV2Entry(): WebcastLinkMicBattle_BattleComboV2Entry {
-  return { key: "0", value: undefined };
-}
-
-export const WebcastLinkMicBattle_BattleComboV2Entry: MessageFns<WebcastLinkMicBattle_BattleComboV2Entry> = {
-  encode(message: WebcastLinkMicBattle_BattleComboV2Entry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.key !== "0") {
-      writer.uint32(8).int64(message.key);
-    }
-    if (message.value !== undefined) {
-      BattleComboInfo.encode(message.value, writer.uint32(18).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): WebcastLinkMicBattle_BattleComboV2Entry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseWebcastLinkMicBattle_BattleComboV2Entry();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 8) {
-            break;
-          }
-
-          message.key = reader.int64().toString();
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.value = BattleComboInfo.decode(reader, reader.uint32());
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-};
-
-function createBaseWebcastLinkMicBattle_LeagueInfoMapEntry(): WebcastLinkMicBattle_LeagueInfoMapEntry {
-  return { key: "0", value: undefined };
-}
-
-export const WebcastLinkMicBattle_LeagueInfoMapEntry: MessageFns<WebcastLinkMicBattle_LeagueInfoMapEntry> = {
-  encode(message: WebcastLinkMicBattle_LeagueInfoMapEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.key !== "0") {
-      writer.uint32(8).int64(message.key);
-    }
-    if (message.value !== undefined) {
-      GiftGalleryBadgeInfo.encode(message.value, writer.uint32(18).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): WebcastLinkMicBattle_LeagueInfoMapEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseWebcastLinkMicBattle_LeagueInfoMapEntry();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 8) {
-            break;
-          }
-
-          message.key = reader.int64().toString();
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.value = GiftGalleryBadgeInfo.decode(reader, reader.uint32());
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-};
-
-function createBaseWebcastLinkMicBattle_LeagueScoreInfoMapEntry(): WebcastLinkMicBattle_LeagueScoreInfoMapEntry {
-  return { key: "0", value: undefined };
-}
-
-export const WebcastLinkMicBattle_LeagueScoreInfoMapEntry: MessageFns<WebcastLinkMicBattle_LeagueScoreInfoMapEntry> = {
-  encode(
-    message: WebcastLinkMicBattle_LeagueScoreInfoMapEntry,
-    writer: BinaryWriter = new BinaryWriter(),
-  ): BinaryWriter {
-    if (message.key !== "0") {
-      writer.uint32(8).int64(message.key);
-    }
-    if (message.value !== undefined) {
-      LeagueScoreInfo.encode(message.value, writer.uint32(18).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): WebcastLinkMicBattle_LeagueScoreInfoMapEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseWebcastLinkMicBattle_LeagueScoreInfoMapEntry();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 8) {
-            break;
-          }
-
-          message.key = reader.int64().toString();
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.value = LeagueScoreInfo.decode(reader, reader.uint32());
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-};
-
-function createBaseWebcastLinkMicBattle_AnchorMatchSettingsEntry(): WebcastLinkMicBattle_AnchorMatchSettingsEntry {
-  return { key: "0", value: undefined };
-}
-
-export const WebcastLinkMicBattle_AnchorMatchSettingsEntry: MessageFns<WebcastLinkMicBattle_AnchorMatchSettingsEntry> =
-  {
-    encode(
-      message: WebcastLinkMicBattle_AnchorMatchSettingsEntry,
-      writer: BinaryWriter = new BinaryWriter(),
-    ): BinaryWriter {
-      if (message.key !== "0") {
-        writer.uint32(8).int64(message.key);
-      }
-      if (message.value !== undefined) {
-        AnchorMatchSettings.encode(message.value, writer.uint32(18).fork()).join();
-      }
-      return writer;
-    },
-
-    decode(input: BinaryReader | Uint8Array, length?: number): WebcastLinkMicBattle_AnchorMatchSettingsEntry {
-      const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseWebcastLinkMicBattle_AnchorMatchSettingsEntry();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 8) {
-              break;
-            }
-
-            message.key = reader.int64().toString();
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.value = AnchorMatchSettings.decode(reader, reader.uint32());
-            continue;
-          }
-        }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
-        }
-        reader.skip(tag & 7);
-      }
-      return message;
-    },
-  };
-
-function createBaseWebcastLinkMicBattle_TrackingExtraEntry(): WebcastLinkMicBattle_TrackingExtraEntry {
-  return { key: "", value: "" };
-}
-
-export const WebcastLinkMicBattle_TrackingExtraEntry: MessageFns<WebcastLinkMicBattle_TrackingExtraEntry> = {
-  encode(message: WebcastLinkMicBattle_TrackingExtraEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.key !== "") {
-      writer.uint32(10).string(message.key);
-    }
-    if (message.value !== "") {
-      writer.uint32(18).string(message.value);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): WebcastLinkMicBattle_TrackingExtraEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseWebcastLinkMicBattle_TrackingExtraEntry();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.key = reader.string();
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.value = reader.string();
           continue;
         }
       }
@@ -9372,7 +9375,7 @@ export const WebcastLinkMicBattleItemCard: MessageFns<WebcastLinkMicBattleItemCa
             break;
           }
 
-          message.awardReason = reader.int32();
+          message.awardReason = reader.int32() as any;
           continue;
         }
         case 17: {
@@ -11913,7 +11916,7 @@ export const WebcastSocialMessage: MessageFns<WebcastSocialMessage> = {
             break;
           }
 
-          message.followType = reader.int32();
+          message.followType = reader.int32() as any;
           continue;
         }
         case 14: {

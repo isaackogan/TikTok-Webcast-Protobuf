@@ -2,20 +2,27 @@
 // versions:
 //   protoc-gen-ts_proto  v2.11.6
 //   protoc               v5.27.5
-// source: webcast/chatroom/model/interact_messages.proto
+// source: webcast/chatroom/model/interact/messages.proto
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { ImageModel } from "../../model/base/messages.js";
+import { BattleInvitationRole, BattleInviteType } from "../../../linkmic/battle_common.js";
+import { ImageModel } from "../../../model/base/messages.js";
 import {
   CohostABTestType,
+  CohostInvitationRoleType,
   CoHostPermissoinType,
   LinkmicPlayType,
+  LinkmicShareRevenueSetting,
+  LinkmicUserSettingMultiGuestShareRevenueRatio,
   LinkmicUserStatus,
+  MatchPreferenceTag,
   OptPairStatus,
+  RivalExtraInfoInviteBlockReason,
   TagV2TagClassification,
-} from "../../model/data/messages.js";
-import { UserInfo } from "../../shared/messages.js";
+} from "../../../model/data/messages.js";
+import { UserInfo } from "../../../shared/messages.js";
+import { PreferenceMatchOutcome } from "./audience.js";
 
 export const protobufPackage = "webcast.chatroom.model.interact";
 
@@ -37,13 +44,13 @@ export interface BattleGamePlayContent {
   groupChannelId: string;
   teamMember: TeamUser[];
   sourceType: string;
-  inviteType: number;
+  inviteType: BattleInviteType;
 }
 
 export interface BattleGamePlayContentUserInfo {
   userId: string;
   roomId: string;
-  invitationRole: number;
+  invitationRole: BattleInvitationRole;
 }
 
 export interface BattleUserSettings {
@@ -158,8 +165,8 @@ export interface LinkmicDisplayTextPieces {
 
 export interface LinkmicShareRevenueSettingStruct {
   shareRevenueSettingVersionCode: string;
-  linkmicShareRevenueSetting: number;
-  linkmicShareRevenueSettingRatio: number;
+  linkmicShareRevenueSetting: LinkmicShareRevenueSetting;
+  linkmicShareRevenueSettingRatio: LinkmicUserSettingMultiGuestShareRevenueRatio;
   enableSettingRatio: boolean;
 }
 
@@ -169,6 +176,9 @@ export interface OptPairInfo {
   optPairStatus: OptPairStatus;
   optPairType: string;
   teamInfo: TeamInfo[];
+  source: number;
+  playbookId: string;
+  taskDurationSec: string;
 }
 
 export interface RandomMatchContent {
@@ -176,21 +186,22 @@ export interface RandomMatchContent {
   sourceType: string;
   pairedTime: string;
   pairedGroupList: UserGroup[];
-  matchedPreferenceTag: number;
+  matchedPreferenceTag: MatchPreferenceTag;
 }
 
 export interface RandomMatchContentUserInfo {
   userId: string;
   roomId: string;
-  invitationRoleType: number;
+  invitationRoleType: CohostInvitationRoleType;
   avatarThumb: ImageModel | undefined;
   nickname: string;
+  preferenceOutcomes: PreferenceMatchOutcome[];
 }
 
 export interface RivalOptPairLinkmicStatus {
   optPairInfo: OptPairInfo | undefined;
-  playType: number;
-  blockReason: number;
+  playType: LinkmicPlayType;
+  blockReason: RivalExtraInfoInviteBlockReason;
   isInLinkmic: { [key: string]: boolean };
   requestRoomList: string[];
 }
@@ -478,7 +489,7 @@ export const BattleGamePlayContent: MessageFns<BattleGamePlayContent> = {
             break;
           }
 
-          message.inviteType = reader.int32();
+          message.inviteType = reader.int32() as any;
           continue;
         }
       }
@@ -537,7 +548,7 @@ export const BattleGamePlayContentUserInfo: MessageFns<BattleGamePlayContentUser
             break;
           }
 
-          message.invitationRole = reader.int32();
+          message.invitationRole = reader.int32() as any;
           continue;
         }
       }
@@ -1741,7 +1752,7 @@ export const LinkmicShareRevenueSettingStruct: MessageFns<LinkmicShareRevenueSet
             break;
           }
 
-          message.linkmicShareRevenueSetting = reader.int32();
+          message.linkmicShareRevenueSetting = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -1749,7 +1760,7 @@ export const LinkmicShareRevenueSettingStruct: MessageFns<LinkmicShareRevenueSet
             break;
           }
 
-          message.linkmicShareRevenueSettingRatio = reader.int32();
+          message.linkmicShareRevenueSettingRatio = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -1771,7 +1782,16 @@ export const LinkmicShareRevenueSettingStruct: MessageFns<LinkmicShareRevenueSet
 };
 
 function createBaseOptPairInfo(): OptPairInfo {
-  return { mappingId: "0", expectedTimeSec: "0", optPairStatus: 0, optPairType: "0", teamInfo: [] };
+  return {
+    mappingId: "0",
+    expectedTimeSec: "0",
+    optPairStatus: 0,
+    optPairType: "0",
+    teamInfo: [],
+    source: 0,
+    playbookId: "0",
+    taskDurationSec: "0",
+  };
 }
 
 export const OptPairInfo: MessageFns<OptPairInfo> = {
@@ -1790,6 +1810,15 @@ export const OptPairInfo: MessageFns<OptPairInfo> = {
     }
     for (const v of message.teamInfo) {
       TeamInfo.encode(v!, writer.uint32(42).fork()).join();
+    }
+    if (message.source !== 0) {
+      writer.uint32(48).int32(message.source);
+    }
+    if (message.playbookId !== "0") {
+      writer.uint32(56).int64(message.playbookId);
+    }
+    if (message.taskDurationSec !== "0") {
+      writer.uint32(64).int64(message.taskDurationSec);
     }
     return writer;
   },
@@ -1839,6 +1868,30 @@ export const OptPairInfo: MessageFns<OptPairInfo> = {
           }
 
           message.teamInfo.push(TeamInfo.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.source = reader.int32();
+          continue;
+        }
+        case 7: {
+          if (tag !== 56) {
+            break;
+          }
+
+          message.playbookId = reader.int64().toString();
+          continue;
+        }
+        case 8: {
+          if (tag !== 64) {
+            break;
+          }
+
+          message.taskDurationSec = reader.int64().toString();
           continue;
         }
       }
@@ -1919,7 +1972,7 @@ export const RandomMatchContent: MessageFns<RandomMatchContent> = {
             break;
           }
 
-          message.matchedPreferenceTag = reader.int32();
+          message.matchedPreferenceTag = reader.int32() as any;
           continue;
         }
       }
@@ -1933,7 +1986,14 @@ export const RandomMatchContent: MessageFns<RandomMatchContent> = {
 };
 
 function createBaseRandomMatchContentUserInfo(): RandomMatchContentUserInfo {
-  return { userId: "0", roomId: "0", invitationRoleType: 0, avatarThumb: undefined, nickname: "" };
+  return {
+    userId: "0",
+    roomId: "0",
+    invitationRoleType: 0,
+    avatarThumb: undefined,
+    nickname: "",
+    preferenceOutcomes: [],
+  };
 }
 
 export const RandomMatchContentUserInfo: MessageFns<RandomMatchContentUserInfo> = {
@@ -1952,6 +2012,9 @@ export const RandomMatchContentUserInfo: MessageFns<RandomMatchContentUserInfo> 
     }
     if (message.nickname !== "") {
       writer.uint32(42).string(message.nickname);
+    }
+    for (const v of message.preferenceOutcomes) {
+      PreferenceMatchOutcome.encode(v!, writer.uint32(50).fork()).join();
     }
     return writer;
   },
@@ -1984,7 +2047,7 @@ export const RandomMatchContentUserInfo: MessageFns<RandomMatchContentUserInfo> 
             break;
           }
 
-          message.invitationRoleType = reader.int32();
+          message.invitationRoleType = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -2001,6 +2064,14 @@ export const RandomMatchContentUserInfo: MessageFns<RandomMatchContentUserInfo> 
           }
 
           message.nickname = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.preferenceOutcomes.push(PreferenceMatchOutcome.decode(reader, reader.uint32()));
           continue;
         }
       }
@@ -2059,7 +2130,7 @@ export const RivalOptPairLinkmicStatus: MessageFns<RivalOptPairLinkmicStatus> = 
             break;
           }
 
-          message.playType = reader.int32();
+          message.playType = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -2067,7 +2138,7 @@ export const RivalOptPairLinkmicStatus: MessageFns<RivalOptPairLinkmicStatus> = 
             break;
           }
 
-          message.blockReason = reader.int32();
+          message.blockReason = reader.int32() as any;
           continue;
         }
         case 4: {

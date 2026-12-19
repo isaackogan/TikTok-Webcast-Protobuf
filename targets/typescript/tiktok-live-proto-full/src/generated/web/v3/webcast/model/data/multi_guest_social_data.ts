@@ -7,6 +7,7 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { ImageModel } from "../base/messages.js";
+import { User } from "../base/user_2.js";
 
 export const protobufPackage = "webcast.model.data.multi_guest_social_data";
 
@@ -22,6 +23,214 @@ export interface Avatar {
   failedTitle: string;
   failedReason: string;
   isSystem: boolean;
+}
+
+export interface BallPoolAnimation {
+  id: string;
+  turn: BallPoolTurn | undefined;
+  startTime: string;
+  endTime: string;
+  frames: BallPoolFrame | undefined;
+  complete: boolean;
+}
+
+export interface BallPoolBall {
+  no: number;
+  position: BallPoolVec2 | undefined;
+  status: number;
+}
+
+export interface BallPoolCue {
+  position: BallPoolVec2 | undefined;
+  angle: number;
+  status: number;
+  power: number;
+  hitPoint: BallPoolVec2 | undefined;
+}
+
+export interface BallPoolFrame {
+  in: number[];
+  b0: number[];
+  b1: number[];
+  b2: number[];
+  b3: number[];
+  b4: number[];
+  b5: number[];
+  b6: number[];
+  b7: number[];
+  b8: number[];
+  b9: number[];
+  b10: number[];
+  b11: number[];
+  b12: number[];
+  b13: number[];
+  b14: number[];
+  b15: number[];
+  cue: BallPoolCue[];
+}
+
+export interface BallPoolGame {
+  id: string;
+  groups: { [key: string]: number };
+  winnerId: string;
+  reason: string;
+  status: number;
+  startTime: string;
+  endTime: string;
+}
+
+export interface BallPoolGame_GroupsEntry {
+  key: string;
+  value: number;
+}
+
+export interface BallPoolSnapshot {
+  revision: string;
+  balls: BallPoolBall[];
+  cue: BallPoolCue | undefined;
+  turn: BallPoolTurn | undefined;
+  game: BallPoolGame | undefined;
+  users: BallPoolUser[];
+}
+
+export interface BallPoolTurn {
+  no: number;
+  userId: string;
+  status: number;
+  startTime: string;
+  endTime: string;
+  isBreak: boolean;
+}
+
+export interface BallPoolUser {
+  id: string;
+  status: number;
+  awayEndTime: string;
+  timeoutCount: number;
+  userAvatar: string;
+  userNickname: string;
+  user: User | undefined;
+}
+
+export interface BallPoolVec2 {
+  x: number;
+  y: number;
+}
+
+export interface Game3001LudoState {
+  serverTimeMs: string;
+  snapshot: LudoSnapshot | undefined;
+  cycle: LudoCycleState | undefined;
+  rollPreview: LudoRollPreview | undefined;
+}
+
+export interface Game3002BallPoolState {
+  serverTimeMs: string;
+  snapshot: BallPoolSnapshot | undefined;
+  animations: BallPoolAnimation[];
+  gameSessionId: string;
+}
+
+export interface LudoCycleCapturedPiece {
+  userId: string;
+  pieceId: number;
+  fromPosition: LudoPosition | undefined;
+}
+
+export interface LudoCycleMove {
+  actionSeq: string;
+  pieceId: number;
+  fromPosition: LudoPosition | undefined;
+  capturedPieces: LudoCycleCapturedPiece[];
+  startedAtMs: string;
+  endsAtMs: string;
+}
+
+export interface LudoCycleRoll {
+  actionSeq: string;
+  diceValue: number;
+  startedAtMs: string;
+  endsAtMs: string;
+}
+
+export interface LudoCycleState {
+  cycleStartActionSeq: string;
+  actorUserId: string;
+  resolved: boolean;
+  roll: LudoCycleRoll | undefined;
+  move: LudoCycleMove | undefined;
+}
+
+export interface LudoOperationState {
+  actionSeq: string;
+  phase: number;
+  availableAtMs: string;
+  deadlineMs: string;
+  pendingMove: LudoPendingMove | undefined;
+}
+
+export interface LudoPendingMove {
+  diceValue: number;
+  legalPieceIds: number[];
+}
+
+export interface LudoPiece {
+  pieceId: number;
+  position: LudoPosition | undefined;
+  positionRevision: string;
+}
+
+export interface LudoPlayerState {
+  userId: string;
+  seatId: number;
+  color: number;
+  presence: number;
+  controlMode: number;
+  progress: number;
+  rank: number;
+  pieces: LudoPiece[];
+  user: User | undefined;
+  controlEpoch: string;
+}
+
+export interface LudoPosition {
+  zone: number;
+  index: number;
+}
+
+export interface LudoRollPreview {
+  gameSessionId: string;
+  actionSeq: string;
+  nextDiceValue: number;
+  controlEpoch: string;
+}
+
+export interface LudoSessionState {
+  hostUserId: string;
+  status: number;
+  endReason: number;
+  rulesVersion: string;
+  turnOrder: string[];
+}
+
+export interface LudoSnapshot {
+  roomId: string;
+  gameSessionId: string;
+  revision: string;
+  session: LudoSessionState | undefined;
+  players: LudoPlayerState[];
+  turn: LudoTurnState | undefined;
+  view: LudoViewConfig | undefined;
+}
+
+export interface LudoTurnState {
+  userId: string;
+  consecutiveSixes: number;
+  operation: LudoOperationState | undefined;
+}
+
+export interface LudoViewConfig {
+  referenceUserId: string;
 }
 
 export interface Video {
@@ -179,6 +388,2381 @@ export const Avatar: MessageFns<Avatar> = {
           }
 
           message.isSystem = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBallPoolAnimation(): BallPoolAnimation {
+  return { id: "", turn: undefined, startTime: "0", endTime: "0", frames: undefined, complete: false };
+}
+
+export const BallPoolAnimation: MessageFns<BallPoolAnimation> = {
+  encode(message: BallPoolAnimation, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== "") {
+      writer.uint32(10).string(message.id);
+    }
+    if (message.turn !== undefined) {
+      BallPoolTurn.encode(message.turn, writer.uint32(18).fork()).join();
+    }
+    if (message.startTime !== "0") {
+      writer.uint32(24).int64(message.startTime);
+    }
+    if (message.endTime !== "0") {
+      writer.uint32(32).int64(message.endTime);
+    }
+    if (message.frames !== undefined) {
+      BallPoolFrame.encode(message.frames, writer.uint32(42).fork()).join();
+    }
+    if (message.complete !== false) {
+      writer.uint32(48).bool(message.complete);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BallPoolAnimation {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBallPoolAnimation();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.id = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.turn = BallPoolTurn.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.startTime = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.endTime = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.frames = BallPoolFrame.decode(reader, reader.uint32());
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.complete = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBallPoolBall(): BallPoolBall {
+  return { no: 0, position: undefined, status: 0 };
+}
+
+export const BallPoolBall: MessageFns<BallPoolBall> = {
+  encode(message: BallPoolBall, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.no !== 0) {
+      writer.uint32(8).int32(message.no);
+    }
+    if (message.position !== undefined) {
+      BallPoolVec2.encode(message.position, writer.uint32(18).fork()).join();
+    }
+    if (message.status !== 0) {
+      writer.uint32(24).int32(message.status);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BallPoolBall {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBallPoolBall();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.no = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.position = BallPoolVec2.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.status = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBallPoolCue(): BallPoolCue {
+  return { position: undefined, angle: 0, status: 0, power: 0, hitPoint: undefined };
+}
+
+export const BallPoolCue: MessageFns<BallPoolCue> = {
+  encode(message: BallPoolCue, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.position !== undefined) {
+      BallPoolVec2.encode(message.position, writer.uint32(10).fork()).join();
+    }
+    if (message.angle !== 0) {
+      writer.uint32(17).double(message.angle);
+    }
+    if (message.status !== 0) {
+      writer.uint32(24).int32(message.status);
+    }
+    if (message.power !== 0) {
+      writer.uint32(33).double(message.power);
+    }
+    if (message.hitPoint !== undefined) {
+      BallPoolVec2.encode(message.hitPoint, writer.uint32(42).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BallPoolCue {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBallPoolCue();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.position = BallPoolVec2.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 17) {
+            break;
+          }
+
+          message.angle = reader.double();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.status = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 33) {
+            break;
+          }
+
+          message.power = reader.double();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.hitPoint = BallPoolVec2.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBallPoolFrame(): BallPoolFrame {
+  return {
+    in: [],
+    b0: [],
+    b1: [],
+    b2: [],
+    b3: [],
+    b4: [],
+    b5: [],
+    b6: [],
+    b7: [],
+    b8: [],
+    b9: [],
+    b10: [],
+    b11: [],
+    b12: [],
+    b13: [],
+    b14: [],
+    b15: [],
+    cue: [],
+  };
+}
+
+export const BallPoolFrame: MessageFns<BallPoolFrame> = {
+  encode(message: BallPoolFrame, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    writer.uint32(18).fork();
+    for (const v of message.in) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(26).fork();
+    for (const v of message.b0) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(34).fork();
+    for (const v of message.b1) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(42).fork();
+    for (const v of message.b2) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(50).fork();
+    for (const v of message.b3) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(58).fork();
+    for (const v of message.b4) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(66).fork();
+    for (const v of message.b5) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(74).fork();
+    for (const v of message.b6) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(82).fork();
+    for (const v of message.b7) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(90).fork();
+    for (const v of message.b8) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(98).fork();
+    for (const v of message.b9) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(106).fork();
+    for (const v of message.b10) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(114).fork();
+    for (const v of message.b11) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(122).fork();
+    for (const v of message.b12) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(130).fork();
+    for (const v of message.b13) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(138).fork();
+    for (const v of message.b14) {
+      writer.int32(v);
+    }
+    writer.join();
+    writer.uint32(146).fork();
+    for (const v of message.b15) {
+      writer.int32(v);
+    }
+    writer.join();
+    for (const v of message.cue) {
+      BallPoolCue.encode(v!, writer.uint32(154).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BallPoolFrame {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBallPoolFrame();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 2: {
+          if (tag === 16) {
+            message.in.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 18) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.in.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 3: {
+          if (tag === 24) {
+            message.b0.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 26) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b0.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 4: {
+          if (tag === 32) {
+            message.b1.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 34) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b1.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 5: {
+          if (tag === 40) {
+            message.b2.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 42) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b2.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 6: {
+          if (tag === 48) {
+            message.b3.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 50) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b3.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 7: {
+          if (tag === 56) {
+            message.b4.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 58) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b4.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 8: {
+          if (tag === 64) {
+            message.b5.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 66) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b5.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 9: {
+          if (tag === 72) {
+            message.b6.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 74) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b6.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 10: {
+          if (tag === 80) {
+            message.b7.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 82) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b7.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 11: {
+          if (tag === 88) {
+            message.b8.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 90) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b8.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 12: {
+          if (tag === 96) {
+            message.b9.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 98) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b9.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 13: {
+          if (tag === 104) {
+            message.b10.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 106) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b10.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 14: {
+          if (tag === 112) {
+            message.b11.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 114) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b11.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 15: {
+          if (tag === 120) {
+            message.b12.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 122) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b12.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 16: {
+          if (tag === 128) {
+            message.b13.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 130) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b13.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 17: {
+          if (tag === 136) {
+            message.b14.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 138) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b14.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 18: {
+          if (tag === 144) {
+            message.b15.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 146) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.b15.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 19: {
+          if (tag !== 154) {
+            break;
+          }
+
+          message.cue.push(BallPoolCue.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBallPoolGame(): BallPoolGame {
+  return { id: "", groups: {}, winnerId: "0", reason: "", status: 0, startTime: "0", endTime: "0" };
+}
+
+export const BallPoolGame: MessageFns<BallPoolGame> = {
+  encode(message: BallPoolGame, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== "") {
+      writer.uint32(10).string(message.id);
+    }
+    globalThis.Object.entries(message.groups).forEach(([key, value]: [string, number]) => {
+      BallPoolGame_GroupsEntry.encode({ key: key as any, value }, writer.uint32(18).fork()).join();
+    });
+    if (message.winnerId !== "0") {
+      writer.uint32(24).int64(message.winnerId);
+    }
+    if (message.reason !== "") {
+      writer.uint32(34).string(message.reason);
+    }
+    if (message.status !== 0) {
+      writer.uint32(40).int32(message.status);
+    }
+    if (message.startTime !== "0") {
+      writer.uint32(48).int64(message.startTime);
+    }
+    if (message.endTime !== "0") {
+      writer.uint32(56).int64(message.endTime);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BallPoolGame {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBallPoolGame();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.id = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          const entry2 = BallPoolGame_GroupsEntry.decode(reader, reader.uint32());
+          if (entry2.value !== undefined) {
+            message.groups[entry2.key] = entry2.value;
+          }
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.winnerId = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.reason = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.status = reader.int32();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.startTime = reader.int64().toString();
+          continue;
+        }
+        case 7: {
+          if (tag !== 56) {
+            break;
+          }
+
+          message.endTime = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBallPoolGame_GroupsEntry(): BallPoolGame_GroupsEntry {
+  return { key: "", value: 0 };
+}
+
+export const BallPoolGame_GroupsEntry: MessageFns<BallPoolGame_GroupsEntry> = {
+  encode(message: BallPoolGame_GroupsEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    if (message.value !== 0) {
+      writer.uint32(16).int32(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BallPoolGame_GroupsEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBallPoolGame_GroupsEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.key = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.value = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBallPoolSnapshot(): BallPoolSnapshot {
+  return { revision: "0", balls: [], cue: undefined, turn: undefined, game: undefined, users: [] };
+}
+
+export const BallPoolSnapshot: MessageFns<BallPoolSnapshot> = {
+  encode(message: BallPoolSnapshot, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.revision !== "0") {
+      writer.uint32(8).int64(message.revision);
+    }
+    for (const v of message.balls) {
+      BallPoolBall.encode(v!, writer.uint32(18).fork()).join();
+    }
+    if (message.cue !== undefined) {
+      BallPoolCue.encode(message.cue, writer.uint32(26).fork()).join();
+    }
+    if (message.turn !== undefined) {
+      BallPoolTurn.encode(message.turn, writer.uint32(34).fork()).join();
+    }
+    if (message.game !== undefined) {
+      BallPoolGame.encode(message.game, writer.uint32(42).fork()).join();
+    }
+    for (const v of message.users) {
+      BallPoolUser.encode(v!, writer.uint32(50).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BallPoolSnapshot {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBallPoolSnapshot();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.revision = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.balls.push(BallPoolBall.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.cue = BallPoolCue.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.turn = BallPoolTurn.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.game = BallPoolGame.decode(reader, reader.uint32());
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.users.push(BallPoolUser.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBallPoolTurn(): BallPoolTurn {
+  return { no: 0, userId: "0", status: 0, startTime: "0", endTime: "0", isBreak: false };
+}
+
+export const BallPoolTurn: MessageFns<BallPoolTurn> = {
+  encode(message: BallPoolTurn, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.no !== 0) {
+      writer.uint32(8).int32(message.no);
+    }
+    if (message.userId !== "0") {
+      writer.uint32(16).int64(message.userId);
+    }
+    if (message.status !== 0) {
+      writer.uint32(24).int32(message.status);
+    }
+    if (message.startTime !== "0") {
+      writer.uint32(32).int64(message.startTime);
+    }
+    if (message.endTime !== "0") {
+      writer.uint32(40).int64(message.endTime);
+    }
+    if (message.isBreak !== false) {
+      writer.uint32(48).bool(message.isBreak);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BallPoolTurn {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBallPoolTurn();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.no = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.userId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.status = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.startTime = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.endTime = reader.int64().toString();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.isBreak = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBallPoolUser(): BallPoolUser {
+  return { id: "0", status: 0, awayEndTime: "0", timeoutCount: 0, userAvatar: "", userNickname: "", user: undefined };
+}
+
+export const BallPoolUser: MessageFns<BallPoolUser> = {
+  encode(message: BallPoolUser, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== "0") {
+      writer.uint32(8).int64(message.id);
+    }
+    if (message.status !== 0) {
+      writer.uint32(16).int32(message.status);
+    }
+    if (message.awayEndTime !== "0") {
+      writer.uint32(24).int64(message.awayEndTime);
+    }
+    if (message.timeoutCount !== 0) {
+      writer.uint32(32).int32(message.timeoutCount);
+    }
+    if (message.userAvatar !== "") {
+      writer.uint32(42).string(message.userAvatar);
+    }
+    if (message.userNickname !== "") {
+      writer.uint32(50).string(message.userNickname);
+    }
+    if (message.user !== undefined) {
+      User.encode(message.user, writer.uint32(74).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BallPoolUser {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBallPoolUser();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.id = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.status = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.awayEndTime = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.timeoutCount = reader.int32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.userAvatar = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.userNickname = reader.string();
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.user = User.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBallPoolVec2(): BallPoolVec2 {
+  return { x: 0, y: 0 };
+}
+
+export const BallPoolVec2: MessageFns<BallPoolVec2> = {
+  encode(message: BallPoolVec2, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.x !== 0) {
+      writer.uint32(9).double(message.x);
+    }
+    if (message.y !== 0) {
+      writer.uint32(17).double(message.y);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BallPoolVec2 {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBallPoolVec2();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 9) {
+            break;
+          }
+
+          message.x = reader.double();
+          continue;
+        }
+        case 2: {
+          if (tag !== 17) {
+            break;
+          }
+
+          message.y = reader.double();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGame3001LudoState(): Game3001LudoState {
+  return { serverTimeMs: "0", snapshot: undefined, cycle: undefined, rollPreview: undefined };
+}
+
+export const Game3001LudoState: MessageFns<Game3001LudoState> = {
+  encode(message: Game3001LudoState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.serverTimeMs !== "0") {
+      writer.uint32(8).int64(message.serverTimeMs);
+    }
+    if (message.snapshot !== undefined) {
+      LudoSnapshot.encode(message.snapshot, writer.uint32(18).fork()).join();
+    }
+    if (message.cycle !== undefined) {
+      LudoCycleState.encode(message.cycle, writer.uint32(26).fork()).join();
+    }
+    if (message.rollPreview !== undefined) {
+      LudoRollPreview.encode(message.rollPreview, writer.uint32(34).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Game3001LudoState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGame3001LudoState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.serverTimeMs = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.snapshot = LudoSnapshot.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.cycle = LudoCycleState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.rollPreview = LudoRollPreview.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGame3002BallPoolState(): Game3002BallPoolState {
+  return { serverTimeMs: "0", snapshot: undefined, animations: [], gameSessionId: "0" };
+}
+
+export const Game3002BallPoolState: MessageFns<Game3002BallPoolState> = {
+  encode(message: Game3002BallPoolState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.serverTimeMs !== "0") {
+      writer.uint32(8).int64(message.serverTimeMs);
+    }
+    if (message.snapshot !== undefined) {
+      BallPoolSnapshot.encode(message.snapshot, writer.uint32(18).fork()).join();
+    }
+    for (const v of message.animations) {
+      BallPoolAnimation.encode(v!, writer.uint32(26).fork()).join();
+    }
+    if (message.gameSessionId !== "0") {
+      writer.uint32(32).int64(message.gameSessionId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Game3002BallPoolState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGame3002BallPoolState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.serverTimeMs = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.snapshot = BallPoolSnapshot.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.animations.push(BallPoolAnimation.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.gameSessionId = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoCycleCapturedPiece(): LudoCycleCapturedPiece {
+  return { userId: "0", pieceId: 0, fromPosition: undefined };
+}
+
+export const LudoCycleCapturedPiece: MessageFns<LudoCycleCapturedPiece> = {
+  encode(message: LudoCycleCapturedPiece, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.userId !== "0") {
+      writer.uint32(8).int64(message.userId);
+    }
+    if (message.pieceId !== 0) {
+      writer.uint32(16).int32(message.pieceId);
+    }
+    if (message.fromPosition !== undefined) {
+      LudoPosition.encode(message.fromPosition, writer.uint32(26).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoCycleCapturedPiece {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoCycleCapturedPiece();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.userId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.pieceId = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.fromPosition = LudoPosition.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoCycleMove(): LudoCycleMove {
+  return { actionSeq: "0", pieceId: 0, fromPosition: undefined, capturedPieces: [], startedAtMs: "0", endsAtMs: "0" };
+}
+
+export const LudoCycleMove: MessageFns<LudoCycleMove> = {
+  encode(message: LudoCycleMove, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.actionSeq !== "0") {
+      writer.uint32(8).int64(message.actionSeq);
+    }
+    if (message.pieceId !== 0) {
+      writer.uint32(16).int32(message.pieceId);
+    }
+    if (message.fromPosition !== undefined) {
+      LudoPosition.encode(message.fromPosition, writer.uint32(26).fork()).join();
+    }
+    for (const v of message.capturedPieces) {
+      LudoCycleCapturedPiece.encode(v!, writer.uint32(34).fork()).join();
+    }
+    if (message.startedAtMs !== "0") {
+      writer.uint32(40).int64(message.startedAtMs);
+    }
+    if (message.endsAtMs !== "0") {
+      writer.uint32(48).int64(message.endsAtMs);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoCycleMove {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoCycleMove();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.actionSeq = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.pieceId = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.fromPosition = LudoPosition.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.capturedPieces.push(LudoCycleCapturedPiece.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.startedAtMs = reader.int64().toString();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.endsAtMs = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoCycleRoll(): LudoCycleRoll {
+  return { actionSeq: "0", diceValue: 0, startedAtMs: "0", endsAtMs: "0" };
+}
+
+export const LudoCycleRoll: MessageFns<LudoCycleRoll> = {
+  encode(message: LudoCycleRoll, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.actionSeq !== "0") {
+      writer.uint32(8).int64(message.actionSeq);
+    }
+    if (message.diceValue !== 0) {
+      writer.uint32(16).int32(message.diceValue);
+    }
+    if (message.startedAtMs !== "0") {
+      writer.uint32(24).int64(message.startedAtMs);
+    }
+    if (message.endsAtMs !== "0") {
+      writer.uint32(32).int64(message.endsAtMs);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoCycleRoll {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoCycleRoll();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.actionSeq = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.diceValue = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.startedAtMs = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.endsAtMs = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoCycleState(): LudoCycleState {
+  return { cycleStartActionSeq: "0", actorUserId: "0", resolved: false, roll: undefined, move: undefined };
+}
+
+export const LudoCycleState: MessageFns<LudoCycleState> = {
+  encode(message: LudoCycleState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.cycleStartActionSeq !== "0") {
+      writer.uint32(8).int64(message.cycleStartActionSeq);
+    }
+    if (message.actorUserId !== "0") {
+      writer.uint32(16).int64(message.actorUserId);
+    }
+    if (message.resolved !== false) {
+      writer.uint32(24).bool(message.resolved);
+    }
+    if (message.roll !== undefined) {
+      LudoCycleRoll.encode(message.roll, writer.uint32(34).fork()).join();
+    }
+    if (message.move !== undefined) {
+      LudoCycleMove.encode(message.move, writer.uint32(42).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoCycleState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoCycleState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.cycleStartActionSeq = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.actorUserId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.resolved = reader.bool();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.roll = LudoCycleRoll.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.move = LudoCycleMove.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoOperationState(): LudoOperationState {
+  return { actionSeq: "0", phase: 0, availableAtMs: "0", deadlineMs: "0", pendingMove: undefined };
+}
+
+export const LudoOperationState: MessageFns<LudoOperationState> = {
+  encode(message: LudoOperationState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.actionSeq !== "0") {
+      writer.uint32(8).int64(message.actionSeq);
+    }
+    if (message.phase !== 0) {
+      writer.uint32(16).int32(message.phase);
+    }
+    if (message.availableAtMs !== "0") {
+      writer.uint32(24).int64(message.availableAtMs);
+    }
+    if (message.deadlineMs !== "0") {
+      writer.uint32(32).int64(message.deadlineMs);
+    }
+    if (message.pendingMove !== undefined) {
+      LudoPendingMove.encode(message.pendingMove, writer.uint32(42).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoOperationState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoOperationState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.actionSeq = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.phase = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.availableAtMs = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.deadlineMs = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.pendingMove = LudoPendingMove.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoPendingMove(): LudoPendingMove {
+  return { diceValue: 0, legalPieceIds: [] };
+}
+
+export const LudoPendingMove: MessageFns<LudoPendingMove> = {
+  encode(message: LudoPendingMove, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.diceValue !== 0) {
+      writer.uint32(8).int32(message.diceValue);
+    }
+    writer.uint32(18).fork();
+    for (const v of message.legalPieceIds) {
+      writer.int32(v);
+    }
+    writer.join();
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoPendingMove {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoPendingMove();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.diceValue = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag === 16) {
+            message.legalPieceIds.push(reader.int32());
+
+            continue;
+          }
+
+          if (tag === 18) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.legalPieceIds.push(reader.int32());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoPiece(): LudoPiece {
+  return { pieceId: 0, position: undefined, positionRevision: "0" };
+}
+
+export const LudoPiece: MessageFns<LudoPiece> = {
+  encode(message: LudoPiece, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.pieceId !== 0) {
+      writer.uint32(8).int32(message.pieceId);
+    }
+    if (message.position !== undefined) {
+      LudoPosition.encode(message.position, writer.uint32(18).fork()).join();
+    }
+    if (message.positionRevision !== "0") {
+      writer.uint32(24).int64(message.positionRevision);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoPiece {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoPiece();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.pieceId = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.position = LudoPosition.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.positionRevision = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoPlayerState(): LudoPlayerState {
+  return {
+    userId: "0",
+    seatId: 0,
+    color: 0,
+    presence: 0,
+    controlMode: 0,
+    progress: 0,
+    rank: 0,
+    pieces: [],
+    user: undefined,
+    controlEpoch: "0",
+  };
+}
+
+export const LudoPlayerState: MessageFns<LudoPlayerState> = {
+  encode(message: LudoPlayerState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.userId !== "0") {
+      writer.uint32(8).int64(message.userId);
+    }
+    if (message.seatId !== 0) {
+      writer.uint32(16).int32(message.seatId);
+    }
+    if (message.color !== 0) {
+      writer.uint32(24).int32(message.color);
+    }
+    if (message.presence !== 0) {
+      writer.uint32(32).int32(message.presence);
+    }
+    if (message.controlMode !== 0) {
+      writer.uint32(40).int32(message.controlMode);
+    }
+    if (message.progress !== 0) {
+      writer.uint32(48).int32(message.progress);
+    }
+    if (message.rank !== 0) {
+      writer.uint32(56).int32(message.rank);
+    }
+    for (const v of message.pieces) {
+      LudoPiece.encode(v!, writer.uint32(66).fork()).join();
+    }
+    if (message.user !== undefined) {
+      User.encode(message.user, writer.uint32(74).fork()).join();
+    }
+    if (message.controlEpoch !== "0") {
+      writer.uint32(80).int64(message.controlEpoch);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoPlayerState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoPlayerState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.userId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.seatId = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.color = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.presence = reader.int32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.controlMode = reader.int32();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.progress = reader.int32();
+          continue;
+        }
+        case 7: {
+          if (tag !== 56) {
+            break;
+          }
+
+          message.rank = reader.int32();
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.pieces.push(LudoPiece.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.user = User.decode(reader, reader.uint32());
+          continue;
+        }
+        case 10: {
+          if (tag !== 80) {
+            break;
+          }
+
+          message.controlEpoch = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoPosition(): LudoPosition {
+  return { zone: 0, index: 0 };
+}
+
+export const LudoPosition: MessageFns<LudoPosition> = {
+  encode(message: LudoPosition, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.zone !== 0) {
+      writer.uint32(8).int32(message.zone);
+    }
+    if (message.index !== 0) {
+      writer.uint32(16).int32(message.index);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoPosition {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoPosition();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.zone = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.index = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoRollPreview(): LudoRollPreview {
+  return { gameSessionId: "0", actionSeq: "0", nextDiceValue: 0, controlEpoch: "0" };
+}
+
+export const LudoRollPreview: MessageFns<LudoRollPreview> = {
+  encode(message: LudoRollPreview, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.gameSessionId !== "0") {
+      writer.uint32(8).int64(message.gameSessionId);
+    }
+    if (message.actionSeq !== "0") {
+      writer.uint32(16).int64(message.actionSeq);
+    }
+    if (message.nextDiceValue !== 0) {
+      writer.uint32(24).int32(message.nextDiceValue);
+    }
+    if (message.controlEpoch !== "0") {
+      writer.uint32(32).int64(message.controlEpoch);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoRollPreview {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoRollPreview();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.gameSessionId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.actionSeq = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.nextDiceValue = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.controlEpoch = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoSessionState(): LudoSessionState {
+  return { hostUserId: "0", status: 0, endReason: 0, rulesVersion: "", turnOrder: [] };
+}
+
+export const LudoSessionState: MessageFns<LudoSessionState> = {
+  encode(message: LudoSessionState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.hostUserId !== "0") {
+      writer.uint32(8).int64(message.hostUserId);
+    }
+    if (message.status !== 0) {
+      writer.uint32(16).int32(message.status);
+    }
+    if (message.endReason !== 0) {
+      writer.uint32(24).int32(message.endReason);
+    }
+    if (message.rulesVersion !== "") {
+      writer.uint32(34).string(message.rulesVersion);
+    }
+    writer.uint32(42).fork();
+    for (const v of message.turnOrder) {
+      writer.int64(v);
+    }
+    writer.join();
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoSessionState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoSessionState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.hostUserId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.status = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.endReason = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.rulesVersion = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag === 40) {
+            message.turnOrder.push(reader.int64().toString());
+
+            continue;
+          }
+
+          if (tag === 42) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.turnOrder.push(reader.int64().toString());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoSnapshot(): LudoSnapshot {
+  return {
+    roomId: "0",
+    gameSessionId: "0",
+    revision: "0",
+    session: undefined,
+    players: [],
+    turn: undefined,
+    view: undefined,
+  };
+}
+
+export const LudoSnapshot: MessageFns<LudoSnapshot> = {
+  encode(message: LudoSnapshot, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.roomId !== "0") {
+      writer.uint32(8).int64(message.roomId);
+    }
+    if (message.gameSessionId !== "0") {
+      writer.uint32(16).int64(message.gameSessionId);
+    }
+    if (message.revision !== "0") {
+      writer.uint32(24).int64(message.revision);
+    }
+    if (message.session !== undefined) {
+      LudoSessionState.encode(message.session, writer.uint32(34).fork()).join();
+    }
+    for (const v of message.players) {
+      LudoPlayerState.encode(v!, writer.uint32(42).fork()).join();
+    }
+    if (message.turn !== undefined) {
+      LudoTurnState.encode(message.turn, writer.uint32(50).fork()).join();
+    }
+    if (message.view !== undefined) {
+      LudoViewConfig.encode(message.view, writer.uint32(58).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoSnapshot {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoSnapshot();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.roomId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.gameSessionId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.revision = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.session = LudoSessionState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.players.push(LudoPlayerState.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.turn = LudoTurnState.decode(reader, reader.uint32());
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.view = LudoViewConfig.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoTurnState(): LudoTurnState {
+  return { userId: "0", consecutiveSixes: 0, operation: undefined };
+}
+
+export const LudoTurnState: MessageFns<LudoTurnState> = {
+  encode(message: LudoTurnState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.userId !== "0") {
+      writer.uint32(8).int64(message.userId);
+    }
+    if (message.consecutiveSixes !== 0) {
+      writer.uint32(16).int32(message.consecutiveSixes);
+    }
+    if (message.operation !== undefined) {
+      LudoOperationState.encode(message.operation, writer.uint32(26).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoTurnState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoTurnState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.userId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.consecutiveSixes = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.operation = LudoOperationState.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseLudoViewConfig(): LudoViewConfig {
+  return { referenceUserId: "0" };
+}
+
+export const LudoViewConfig: MessageFns<LudoViewConfig> = {
+  encode(message: LudoViewConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.referenceUserId !== "0") {
+      writer.uint32(8).int64(message.referenceUserId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): LudoViewConfig {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseLudoViewConfig();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.referenceUserId = reader.int64().toString();
           continue;
         }
       }

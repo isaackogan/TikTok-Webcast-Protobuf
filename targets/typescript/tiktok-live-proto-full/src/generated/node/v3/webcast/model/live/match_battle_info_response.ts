@@ -6,7 +6,7 @@
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { GiftGalleryBadgeInfo } from "../../chatroom/model/interact_messages.js";
+import { GiftGalleryBadgeInfo } from "../../chatroom/model/interact/messages.js";
 import { BattleDisplayConfig, BattleResult, BattleUserArmies } from "../message/battle.js";
 import { BattleSetting } from "../message/battle_setting.js";
 import {
@@ -20,12 +20,15 @@ import {
   BattleTeamUserArmies,
   BattleTruthOrDare,
   BattleUserInfo,
+  ChallengeInfo,
   EffectingCard,
   EnigmaBattleExtraInfo,
   EnigmaBattleSetting,
   HighScoreControlCfg,
   IceShowdownInfo,
   LeagueScoreInfo,
+  MatchProgressBarEffectInfo,
+  MatchProgressBarGiftEffect,
   MatchThemeDisplayResource,
   TeamMatchCampaign,
   VirtualTicketEnvelopeInfoList,
@@ -65,6 +68,9 @@ export interface BattleInfoResponse {
   matchThemeDisplayResource: MatchThemeDisplayResource | undefined;
   teamVirtualTicketEnvelopes: { [key: string]: VirtualTicketEnvelopeInfoList };
   abTestSetting: BattleABTestSetting[];
+  matchProgressBarEffectInfo: MatchProgressBarEffectInfo | undefined;
+  progressBarGiftEffect: MatchProgressBarGiftEffect | undefined;
+  challengeInfo: ChallengeInfo | undefined;
 }
 
 export interface BattleInfoResponse_ArmiesEntry {
@@ -165,6 +171,9 @@ function createBaseBattleInfoResponse(): BattleInfoResponse {
     matchThemeDisplayResource: undefined,
     teamVirtualTicketEnvelopes: {},
     abTestSetting: [],
+    matchProgressBarEffectInfo: undefined,
+    progressBarGiftEffect: undefined,
+    challengeInfo: undefined,
   };
 }
 
@@ -265,6 +274,15 @@ export const BattleInfoResponse: MessageFns<BattleInfoResponse> = {
     );
     for (const v of message.abTestSetting) {
       BattleABTestSetting.encode(v!, writer.uint32(258).fork()).join();
+    }
+    if (message.matchProgressBarEffectInfo !== undefined) {
+      MatchProgressBarEffectInfo.encode(message.matchProgressBarEffectInfo, writer.uint32(266).fork()).join();
+    }
+    if (message.progressBarGiftEffect !== undefined) {
+      MatchProgressBarGiftEffect.encode(message.progressBarGiftEffect, writer.uint32(274).fork()).join();
+    }
+    if (message.challengeInfo !== undefined) {
+      ChallengeInfo.encode(message.challengeInfo, writer.uint32(282).fork()).join();
     }
     return writer;
   },
@@ -561,6 +579,30 @@ export const BattleInfoResponse: MessageFns<BattleInfoResponse> = {
           }
 
           message.abTestSetting.push(BattleABTestSetting.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 33: {
+          if (tag !== 266) {
+            break;
+          }
+
+          message.matchProgressBarEffectInfo = MatchProgressBarEffectInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 34: {
+          if (tag !== 274) {
+            break;
+          }
+
+          message.progressBarGiftEffect = MatchProgressBarGiftEffect.decode(reader, reader.uint32());
+          continue;
+        }
+        case 35: {
+          if (tag !== 282) {
+            break;
+          }
+
+          message.challengeInfo = ChallengeInfo.decode(reader, reader.uint32());
           continue;
         }
       }

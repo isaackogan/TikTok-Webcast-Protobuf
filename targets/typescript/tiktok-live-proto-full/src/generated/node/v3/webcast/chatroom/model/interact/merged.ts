@@ -2,23 +2,29 @@
 // versions:
 //   protoc-gen-ts_proto  v2.11.6
 //   protoc               v5.27.5
-// source: webcast/chatroom/model/interact_messages_rival_linkmic_status.proto
+// source: webcast/chatroom/model/interact/merged.proto
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { LinkerInfo, ReserveInfo } from "../interact_model.js";
-import { OptPairInfo } from "./interact_messages.js";
+import {
+  CohostLayoutMode,
+  DetailBlockReason,
+  LinkmicPlayType,
+  RivalExtraInfoInviteBlockReason,
+} from "../../../model/data/messages.js";
+import { LinkerInfo, ReserveInfo } from "../../interact_model.js";
+import { OptPairInfo } from "./messages.js";
 
 export const protobufPackage = "webcast.chatroom.model.interact";
 
 export interface RivalLinkmicStatus {
-  playType: number;
-  blockReason: number;
+  playType: LinkmicPlayType;
+  blockReason: RivalExtraInfoInviteBlockReason;
   linkerInfo: LinkerInfo | undefined;
   reserveInfo: ReserveInfo | undefined;
-  detailBlockReason: number;
+  detailBlockReason: DetailBlockReason;
   optPairInfo: OptPairInfo | undefined;
-  cohostLayoutMode: number;
+  cohostLayoutMode: CohostLayoutMode;
 }
 
 function createBaseRivalLinkmicStatus(): RivalLinkmicStatus {
@@ -71,7 +77,7 @@ export const RivalLinkmicStatus: MessageFns<RivalLinkmicStatus> = {
             break;
           }
 
-          message.playType = reader.int32();
+          message.playType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -79,7 +85,7 @@ export const RivalLinkmicStatus: MessageFns<RivalLinkmicStatus> = {
             break;
           }
 
-          message.blockReason = reader.int32();
+          message.blockReason = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -103,7 +109,7 @@ export const RivalLinkmicStatus: MessageFns<RivalLinkmicStatus> = {
             break;
           }
 
-          message.detailBlockReason = reader.int32();
+          message.detailBlockReason = reader.int32() as any;
           continue;
         }
         case 6: {
@@ -119,7 +125,7 @@ export const RivalLinkmicStatus: MessageFns<RivalLinkmicStatus> = {
             break;
           }
 
-          message.cohostLayoutMode = reader.int32();
+          message.cohostLayoutMode = reader.int32() as any;
           continue;
         }
       }

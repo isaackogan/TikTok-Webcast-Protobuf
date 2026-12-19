@@ -7,16 +7,27 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { VideoMetaInfo } from "../replay_proto.js";
+import { EmoteListResult } from "../shared/merged.js";
 import { CommonMessageData } from "../shared/message.js";
-import { EmoteListResult } from "../shared/messages.js";
 import {
   ApplyConnectType,
   ApplyLimitType,
+  AutocutType,
+  EncodeStatus,
+  FragmentTypeNew,
+  GamecpAttrTouchPoint,
+  GameHighlightType,
+  GameTaskStatus,
+  GoalRewardFinishStatus,
+  GoalRewardSource,
   GuessPinType,
   GuessStatus,
+  LiveFragmentPostByScene,
+  LiveGoalRewardAuditStatus,
   PlayTogetherRelationTag,
   PlayTogetherStatus,
   PlayTogetherTemplateType,
+  RewardStatus,
 } from "./data/messages.js";
 import { LiveStreamGoalContributor } from "./gift/model.js";
 import { Text } from "./message/common.js";
@@ -33,9 +44,9 @@ export interface AutocutLogInfo {
 export interface AutocutRelationInfo {
   templateUniqueId: string;
   templateType: string;
-  autocutType: number;
+  autocutType: AutocutType;
   publishPageTitle: string;
-  originFragmentType: number;
+  originFragmentType: FragmentTypeNew;
   originFragmentSubType: string;
 }
 
@@ -61,6 +72,14 @@ export interface DropsRoomInfo {
 export interface EsportsParticipantDynamicScore {
   key: string;
   value: string;
+}
+
+export interface GameAttrReportThreshold {
+  attrTouchPoint: GamecpAttrTouchPoint;
+  viewThresholdDuration: number;
+  clickThresholdDuration: number;
+  enableViewReport: boolean;
+  enableClickReport: boolean;
 }
 
 export interface GameEmoteConfig {
@@ -100,17 +119,18 @@ export interface GameLiveFragment {
   isEdit: number;
   spriteList: Sprite[];
   mp4VideoMetaInfo: VideoMetaInfo | undefined;
-  encodeStatus: number;
+  encodeStatus: EncodeStatus;
   isMuted: boolean;
   showInfo: LiveFragmentShowInfo | undefined;
   replayRelativeTime: string;
   autocutRelationInfo: AutocutRelationInfo | undefined;
   roomStarLiveTimestsamp: string;
   autocutLogInfo: AutocutLogInfo | undefined;
-  gameHighlightType: number;
-  postByScene: number;
+  gameHighlightType: GameHighlightType;
+  postByScene: LiveFragmentPostByScene;
   isPosted: boolean;
   itemIdStr: string;
+  draftIdStr: string;
   businessExtra: string;
 }
 
@@ -135,7 +155,7 @@ export interface GameTagDetail {
 
 export interface GameTaskInfo {
   taskId: string;
-  status: number;
+  status: GameTaskStatus;
   currentValue: number;
   targetValue: number;
   rewardInfo: GameTaskRewardInfo | undefined;
@@ -144,7 +164,7 @@ export interface GameTaskInfo {
 
 export interface GameTaskRewardInfo {
   rewardId: string;
-  status: number;
+  status: RewardStatus;
   rewardValue: string;
 }
 
@@ -244,16 +264,16 @@ export interface LiveGoalReward {
   goalId: string;
   rewardContent: string;
   condition: LiveGoalRewardCondition | undefined;
-  auditStatus: number;
+  auditStatus: LiveGoalRewardAuditStatus;
   rewardUsers: LiveStreamGoalContributor[];
   startTime: string;
   endTime: string;
   goalIdStr: string;
   templateId: string;
   rewardDirectMessage: string;
-  source: number;
+  source: GoalRewardSource;
   isHitOptAb: boolean;
-  finishStatus: number;
+  finishStatus: GoalRewardFinishStatus;
 }
 
 export interface LiveGoalRewardCondition {
@@ -306,6 +326,7 @@ export interface PlayTogetherMember {
   applicationId: string;
   isCreatorFollow: boolean;
   applicationIdStr: string;
+  enigmaInfo: Buffer;
 }
 
 export interface PlayTogetherTemplateV2 {
@@ -336,6 +357,23 @@ export interface Sprite {
   imageXNum: string;
   imageYNum: string;
   fps: string;
+}
+
+export interface TaskAttributionInfo {
+  viewReportScene: number;
+  viewThroughUrl: string;
+  cppUrl: string;
+  clickThroughUrl: string;
+  domain: string;
+  commonParams: string;
+  reportThresholdConf: GameAttrReportThreshold[];
+  disableCardReport: boolean;
+  attrExtra: { [key: string]: string };
+}
+
+export interface TaskAttributionInfo_AttrExtraEntry {
+  key: string;
+  value: string;
 }
 
 export interface TaskWidgetConfig {
@@ -477,7 +515,7 @@ export const AutocutRelationInfo: MessageFns<AutocutRelationInfo> = {
             break;
           }
 
-          message.autocutType = reader.int32();
+          message.autocutType = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -493,7 +531,7 @@ export const AutocutRelationInfo: MessageFns<AutocutRelationInfo> = {
             break;
           }
 
-          message.originFragmentType = reader.int32();
+          message.originFragmentType = reader.int32() as any;
           continue;
         }
         case 6: {
@@ -765,6 +803,93 @@ export const EsportsParticipantDynamicScore: MessageFns<EsportsParticipantDynami
   },
 };
 
+function createBaseGameAttrReportThreshold(): GameAttrReportThreshold {
+  return {
+    attrTouchPoint: 0,
+    viewThresholdDuration: 0,
+    clickThresholdDuration: 0,
+    enableViewReport: false,
+    enableClickReport: false,
+  };
+}
+
+export const GameAttrReportThreshold: MessageFns<GameAttrReportThreshold> = {
+  encode(message: GameAttrReportThreshold, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.attrTouchPoint !== 0) {
+      writer.uint32(8).int32(message.attrTouchPoint);
+    }
+    if (message.viewThresholdDuration !== 0) {
+      writer.uint32(16).int32(message.viewThresholdDuration);
+    }
+    if (message.clickThresholdDuration !== 0) {
+      writer.uint32(24).int32(message.clickThresholdDuration);
+    }
+    if (message.enableViewReport !== false) {
+      writer.uint32(32).bool(message.enableViewReport);
+    }
+    if (message.enableClickReport !== false) {
+      writer.uint32(40).bool(message.enableClickReport);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GameAttrReportThreshold {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGameAttrReportThreshold();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.attrTouchPoint = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.viewThresholdDuration = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.clickThresholdDuration = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.enableViewReport = reader.bool();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.enableClickReport = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseGameEmoteConfig(): GameEmoteConfig {
   return { emotesCanNotBeUsedHint: "" };
 }
@@ -915,6 +1040,7 @@ function createBaseGameLiveFragment(): GameLiveFragment {
     postByScene: 0,
     isPosted: false,
     itemIdStr: "",
+    draftIdStr: "",
     businessExtra: "",
   };
 }
@@ -1028,6 +1154,9 @@ export const GameLiveFragment: MessageFns<GameLiveFragment> = {
     }
     if (message.itemIdStr !== "") {
       writer.uint32(290).string(message.itemIdStr);
+    }
+    if (message.draftIdStr !== "") {
+      writer.uint32(298).string(message.draftIdStr);
     }
     if (message.businessExtra !== "") {
       writer.uint32(306).string(message.businessExtra);
@@ -1247,7 +1376,7 @@ export const GameLiveFragment: MessageFns<GameLiveFragment> = {
             break;
           }
 
-          message.encodeStatus = reader.int32();
+          message.encodeStatus = reader.int32() as any;
           continue;
         }
         case 27: {
@@ -1303,7 +1432,7 @@ export const GameLiveFragment: MessageFns<GameLiveFragment> = {
             break;
           }
 
-          message.gameHighlightType = reader.int32();
+          message.gameHighlightType = reader.int32() as any;
           continue;
         }
         case 34: {
@@ -1311,7 +1440,7 @@ export const GameLiveFragment: MessageFns<GameLiveFragment> = {
             break;
           }
 
-          message.postByScene = reader.int32();
+          message.postByScene = reader.int32() as any;
           continue;
         }
         case 35: {
@@ -1328,6 +1457,14 @@ export const GameLiveFragment: MessageFns<GameLiveFragment> = {
           }
 
           message.itemIdStr = reader.string();
+          continue;
+        }
+        case 37: {
+          if (tag !== 298) {
+            break;
+          }
+
+          message.draftIdStr = reader.string();
           continue;
         }
         case 38: {
@@ -1586,7 +1723,7 @@ export const GameTaskInfo: MessageFns<GameTaskInfo> = {
             break;
           }
 
-          message.status = reader.int32();
+          message.status = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -1669,7 +1806,7 @@ export const GameTaskRewardInfo: MessageFns<GameTaskRewardInfo> = {
             break;
           }
 
-          message.status = reader.int32();
+          message.status = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -2752,7 +2889,7 @@ export const LiveGoalReward: MessageFns<LiveGoalReward> = {
             break;
           }
 
-          message.auditStatus = reader.int32();
+          message.auditStatus = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -2808,7 +2945,7 @@ export const LiveGoalReward: MessageFns<LiveGoalReward> = {
             break;
           }
 
-          message.source = reader.int32();
+          message.source = reader.int32() as any;
           continue;
         }
         case 12: {
@@ -2824,7 +2961,7 @@ export const LiveGoalReward: MessageFns<LiveGoalReward> = {
             break;
           }
 
-          message.finishStatus = reader.int32();
+          message.finishStatus = reader.int32() as any;
           continue;
         }
       }
@@ -3233,6 +3370,7 @@ function createBasePlayTogetherMember(): PlayTogetherMember {
     applicationId: "0",
     isCreatorFollow: false,
     applicationIdStr: "",
+    enigmaInfo: Buffer.alloc(0),
   };
 }
 
@@ -3279,6 +3417,9 @@ export const PlayTogetherMember: MessageFns<PlayTogetherMember> = {
     }
     if (message.applicationIdStr !== "") {
       writer.uint32(114).string(message.applicationIdStr);
+    }
+    if (message.enigmaInfo.length !== 0) {
+      writer.uint32(122).bytes(message.enigmaInfo);
     }
     return writer;
   },
@@ -3400,6 +3541,14 @@ export const PlayTogetherMember: MessageFns<PlayTogetherMember> = {
           }
 
           message.applicationIdStr = reader.string();
+          continue;
+        }
+        case 15: {
+          if (tag !== 122) {
+            break;
+          }
+
+          message.enigmaInfo = Buffer.from(reader.bytes());
           continue;
         }
       }
@@ -3742,6 +3891,192 @@ export const Sprite: MessageFns<Sprite> = {
           }
 
           message.fps = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTaskAttributionInfo(): TaskAttributionInfo {
+  return {
+    viewReportScene: 0,
+    viewThroughUrl: "",
+    cppUrl: "",
+    clickThroughUrl: "",
+    domain: "",
+    commonParams: "",
+    reportThresholdConf: [],
+    disableCardReport: false,
+    attrExtra: {},
+  };
+}
+
+export const TaskAttributionInfo: MessageFns<TaskAttributionInfo> = {
+  encode(message: TaskAttributionInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.viewReportScene !== 0) {
+      writer.uint32(8).int32(message.viewReportScene);
+    }
+    if (message.viewThroughUrl !== "") {
+      writer.uint32(18).string(message.viewThroughUrl);
+    }
+    if (message.cppUrl !== "") {
+      writer.uint32(26).string(message.cppUrl);
+    }
+    if (message.clickThroughUrl !== "") {
+      writer.uint32(34).string(message.clickThroughUrl);
+    }
+    if (message.domain !== "") {
+      writer.uint32(42).string(message.domain);
+    }
+    if (message.commonParams !== "") {
+      writer.uint32(50).string(message.commonParams);
+    }
+    for (const v of message.reportThresholdConf) {
+      GameAttrReportThreshold.encode(v!, writer.uint32(58).fork()).join();
+    }
+    if (message.disableCardReport !== false) {
+      writer.uint32(64).bool(message.disableCardReport);
+    }
+    globalThis.Object.entries(message.attrExtra).forEach(([key, value]: [string, string]) => {
+      TaskAttributionInfo_AttrExtraEntry.encode({ key: key as any, value }, writer.uint32(74).fork()).join();
+    });
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TaskAttributionInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTaskAttributionInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.viewReportScene = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.viewThroughUrl = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.cppUrl = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.clickThroughUrl = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.domain = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.commonParams = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.reportThresholdConf.push(GameAttrReportThreshold.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 8: {
+          if (tag !== 64) {
+            break;
+          }
+
+          message.disableCardReport = reader.bool();
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          const entry9 = TaskAttributionInfo_AttrExtraEntry.decode(reader, reader.uint32());
+          if (entry9.value !== undefined) {
+            message.attrExtra[entry9.key] = entry9.value;
+          }
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTaskAttributionInfo_AttrExtraEntry(): TaskAttributionInfo_AttrExtraEntry {
+  return { key: "", value: "" };
+}
+
+export const TaskAttributionInfo_AttrExtraEntry: MessageFns<TaskAttributionInfo_AttrExtraEntry> = {
+  encode(message: TaskAttributionInfo_AttrExtraEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    if (message.value !== "") {
+      writer.uint32(18).string(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TaskAttributionInfo_AttrExtraEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTaskAttributionInfo_AttrExtraEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.key = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.value = reader.string();
           continue;
         }
       }

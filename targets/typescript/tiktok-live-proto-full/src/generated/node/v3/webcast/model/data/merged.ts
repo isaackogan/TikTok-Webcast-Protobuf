@@ -7,7 +7,7 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { RankUserEnigmaInfo } from "../../message_proto.js";
-import { FollowInfo } from "../../shared/anchor_info.js";
+import { FollowInfo } from "../../shared/messages.js";
 import { ImageModel } from "../base/messages.js";
 import { AvatarHashInfo, BadgeStruct, PrivilegeLogExtra } from "../base/user.js";
 import { User } from "../base/user_2.js";
@@ -16,12 +16,17 @@ import { Text } from "../message/common.js";
 import { LiveEventInfo } from "../messages.js";
 import {
   CardTag,
+  EnterJoinAction,
   FansClubJoinStatus,
   FansScoreRule,
+  HangOutCardType,
   HostDisplayInfo,
   LinkmicAudienceType,
   LinkmicRoleType,
   LinkUserType,
+  MGEnterAction,
+  MGEnterActionReason,
+  MGEnterActionSourceRole,
 } from "./messages.js";
 
 export const protobufPackage = "webcast.model.data";
@@ -30,7 +35,7 @@ export interface AllLinkedUserData {
   linkedUserList: User[];
   relationTag: CardTag | undefined;
   describeMessage: CardTag | undefined;
-  cardType: number;
+  cardType: HangOutCardType;
   friendList: string[];
 }
 
@@ -41,6 +46,17 @@ export interface Border {
   profileDecorationRibbon: ImageModel | undefined;
   borderPrivilegeLogExtra: PrivilegeLogExtra | undefined;
   profilePrivilegeLogExtra: PrivilegeLogExtra | undefined;
+}
+
+export interface BuddyUpState {
+  selfStatus: number;
+  peerStatus: number;
+  roleType: number;
+  peerUser: User | undefined;
+  roomId: string;
+  channelId: string;
+  linkerSessionId: string;
+  hostIdc: string;
 }
 
 export interface EventCard {
@@ -90,14 +106,15 @@ export interface ListUser {
 }
 
 export interface MGEnterActionInfo {
-  enterAction: number;
-  enterActionReason: number;
+  enterAction: MGEnterAction;
+  enterActionReason: MGEnterActionReason;
   enterActionOriginLinkmicId: string;
-  enterActionSourceRole: number;
+  enterActionSourceRole: MGEnterActionSourceRole;
   enterActionSourceUser: User | undefined;
   enterActionSourceTimeMs: string;
-  joinAction: number;
+  joinAction: EnterJoinAction;
   enterActionLinkerSessionId: string;
+  linkPrepareBytes: Buffer;
 }
 
 export interface MultiGuestLinkmicInfo {
@@ -203,7 +220,7 @@ export const AllLinkedUserData: MessageFns<AllLinkedUserData> = {
             break;
           }
 
-          message.cardType = reader.int32();
+          message.cardType = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -321,6 +338,129 @@ export const Border: MessageFns<Border> = {
           }
 
           message.profilePrivilegeLogExtra = PrivilegeLogExtra.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBuddyUpState(): BuddyUpState {
+  return {
+    selfStatus: 0,
+    peerStatus: 0,
+    roleType: 0,
+    peerUser: undefined,
+    roomId: "0",
+    channelId: "0",
+    linkerSessionId: "",
+    hostIdc: "",
+  };
+}
+
+export const BuddyUpState: MessageFns<BuddyUpState> = {
+  encode(message: BuddyUpState, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.selfStatus !== 0) {
+      writer.uint32(8).int32(message.selfStatus);
+    }
+    if (message.peerStatus !== 0) {
+      writer.uint32(16).int32(message.peerStatus);
+    }
+    if (message.roleType !== 0) {
+      writer.uint32(24).int32(message.roleType);
+    }
+    if (message.peerUser !== undefined) {
+      User.encode(message.peerUser, writer.uint32(34).fork()).join();
+    }
+    if (message.roomId !== "0") {
+      writer.uint32(40).int64(message.roomId);
+    }
+    if (message.channelId !== "0") {
+      writer.uint32(48).int64(message.channelId);
+    }
+    if (message.linkerSessionId !== "") {
+      writer.uint32(58).string(message.linkerSessionId);
+    }
+    if (message.hostIdc !== "") {
+      writer.uint32(66).string(message.hostIdc);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BuddyUpState {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBuddyUpState();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.selfStatus = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.peerStatus = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.roleType = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.peerUser = User.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.roomId = reader.int64().toString();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.channelId = reader.int64().toString();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.linkerSessionId = reader.string();
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.hostIdc = reader.string();
           continue;
         }
       }
@@ -837,6 +977,7 @@ function createBaseMGEnterActionInfo(): MGEnterActionInfo {
     enterActionSourceTimeMs: "0",
     joinAction: 0,
     enterActionLinkerSessionId: "",
+    linkPrepareBytes: Buffer.alloc(0),
   };
 }
 
@@ -866,6 +1007,9 @@ export const MGEnterActionInfo: MessageFns<MGEnterActionInfo> = {
     if (message.enterActionLinkerSessionId !== "") {
       writer.uint32(66).string(message.enterActionLinkerSessionId);
     }
+    if (message.linkPrepareBytes.length !== 0) {
+      writer.uint32(74).bytes(message.linkPrepareBytes);
+    }
     return writer;
   },
 
@@ -881,7 +1025,7 @@ export const MGEnterActionInfo: MessageFns<MGEnterActionInfo> = {
             break;
           }
 
-          message.enterAction = reader.int32();
+          message.enterAction = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -889,7 +1033,7 @@ export const MGEnterActionInfo: MessageFns<MGEnterActionInfo> = {
             break;
           }
 
-          message.enterActionReason = reader.int32();
+          message.enterActionReason = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -905,7 +1049,7 @@ export const MGEnterActionInfo: MessageFns<MGEnterActionInfo> = {
             break;
           }
 
-          message.enterActionSourceRole = reader.int32();
+          message.enterActionSourceRole = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -929,7 +1073,7 @@ export const MGEnterActionInfo: MessageFns<MGEnterActionInfo> = {
             break;
           }
 
-          message.joinAction = reader.int32();
+          message.joinAction = reader.int32() as any;
           continue;
         }
         case 8: {
@@ -938,6 +1082,14 @@ export const MGEnterActionInfo: MessageFns<MGEnterActionInfo> = {
           }
 
           message.enterActionLinkerSessionId = reader.string();
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.linkPrepareBytes = Buffer.from(reader.bytes());
           continue;
         }
       }

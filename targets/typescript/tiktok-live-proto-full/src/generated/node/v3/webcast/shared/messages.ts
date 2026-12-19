@@ -6,9 +6,7 @@
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { EmoteModel } from "../model/base/emoji.js";
 import { ImageModel } from "../model/base/messages.js";
-import { Text } from "../model/message/common.js";
 
 export const protobufPackage = "webcast.shared";
 
@@ -31,16 +29,6 @@ export interface DisplayConfig {
   showScore: boolean;
 }
 
-export interface EmoteListResult {
-  emoteList: EmoteModel[];
-  exist: boolean;
-}
-
-export interface EmoteWithIndex {
-  index: string;
-  emote: EmoteModel | undefined;
-}
-
 export interface EnhancementText {
   type: number;
   placeholderInfo: PlaceholderInfo[];
@@ -50,15 +38,49 @@ export interface EnhancementTextInfo {
   enhancementTexts: EnhancementText[];
 }
 
+export interface FollowInfo {
+  followingCount: string;
+  followerCount: string;
+  followStatus: string;
+  pushStatus: string;
+}
+
+export interface MessageDisplayInfo {
+  durationType: number;
+  showDurationMs: string;
+  incrDurationMs: string;
+  stayStyle: number;
+}
+
+export interface OwnRoom {
+  roomIds: string[];
+  roomIdsStr: string[];
+}
+
 export interface PlaceholderInfo {
   placeholder: string;
   value: string;
 }
 
-export interface RightLabel {
-  backgroundColor: string;
-  content: Text | undefined;
-  height: string;
+export interface ShopLabelImage {
+  height: number;
+  width: number;
+  minetype: string;
+  thumbUri: string;
+  thumbUriList: string[];
+  uri: string;
+  urlList: string[];
+  color: string;
+}
+
+export interface TPSize {
+  width: number;
+  height: number;
+}
+
+export interface TPTuxImage {
+  protocol: string;
+  size: TPSize | undefined;
 }
 
 export interface UserInfo {
@@ -255,102 +277,6 @@ export const DisplayConfig: MessageFns<DisplayConfig> = {
   },
 };
 
-function createBaseEmoteListResult(): EmoteListResult {
-  return { emoteList: [], exist: false };
-}
-
-export const EmoteListResult: MessageFns<EmoteListResult> = {
-  encode(message: EmoteListResult, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    for (const v of message.emoteList) {
-      EmoteModel.encode(v!, writer.uint32(10).fork()).join();
-    }
-    if (message.exist !== false) {
-      writer.uint32(16).bool(message.exist);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): EmoteListResult {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseEmoteListResult();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.emoteList.push(EmoteModel.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 2: {
-          if (tag !== 16) {
-            break;
-          }
-
-          message.exist = reader.bool();
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-};
-
-function createBaseEmoteWithIndex(): EmoteWithIndex {
-  return { index: "0", emote: undefined };
-}
-
-export const EmoteWithIndex: MessageFns<EmoteWithIndex> = {
-  encode(message: EmoteWithIndex, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.index !== "0") {
-      writer.uint32(8).int64(message.index);
-    }
-    if (message.emote !== undefined) {
-      EmoteModel.encode(message.emote, writer.uint32(18).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): EmoteWithIndex {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseEmoteWithIndex();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 8) {
-            break;
-          }
-
-          message.index = reader.int64().toString();
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.emote = EmoteModel.decode(reader, reader.uint32());
-          continue;
-        }
-      }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
-};
-
 function createBaseEnhancementText(): EnhancementText {
   return { type: 0, placeholderInfo: [] };
 }
@@ -436,6 +362,206 @@ export const EnhancementTextInfo: MessageFns<EnhancementTextInfo> = {
   },
 };
 
+function createBaseFollowInfo(): FollowInfo {
+  return { followingCount: "0", followerCount: "0", followStatus: "0", pushStatus: "0" };
+}
+
+export const FollowInfo: MessageFns<FollowInfo> = {
+  encode(message: FollowInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.followingCount !== "0") {
+      writer.uint32(8).int64(message.followingCount);
+    }
+    if (message.followerCount !== "0") {
+      writer.uint32(16).int64(message.followerCount);
+    }
+    if (message.followStatus !== "0") {
+      writer.uint32(24).int64(message.followStatus);
+    }
+    if (message.pushStatus !== "0") {
+      writer.uint32(32).int64(message.pushStatus);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): FollowInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseFollowInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.followingCount = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.followerCount = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.followStatus = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.pushStatus = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseMessageDisplayInfo(): MessageDisplayInfo {
+  return { durationType: 0, showDurationMs: "0", incrDurationMs: "0", stayStyle: 0 };
+}
+
+export const MessageDisplayInfo: MessageFns<MessageDisplayInfo> = {
+  encode(message: MessageDisplayInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.durationType !== 0) {
+      writer.uint32(8).int32(message.durationType);
+    }
+    if (message.showDurationMs !== "0") {
+      writer.uint32(16).int64(message.showDurationMs);
+    }
+    if (message.incrDurationMs !== "0") {
+      writer.uint32(24).int64(message.incrDurationMs);
+    }
+    if (message.stayStyle !== 0) {
+      writer.uint32(32).int32(message.stayStyle);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): MessageDisplayInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseMessageDisplayInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.durationType = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.showDurationMs = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.incrDurationMs = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.stayStyle = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseOwnRoom(): OwnRoom {
+  return { roomIds: [], roomIdsStr: [] };
+}
+
+export const OwnRoom: MessageFns<OwnRoom> = {
+  encode(message: OwnRoom, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    writer.uint32(10).fork();
+    for (const v of message.roomIds) {
+      writer.int64(v);
+    }
+    writer.join();
+    for (const v of message.roomIdsStr) {
+      writer.uint32(18).string(v!);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): OwnRoom {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseOwnRoom();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag === 8) {
+            message.roomIds.push(reader.int64().toString());
+
+            continue;
+          }
+
+          if (tag === 10) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.roomIds.push(reader.int64().toString());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.roomIdsStr.push(reader.string());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBasePlaceholderInfo(): PlaceholderInfo {
   return { placeholder: "", value: "" };
 }
@@ -484,28 +610,187 @@ export const PlaceholderInfo: MessageFns<PlaceholderInfo> = {
   },
 };
 
-function createBaseRightLabel(): RightLabel {
-  return { backgroundColor: "", content: undefined, height: "0" };
+function createBaseShopLabelImage(): ShopLabelImage {
+  return { height: 0, width: 0, minetype: "", thumbUri: "", thumbUriList: [], uri: "", urlList: [], color: "" };
 }
 
-export const RightLabel: MessageFns<RightLabel> = {
-  encode(message: RightLabel, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.backgroundColor !== "") {
-      writer.uint32(10).string(message.backgroundColor);
+export const ShopLabelImage: MessageFns<ShopLabelImage> = {
+  encode(message: ShopLabelImage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.height !== 0) {
+      writer.uint32(8).int32(message.height);
     }
-    if (message.content !== undefined) {
-      Text.encode(message.content, writer.uint32(18).fork()).join();
+    if (message.width !== 0) {
+      writer.uint32(16).int32(message.width);
     }
-    if (message.height !== "0") {
-      writer.uint32(24).int64(message.height);
+    if (message.minetype !== "") {
+      writer.uint32(26).string(message.minetype);
+    }
+    if (message.thumbUri !== "") {
+      writer.uint32(34).string(message.thumbUri);
+    }
+    for (const v of message.thumbUriList) {
+      writer.uint32(42).string(v!);
+    }
+    if (message.uri !== "") {
+      writer.uint32(50).string(message.uri);
+    }
+    for (const v of message.urlList) {
+      writer.uint32(58).string(v!);
+    }
+    if (message.color !== "") {
+      writer.uint32(66).string(message.color);
     }
     return writer;
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): RightLabel {
+  decode(input: BinaryReader | Uint8Array, length?: number): ShopLabelImage {
     const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
     const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseRightLabel();
+    const message = createBaseShopLabelImage();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.height = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.width = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.minetype = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.thumbUri = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.thumbUriList.push(reader.string());
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.uri = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.urlList.push(reader.string());
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.color = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTPSize(): TPSize {
+  return { width: 0, height: 0 };
+}
+
+export const TPSize: MessageFns<TPSize> = {
+  encode(message: TPSize, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.width !== 0) {
+      writer.uint32(8).int32(message.width);
+    }
+    if (message.height !== 0) {
+      writer.uint32(16).int32(message.height);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TPSize {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTPSize();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.width = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.height = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTPTuxImage(): TPTuxImage {
+  return { protocol: "", size: undefined };
+}
+
+export const TPTuxImage: MessageFns<TPTuxImage> = {
+  encode(message: TPTuxImage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.protocol !== "") {
+      writer.uint32(10).string(message.protocol);
+    }
+    if (message.size !== undefined) {
+      TPSize.encode(message.size, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TPTuxImage {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTPTuxImage();
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -514,7 +799,7 @@ export const RightLabel: MessageFns<RightLabel> = {
             break;
           }
 
-          message.backgroundColor = reader.string();
+          message.protocol = reader.string();
           continue;
         }
         case 2: {
@@ -522,15 +807,7 @@ export const RightLabel: MessageFns<RightLabel> = {
             break;
           }
 
-          message.content = Text.decode(reader, reader.uint32());
-          continue;
-        }
-        case 3: {
-          if (tag !== 24) {
-            break;
-          }
-
-          message.height = reader.int64().toString();
+          message.size = TPSize.decode(reader, reader.uint32());
           continue;
         }
       }

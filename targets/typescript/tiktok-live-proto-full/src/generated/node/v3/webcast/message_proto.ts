@@ -11,7 +11,9 @@ import { CreatorScoreProfile } from "./model/base/user.js";
 import {
   DisplayControlHorizontalOnclickTriggerType,
   GrantGroup,
+  LiveProType,
   ResourceLocation,
+  ToolBar,
   UserEcommerceEntranceCreatorType,
   UserEcommerceEntranceEntranceType,
   UserEcommerceEntranceSellingPointLiveSellingPointType,
@@ -19,7 +21,7 @@ import {
   UserEcommerceEntranceShopEntranceInfoStoreLabelStoreBrandLabelType,
   UserEcommerceEntranceViewVersion,
 } from "./model/data/messages.js";
-import { ShopLabelImage } from "./shared/anchor_info.js";
+import { FollowInfo, OwnRoom, ShopLabelImage } from "./shared/messages.js";
 
 export const protobufPackage = "webcast.message.proto";
 
@@ -62,7 +64,7 @@ export interface LiveProInfo {
   banner: ImageModel | undefined;
   bannerStarlingKey: string;
   label: ImageModel | undefined;
-  liveProType: number;
+  liveProType: LiveProType;
   gamerLabel: ImageModel | undefined;
   gamerBannerStarlingKey: string;
 }
@@ -159,7 +161,7 @@ export interface StoreOfficialLabel {
 }
 
 export interface ToolBarManagement {
-  mergingmorepriority: number[];
+  mergingmorepriority: ToolBar[];
 }
 
 export interface TopRatedInfo {
@@ -175,6 +177,19 @@ export interface TopRatedStyle {
   overlayTextColor: ShopThemeColor | undefined;
   overlayBackgroundColor: ShopThemeColor | undefined;
   longText: string;
+}
+
+export interface UserSummary {
+  id: string;
+  nickname: string;
+  avatarThumb: ImageModel | undefined;
+  avatarMedium: ImageModel | undefined;
+  avatarLarge: ImageModel | undefined;
+  displayId: string;
+  secUid: string;
+  secret: number;
+  followInfo: FollowInfo | undefined;
+  ownRoom: OwnRoom | undefined;
 }
 
 function createBaseAnchorActivityTaskProgress(): AnchorActivityTaskProgress {
@@ -611,7 +626,7 @@ export const LiveProInfo: MessageFns<LiveProInfo> = {
             break;
           }
 
-          message.liveProType = reader.int32();
+          message.liveProType = reader.int32() as any;
           continue;
         }
         case 7: {
@@ -1604,7 +1619,7 @@ export const ToolBarManagement: MessageFns<ToolBarManagement> = {
       switch (tag >>> 3) {
         case 1: {
           if (tag === 8) {
-            message.mergingmorepriority.push(reader.int32());
+            message.mergingmorepriority.push(reader.int32() as any);
 
             continue;
           }
@@ -1612,7 +1627,7 @@ export const ToolBarManagement: MessageFns<ToolBarManagement> = {
           if (tag === 10) {
             const end2 = reader.uint32() + reader.pos;
             while (reader.pos < end2) {
-              message.mergingmorepriority.push(reader.int32());
+              message.mergingmorepriority.push(reader.int32() as any);
             }
 
             continue;
@@ -1776,6 +1791,153 @@ export const TopRatedStyle: MessageFns<TopRatedStyle> = {
           }
 
           message.longText = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseUserSummary(): UserSummary {
+  return {
+    id: "0",
+    nickname: "",
+    avatarThumb: undefined,
+    avatarMedium: undefined,
+    avatarLarge: undefined,
+    displayId: "",
+    secUid: "",
+    secret: 0,
+    followInfo: undefined,
+    ownRoom: undefined,
+  };
+}
+
+export const UserSummary: MessageFns<UserSummary> = {
+  encode(message: UserSummary, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== "0") {
+      writer.uint32(8).int64(message.id);
+    }
+    if (message.nickname !== "") {
+      writer.uint32(18).string(message.nickname);
+    }
+    if (message.avatarThumb !== undefined) {
+      ImageModel.encode(message.avatarThumb, writer.uint32(26).fork()).join();
+    }
+    if (message.avatarMedium !== undefined) {
+      ImageModel.encode(message.avatarMedium, writer.uint32(34).fork()).join();
+    }
+    if (message.avatarLarge !== undefined) {
+      ImageModel.encode(message.avatarLarge, writer.uint32(42).fork()).join();
+    }
+    if (message.displayId !== "") {
+      writer.uint32(50).string(message.displayId);
+    }
+    if (message.secUid !== "") {
+      writer.uint32(58).string(message.secUid);
+    }
+    if (message.secret !== 0) {
+      writer.uint32(64).int32(message.secret);
+    }
+    if (message.followInfo !== undefined) {
+      FollowInfo.encode(message.followInfo, writer.uint32(74).fork()).join();
+    }
+    if (message.ownRoom !== undefined) {
+      OwnRoom.encode(message.ownRoom, writer.uint32(82).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): UserSummary {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseUserSummary();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.id = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.nickname = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.avatarThumb = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.avatarMedium = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.avatarLarge = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.displayId = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.secUid = reader.string();
+          continue;
+        }
+        case 8: {
+          if (tag !== 64) {
+            break;
+          }
+
+          message.secret = reader.int32();
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.followInfo = FollowInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 10: {
+          if (tag !== 82) {
+            break;
+          }
+
+          message.ownRoom = OwnRoom.decode(reader, reader.uint32());
           continue;
         }
       }

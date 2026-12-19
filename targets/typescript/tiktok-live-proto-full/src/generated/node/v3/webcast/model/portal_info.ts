@@ -34,6 +34,7 @@ export interface WebcastEnvelopePortalMessage {
   portalTransTarget: PortalTransTarget | undefined;
   portalView: number;
   portalDisplay: number;
+  hideReason: Buffer;
 }
 
 function createBasePortalInfo(): PortalInfo {
@@ -208,7 +209,14 @@ export const PortalInfo: MessageFns<PortalInfo> = {
 };
 
 function createBaseWebcastEnvelopePortalMessage(): WebcastEnvelopePortalMessage {
-  return { common: undefined, portalInfo: undefined, portalTransTarget: undefined, portalView: 0, portalDisplay: 0 };
+  return {
+    common: undefined,
+    portalInfo: undefined,
+    portalTransTarget: undefined,
+    portalView: 0,
+    portalDisplay: 0,
+    hideReason: Buffer.alloc(0),
+  };
 }
 
 export const WebcastEnvelopePortalMessage: MessageFns<WebcastEnvelopePortalMessage> = {
@@ -227,6 +235,9 @@ export const WebcastEnvelopePortalMessage: MessageFns<WebcastEnvelopePortalMessa
     }
     if (message.portalDisplay !== 0) {
       writer.uint32(40).int32(message.portalDisplay);
+    }
+    if (message.hideReason.length !== 0) {
+      writer.uint32(50).bytes(message.hideReason);
     }
     return writer;
   },
@@ -276,6 +287,14 @@ export const WebcastEnvelopePortalMessage: MessageFns<WebcastEnvelopePortalMessa
           }
 
           message.portalDisplay = reader.int32();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.hideReason = Buffer.from(reader.bytes());
           continue;
         }
       }

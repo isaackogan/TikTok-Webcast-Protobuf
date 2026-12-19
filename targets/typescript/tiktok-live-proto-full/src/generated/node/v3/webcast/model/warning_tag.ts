@@ -6,6 +6,7 @@
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
+import { PerceptionDialogIconType, WarningTagTagSource } from "./data/messages.js";
 import { Text } from "./message/common.js";
 import { PunishEventInfo } from "./message/messages.js";
 
@@ -14,11 +15,11 @@ export const protobufPackage = "webcast.model";
 export interface WarningTag {
   text: Text | undefined;
   duration: string;
-  tagSource: number;
+  tagSource: WarningTagTagSource;
   punishInfo: PunishEventInfo | undefined;
   style: number;
   detailUrl: string;
-  iconType: number;
+  iconType: PerceptionDialogIconType;
 }
 
 function createBaseWarningTag(): WarningTag {
@@ -79,7 +80,7 @@ export const WarningTag: MessageFns<WarningTag> = {
             break;
           }
 
-          message.tagSource = reader.int32();
+          message.tagSource = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -111,7 +112,7 @@ export const WarningTag: MessageFns<WarningTag> = {
             break;
           }
 
-          message.iconType = reader.int32();
+          message.iconType = reader.int32() as any;
           continue;
         }
       }

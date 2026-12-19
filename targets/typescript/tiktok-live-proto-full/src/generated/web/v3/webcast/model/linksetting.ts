@@ -100,6 +100,9 @@ export interface MultiLiveUserApplySettings {
   multiGuestShareRevenueSettingInfo: MultiGuestShareRevenueSettingInfo | undefined;
   multiGuestEnableRevenueRatio: string;
   isMultiGuestHighActiveAnchor: boolean;
+  buddyUpVisibilityScope: number;
+  createSource: number;
+  roomMode: number;
 }
 
 export interface MultiLiveUserApplySettings_ExtraInfoEntry {
@@ -597,6 +600,9 @@ function createBaseMultiLiveUserApplySettings(): MultiLiveUserApplySettings {
     multiGuestShareRevenueSettingInfo: undefined,
     multiGuestEnableRevenueRatio: "0",
     isMultiGuestHighActiveAnchor: false,
+    buddyUpVisibilityScope: 0,
+    createSource: 0,
+    roomMode: 0,
   };
 }
 
@@ -705,6 +711,15 @@ export const MultiLiveUserApplySettings: MessageFns<MultiLiveUserApplySettings> 
     }
     if (message.isMultiGuestHighActiveAnchor !== false) {
       writer.uint32(432).bool(message.isMultiGuestHighActiveAnchor);
+    }
+    if (message.buddyUpVisibilityScope !== 0) {
+      writer.uint32(448).int32(message.buddyUpVisibilityScope);
+    }
+    if (message.createSource !== 0) {
+      writer.uint32(456).int32(message.createSource);
+    }
+    if (message.roomMode !== 0) {
+      writer.uint32(464).int32(message.roomMode);
     }
     return writer;
   },
@@ -984,6 +999,30 @@ export const MultiLiveUserApplySettings: MessageFns<MultiLiveUserApplySettings> 
           }
 
           message.isMultiGuestHighActiveAnchor = reader.bool();
+          continue;
+        }
+        case 56: {
+          if (tag !== 448) {
+            break;
+          }
+
+          message.buddyUpVisibilityScope = reader.int32();
+          continue;
+        }
+        case 57: {
+          if (tag !== 456) {
+            break;
+          }
+
+          message.createSource = reader.int32();
+          continue;
+        }
+        case 58: {
+          if (tag !== 464) {
+            break;
+          }
+
+          message.roomMode = reader.int32();
           continue;
         }
       }

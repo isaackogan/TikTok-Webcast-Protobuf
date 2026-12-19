@@ -12,19 +12,24 @@ import {
   CohostSettingsInfo,
   CohostTopic,
   TopicSessionStatus,
-} from "../../chatroom/model/interact_messages.js";
+} from "../../chatroom/model/interact/messages.js";
 import { LiveProInfo, StarCommentConfig } from "../../message_proto.js";
 import { BaseProtoMessage } from "../../shared/message.js";
 import { DisplayConfig } from "../../shared/messages.js";
 import { ImageModel } from "../base/messages.js";
 import { User } from "../base/user_2.js";
+import { GlipPinCard } from "../data/glip.js";
 import { EventCard, RankUser } from "../data/merged.js";
 import {
+  AggregationScene,
   AILivePreviewHighlight,
   AILivePreviewHighlightExtra,
   AILiveSummary,
+  EcomRankInfoRankType,
   GameGiftGuideKeywordsConfig,
   PreviewCommentInfo,
+  ShowStatus,
+  TopFrameType,
 } from "../data/messages.js";
 import {
   DropsRoomInfo,
@@ -34,9 +39,10 @@ import {
   GuessWidgets,
   PlayTogetherBasicInfo,
   PlayTogetherExtraInfo,
+  TaskAttributionInfo,
 } from "../game.js";
 import { MultiLiveUserSettings } from "../linksetting.js";
-import { CompetitionInfo } from "../live_interact/competition_model.js";
+import { CompetitionInfo } from "../live_interact/competition_model_competition_info.js";
 import { MaskLayer } from "../mask_layer.js";
 import { KaraokeSong, OfficialChannelInfo, QuickChatInfo, TopFanTicket, TopFrameSummary } from "../merged.js";
 import { Text } from "../message/common.js";
@@ -88,6 +94,8 @@ import {
   EpiphronDecision,
   FYPCommerceStruct,
   GiftSuspension,
+  GroupLiveAgencyRankListInfo,
+  GroupLiveGroupRankListInfo,
   GroupLiveSession,
   GuestInfo,
   HighlightFragmentInfo,
@@ -122,6 +130,7 @@ import {
   ResourceConfig,
   RoomCreateUserInfo,
   SecondaryPageInfo,
+  ShowRoomInfo,
   Skin,
   SMBIndustryInfo,
   SMBInfo,
@@ -135,6 +144,7 @@ import {
   TaxonomyTagInfo,
   ToolbarConfig,
   TopFrameBannerInfo,
+  TTLSFeedDefaultInfo,
   TTLSRoomInfo,
   WatchReasonV2,
 } from "./messages.js";
@@ -143,7 +153,7 @@ export const protobufPackage = "webcast.model.live";
 
 export interface AggregationData {
   audience: User | undefined;
-  successlist: number[];
+  successlist: AggregationScene[];
 }
 
 export interface CoStreamer {
@@ -166,7 +176,7 @@ export interface EcomRankInfo {
   ruleUrl: string;
   displayConfig: DisplayConfig | undefined;
   anonymous: string;
-  rankType: number;
+  rankType: EcomRankInfoRankType;
   canShowRank: boolean;
 }
 
@@ -191,6 +201,8 @@ export interface FeedRoomLabel {
 
 export interface GroupLiveInfo {
   groupShow: CompetitionInfo | undefined;
+  groupRankList: GroupLiveGroupRankListInfo | undefined;
+  agencyRankList: GroupLiveAgencyRankListInfo | undefined;
 }
 
 export interface KaraokeInfo {
@@ -237,6 +249,13 @@ export interface PictionaryStatistics {
   guessCorrectUv: string;
   guessTotalPv: string;
   firstUser: User | undefined;
+}
+
+export interface RepostFeedMessageInfo {
+  followReposterCount: string;
+  followTopReposter: User[];
+  roomReposterCount: string;
+  repostLiveType: number;
 }
 
 export interface Room {
@@ -503,6 +522,17 @@ export interface Room {
   collaborativeLiveInfo: CollaborativeLiveInfo | undefined;
   programmedLiveShowTag: string;
   programmedLiveRoomTagInfo: ProgrammedLiveRoomTagInfo | undefined;
+  isLopGradingTrialRoom: boolean;
+  goLiveSuggestionPregen: boolean;
+  gameAttrInfo: TaskAttributionInfo | undefined;
+  streamurlforrefresh: StreamUrl | undefined;
+  ttlsFeedDefaultInfo: TTLSFeedDefaultInfo | undefined;
+  showInfo: ShowRoomInfo | undefined;
+  repostFeedMessageInfo: RepostFeedMessageInfo | undefined;
+  businessScene: number;
+  glipEnabled: boolean;
+  glipPinCard: GlipPinCard | undefined;
+  glipPaidPartnershipPos: number;
 }
 
 export interface Room_LinkerMapEntry {
@@ -570,7 +600,7 @@ export interface ShowInfoV2 {
   showDisplayName: string;
   guestInfoList: GuestInfo[];
   musicInfoList: MusicInfo[];
-  status: number;
+  status: ShowStatus;
   maxNotifyNum: string;
   currentNotifyNum: string;
   secondaryPage: SecondaryPageInfo | undefined;
@@ -584,7 +614,7 @@ export interface TopFrameV2Summary {
   showList: ShowInfoV2[];
   startTime: string;
   endTime: string;
-  type: number;
+  type: TopFrameType;
   configVersion: string;
   operateVersion: string;
   timeTravelOffsetSec: string;
@@ -643,7 +673,7 @@ export const AggregationData: MessageFns<AggregationData> = {
         }
         case 2: {
           if (tag === 16) {
-            message.successlist.push(reader.int32());
+            message.successlist.push(reader.int32() as any);
 
             continue;
           }
@@ -651,7 +681,7 @@ export const AggregationData: MessageFns<AggregationData> = {
           if (tag === 18) {
             const end2 = reader.uint32() + reader.pos;
             while (reader.pos < end2) {
-              message.successlist.push(reader.int32());
+              message.successlist.push(reader.int32() as any);
             }
 
             continue;
@@ -899,7 +929,7 @@ export const EcomRankInfo: MessageFns<EcomRankInfo> = {
             break;
           }
 
-          message.rankType = reader.int32();
+          message.rankType = reader.int32() as any;
           continue;
         }
         case 7: {
@@ -1124,13 +1154,19 @@ export const FeedRoomLabel: MessageFns<FeedRoomLabel> = {
 };
 
 function createBaseGroupLiveInfo(): GroupLiveInfo {
-  return { groupShow: undefined };
+  return { groupShow: undefined, groupRankList: undefined, agencyRankList: undefined };
 }
 
 export const GroupLiveInfo: MessageFns<GroupLiveInfo> = {
   encode(message: GroupLiveInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
     if (message.groupShow !== undefined) {
       CompetitionInfo.encode(message.groupShow, writer.uint32(10).fork()).join();
+    }
+    if (message.groupRankList !== undefined) {
+      GroupLiveGroupRankListInfo.encode(message.groupRankList, writer.uint32(18).fork()).join();
+    }
+    if (message.agencyRankList !== undefined) {
+      GroupLiveAgencyRankListInfo.encode(message.agencyRankList, writer.uint32(26).fork()).join();
     }
     return writer;
   },
@@ -1148,6 +1184,22 @@ export const GroupLiveInfo: MessageFns<GroupLiveInfo> = {
           }
 
           message.groupShow = CompetitionInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.groupRankList = GroupLiveGroupRankListInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.agencyRankList = GroupLiveAgencyRankListInfo.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -1635,6 +1687,76 @@ export const PictionaryStatistics: MessageFns<PictionaryStatistics> = {
   },
 };
 
+function createBaseRepostFeedMessageInfo(): RepostFeedMessageInfo {
+  return { followReposterCount: "0", followTopReposter: [], roomReposterCount: "0", repostLiveType: 0 };
+}
+
+export const RepostFeedMessageInfo: MessageFns<RepostFeedMessageInfo> = {
+  encode(message: RepostFeedMessageInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.followReposterCount !== "0") {
+      writer.uint32(8).int64(message.followReposterCount);
+    }
+    for (const v of message.followTopReposter) {
+      User.encode(v!, writer.uint32(18).fork()).join();
+    }
+    if (message.roomReposterCount !== "0") {
+      writer.uint32(24).int64(message.roomReposterCount);
+    }
+    if (message.repostLiveType !== 0) {
+      writer.uint32(32).int32(message.repostLiveType);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): RepostFeedMessageInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseRepostFeedMessageInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.followReposterCount = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.followTopReposter.push(User.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.roomReposterCount = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.repostLiveType = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseRoom(): Room {
   return {
     id: "0",
@@ -1900,6 +2022,17 @@ function createBaseRoom(): Room {
     collaborativeLiveInfo: undefined,
     programmedLiveShowTag: "0",
     programmedLiveRoomTagInfo: undefined,
+    isLopGradingTrialRoom: false,
+    goLiveSuggestionPregen: false,
+    gameAttrInfo: undefined,
+    streamurlforrefresh: undefined,
+    ttlsFeedDefaultInfo: undefined,
+    showInfo: undefined,
+    repostFeedMessageInfo: undefined,
+    businessScene: 0,
+    glipEnabled: false,
+    glipPinCard: undefined,
+    glipPaidPartnershipPos: 0,
   };
 }
 
@@ -2699,6 +2832,39 @@ export const Room: MessageFns<Room> = {
     }
     if (message.programmedLiveRoomTagInfo !== undefined) {
       ProgrammedLiveRoomTagInfo.encode(message.programmedLiveRoomTagInfo, writer.uint32(3058).fork()).join();
+    }
+    if (message.isLopGradingTrialRoom !== false) {
+      writer.uint32(3064).bool(message.isLopGradingTrialRoom);
+    }
+    if (message.goLiveSuggestionPregen !== false) {
+      writer.uint32(3072).bool(message.goLiveSuggestionPregen);
+    }
+    if (message.gameAttrInfo !== undefined) {
+      TaskAttributionInfo.encode(message.gameAttrInfo, writer.uint32(3082).fork()).join();
+    }
+    if (message.streamurlforrefresh !== undefined) {
+      StreamUrl.encode(message.streamurlforrefresh, writer.uint32(3090).fork()).join();
+    }
+    if (message.ttlsFeedDefaultInfo !== undefined) {
+      TTLSFeedDefaultInfo.encode(message.ttlsFeedDefaultInfo, writer.uint32(3098).fork()).join();
+    }
+    if (message.showInfo !== undefined) {
+      ShowRoomInfo.encode(message.showInfo, writer.uint32(3106).fork()).join();
+    }
+    if (message.repostFeedMessageInfo !== undefined) {
+      RepostFeedMessageInfo.encode(message.repostFeedMessageInfo, writer.uint32(3114).fork()).join();
+    }
+    if (message.businessScene !== 0) {
+      writer.uint32(3120).int32(message.businessScene);
+    }
+    if (message.glipEnabled !== false) {
+      writer.uint32(3128).bool(message.glipEnabled);
+    }
+    if (message.glipPinCard !== undefined) {
+      GlipPinCard.encode(message.glipPinCard, writer.uint32(3138).fork()).join();
+    }
+    if (message.glipPaidPartnershipPos !== 0) {
+      writer.uint32(3144).int32(message.glipPaidPartnershipPos);
     }
     return writer;
   },
@@ -4839,6 +5005,94 @@ export const Room: MessageFns<Room> = {
           message.programmedLiveRoomTagInfo = ProgrammedLiveRoomTagInfo.decode(reader, reader.uint32());
           continue;
         }
+        case 383: {
+          if (tag !== 3064) {
+            break;
+          }
+
+          message.isLopGradingTrialRoom = reader.bool();
+          continue;
+        }
+        case 384: {
+          if (tag !== 3072) {
+            break;
+          }
+
+          message.goLiveSuggestionPregen = reader.bool();
+          continue;
+        }
+        case 385: {
+          if (tag !== 3082) {
+            break;
+          }
+
+          message.gameAttrInfo = TaskAttributionInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 386: {
+          if (tag !== 3090) {
+            break;
+          }
+
+          message.streamurlforrefresh = StreamUrl.decode(reader, reader.uint32());
+          continue;
+        }
+        case 387: {
+          if (tag !== 3098) {
+            break;
+          }
+
+          message.ttlsFeedDefaultInfo = TTLSFeedDefaultInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 388: {
+          if (tag !== 3106) {
+            break;
+          }
+
+          message.showInfo = ShowRoomInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 389: {
+          if (tag !== 3114) {
+            break;
+          }
+
+          message.repostFeedMessageInfo = RepostFeedMessageInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 390: {
+          if (tag !== 3120) {
+            break;
+          }
+
+          message.businessScene = reader.int32();
+          continue;
+        }
+        case 391: {
+          if (tag !== 3128) {
+            break;
+          }
+
+          message.glipEnabled = reader.bool();
+          continue;
+        }
+        case 392: {
+          if (tag !== 3138) {
+            break;
+          }
+
+          message.glipPinCard = GlipPinCard.decode(reader, reader.uint32());
+          continue;
+        }
+        case 393: {
+          if (tag !== 3144) {
+            break;
+          }
+
+          message.glipPaidPartnershipPos = reader.int32();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -5593,7 +5847,7 @@ export const ShowInfoV2: MessageFns<ShowInfoV2> = {
             break;
           }
 
-          message.status = reader.int32();
+          message.status = reader.int32() as any;
           continue;
         }
         case 10: {
@@ -5752,7 +6006,7 @@ export const TopFrameV2Summary: MessageFns<TopFrameV2Summary> = {
             break;
           }
 
-          message.type = reader.int32();
+          message.type = reader.int32() as any;
           continue;
         }
         case 8: {

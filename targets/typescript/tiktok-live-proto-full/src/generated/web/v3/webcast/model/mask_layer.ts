@@ -6,6 +6,7 @@
 
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
+import { MaskLayerMaskLayerType } from "./data/messages.js";
 import { Text } from "./message/common.js";
 import { PunishEventInfo } from "./message/messages.js";
 
@@ -14,7 +15,7 @@ export const protobufPackage = "webcast.model";
 export interface MaskLayer {
   title: Text | undefined;
   subTitle: Text | undefined;
-  maskLayerType: number;
+  maskLayerType: MaskLayerMaskLayerType;
   punishInfo: PunishEventInfo | undefined;
 }
 
@@ -67,7 +68,7 @@ export const MaskLayer: MessageFns<MaskLayer> = {
             break;
           }
 
-          message.maskLayerType = reader.int32();
+          message.maskLayerType = reader.int32() as any;
           continue;
         }
         case 4: {

@@ -13,8 +13,124 @@ import { MicPositionData } from "../message/linkcore_mic_position_data.js";
 
 export const protobufPackage = "webcast.model.data.multi_guest_play";
 
-export enum PlayScene {
+export enum BarType {
+  UNSPECIFIED = 0,
+  GUEST_SHOWDOWN = 1,
+  UNRECOGNIZED = -1,
+}
+
+export enum CountdownForAllStatus {
   UNKNOWN = 0,
+  ONGOING = 1,
+  END = 2,
+  FINISHED = 3,
+  UNRECOGNIZED = -1,
+}
+
+export enum ExecutorPersistenceType {
+  EXECUTOR_PERSISTENCE_TYPE_UNSPECIFIED = 0,
+  TRANSIENT = 1,
+  PERSISTENT = 2,
+  UNRECOGNIZED = -1,
+}
+
+export enum ExecutorRole {
+  EXECUTOR_ROLE_UNSPECIFIED = 0,
+  HOST = 1,
+  GUEST = 2,
+  AUDIENCE = 3,
+  UNRECOGNIZED = -1,
+}
+
+export enum ExecutorTargetState {
+  EXECUTOR_TARGET_STATE_UNSPECIFIED = 0,
+  OPEN = 1,
+  CLOSE = 2,
+  UPDATE = 3,
+  UNRECOGNIZED = -1,
+}
+
+export enum ExecutorType {
+  EXECUTOR_TYPE_UNSPECIFIED = 0,
+  PLAY_BANNER = 1,
+  PANEL = 2,
+  ANIMATION = 3,
+  NAME_CAPSULE = 4,
+  PLAY_INFO_BAR = 5,
+  UNRECOGNIZED = -1,
+}
+
+export enum GuestShowdownRunningStep {
+  GUEST_SHOWDOWN_RUNNING_STEP_UNKNOWN = 0,
+  FIRST = 1,
+  SECOND = 2,
+  THIRD = 3,
+  GUEST_SHOWDOWN_RUNNING_STEP_END = 4,
+  UNRECOGNIZED = -1,
+}
+
+export enum GuestShowdownStatus {
+  GUEST_SHOWDOWN_STATUS_UNKNOWN = 0,
+  READY = 1,
+  GUEST_SHOWDOWN_STATUS_ONGOING = 2,
+  CALCULATING = 3,
+  PUNISHMENT_PERIOD = 4,
+  CLOSED = 5,
+  UNRECOGNIZED = -1,
+}
+
+export enum MaterialReviewStatus {
+  MATERIAL_REVIEW_STATUS_UNKNOWN = 0,
+  REVIEWING = 1,
+  PASSED = 2,
+  REJECTED = 3,
+  UNRECOGNIZED = -1,
+}
+
+export enum NameCapsuleType {
+  NAME_CAPSULE_TYPE_UNSPECIFIED = 0,
+  DEFAULT = 1,
+  VI_BING = 2,
+  UNRECOGNIZED = -1,
+}
+
+export enum NoticeboardReviewStatus {
+  NOTICEBOARD_REVIEW_STATUS_UNKNOWN = 0,
+  UNDER_REVIEW = 1,
+  TIME_OUT_RETRY = 2,
+  NOTICEBOARD_REVIEW_STATUS_PASSED = 3,
+  PASSED_BUT_NO_POSITION = 4,
+  NOTICEBOARD_REVIEW_STATUS_REJECTED = 5,
+  FAILED = 6,
+  UNRECOGNIZED = -1,
+}
+
+export enum NoticeboardStatus {
+  NOTICEBOARD_STATUS_UNKNOWN = 0,
+  PENDING = 1,
+  APPLIED = 2,
+  NOTICEBOARD_STATUS_END = 3,
+  NOTICEBOARD_STATUS_READY = 4,
+  NOTICEBOARD_STATUS_REVIEWING = 5,
+  UNRECOGNIZED = -1,
+}
+
+export enum PlayAnimationName {
+  PLAY_ANIMATION_NAME_UNSPECIFIED = 0,
+  VI_BING_STARTED = 1,
+  VI_BING_MATCHED = 2,
+  VI_BING_PASS = 3,
+  UNRECOGNIZED = -1,
+}
+
+export enum PlayPanelName {
+  PLAY_PANEL_NAME_UNSPECIFIED = 0,
+  VI_BING_PICK_PAIR = 1,
+  UNRECOGNIZED = -1,
+}
+
+export enum PlayScene {
+  PLAY_SCENE_UNKNOWN = 0,
   COUNTDOWN_FOR_ALL = 1,
   COUNTDOWN_FOR_SINGLE = 2,
   LIVE_SHOW = 3,
@@ -26,7 +142,30 @@ export enum PlayScene {
   GIFT_THRESHOLD_LINK = 9,
   NOTICE_BOARD = 10,
   PLAY_BOOK = 11,
-  GUEST_SHOWDOWN = 12,
+  PLAY_SCENE_GUEST_SHOWDOWN = 12,
+  TOP_GUEST = 13,
+  ENLARGE_GUEST = 14,
+  TEXT_HEADER = 15,
+  VI_BING_SHOW = 16,
+  JUST_DANCE = 1000,
+  UNRECOGNIZED = -1,
+}
+
+export enum PlayStatus {
+  PLAY_STATUS_UNSPECIFIED = 0,
+  ACTIVE = 1,
+  PLAY_STATUS_FINISHED = 2,
+  UNRECOGNIZED = -1,
+}
+
+export enum PlayStepName {
+  PLAY_STEP_NAME_UNSPECIFIED = 0,
+  VI_BING_IDLE = 1,
+  VI_BING_WAITING_PAIR = 2,
+  VI_BING_CHATTING = 3,
+  VI_BING_CONFIRM_RESULT = 4,
+  VI_BING_ANNOUNCING_RESULT = 5,
+  VI_BING_FINISHED = 6,
   UNRECOGNIZED = -1,
 }
 
@@ -35,6 +174,40 @@ export enum PlayUserTag {
   GUEST_SHOWDOWN_NORMAL = 1,
   GUEST_SHOWDOWN_WINNER = 2,
   GUEST_SHOWDOWN_LOSER = 3,
+  UNRECOGNIZED = -1,
+}
+
+export enum TextHeaderStatus {
+  TEXT_HEADER_STATUS_UNKNOWN = 0,
+  TEXT_HEADER_STATUS_PENDING = 1,
+  TEXT_HEADER_STATUS_APPLIED = 2,
+  TEXT_HEADER_STATUS_END = 3,
+  UNRECOGNIZED = -1,
+}
+
+export enum TopGuestStatus {
+  TOP_GUEST_STATUS_UNKNOWN = 0,
+  STARTED = 1,
+  TOP_GUEST_STATUS_CLOSED = 2,
+  UNRECOGNIZED = -1,
+}
+
+export enum TransitionReason {
+  TRANSITION_REASON_UNKNOWN = 0,
+  NORMALLY_MATCH = 1,
+  NORMALLY_PASS = 2,
+  HOST_END = 3,
+  GUEST_LEAVE = 4,
+  MULTI_GUEST_CLOSED = 5,
+  UNRECOGNIZED = -1,
+}
+
+export enum VibingRoundResult {
+  VI_BING_ROUND_RESULT_UNSPECIFIED = 0,
+  VI_BING_ROUND_RESULT_MATCHED = 1,
+  VI_BING_ROUND_RESULT_PASSED = 2,
+  VI_BING_ROUND_RESULT_NO_DECISION = 3,
+  VI_BING_ROUND_RESULT_ROUND_END = 4,
   UNRECOGNIZED = -1,
 }
 
@@ -65,7 +238,7 @@ export interface CountdownForAllContent {
   roomId: string;
   channelId: string;
   playId: string;
-  playStatus: number;
+  playStatus: CountdownForAllStatus;
   version: string;
   startTime: string;
   endTime: string;
@@ -96,13 +269,13 @@ export interface CountdownUser {
 }
 
 export interface ExecutorDispatch {
-  executorType: number;
-  roles: number[];
+  executorType: ExecutorType;
+  roles: ExecutorRole[];
   executorUniqueKey: string;
   executorDataVersion: string;
-  targetState: number;
+  targetState: ExecutorTargetState;
   params: ExecutorParams | undefined;
-  persistenceType: number;
+  persistenceType: ExecutorPersistenceType;
   reportPolicy: ExecutorReportPolicy | undefined;
   playId: string;
   playRoundId: string;
@@ -119,6 +292,7 @@ export interface ExecutorParams {
   panel: PlayPanelParams | undefined;
   animation: PlayAnimationParams | undefined;
   nameCapsule: PlayNameCapsuleParams | undefined;
+  playInfoBar: PlayInfoBarParams | undefined;
 }
 
 export interface ExecutorReportPolicy {
@@ -146,7 +320,7 @@ export interface GuestShowdownContent {
   roomId: string;
   channelId: string;
   playId: string;
-  playStatus: number;
+  playStatus: GuestShowdownStatus;
   version: string;
   partyStartTime: string;
   punishmentStartTime: string;
@@ -154,7 +328,7 @@ export interface GuestShowdownContent {
   runningPlayUsers: GuestShowdownUser[];
   leavePlayUsers: GuestShowdownUser[];
   streamId: string;
-  runningStep: number;
+  runningStep: GuestShowdownRunningStep;
   contributors: string[];
 }
 
@@ -166,7 +340,7 @@ export interface GuestShowdownUser {
   nickname: string;
   displayId: string;
   avatarThumb: ImageModel | undefined;
-  userTag: number;
+  userTag: PlayUserTag;
   iconName: string;
   enigmaInfo: EnigmaInfo | undefined;
 }
@@ -175,7 +349,7 @@ export interface NoticeboardContent {
   roomId: string;
   channelId: string;
   noticeboardId: string;
-  status: number;
+  status: NoticeboardStatus;
   linkmicId: string;
   position: MicPositionData | undefined;
   streamId: string;
@@ -188,11 +362,21 @@ export interface NoticeboardContent {
 
 export interface NoticeboardReviewInfo {
   mediaNodeId: string;
-  reviewStatus: number;
+  reviewStatus: NoticeboardReviewStatus;
 }
 
 export interface PlayAnimationParams {
-  animationName: number;
+  animationName: PlayAnimationName;
+}
+
+export interface PlayInfoBarParams {
+  defaultTitle: string;
+  starlingTitle: string;
+  startTimeMs: string;
+  endTimeMs: string;
+  stage: string;
+  type: BarType;
+  durationMs: string;
 }
 
 export interface PlayNameCapsuleParams {
@@ -201,21 +385,22 @@ export interface PlayNameCapsuleParams {
 
 export interface PlayNameCapsuleTarget {
   linkMicId: string;
-  capsuleType: number;
+  capsuleType: NameCapsuleType;
+  nameCapsuleStyle: string;
 }
 
 export interface PlayPanelParams {
-  panelName: number;
+  panelName: PlayPanelName;
   autoOpen: boolean;
 }
 
 export interface PlaySnapshot {
   playId: string;
   currentPlayRoundId: string;
-  playScene: number;
+  playScene: PlayScene;
   currentPlayNodeKey: string;
-  currentStepName: number;
-  playStatus: number;
+  currentStepName: PlayStepName;
+  playStatus: PlayStatus;
   stateVersion: string;
   latestViewModel: PlayViewModel | undefined;
 }
@@ -232,7 +417,7 @@ export interface PlayUserInfo {
 export interface PlayViewModel {
   playId: string;
   playNodeKey: string;
-  stepName: number;
+  stepName: PlayStepName;
   roundNo: string;
   serverTimeMs: string;
   playRoundId: string;
@@ -289,7 +474,7 @@ export interface TextHeaderMaterialInfo {
 export interface TextHeaderPlayContent {
   roomId: string;
   textHeaderId: string;
-  status: number;
+  status: TextHeaderStatus;
   startTime: string;
   endTime: string;
   runningTextHeaderInfo: TextHeaderRecordInfo | undefined;
@@ -299,7 +484,7 @@ export interface TextHeaderPlayContent {
 
 export interface TextHeaderRecordInfo {
   textHeaderMaterialInfo: TextHeaderMaterialInfo | undefined;
-  reviewStatus: number;
+  reviewStatus: MaterialReviewStatus;
   mediaNodeId: string;
   recordId: string;
   originMediaNodeId: string;
@@ -310,7 +495,7 @@ export interface TopGuestMetaContent {
   roomId: string;
   channelId: string;
   playId: string;
-  topGuestStatus: number;
+  topGuestStatus: TopGuestStatus;
   version: string;
   startTime: string;
   endTime: string;
@@ -327,8 +512,8 @@ export interface TransitionInfo {
 
 export interface VibingAnnouncingResultViewData {
   commonData: VibingRoundViewCommonData | undefined;
-  resultInfo: number;
-  transitionReason: number;
+  resultInfo: VibingRoundResult;
+  transitionReason: TransitionReason;
 }
 
 export interface VibingChattingViewData {
@@ -341,7 +526,7 @@ export interface VibingConfirmResultViewData {
 
 export interface VibingFinishedViewData {
   commonData: VibingRoundViewCommonData | undefined;
-  transitionReason: number;
+  transitionReason: TransitionReason;
 }
 
 export interface VibingPairInfo {
@@ -719,7 +904,7 @@ export const CountdownForAllContent: MessageFns<CountdownForAllContent> = {
             break;
           }
 
-          message.playStatus = reader.int32();
+          message.playStatus = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -1087,12 +1272,12 @@ export const ExecutorDispatch: MessageFns<ExecutorDispatch> = {
             break;
           }
 
-          message.executorType = reader.int32();
+          message.executorType = reader.int32() as any;
           continue;
         }
         case 2: {
           if (tag === 16) {
-            message.roles.push(reader.int32());
+            message.roles.push(reader.int32() as any);
 
             continue;
           }
@@ -1100,7 +1285,7 @@ export const ExecutorDispatch: MessageFns<ExecutorDispatch> = {
           if (tag === 18) {
             const end2 = reader.uint32() + reader.pos;
             while (reader.pos < end2) {
-              message.roles.push(reader.int32());
+              message.roles.push(reader.int32() as any);
             }
 
             continue;
@@ -1129,7 +1314,7 @@ export const ExecutorDispatch: MessageFns<ExecutorDispatch> = {
             break;
           }
 
-          message.targetState = reader.int32();
+          message.targetState = reader.int32() as any;
           continue;
         }
         case 6: {
@@ -1145,7 +1330,7 @@ export const ExecutorDispatch: MessageFns<ExecutorDispatch> = {
             break;
           }
 
-          message.persistenceType = reader.int32();
+          message.persistenceType = reader.int32() as any;
           continue;
         }
         case 8: {
@@ -1244,7 +1429,7 @@ export const ExecutorDispatchBatch: MessageFns<ExecutorDispatchBatch> = {
 };
 
 function createBaseExecutorParams(): ExecutorParams {
-  return { panel: undefined, animation: undefined, nameCapsule: undefined };
+  return { panel: undefined, animation: undefined, nameCapsule: undefined, playInfoBar: undefined };
 }
 
 export const ExecutorParams: MessageFns<ExecutorParams> = {
@@ -1257,6 +1442,9 @@ export const ExecutorParams: MessageFns<ExecutorParams> = {
     }
     if (message.nameCapsule !== undefined) {
       PlayNameCapsuleParams.encode(message.nameCapsule, writer.uint32(34).fork()).join();
+    }
+    if (message.playInfoBar !== undefined) {
+      PlayInfoBarParams.encode(message.playInfoBar, writer.uint32(42).fork()).join();
     }
     return writer;
   },
@@ -1290,6 +1478,14 @@ export const ExecutorParams: MessageFns<ExecutorParams> = {
           }
 
           message.nameCapsule = PlayNameCapsuleParams.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.playInfoBar = PlayInfoBarParams.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -1619,7 +1815,7 @@ export const GuestShowdownContent: MessageFns<GuestShowdownContent> = {
             break;
           }
 
-          message.playStatus = reader.int32();
+          message.playStatus = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -1683,7 +1879,7 @@ export const GuestShowdownContent: MessageFns<GuestShowdownContent> = {
             break;
           }
 
-          message.runningStep = reader.int32();
+          message.runningStep = reader.int32() as any;
           continue;
         }
         case 13: {
@@ -1832,7 +2028,7 @@ export const GuestShowdownUser: MessageFns<GuestShowdownUser> = {
             break;
           }
 
-          message.userTag = reader.int32();
+          message.userTag = reader.int32() as any;
           continue;
         }
         case 9: {
@@ -1955,7 +2151,7 @@ export const NoticeboardContent: MessageFns<NoticeboardContent> = {
             break;
           }
 
-          message.status = reader.int32();
+          message.status = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -2067,7 +2263,7 @@ export const NoticeboardReviewInfo: MessageFns<NoticeboardReviewInfo> = {
             break;
           }
 
-          message.reviewStatus = reader.int32();
+          message.reviewStatus = reader.int32() as any;
           continue;
         }
       }
@@ -2104,7 +2300,118 @@ export const PlayAnimationParams: MessageFns<PlayAnimationParams> = {
             break;
           }
 
-          message.animationName = reader.int32();
+          message.animationName = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBasePlayInfoBarParams(): PlayInfoBarParams {
+  return {
+    defaultTitle: "",
+    starlingTitle: "",
+    startTimeMs: "0",
+    endTimeMs: "0",
+    stage: "0",
+    type: 0,
+    durationMs: "0",
+  };
+}
+
+export const PlayInfoBarParams: MessageFns<PlayInfoBarParams> = {
+  encode(message: PlayInfoBarParams, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.defaultTitle !== "") {
+      writer.uint32(10).string(message.defaultTitle);
+    }
+    if (message.starlingTitle !== "") {
+      writer.uint32(18).string(message.starlingTitle);
+    }
+    if (message.startTimeMs !== "0") {
+      writer.uint32(24).int64(message.startTimeMs);
+    }
+    if (message.endTimeMs !== "0") {
+      writer.uint32(32).int64(message.endTimeMs);
+    }
+    if (message.stage !== "0") {
+      writer.uint32(40).int64(message.stage);
+    }
+    if (message.type !== 0) {
+      writer.uint32(48).int32(message.type);
+    }
+    if (message.durationMs !== "0") {
+      writer.uint32(56).int64(message.durationMs);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PlayInfoBarParams {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePlayInfoBarParams();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.defaultTitle = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.starlingTitle = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.startTimeMs = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.endTimeMs = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.stage = reader.int64().toString();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.type = reader.int32() as any;
+          continue;
+        }
+        case 7: {
+          if (tag !== 56) {
+            break;
+          }
+
+          message.durationMs = reader.int64().toString();
           continue;
         }
       }
@@ -2155,7 +2462,7 @@ export const PlayNameCapsuleParams: MessageFns<PlayNameCapsuleParams> = {
 };
 
 function createBasePlayNameCapsuleTarget(): PlayNameCapsuleTarget {
-  return { linkMicId: "", capsuleType: 0 };
+  return { linkMicId: "", capsuleType: 0, nameCapsuleStyle: "" };
 }
 
 export const PlayNameCapsuleTarget: MessageFns<PlayNameCapsuleTarget> = {
@@ -2165,6 +2472,9 @@ export const PlayNameCapsuleTarget: MessageFns<PlayNameCapsuleTarget> = {
     }
     if (message.capsuleType !== 0) {
       writer.uint32(16).int32(message.capsuleType);
+    }
+    if (message.nameCapsuleStyle !== "") {
+      writer.uint32(26).string(message.nameCapsuleStyle);
     }
     return writer;
   },
@@ -2189,7 +2499,15 @@ export const PlayNameCapsuleTarget: MessageFns<PlayNameCapsuleTarget> = {
             break;
           }
 
-          message.capsuleType = reader.int32();
+          message.capsuleType = reader.int32() as any;
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.nameCapsuleStyle = reader.string();
           continue;
         }
       }
@@ -2229,7 +2547,7 @@ export const PlayPanelParams: MessageFns<PlayPanelParams> = {
             break;
           }
 
-          message.panelName = reader.int32();
+          message.panelName = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -2320,7 +2638,7 @@ export const PlaySnapshot: MessageFns<PlaySnapshot> = {
             break;
           }
 
-          message.playScene = reader.int32();
+          message.playScene = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -2336,7 +2654,7 @@ export const PlaySnapshot: MessageFns<PlaySnapshot> = {
             break;
           }
 
-          message.currentStepName = reader.int32();
+          message.currentStepName = reader.int32() as any;
           continue;
         }
         case 6: {
@@ -2344,7 +2662,7 @@ export const PlaySnapshot: MessageFns<PlaySnapshot> = {
             break;
           }
 
-          message.playStatus = reader.int32();
+          message.playStatus = reader.int32() as any;
           continue;
         }
         case 7: {
@@ -2547,7 +2865,7 @@ export const PlayViewModel: MessageFns<PlayViewModel> = {
             break;
           }
 
-          message.stepName = reader.int32();
+          message.stepName = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -3153,7 +3471,7 @@ export const TextHeaderPlayContent: MessageFns<TextHeaderPlayContent> = {
             break;
           }
 
-          message.status = reader.int32();
+          message.status = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -3260,7 +3578,7 @@ export const TextHeaderRecordInfo: MessageFns<TextHeaderRecordInfo> = {
             break;
           }
 
-          message.reviewStatus = reader.int32();
+          message.reviewStatus = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -3371,7 +3689,7 @@ export const TopGuestMetaContent: MessageFns<TopGuestMetaContent> = {
             break;
           }
 
-          message.topGuestStatus = reader.int32();
+          message.topGuestStatus = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -3545,7 +3863,7 @@ export const VibingAnnouncingResultViewData: MessageFns<VibingAnnouncingResultVi
             break;
           }
 
-          message.resultInfo = reader.int32();
+          message.resultInfo = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -3553,7 +3871,7 @@ export const VibingAnnouncingResultViewData: MessageFns<VibingAnnouncingResultVi
             break;
           }
 
-          message.transitionReason = reader.int32();
+          message.transitionReason = reader.int32() as any;
           continue;
         }
       }
@@ -3675,7 +3993,7 @@ export const VibingFinishedViewData: MessageFns<VibingFinishedViewData> = {
             break;
           }
 
-          message.transitionReason = reader.int32();
+          message.transitionReason = reader.int32() as any;
           continue;
         }
       }

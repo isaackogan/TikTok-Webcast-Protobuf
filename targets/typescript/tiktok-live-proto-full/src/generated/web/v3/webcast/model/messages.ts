@@ -10,19 +10,49 @@ import { ToolBarManagement } from "../message_proto.js";
 import { ImageModel } from "./base/messages.js";
 import { PrivilegeLogExtra } from "./base/user.js";
 import {
+  AlignMode,
+  AudioFormat,
   BannerImageBackground,
   BannerImageContent,
+  BoardEditorMode,
+  BoardItemAlignment,
+  BoardItemLayoutBoardHorizontalAnchor,
+  BoardItemLayoutBoardItemCollisionResolve,
+  BoardItemLayoutBoardVerticalAnchor,
+  BoardItemStyleType,
+  BoardItemTemplateKeyboardType,
+  BoardItemType,
+  BoardSource,
+  BoardStatus,
+  BoardVersion,
   EventUserInfo,
   ExtendImage,
   GameTagGameTagType,
   GameTagRatingSystemType,
   GiftStructSchemeGiftType,
   HashtagNamespace,
+  ImageBackgroundRepeatMode,
+  ImageFillMode,
+  ImageSizeMode,
+  ImageTransition,
+  InteractionQuestionInfoQuestionAnswerEntryType,
+  KaraokeStatus,
   LiveEventInfoEventPayMethod,
+  LyricType,
   PaidEventPreview,
   PollVoteLimitType,
   RechargeCustomError,
+  RichTextStyleType,
+  RoomAuthStatusShareEffectTarget,
+  RoomAuthStatusStarCommentPermissionSwitchStatus,
+  RoomStickerStatus,
+  SceneryContentSceneryType,
+  ShortTouchItemAnimeType,
+  TextDirection,
+  TextShadowMode,
+  TextStylePreset,
   UserFansClubFansClubDataUserFansClubStatus,
+  WrapMode,
 } from "./data/messages.js";
 import { AssetsModel } from "./gift/assets.js";
 import { GiftColorInfo } from "./gift/model.js";
@@ -72,7 +102,7 @@ export interface AudioResource {
 export interface AudioStruct {
   id: string;
   duration: number;
-  audioFormat: number;
+  audioFormat: AudioFormat;
   vid: string;
   audioUrls: string[];
   volumeLoudnessLufs: number;
@@ -145,11 +175,11 @@ export interface Board {
   boardItemList: BoardItem[];
   previewImageUri: string;
   previewImage: ImageModel | undefined;
-  status: number;
+  status: BoardStatus;
   reviewId: string;
   previewImageUriList: string[];
   previewImageList: ImageModel[];
-  version: number;
+  version: BoardVersion;
   violationId: string;
   templateId: string;
   recommendBoardInfo: RecommendBoardInfo | undefined;
@@ -162,7 +192,7 @@ export interface Board {
 
 export interface BoardItem {
   id: string;
-  boardItemType: number;
+  boardItemType: BoardItemType;
   boardItemTemplateList: BoardItemTemplate[];
   boardItemContentList: BoardItemContent[];
   position: BoardItemPosition | undefined;
@@ -177,7 +207,7 @@ export interface BoardItem {
   boardItemLayout: BoardItemLayout | undefined;
   canvasPosition: BoardItemPosition | undefined;
   canvasItemLayout: BoardItemLayout | undefined;
-  editorMode: number;
+  editorMode: BoardEditorMode;
   overlayImage: ImageContent | undefined;
 }
 
@@ -191,13 +221,13 @@ export interface BoardItemContent {
 export interface BoardItemLayout {
   forceLayout: boolean;
   layoutOrder: string;
-  verticalAnchor: number;
-  horizontalAnchor: number;
+  verticalAnchor: BoardItemLayoutBoardVerticalAnchor;
+  horizontalAnchor: BoardItemLayoutBoardHorizontalAnchor;
   offsetX: number;
   offsetY: number;
   defaultXSpacing: number;
   defaultYSpacing: number;
-  collisionResolve: number;
+  collisionResolve: BoardItemLayoutBoardItemCollisionResolve;
   isValid: boolean;
 }
 
@@ -210,8 +240,8 @@ export interface BoardItemPosition {
 }
 
 export interface BoardItemStyle {
-  styleType: number;
-  alignment: number;
+  styleType: BoardItemStyleType;
+  alignment: BoardItemAlignment;
   fonts: string[];
   colorTheme: string;
 }
@@ -223,7 +253,7 @@ export interface BoardItemTemplate {
   templateHintContent: string;
   templateHintStarlingKey: string;
   templateCharLimit: number;
-  templateKeyboardType: number;
+  templateKeyboardType: BoardItemTemplateKeyboardType;
 }
 
 export interface BoardItemTransform {
@@ -317,7 +347,7 @@ export interface EdgeInsets {
   right: number;
   bottom: number;
   left: number;
-  mode: number;
+  mode: ImageSizeMode;
 }
 
 export interface FansClubData {
@@ -340,9 +370,9 @@ export interface FansClubMember_PreferDataEntry {
 }
 
 export interface FlowSpec {
-  rowAlignX: number;
-  direction: number;
-  rowAlignY: number;
+  rowAlignX: AlignMode;
+  direction: TextDirection;
+  rowAlignY: AlignMode;
   interItemSpacing: number;
   rowSpacing: number;
   overflow: boolean;
@@ -367,7 +397,7 @@ export interface GameTag {
   showName: string;
   shortName: string;
   fullName: string;
-  hashtagId: Uint8Array[];
+  hashtagId: string[];
   hashtagList: Hashtag[];
   gameCategory: GameTagCategory[];
   landscape: number;
@@ -389,6 +419,13 @@ export interface GiftBoxInfo {
   giftInfosInBox: GiftInfoInBox[];
 }
 
+export interface GiftInfo {
+  giftId: string;
+  giftName: string;
+  giftPrice: string;
+  giftImage: ImageModel | undefined;
+}
+
 export interface GiftInfoInBox {
   giftId: string;
   effectId: string;
@@ -404,6 +441,11 @@ export interface GiftLockInfo {
   highlightEnabled: boolean;
   unlockButtonText: string;
   unlockSchema: string;
+}
+
+export interface GiftPickerInfo {
+  gifts: GiftInfo[];
+  moreSchemeLink: string;
 }
 
 export interface GiftRandomEffectInfo {
@@ -461,6 +503,11 @@ export interface GradeIcon {
   levelStr: string;
 }
 
+export interface GradientStop {
+  color: string;
+  position: number;
+}
+
 export interface Hashtag {
   id: string;
   title: string;
@@ -471,15 +518,15 @@ export interface Hashtag {
 export interface ImageBackground {
   image: ImageContent | undefined;
   capInsets: EdgeInsets | undefined;
-  alignmentX: number;
-  alignmentY: number;
-  repeat: number;
+  alignmentX: AlignMode;
+  alignmentY: AlignMode;
+  repeat: ImageBackgroundRepeatMode;
 }
 
 export interface ImageContent {
   imageWidth: SizeSpec | undefined;
   imageHeight: SizeSpec | undefined;
-  fillMode: number;
+  fillMode: ImageFillMode;
   image: ImageModel | undefined;
   primaryColor: string;
 }
@@ -487,7 +534,7 @@ export interface ImageContent {
 export interface InteractionQuestionInfo {
   hasRecommend: boolean;
   hasQuickAnswer: boolean;
-  questionAndAnswerEntry: number;
+  questionAndAnswerEntry: InteractionQuestionInfoQuestionAnswerEntryType;
   hasLightningStrengthen: boolean;
 }
 
@@ -534,14 +581,14 @@ export interface LynxCrossScreenEffectInfo {
 
 export interface LyricStruct {
   id: string;
-  lyricType: number;
+  lyricType: LyricType;
   vid: string;
   klyricUrls: string[];
-  lyricStatus: number;
+  lyricStatus: KaraokeStatus;
 }
 
 export interface MeasureSpec {
-  mode: number;
+  mode: ImageSizeMode;
   value: number;
 }
 
@@ -571,15 +618,16 @@ export interface Paragraph {
   rowIndex: number;
   notEditable: boolean;
   placeholder: string;
+  maxLines: number;
 }
 
 export interface ParagraphLayout {
-  wrapMode: number;
+  wrapMode: WrapMode;
   width: SizeSpec | undefined;
   height: SizeSpec | undefined;
   startNewRow: boolean;
-  rowAlign: number;
-  contentAlignX: number;
+  rowAlign: AlignMode;
+  contentAlignX: AlignMode;
   shrink: ShrinkSpec | undefined;
 }
 
@@ -621,7 +669,7 @@ export interface RandomGiftPanelBanner {
 
 export interface RecommendBoardInfo {
   recommendBoardId: string;
-  boardSource: number;
+  boardSource: BoardSource;
   recommendReason: RecommendReason | undefined;
   sourcePb: SourcePB | undefined;
   businessIntent: string;
@@ -642,8 +690,8 @@ export interface RichTextContent {
 
 export interface RichTextStyle {
   name: string;
-  type: number;
-  textStyle: number;
+  type: RichTextStyleType;
+  textStyle: TextStylePreset;
   fontSize: number;
   fontFamily: string;
   color: string;
@@ -652,13 +700,15 @@ export interface RichTextStyle {
   padding: EdgeInsets | undefined;
   paragraphLayout: ParagraphLayout | undefined;
   flowSpec: FlowSpec | undefined;
-  contentAlignX: number;
+  contentAlignX: AlignMode;
   colorBackground: ColorBackground | undefined;
   imageBackground: ImageBackground | undefined;
   lineSpacing: number;
   inlineBackground: ColorBackground | undefined;
   placeholderColor: string;
   letterSpacing: number;
+  textShadow: TextShadowStyle | undefined;
+  textGradient: TextGradientStyle | undefined;
 }
 
 export interface RoomAuthMessage {
@@ -713,6 +763,7 @@ export interface RoomAuthStatus {
   quickchat: number;
   poll: number;
   giftpoll: number;
+  ShareEffect: RoomAuthStatusShareEffectTarget;
   pictionary: string;
   goldenenvelopeactivity: number;
   customizablepoll: string;
@@ -720,6 +771,7 @@ export interface RoomAuthStatus {
   useUserPv: boolean;
   promoteother: number;
   shoppingranking: number;
+  CommercePermission: number;
   eventpromotion: number;
   communityflagged: boolean;
   communityflaggedreview: boolean;
@@ -733,6 +785,8 @@ export interface RoomAuthStatus {
   enablefanslevel: boolean;
   secretroom: string;
   spamcomments: boolean;
+  deprecated118: string[];
+  deprecated119: string;
   customErrorForGiftSetting: RechargeCustomError | undefined;
   guessEntranceForHost: boolean;
   creditEntranceForAudience: boolean;
@@ -749,6 +803,7 @@ export interface RoomAuthStatus {
   enigmawhisper: string;
   friendrankswitch: number;
   musicgiftentrance: string;
+  commentAutoTranslation: boolean;
 }
 
 export interface RoomDecoration {
@@ -772,11 +827,18 @@ export interface RoomStats {
   id: string;
   idStr: string;
   fanTicket: string;
+  deprecated1: string;
   totalUser: number;
   giftUvCount: number;
   followCount: number;
+  userCountComposition: Uint8Array;
   watermelon: number;
+  diggCount: string;
   enterCount: number;
+  deprecated2: string;
+  totalUserDesp: string;
+  likeCount: string;
+  replayFanTicket: string;
   replayViewers: number;
   shareCount: number;
   commentCount: string;
@@ -801,7 +863,7 @@ export interface RoomSticker {
   topLeftW: number;
   bottomRightH: number;
   bottomRightW: number;
-  reviewStatus: number;
+  reviewStatus: RoomStickerStatus;
   edited: boolean;
   auditInfo: RoomStickerAuditInfo | undefined;
   starlingKey: string;
@@ -814,10 +876,10 @@ export interface RoomStickerAuditInfo {
 }
 
 export interface SceneryContent {
-  sceneryType: number;
+  sceneryType: SceneryContentSceneryType;
   imageContent: ImageContent | undefined;
   templateImageContent: ImageContent | undefined;
-  imageTransition: number;
+  imageTransition: ImageTransition;
   scenerySource: string;
 }
 
@@ -837,7 +899,7 @@ export interface ShortTouchItem {
   fcSecond: string;
   name: string;
   previewSetting: ShortTouchPreviewSetting | undefined;
-  animeType: number;
+  animeType: ShortTouchItemAnimeType;
   iconSkin: string;
   activityId: string;
 }
@@ -859,6 +921,18 @@ export interface ShortTouchTemplateData {
   bigCardLottieImgUrl: string;
   businessCount: number;
   logParams: string;
+  sceneTextMap: { [key: string]: ShortTouchText };
+  skinId: string;
+}
+
+export interface ShortTouchTemplateData_SceneTextMapEntry {
+  key: string;
+  value: ShortTouchText | undefined;
+}
+
+export interface ShortTouchText {
+  title: string;
+  desc: string;
 }
 
 export interface ShrinkSpec {
@@ -867,7 +941,7 @@ export interface ShrinkSpec {
 }
 
 export interface SizeSpec {
-  mode: number;
+  mode: ImageSizeMode;
   value: number;
   minSize: MeasureSpec | undefined;
   maxSize: MeasureSpec | undefined;
@@ -885,7 +959,7 @@ export interface SourcePB {
 }
 
 export interface StarCommentPermissionSwitch {
-  status: number;
+  status: RoomAuthStatusStarCommentPermissionSwitchStatus;
   offreason: string;
 }
 
@@ -894,6 +968,19 @@ export interface StrokeStyle {
   width: number;
   offsetX: number;
   offsetY: number;
+}
+
+export interface TextGradientStyle {
+  angle: number;
+  stops: GradientStop[];
+}
+
+export interface TextShadowStyle {
+  mode: TextShadowMode;
+  color: string;
+  offsetX: number;
+  offsetY: number;
+  fadeRadius: number;
 }
 
 export interface TextSpan {
@@ -1462,7 +1549,7 @@ export const AudioStruct: MessageFns<AudioStruct> = {
             break;
           }
 
-          message.audioFormat = reader.int32();
+          message.audioFormat = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -2302,7 +2389,7 @@ export const Board: MessageFns<Board> = {
             break;
           }
 
-          message.status = reader.int32();
+          message.status = reader.int32() as any;
           continue;
         }
         case 6: {
@@ -2334,7 +2421,7 @@ export const Board: MessageFns<Board> = {
             break;
           }
 
-          message.version = reader.int32();
+          message.version = reader.int32() as any;
           continue;
         }
         case 10: {
@@ -2513,7 +2600,7 @@ export const BoardItem: MessageFns<BoardItem> = {
             break;
           }
 
-          message.boardItemType = reader.int32();
+          message.boardItemType = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -2633,7 +2720,7 @@ export const BoardItem: MessageFns<BoardItem> = {
             break;
           }
 
-          message.editorMode = reader.int32();
+          message.editorMode = reader.int32() as any;
           continue;
         }
         case 19: {
@@ -2802,7 +2889,7 @@ export const BoardItemLayout: MessageFns<BoardItemLayout> = {
             break;
           }
 
-          message.verticalAnchor = reader.int32();
+          message.verticalAnchor = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -2810,7 +2897,7 @@ export const BoardItemLayout: MessageFns<BoardItemLayout> = {
             break;
           }
 
-          message.horizontalAnchor = reader.int32();
+          message.horizontalAnchor = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -2850,7 +2937,7 @@ export const BoardItemLayout: MessageFns<BoardItemLayout> = {
             break;
           }
 
-          message.collisionResolve = reader.int32();
+          message.collisionResolve = reader.int32() as any;
           continue;
         }
         case 10: {
@@ -2985,7 +3072,7 @@ export const BoardItemStyle: MessageFns<BoardItemStyle> = {
             break;
           }
 
-          message.styleType = reader.int32();
+          message.styleType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -2993,7 +3080,7 @@ export const BoardItemStyle: MessageFns<BoardItemStyle> = {
             break;
           }
 
-          message.alignment = reader.int32();
+          message.alignment = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -3120,7 +3207,7 @@ export const BoardItemTemplate: MessageFns<BoardItemTemplate> = {
             break;
           }
 
-          message.templateKeyboardType = reader.int32();
+          message.templateKeyboardType = reader.int32() as any;
           continue;
         }
       }
@@ -4136,7 +4223,7 @@ export const EdgeInsets: MessageFns<EdgeInsets> = {
             break;
           }
 
-          message.mode = reader.int32();
+          message.mode = reader.int32() as any;
           continue;
         }
       }
@@ -4414,7 +4501,7 @@ export const FlowSpec: MessageFns<FlowSpec> = {
             break;
           }
 
-          message.rowAlignX = reader.int32();
+          message.rowAlignX = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -4422,7 +4509,7 @@ export const FlowSpec: MessageFns<FlowSpec> = {
             break;
           }
 
-          message.direction = reader.int32();
+          message.direction = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -4430,7 +4517,7 @@ export const FlowSpec: MessageFns<FlowSpec> = {
             break;
           }
 
-          message.rowAlignY = reader.int32();
+          message.rowAlignY = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -4626,9 +4713,11 @@ export const GameTag: MessageFns<GameTag> = {
     if (message.fullName !== "") {
       writer.uint32(34).string(message.fullName);
     }
+    writer.uint32(42).fork();
     for (const v of message.hashtagId) {
-      writer.uint32(42).bytes(v!);
+      writer.int64(v);
     }
+    writer.join();
     for (const v of message.hashtagList) {
       Hashtag.encode(v!, writer.uint32(50).fork()).join();
     }
@@ -4693,12 +4782,22 @@ export const GameTag: MessageFns<GameTag> = {
           continue;
         }
         case 5: {
-          if (tag !== 42) {
-            break;
+          if (tag === 40) {
+            message.hashtagId.push(reader.int64().toString());
+
+            continue;
           }
 
-          message.hashtagId.push(reader.bytes());
-          continue;
+          if (tag === 42) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.hashtagId.push(reader.int64().toString());
+            }
+
+            continue;
+          }
+
+          break;
         }
         case 6: {
           if (tag !== 50) {
@@ -4884,6 +4983,76 @@ export const GiftBoxInfo: MessageFns<GiftBoxInfo> = {
   },
 };
 
+function createBaseGiftInfo(): GiftInfo {
+  return { giftId: "0", giftName: "", giftPrice: "0", giftImage: undefined };
+}
+
+export const GiftInfo: MessageFns<GiftInfo> = {
+  encode(message: GiftInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.giftId !== "0") {
+      writer.uint32(8).int64(message.giftId);
+    }
+    if (message.giftName !== "") {
+      writer.uint32(18).string(message.giftName);
+    }
+    if (message.giftPrice !== "0") {
+      writer.uint32(24).int64(message.giftPrice);
+    }
+    if (message.giftImage !== undefined) {
+      ImageModel.encode(message.giftImage, writer.uint32(34).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GiftInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGiftInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.giftId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.giftName = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.giftPrice = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.giftImage = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseGiftInfoInBox(): GiftInfoInBox {
   return { giftId: "0", effectId: "0", colorId: "0", remainTimes: 0, asset: undefined };
 }
@@ -5045,6 +5214,54 @@ export const GiftLockInfo: MessageFns<GiftLockInfo> = {
           }
 
           message.unlockSchema = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGiftPickerInfo(): GiftPickerInfo {
+  return { gifts: [], moreSchemeLink: "" };
+}
+
+export const GiftPickerInfo: MessageFns<GiftPickerInfo> = {
+  encode(message: GiftPickerInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.gifts) {
+      GiftInfo.encode(v!, writer.uint32(10).fork()).join();
+    }
+    if (message.moreSchemeLink !== "") {
+      writer.uint32(18).string(message.moreSchemeLink);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GiftPickerInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGiftPickerInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.gifts.push(GiftInfo.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.moreSchemeLink = reader.string();
           continue;
         }
       }
@@ -5651,6 +5868,54 @@ export const GradeIcon: MessageFns<GradeIcon> = {
   },
 };
 
+function createBaseGradientStop(): GradientStop {
+  return { color: "", position: 0 };
+}
+
+export const GradientStop: MessageFns<GradientStop> = {
+  encode(message: GradientStop, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.color !== "") {
+      writer.uint32(10).string(message.color);
+    }
+    if (message.position !== 0) {
+      writer.uint32(21).float(message.position);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GradientStop {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGradientStop();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.color = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 21) {
+            break;
+          }
+
+          message.position = reader.float();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseHashtag(): Hashtag {
   return { id: "0", title: "", image: undefined, namespace: 0 };
 }
@@ -5773,7 +6038,7 @@ export const ImageBackground: MessageFns<ImageBackground> = {
             break;
           }
 
-          message.alignmentX = reader.int32();
+          message.alignmentX = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -5781,7 +6046,7 @@ export const ImageBackground: MessageFns<ImageBackground> = {
             break;
           }
 
-          message.alignmentY = reader.int32();
+          message.alignmentY = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -5789,7 +6054,7 @@ export const ImageBackground: MessageFns<ImageBackground> = {
             break;
           }
 
-          message.repeat = reader.int32();
+          message.repeat = reader.int32() as any;
           continue;
         }
       }
@@ -5854,7 +6119,7 @@ export const ImageContent: MessageFns<ImageContent> = {
             break;
           }
 
-          message.fillMode = reader.int32();
+          message.fillMode = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -5932,7 +6197,7 @@ export const InteractionQuestionInfo: MessageFns<InteractionQuestionInfo> = {
             break;
           }
 
-          message.questionAndAnswerEntry = reader.int32();
+          message.questionAndAnswerEntry = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -6446,7 +6711,7 @@ export const LyricStruct: MessageFns<LyricStruct> = {
             break;
           }
 
-          message.lyricType = reader.int32();
+          message.lyricType = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -6470,7 +6735,7 @@ export const LyricStruct: MessageFns<LyricStruct> = {
             break;
           }
 
-          message.lyricStatus = reader.int32();
+          message.lyricStatus = reader.int32() as any;
           continue;
         }
       }
@@ -6510,7 +6775,7 @@ export const MeasureSpec: MessageFns<MeasureSpec> = {
             break;
           }
 
-          message.mode = reader.int32();
+          message.mode = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -6714,6 +6979,7 @@ function createBaseParagraph(): Paragraph {
     rowIndex: 0,
     notEditable: false,
     placeholder: "",
+    maxLines: 0,
   };
 }
 
@@ -6742,6 +7008,9 @@ export const Paragraph: MessageFns<Paragraph> = {
     }
     if (message.placeholder !== "") {
       writer.uint32(66).string(message.placeholder);
+    }
+    if (message.maxLines !== 0) {
+      writer.uint32(72).int32(message.maxLines);
     }
     return writer;
   },
@@ -6817,6 +7086,14 @@ export const Paragraph: MessageFns<Paragraph> = {
           message.placeholder = reader.string();
           continue;
         }
+        case 9: {
+          if (tag !== 72) {
+            break;
+          }
+
+          message.maxLines = reader.int32();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -6877,7 +7154,7 @@ export const ParagraphLayout: MessageFns<ParagraphLayout> = {
             break;
           }
 
-          message.wrapMode = reader.int32();
+          message.wrapMode = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -6909,7 +7186,7 @@ export const ParagraphLayout: MessageFns<ParagraphLayout> = {
             break;
           }
 
-          message.rowAlign = reader.int32();
+          message.rowAlign = reader.int32() as any;
           continue;
         }
         case 6: {
@@ -6917,7 +7194,7 @@ export const ParagraphLayout: MessageFns<ParagraphLayout> = {
             break;
           }
 
-          message.contentAlignX = reader.int32();
+          message.contentAlignX = reader.int32() as any;
           continue;
         }
         case 7: {
@@ -7367,7 +7644,7 @@ export const RecommendBoardInfo: MessageFns<RecommendBoardInfo> = {
             break;
           }
 
-          message.boardSource = reader.int32();
+          message.boardSource = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -7553,6 +7830,8 @@ function createBaseRichTextStyle(): RichTextStyle {
     inlineBackground: undefined,
     placeholderColor: "",
     letterSpacing: 0,
+    textShadow: undefined,
+    textGradient: undefined,
   };
 }
 
@@ -7612,6 +7891,12 @@ export const RichTextStyle: MessageFns<RichTextStyle> = {
     if (message.letterSpacing !== 0) {
       writer.uint32(149).float(message.letterSpacing);
     }
+    if (message.textShadow !== undefined) {
+      TextShadowStyle.encode(message.textShadow, writer.uint32(154).fork()).join();
+    }
+    if (message.textGradient !== undefined) {
+      TextGradientStyle.encode(message.textGradient, writer.uint32(162).fork()).join();
+    }
     return writer;
   },
 
@@ -7635,7 +7920,7 @@ export const RichTextStyle: MessageFns<RichTextStyle> = {
             break;
           }
 
-          message.type = reader.int32();
+          message.type = reader.int32() as any;
           continue;
         }
         case 3: {
@@ -7643,7 +7928,7 @@ export const RichTextStyle: MessageFns<RichTextStyle> = {
             break;
           }
 
-          message.textStyle = reader.int32();
+          message.textStyle = reader.int32() as any;
           continue;
         }
         case 4: {
@@ -7715,7 +8000,7 @@ export const RichTextStyle: MessageFns<RichTextStyle> = {
             break;
           }
 
-          message.contentAlignX = reader.int32();
+          message.contentAlignX = reader.int32() as any;
           continue;
         }
         case 13: {
@@ -7764,6 +8049,22 @@ export const RichTextStyle: MessageFns<RichTextStyle> = {
           }
 
           message.letterSpacing = reader.float();
+          continue;
+        }
+        case 19: {
+          if (tag !== 154) {
+            break;
+          }
+
+          message.textShadow = TextShadowStyle.decode(reader, reader.uint32());
+          continue;
+        }
+        case 20: {
+          if (tag !== 162) {
+            break;
+          }
+
+          message.textGradient = TextGradientStyle.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -7948,6 +8249,7 @@ function createBaseRoomAuthStatus(): RoomAuthStatus {
     quickchat: 0,
     poll: 0,
     giftpoll: 0,
+    ShareEffect: 0,
     pictionary: "0",
     goldenenvelopeactivity: 0,
     customizablepoll: "0",
@@ -7955,6 +8257,7 @@ function createBaseRoomAuthStatus(): RoomAuthStatus {
     useUserPv: false,
     promoteother: 0,
     shoppingranking: 0,
+    CommercePermission: 0,
     eventpromotion: 0,
     communityflagged: false,
     communityflaggedreview: false,
@@ -7968,6 +8271,8 @@ function createBaseRoomAuthStatus(): RoomAuthStatus {
     enablefanslevel: false,
     secretroom: "0",
     spamcomments: false,
+    deprecated118: [],
+    deprecated119: "0",
     customErrorForGiftSetting: undefined,
     guessEntranceForHost: false,
     creditEntranceForAudience: false,
@@ -7984,6 +8289,7 @@ function createBaseRoomAuthStatus(): RoomAuthStatus {
     enigmawhisper: "0",
     friendrankswitch: 0,
     musicgiftentrance: "0",
+    commentAutoTranslation: false,
   };
 }
 
@@ -8100,6 +8406,9 @@ export const RoomAuthStatus: MessageFns<RoomAuthStatus> = {
     if (message.giftpoll !== 0) {
       writer.uint32(304).int32(message.giftpoll);
     }
+    if (message.ShareEffect !== 0) {
+      writer.uint32(312).int32(message.ShareEffect);
+    }
     if (message.pictionary !== "0") {
       writer.uint32(320).int64(message.pictionary);
     }
@@ -8120,6 +8429,9 @@ export const RoomAuthStatus: MessageFns<RoomAuthStatus> = {
     }
     if (message.shoppingranking !== 0) {
       writer.uint32(824).int32(message.shoppingranking);
+    }
+    if (message.CommercePermission !== 0) {
+      writer.uint32(832).int32(message.CommercePermission);
     }
     if (message.eventpromotion !== 0) {
       writer.uint32(840).int32(message.eventpromotion);
@@ -8159,6 +8471,14 @@ export const RoomAuthStatus: MessageFns<RoomAuthStatus> = {
     }
     if (message.spamcomments !== false) {
       writer.uint32(936).bool(message.spamcomments);
+    }
+    writer.uint32(946).fork();
+    for (const v of message.deprecated118) {
+      writer.int64(v);
+    }
+    writer.join();
+    if (message.deprecated119 !== "0") {
+      writer.uint32(952).int64(message.deprecated119);
     }
     if (message.customErrorForGiftSetting !== undefined) {
       RechargeCustomError.encode(message.customErrorForGiftSetting, writer.uint32(962).fork()).join();
@@ -8207,6 +8527,9 @@ export const RoomAuthStatus: MessageFns<RoomAuthStatus> = {
     }
     if (message.musicgiftentrance !== "0") {
       writer.uint32(1080).int64(message.musicgiftentrance);
+    }
+    if (message.commentAutoTranslation !== false) {
+      writer.uint32(1088).bool(message.commentAutoTranslation);
     }
     return writer;
   },
@@ -8514,6 +8837,14 @@ export const RoomAuthStatus: MessageFns<RoomAuthStatus> = {
           message.giftpoll = reader.int32();
           continue;
         }
+        case 39: {
+          if (tag !== 312) {
+            break;
+          }
+
+          message.ShareEffect = reader.int32() as any;
+          continue;
+        }
         case 40: {
           if (tag !== 320) {
             break;
@@ -8568,6 +8899,14 @@ export const RoomAuthStatus: MessageFns<RoomAuthStatus> = {
           }
 
           message.shoppingranking = reader.int32();
+          continue;
+        }
+        case 104: {
+          if (tag !== 832) {
+            break;
+          }
+
+          message.CommercePermission = reader.int32();
           continue;
         }
         case 105: {
@@ -8672,6 +9011,32 @@ export const RoomAuthStatus: MessageFns<RoomAuthStatus> = {
           }
 
           message.spamcomments = reader.bool();
+          continue;
+        }
+        case 118: {
+          if (tag === 944) {
+            message.deprecated118.push(reader.int64().toString());
+
+            continue;
+          }
+
+          if (tag === 946) {
+            const end2 = reader.uint32() + reader.pos;
+            while (reader.pos < end2) {
+              message.deprecated118.push(reader.int64().toString());
+            }
+
+            continue;
+          }
+
+          break;
+        }
+        case 119: {
+          if (tag !== 952) {
+            break;
+          }
+
+          message.deprecated119 = reader.int64().toString();
           continue;
         }
         case 120: {
@@ -8800,6 +9165,14 @@ export const RoomAuthStatus: MessageFns<RoomAuthStatus> = {
           }
 
           message.musicgiftentrance = reader.int64().toString();
+          continue;
+        }
+        case 136: {
+          if (tag !== 1088) {
+            break;
+          }
+
+          message.commentAutoTranslation = reader.bool();
           continue;
         }
       }
@@ -9024,11 +9397,18 @@ function createBaseRoomStats(): RoomStats {
     id: "0",
     idStr: "",
     fanTicket: "0",
+    deprecated1: "0",
     totalUser: 0,
     giftUvCount: 0,
     followCount: 0,
+    userCountComposition: new Uint8Array(0),
     watermelon: 0,
+    diggCount: "0",
     enterCount: 0,
+    deprecated2: "",
+    totalUserDesp: "",
+    likeCount: "0",
+    replayFanTicket: "0",
     replayViewers: 0,
     shareCount: 0,
     commentCount: "0",
@@ -9048,6 +9428,9 @@ export const RoomStats: MessageFns<RoomStats> = {
     if (message.fanTicket !== "0") {
       writer.uint32(24).int64(message.fanTicket);
     }
+    if (message.deprecated1 !== "0") {
+      writer.uint32(32).int64(message.deprecated1);
+    }
     if (message.totalUser !== 0) {
       writer.uint32(40).int32(message.totalUser);
     }
@@ -9057,11 +9440,29 @@ export const RoomStats: MessageFns<RoomStats> = {
     if (message.followCount !== 0) {
       writer.uint32(56).int32(message.followCount);
     }
+    if (message.userCountComposition.length !== 0) {
+      writer.uint32(66).bytes(message.userCountComposition);
+    }
     if (message.watermelon !== 0) {
       writer.uint32(72).int32(message.watermelon);
     }
+    if (message.diggCount !== "0") {
+      writer.uint32(80).int64(message.diggCount);
+    }
     if (message.enterCount !== 0) {
       writer.uint32(88).int32(message.enterCount);
+    }
+    if (message.deprecated2 !== "") {
+      writer.uint32(98).string(message.deprecated2);
+    }
+    if (message.totalUserDesp !== "") {
+      writer.uint32(106).string(message.totalUserDesp);
+    }
+    if (message.likeCount !== "0") {
+      writer.uint32(112).int64(message.likeCount);
+    }
+    if (message.replayFanTicket !== "0") {
+      writer.uint32(120).int64(message.replayFanTicket);
     }
     if (message.replayViewers !== 0) {
       writer.uint32(128).int32(message.replayViewers);
@@ -9112,6 +9513,14 @@ export const RoomStats: MessageFns<RoomStats> = {
           message.fanTicket = reader.int64().toString();
           continue;
         }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.deprecated1 = reader.int64().toString();
+          continue;
+        }
         case 5: {
           if (tag !== 40) {
             break;
@@ -9136,6 +9545,14 @@ export const RoomStats: MessageFns<RoomStats> = {
           message.followCount = reader.int32();
           continue;
         }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.userCountComposition = reader.bytes();
+          continue;
+        }
         case 9: {
           if (tag !== 72) {
             break;
@@ -9144,12 +9561,52 @@ export const RoomStats: MessageFns<RoomStats> = {
           message.watermelon = reader.int32();
           continue;
         }
+        case 10: {
+          if (tag !== 80) {
+            break;
+          }
+
+          message.diggCount = reader.int64().toString();
+          continue;
+        }
         case 11: {
           if (tag !== 88) {
             break;
           }
 
           message.enterCount = reader.int32();
+          continue;
+        }
+        case 12: {
+          if (tag !== 98) {
+            break;
+          }
+
+          message.deprecated2 = reader.string();
+          continue;
+        }
+        case 13: {
+          if (tag !== 106) {
+            break;
+          }
+
+          message.totalUserDesp = reader.string();
+          continue;
+        }
+        case 14: {
+          if (tag !== 112) {
+            break;
+          }
+
+          message.likeCount = reader.int64().toString();
+          continue;
+        }
+        case 15: {
+          if (tag !== 120) {
+            break;
+          }
+
+          message.replayFanTicket = reader.int64().toString();
           continue;
         }
         case 16: {
@@ -9436,7 +9893,7 @@ export const RoomSticker: MessageFns<RoomSticker> = {
             break;
           }
 
-          message.reviewStatus = reader.int32();
+          message.reviewStatus = reader.int32() as any;
           continue;
         }
         case 18: {
@@ -9571,7 +10028,7 @@ export const SceneryContent: MessageFns<SceneryContent> = {
             break;
           }
 
-          message.sceneryType = reader.int32();
+          message.sceneryType = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -9595,7 +10052,7 @@ export const SceneryContent: MessageFns<SceneryContent> = {
             break;
           }
 
-          message.imageTransition = reader.int32();
+          message.imageTransition = reader.int32() as any;
           continue;
         }
         case 5: {
@@ -9816,7 +10273,7 @@ export const ShortTouchItem: MessageFns<ShortTouchItem> = {
             break;
           }
 
-          message.animeType = reader.int32();
+          message.animeType = reader.int32() as any;
           continue;
         }
         case 10: {
@@ -9936,6 +10393,8 @@ function createBaseShortTouchTemplateData(): ShortTouchTemplateData {
     bigCardLottieImgUrl: "",
     businessCount: 0,
     logParams: "",
+    sceneTextMap: {},
+    skinId: "0",
   };
 }
 
@@ -9964,6 +10423,12 @@ export const ShortTouchTemplateData: MessageFns<ShortTouchTemplateData> = {
     }
     if (message.logParams !== "") {
       writer.uint32(66).string(message.logParams);
+    }
+    globalThis.Object.entries(message.sceneTextMap).forEach(([key, value]: [string, ShortTouchText]) => {
+      ShortTouchTemplateData_SceneTextMapEntry.encode({ key: key as any, value }, writer.uint32(74).fork()).join();
+    });
+    if (message.skinId !== "0") {
+      writer.uint32(80).int64(message.skinId);
     }
     return writer;
   },
@@ -10037,6 +10502,121 @@ export const ShortTouchTemplateData: MessageFns<ShortTouchTemplateData> = {
           }
 
           message.logParams = reader.string();
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          const entry9 = ShortTouchTemplateData_SceneTextMapEntry.decode(reader, reader.uint32());
+          if (entry9.value !== undefined) {
+            message.sceneTextMap[entry9.key] = entry9.value;
+          }
+          continue;
+        }
+        case 10: {
+          if (tag !== 80) {
+            break;
+          }
+
+          message.skinId = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseShortTouchTemplateData_SceneTextMapEntry(): ShortTouchTemplateData_SceneTextMapEntry {
+  return { key: "0", value: undefined };
+}
+
+export const ShortTouchTemplateData_SceneTextMapEntry: MessageFns<ShortTouchTemplateData_SceneTextMapEntry> = {
+  encode(message: ShortTouchTemplateData_SceneTextMapEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "0") {
+      writer.uint32(8).int64(message.key);
+    }
+    if (message.value !== undefined) {
+      ShortTouchText.encode(message.value, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ShortTouchTemplateData_SceneTextMapEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseShortTouchTemplateData_SceneTextMapEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.key = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.value = ShortTouchText.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseShortTouchText(): ShortTouchText {
+  return { title: "", desc: "" };
+}
+
+export const ShortTouchText: MessageFns<ShortTouchText> = {
+  encode(message: ShortTouchText, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.title !== "") {
+      writer.uint32(10).string(message.title);
+    }
+    if (message.desc !== "") {
+      writer.uint32(18).string(message.desc);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ShortTouchText {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseShortTouchText();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.title = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.desc = reader.string();
           continue;
         }
       }
@@ -10130,7 +10710,7 @@ export const SizeSpec: MessageFns<SizeSpec> = {
             break;
           }
 
-          message.mode = reader.int32();
+          message.mode = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -10317,7 +10897,7 @@ export const StarCommentPermissionSwitch: MessageFns<StarCommentPermissionSwitch
             break;
           }
 
-          message.status = reader.int32();
+          message.status = reader.int32() as any;
           continue;
         }
         case 2: {
@@ -10396,6 +10976,135 @@ export const StrokeStyle: MessageFns<StrokeStyle> = {
           }
 
           message.offsetY = reader.float();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTextGradientStyle(): TextGradientStyle {
+  return { angle: 0, stops: [] };
+}
+
+export const TextGradientStyle: MessageFns<TextGradientStyle> = {
+  encode(message: TextGradientStyle, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.angle !== 0) {
+      writer.uint32(13).float(message.angle);
+    }
+    for (const v of message.stops) {
+      GradientStop.encode(v!, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TextGradientStyle {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTextGradientStyle();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 13) {
+            break;
+          }
+
+          message.angle = reader.float();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.stops.push(GradientStop.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTextShadowStyle(): TextShadowStyle {
+  return { mode: 0, color: "", offsetX: 0, offsetY: 0, fadeRadius: 0 };
+}
+
+export const TextShadowStyle: MessageFns<TextShadowStyle> = {
+  encode(message: TextShadowStyle, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.mode !== 0) {
+      writer.uint32(8).int32(message.mode);
+    }
+    if (message.color !== "") {
+      writer.uint32(18).string(message.color);
+    }
+    if (message.offsetX !== 0) {
+      writer.uint32(29).float(message.offsetX);
+    }
+    if (message.offsetY !== 0) {
+      writer.uint32(37).float(message.offsetY);
+    }
+    if (message.fadeRadius !== 0) {
+      writer.uint32(45).float(message.fadeRadius);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TextShadowStyle {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTextShadowStyle();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.mode = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.color = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 29) {
+            break;
+          }
+
+          message.offsetX = reader.float();
+          continue;
+        }
+        case 4: {
+          if (tag !== 37) {
+            break;
+          }
+
+          message.offsetY = reader.float();
+          continue;
+        }
+        case 5: {
+          if (tag !== 45) {
+            break;
+          }
+
+          message.fadeRadius = reader.float();
           continue;
         }
       }

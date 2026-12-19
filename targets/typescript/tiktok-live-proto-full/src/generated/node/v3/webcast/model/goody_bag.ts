@@ -8,6 +8,7 @@
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { ImageModel } from "./base/messages.js";
 import { GoodyBagBiz, ParticipateMethod, ParticipateThresholdType } from "./data/messages.js";
+import { ShortTouchTemplateData } from "./messages.js";
 
 export const protobufPackage = "webcast.model.goody_bag";
 
@@ -31,6 +32,12 @@ export interface GoodyBagCommonDetail {
   openAt: number;
   countDownMinutes: number;
   participateThresholdSelected: ParticipateThresholdSelected | undefined;
+}
+
+export interface GoodyBagShortTouch {
+  businessType: string;
+  subBusinessType: string;
+  templateData: ShortTouchTemplateData | undefined;
 }
 
 export interface GoodyBagSkin {
@@ -271,6 +278,65 @@ export const GoodyBagCommonDetail: MessageFns<GoodyBagCommonDetail> = {
           }
 
           message.participateThresholdSelected = ParticipateThresholdSelected.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGoodyBagShortTouch(): GoodyBagShortTouch {
+  return { businessType: "", subBusinessType: "", templateData: undefined };
+}
+
+export const GoodyBagShortTouch: MessageFns<GoodyBagShortTouch> = {
+  encode(message: GoodyBagShortTouch, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.businessType !== "") {
+      writer.uint32(10).string(message.businessType);
+    }
+    if (message.subBusinessType !== "") {
+      writer.uint32(18).string(message.subBusinessType);
+    }
+    if (message.templateData !== undefined) {
+      ShortTouchTemplateData.encode(message.templateData, writer.uint32(26).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GoodyBagShortTouch {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGoodyBagShortTouch();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.businessType = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.subBusinessType = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.templateData = ShortTouchTemplateData.decode(reader, reader.uint32());
           continue;
         }
       }

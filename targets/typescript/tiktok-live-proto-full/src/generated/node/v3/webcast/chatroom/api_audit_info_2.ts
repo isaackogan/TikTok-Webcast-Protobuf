@@ -10,17 +10,17 @@ import { AuditTaskType } from "../model/data/messages.js";
 
 export const protobufPackage = "webcast.chatroom.api";
 
-export interface EmoteModelAuditInfo {
+export interface SubQueueAuditInfo {
   violationId: string;
   taskType: AuditTaskType;
 }
 
-function createBaseEmoteModelAuditInfo(): EmoteModelAuditInfo {
+function createBaseSubQueueAuditInfo(): SubQueueAuditInfo {
   return { violationId: "0", taskType: 0 };
 }
 
-export const EmoteModelAuditInfo: MessageFns<EmoteModelAuditInfo> = {
-  encode(message: EmoteModelAuditInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+export const SubQueueAuditInfo: MessageFns<SubQueueAuditInfo> = {
+  encode(message: SubQueueAuditInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
     if (message.violationId !== "0") {
       writer.uint32(8).int64(message.violationId);
     }
@@ -30,10 +30,10 @@ export const EmoteModelAuditInfo: MessageFns<EmoteModelAuditInfo> = {
     return writer;
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): EmoteModelAuditInfo {
+  decode(input: BinaryReader | Uint8Array, length?: number): SubQueueAuditInfo {
     const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
     const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseEmoteModelAuditInfo();
+    const message = createBaseSubQueueAuditInfo();
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {

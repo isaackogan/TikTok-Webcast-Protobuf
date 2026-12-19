@@ -7,12 +7,23 @@
 /* eslint-disable */
 import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 import { ImageModel } from "./base/messages.js";
+import { GoalRewardSource } from "./data/messages.js";
 
 export const protobufPackage = "webcast.model.goal";
 
 export interface AllGiftLitUpInfo {
   lastLitUpGift: GiftInfo | undefined;
   lastSponsorship: SponsorshipInfo | undefined;
+}
+
+export interface GalleryChallengeInfo {
+  currentLevel: number;
+  totalLevelCount: number;
+  currentLevelLitUpGiftCount: string;
+  currentLevelAllGiftCount: string;
+  completedLevel: number;
+  classType: number;
+  experimentGroup: string;
 }
 
 export interface GalleryMiddleTouchInfo {
@@ -27,6 +38,27 @@ export interface GalleryMiddleTouchInfo {
   region: string;
   showGalleryMidTouch: boolean;
   roomEnterParams: RoomEnterParams | undefined;
+  challengeInfo: GalleryChallengeInfo | undefined;
+  classType: number;
+  isTeamUpActive: boolean;
+  litUpByTeamUp: boolean;
+  pinGiftInfo: GalleryPinInfo | undefined;
+  unpinGiftInfo: GalleryUnpinInfo | undefined;
+}
+
+export interface GalleryPinInfo {
+  pinId: string;
+  pinEndTime: string;
+  pinReadyTime: string;
+  gift: PinGiftInfo | undefined;
+  currentSentCount: string;
+  goalCount: string;
+  pinIdStr: string;
+}
+
+export interface GalleryUnpinInfo {
+  pinId: string;
+  pinReadyTime: string;
 }
 
 export interface GiftInfo {
@@ -54,7 +86,7 @@ export interface GoalReward {
   auditStatus: number;
   rewardDirectMessage: string;
   rewardTemplateId: string;
-  rewardSource: number;
+  rewardSource: GoalRewardSource;
   isHitOptAb: boolean;
 }
 
@@ -63,6 +95,14 @@ export interface GoalStats {
   totalContributor: string;
   comparison: GoalComparison | undefined;
   totalNewFans: string;
+}
+
+export interface PinGiftInfo {
+  giftIcon: ImageModel | undefined;
+  giftId: string;
+  giftType: string;
+  giftName: string;
+  price: string;
 }
 
 export interface RoomEnterParams {
@@ -144,6 +184,117 @@ export const AllGiftLitUpInfo: MessageFns<AllGiftLitUpInfo> = {
   },
 };
 
+function createBaseGalleryChallengeInfo(): GalleryChallengeInfo {
+  return {
+    currentLevel: 0,
+    totalLevelCount: 0,
+    currentLevelLitUpGiftCount: "0",
+    currentLevelAllGiftCount: "0",
+    completedLevel: 0,
+    classType: 0,
+    experimentGroup: "0",
+  };
+}
+
+export const GalleryChallengeInfo: MessageFns<GalleryChallengeInfo> = {
+  encode(message: GalleryChallengeInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.currentLevel !== 0) {
+      writer.uint32(8).int32(message.currentLevel);
+    }
+    if (message.totalLevelCount !== 0) {
+      writer.uint32(16).int32(message.totalLevelCount);
+    }
+    if (message.currentLevelLitUpGiftCount !== "0") {
+      writer.uint32(24).int64(message.currentLevelLitUpGiftCount);
+    }
+    if (message.currentLevelAllGiftCount !== "0") {
+      writer.uint32(32).int64(message.currentLevelAllGiftCount);
+    }
+    if (message.completedLevel !== 0) {
+      writer.uint32(40).int32(message.completedLevel);
+    }
+    if (message.classType !== 0) {
+      writer.uint32(48).int32(message.classType);
+    }
+    if (message.experimentGroup !== "0") {
+      writer.uint32(56).int64(message.experimentGroup);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GalleryChallengeInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGalleryChallengeInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.currentLevel = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.totalLevelCount = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.currentLevelLitUpGiftCount = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.currentLevelAllGiftCount = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.completedLevel = reader.int32();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.classType = reader.int32();
+          continue;
+        }
+        case 7: {
+          if (tag !== 56) {
+            break;
+          }
+
+          message.experimentGroup = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseGalleryMiddleTouchInfo(): GalleryMiddleTouchInfo {
   return {
     galleryLitUpGiftCount: "0",
@@ -157,6 +308,12 @@ function createBaseGalleryMiddleTouchInfo(): GalleryMiddleTouchInfo {
     region: "",
     showGalleryMidTouch: false,
     roomEnterParams: undefined,
+    challengeInfo: undefined,
+    classType: 0,
+    isTeamUpActive: false,
+    litUpByTeamUp: false,
+    pinGiftInfo: undefined,
+    unpinGiftInfo: undefined,
   };
 }
 
@@ -194,6 +351,24 @@ export const GalleryMiddleTouchInfo: MessageFns<GalleryMiddleTouchInfo> = {
     }
     if (message.roomEnterParams !== undefined) {
       RoomEnterParams.encode(message.roomEnterParams, writer.uint32(90).fork()).join();
+    }
+    if (message.challengeInfo !== undefined) {
+      GalleryChallengeInfo.encode(message.challengeInfo, writer.uint32(98).fork()).join();
+    }
+    if (message.classType !== 0) {
+      writer.uint32(104).int32(message.classType);
+    }
+    if (message.isTeamUpActive !== false) {
+      writer.uint32(112).bool(message.isTeamUpActive);
+    }
+    if (message.litUpByTeamUp !== false) {
+      writer.uint32(120).bool(message.litUpByTeamUp);
+    }
+    if (message.pinGiftInfo !== undefined) {
+      GalleryPinInfo.encode(message.pinGiftInfo, writer.uint32(130).fork()).join();
+    }
+    if (message.unpinGiftInfo !== undefined) {
+      GalleryUnpinInfo.encode(message.unpinGiftInfo, writer.uint32(138).fork()).join();
     }
     return writer;
   },
@@ -291,6 +466,213 @@ export const GalleryMiddleTouchInfo: MessageFns<GalleryMiddleTouchInfo> = {
           }
 
           message.roomEnterParams = RoomEnterParams.decode(reader, reader.uint32());
+          continue;
+        }
+        case 12: {
+          if (tag !== 98) {
+            break;
+          }
+
+          message.challengeInfo = GalleryChallengeInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 13: {
+          if (tag !== 104) {
+            break;
+          }
+
+          message.classType = reader.int32();
+          continue;
+        }
+        case 14: {
+          if (tag !== 112) {
+            break;
+          }
+
+          message.isTeamUpActive = reader.bool();
+          continue;
+        }
+        case 15: {
+          if (tag !== 120) {
+            break;
+          }
+
+          message.litUpByTeamUp = reader.bool();
+          continue;
+        }
+        case 16: {
+          if (tag !== 130) {
+            break;
+          }
+
+          message.pinGiftInfo = GalleryPinInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 17: {
+          if (tag !== 138) {
+            break;
+          }
+
+          message.unpinGiftInfo = GalleryUnpinInfo.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGalleryPinInfo(): GalleryPinInfo {
+  return {
+    pinId: "0",
+    pinEndTime: "0",
+    pinReadyTime: "0",
+    gift: undefined,
+    currentSentCount: "0",
+    goalCount: "0",
+    pinIdStr: "",
+  };
+}
+
+export const GalleryPinInfo: MessageFns<GalleryPinInfo> = {
+  encode(message: GalleryPinInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.pinId !== "0") {
+      writer.uint32(8).int64(message.pinId);
+    }
+    if (message.pinEndTime !== "0") {
+      writer.uint32(16).int64(message.pinEndTime);
+    }
+    if (message.pinReadyTime !== "0") {
+      writer.uint32(24).int64(message.pinReadyTime);
+    }
+    if (message.gift !== undefined) {
+      PinGiftInfo.encode(message.gift, writer.uint32(34).fork()).join();
+    }
+    if (message.currentSentCount !== "0") {
+      writer.uint32(40).int64(message.currentSentCount);
+    }
+    if (message.goalCount !== "0") {
+      writer.uint32(48).int64(message.goalCount);
+    }
+    if (message.pinIdStr !== "") {
+      writer.uint32(58).string(message.pinIdStr);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GalleryPinInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGalleryPinInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.pinId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.pinEndTime = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.pinReadyTime = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.gift = PinGiftInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.currentSentCount = reader.int64().toString();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.goalCount = reader.int64().toString();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.pinIdStr = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGalleryUnpinInfo(): GalleryUnpinInfo {
+  return { pinId: "0", pinReadyTime: "0" };
+}
+
+export const GalleryUnpinInfo: MessageFns<GalleryUnpinInfo> = {
+  encode(message: GalleryUnpinInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.pinId !== "0") {
+      writer.uint32(8).int64(message.pinId);
+    }
+    if (message.pinReadyTime !== "0") {
+      writer.uint32(16).int64(message.pinReadyTime);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GalleryUnpinInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGalleryUnpinInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.pinId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.pinReadyTime = reader.int64().toString();
           continue;
         }
       }
@@ -582,7 +964,7 @@ export const GoalReward: MessageFns<GoalReward> = {
             break;
           }
 
-          message.rewardSource = reader.int32();
+          message.rewardSource = reader.int32() as any;
           continue;
         }
         case 8: {
@@ -661,6 +1043,87 @@ export const GoalStats: MessageFns<GoalStats> = {
           }
 
           message.totalNewFans = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBasePinGiftInfo(): PinGiftInfo {
+  return { giftIcon: undefined, giftId: "0", giftType: "0", giftName: "", price: "0" };
+}
+
+export const PinGiftInfo: MessageFns<PinGiftInfo> = {
+  encode(message: PinGiftInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.giftIcon !== undefined) {
+      ImageModel.encode(message.giftIcon, writer.uint32(10).fork()).join();
+    }
+    if (message.giftId !== "0") {
+      writer.uint32(16).int64(message.giftId);
+    }
+    if (message.giftType !== "0") {
+      writer.uint32(24).int64(message.giftType);
+    }
+    if (message.giftName !== "") {
+      writer.uint32(34).string(message.giftName);
+    }
+    if (message.price !== "0") {
+      writer.uint32(40).int64(message.price);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PinGiftInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePinGiftInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.giftIcon = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.giftId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.giftType = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.giftName = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.price = reader.int64().toString();
           continue;
         }
       }
