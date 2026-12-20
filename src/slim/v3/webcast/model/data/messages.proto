@@ -617,6 +617,32 @@ enum EnvelopeFollowShowStatus {
   ENVELOPE_FOLLOW_NOT_SHOW = 2;
 }
 
+enum FansClubJoinStatus {
+  FANS_CLUB_JOIN_STATUS_UNKNOWN = 0;
+  JOINED = 1;
+  QUIT = 2;
+}
+
+enum FansTaskType {
+  FANS_TASK_TYPE_UNKNOWN = 0;
+  FANS_GIFT = 1;
+  WATCH_LIVE = 2;
+  SENDING_GIFT = 3;
+  COMMENT = 4;
+  POPULAR_VOTE = 5;
+  BONUS = 6;
+  EMOTE_COMMENT = 7;
+  MONTH_GIFT = 11;
+  MONTH_COMMENT = 12;
+  LONG_ACTIVE = 21;
+  LIVE_NOTIFY = 22;
+  LONG_HEART_ME = 23;
+  LONG_WATCH = 24;
+  LONG_COMMENT = 25;
+  WEEKLY_TREASURE_BOX = 31;
+  WEEKLY_FANS_HIGHLIGHT = 32;
+}
+
 enum ForceInsertType {
   FORCE_INSERT_TYPE_NONE = 0;
   MISS_INVITE = 1;
@@ -1711,6 +1737,19 @@ message EffectStruct {
 message EventUserInfo {
   int64 user_id = 1;
   string avatar_uri = 2;
+}
+
+message FansLevelUpgradeInfo {
+  int64 user_id = 1;
+  int64 anchor_id = 2;
+  int64 level = 3;
+  int64 level_upgrade_expired_time = 4;
+}
+
+message FansScoreRule {
+  int32 level = 1;
+  int64 level_min_score = 2;
+  int64 level_max_score = 3;
 }
 
 message MsgFilter {

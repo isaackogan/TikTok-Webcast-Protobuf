@@ -647,6 +647,34 @@ export enum EnvelopeFollowShowStatus {
   UNRECOGNIZED = -1,
 }
 
+export enum FansClubJoinStatus {
+  FANS_CLUB_JOIN_STATUS_UNKNOWN = 0,
+  JOINED = 1,
+  QUIT = 2,
+  UNRECOGNIZED = -1,
+}
+
+export enum FansTaskType {
+  FANS_TASK_TYPE_UNKNOWN = 0,
+  FANS_GIFT = 1,
+  WATCH_LIVE = 2,
+  SENDING_GIFT = 3,
+  COMMENT = 4,
+  POPULAR_VOTE = 5,
+  BONUS = 6,
+  EMOTE_COMMENT = 7,
+  MONTH_GIFT = 11,
+  MONTH_COMMENT = 12,
+  LONG_ACTIVE = 21,
+  LIVE_NOTIFY = 22,
+  LONG_HEART_ME = 23,
+  LONG_WATCH = 24,
+  LONG_COMMENT = 25,
+  WEEKLY_TREASURE_BOX = 31,
+  WEEKLY_FANS_HIGHLIGHT = 32,
+  UNRECOGNIZED = -1,
+}
+
 export enum ForceInsertType {
   FORCE_INSERT_TYPE_NONE = 0,
   MISS_INVITE = 1,
@@ -1804,6 +1832,19 @@ export interface EventUserInfo {
   avatarUri: string;
 }
 
+export interface FansLevelUpgradeInfo {
+  userId: string;
+  anchorId: string;
+  level: string;
+  levelUpgradeExpiredTime: string;
+}
+
+export interface FansScoreRule {
+  level: number;
+  levelMinScore: string;
+  levelMaxScore: string;
+}
+
 export interface MsgFilter {
   isGifter: boolean;
   isSubscribedToAnchor: boolean;
@@ -2586,6 +2627,135 @@ export const EventUserInfo: MessageFns<EventUserInfo> = {
           }
 
           message.avatarUri = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseFansLevelUpgradeInfo(): FansLevelUpgradeInfo {
+  return { userId: "0", anchorId: "0", level: "0", levelUpgradeExpiredTime: "0" };
+}
+
+export const FansLevelUpgradeInfo: MessageFns<FansLevelUpgradeInfo> = {
+  encode(message: FansLevelUpgradeInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.userId !== "0") {
+      writer.uint32(8).int64(message.userId);
+    }
+    if (message.anchorId !== "0") {
+      writer.uint32(16).int64(message.anchorId);
+    }
+    if (message.level !== "0") {
+      writer.uint32(24).int64(message.level);
+    }
+    if (message.levelUpgradeExpiredTime !== "0") {
+      writer.uint32(32).int64(message.levelUpgradeExpiredTime);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): FansLevelUpgradeInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseFansLevelUpgradeInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.userId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.anchorId = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.level = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.levelUpgradeExpiredTime = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseFansScoreRule(): FansScoreRule {
+  return { level: 0, levelMinScore: "0", levelMaxScore: "0" };
+}
+
+export const FansScoreRule: MessageFns<FansScoreRule> = {
+  encode(message: FansScoreRule, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.level !== 0) {
+      writer.uint32(8).int32(message.level);
+    }
+    if (message.levelMinScore !== "0") {
+      writer.uint32(16).int64(message.levelMinScore);
+    }
+    if (message.levelMaxScore !== "0") {
+      writer.uint32(24).int64(message.levelMaxScore);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): FansScoreRule {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseFansScoreRule();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.level = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.levelMinScore = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.levelMaxScore = reader.int64().toString();
           continue;
         }
       }

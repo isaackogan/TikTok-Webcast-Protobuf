@@ -414,6 +414,18 @@ message EffectConfigBean {
   base.ImageModel badge = 8;
 }
 
+message EntranceGuidanceContainer {
+  string guidance_key = 1;
+  common.Text text = 2;
+  string schema = 3;
+  map<string, string> extra = 101;
+}
+
+message ExpChangeData {
+  bool claimed_all_points = 1;
+  int64 total_unclaimed_score = 2;
+}
+
 message Extra {
   string ban_info_url = 1;
   int64 reason_no = 2;
@@ -500,6 +512,15 @@ message GameAction {
   base.user.User follow_user_info = 4;
   string action_schema = 5;
   base.ImageModel icon = 6;
+}
+
+message GetUnclaimedPoints {
+  int64 unclaimed_points = 1;
+  int64 expire_timestamp = 2;
+  int64 total_unclaimed_score = 3;
+  int64 member_join_time = 4;
+  bool daily_tasks_finished = 5;
+  common.Text after_daily_tasks_finished = 6;
 }
 
 message GiftIMPriority {
@@ -694,6 +715,12 @@ message MusicEffectNotice {
   int64 gift_price = 5;
 }
 
+message NewFansData {
+  int64 fans_count = 1;
+
+  int64 fragment_id = 2;
+}
+
 message NotifyHighlightContent {
   string content = 1;
   bool need_high_light = 2;
@@ -730,6 +757,11 @@ message OperationState {
   string schema = 4;
   int64 animation_style = 5;
   int64 duration = 6;
+}
+
+message PersonalisedGift {
+  int64 gift_id = 1;
+  string version_id = 2;
 }
 
 message PollBasicInfo {
@@ -971,6 +1003,17 @@ message TagItem {
   string biz_name = 6;
   bool disable_count_frequency_control = 10;
   bool disable_crm_click = 11;
+}
+
+message TaskCompleteData {
+
+  data.FansTaskType task_type = 1;
+  bool is_clear_today = 2;
+}
+
+message TeamRankUpdate {
+  int64 updated_rank = 1;
+  int64 updated_score = 2;
 }
 
 message TeamUsersInfo {

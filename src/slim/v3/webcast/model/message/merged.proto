@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package webcast.model.message;
+
+import "webcast/im.proto";
+import "webcast/model/base/messages.proto";
+import "webcast/model/base/user_2.proto";
+import "webcast/model/data/merged.proto";
+import "webcast/model/data/messages.proto";
+import "webcast/model/message/common.proto";
+import "webcast/model/message/messages.proto";
+import "webcast/shared/message.proto";
+
+message EntranceGuidanceData {
+  common.Text text = 1;
+  base.ImageModel icon = 2;
+
+  im.EntranceGuidanceType guidance_type = 5;
+  string freq_control_key = 6;
+  int64 freq_control_duration = 7;
+  int32 freq_control_value = 8;
+  int64 fragment_id = 9;
+  EntranceGuidanceContainer entrance_guidance_container = 103;
+}
+
+message FansEventData {
+  NewFansData new_fans_data = 1;
+  TaskCompleteData task_complete_data = 2;
+  GetUnclaimedPoints get_unclaimed_points = 3;
+  TeamRankUpdate team_rank_update = 4;
+  ExpChangeData exp_change_data = 5;
+  EntranceGuidanceData entrance_guidance_data = 6;
+  PersonalisedGift personalized_gift_data = 7;
+  repeated int32 trigger_task_types = 101;
+  repeated string trigger_new_task_types = 102;
+}
+
+message WebcastFansEventMessage {
+
+  shared.message.CommonMessageData common = 1;
+  base.user.User user = 2;
+
+  im.FansEventType event_type = 11;
+  data.FansLevelInfo fans_level_info = 12;
+  data.FansLevelUpgradeInfo fans_level_upgrade_info = 13;
+  FansEventData data = 21;
+}

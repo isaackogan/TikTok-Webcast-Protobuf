@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package webcast.model.data;
+
+import "webcast/model/base/user.proto";
+import "webcast/model/data/messages.proto";
+
+message FansLevelInfo {
+  int64 userid = 1;
+  int64 anchorid = 2;
+  int64 score = 3;
+  int64 level = 4;
+  bool is_sleeping = 5;
+  int64 time_to_sleep = 6;
+  FansScoreRule fans_score_rule = 7;
+  base.user.BadgeStruct badge = 8;
+
+  FansClubJoinStatus join_status = 9;
+  bool is_super_fan = 10;
+}

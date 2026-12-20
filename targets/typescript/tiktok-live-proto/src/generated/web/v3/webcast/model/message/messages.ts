@@ -71,6 +71,7 @@ import {
   ActionButtonType,
   AffiliatedInfoStickerShowScene,
   EntranceGroupType,
+  FansTaskType,
   GamepadTaskType,
   GiftPermissionType,
   GiftTrayStyle,
@@ -559,6 +560,23 @@ export interface EffectConfigBean {
   badge: ImageModel | undefined;
 }
 
+export interface EntranceGuidanceContainer {
+  guidanceKey: string;
+  text: Text | undefined;
+  schema: string;
+  extra: { [key: string]: string };
+}
+
+export interface EntranceGuidanceContainer_ExtraEntry {
+  key: string;
+  value: string;
+}
+
+export interface ExpChangeData {
+  claimedAllPoints: boolean;
+  totalUnclaimedScore: string;
+}
+
 export interface Extra {
   banInfoUrl: string;
   reasonNo: string;
@@ -643,6 +661,15 @@ export interface GameAction {
   followUserInfo: User | undefined;
   actionSchema: string;
   icon: ImageModel | undefined;
+}
+
+export interface GetUnclaimedPoints {
+  unclaimedPoints: string;
+  expireTimestamp: string;
+  totalUnclaimedScore: string;
+  memberJoinTime: string;
+  dailyTasksFinished: boolean;
+  afterDailyTasksFinished: Text | undefined;
 }
 
 export interface GiftIMPriority {
@@ -843,6 +870,11 @@ export interface MusicEffectNotice {
   giftPrice: string;
 }
 
+export interface NewFansData {
+  fansCount: string;
+  fragmentId: string;
+}
+
 export interface NotifyHighlightContent {
   content: string;
   needHighLight: boolean;
@@ -876,6 +908,11 @@ export interface OperationState {
   schema: string;
   animationStyle: string;
   duration: string;
+}
+
+export interface PersonalisedGift {
+  giftId: string;
+  versionId: string;
 }
 
 export interface PollBasicInfo {
@@ -1118,6 +1155,16 @@ export interface TagItem {
 export interface TagItem_EventTrackingFieldsEntry {
   key: string;
   value: string;
+}
+
+export interface TaskCompleteData {
+  taskType: FansTaskType;
+  isClearToday: boolean;
+}
+
+export interface TeamRankUpdate {
+  updatedRank: string;
+  updatedScore: string;
 }
 
 export interface TeamUsersInfo {
@@ -6252,6 +6299,175 @@ export const EffectConfigBean: MessageFns<EffectConfigBean> = {
   },
 };
 
+function createBaseEntranceGuidanceContainer(): EntranceGuidanceContainer {
+  return { guidanceKey: "", text: undefined, schema: "", extra: {} };
+}
+
+export const EntranceGuidanceContainer: MessageFns<EntranceGuidanceContainer> = {
+  encode(message: EntranceGuidanceContainer, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.guidanceKey !== "") {
+      writer.uint32(10).string(message.guidanceKey);
+    }
+    if (message.text !== undefined) {
+      Text.encode(message.text, writer.uint32(18).fork()).join();
+    }
+    if (message.schema !== "") {
+      writer.uint32(26).string(message.schema);
+    }
+    globalThis.Object.entries(message.extra).forEach(([key, value]: [string, string]) => {
+      EntranceGuidanceContainer_ExtraEntry.encode({ key: key as any, value }, writer.uint32(810).fork()).join();
+    });
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): EntranceGuidanceContainer {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseEntranceGuidanceContainer();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.guidanceKey = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.text = Text.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.schema = reader.string();
+          continue;
+        }
+        case 101: {
+          if (tag !== 810) {
+            break;
+          }
+
+          const entry101 = EntranceGuidanceContainer_ExtraEntry.decode(reader, reader.uint32());
+          if (entry101.value !== undefined) {
+            message.extra[entry101.key] = entry101.value;
+          }
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseEntranceGuidanceContainer_ExtraEntry(): EntranceGuidanceContainer_ExtraEntry {
+  return { key: "", value: "" };
+}
+
+export const EntranceGuidanceContainer_ExtraEntry: MessageFns<EntranceGuidanceContainer_ExtraEntry> = {
+  encode(message: EntranceGuidanceContainer_ExtraEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    if (message.value !== "") {
+      writer.uint32(18).string(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): EntranceGuidanceContainer_ExtraEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseEntranceGuidanceContainer_ExtraEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.key = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.value = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseExpChangeData(): ExpChangeData {
+  return { claimedAllPoints: false, totalUnclaimedScore: "0" };
+}
+
+export const ExpChangeData: MessageFns<ExpChangeData> = {
+  encode(message: ExpChangeData, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.claimedAllPoints !== false) {
+      writer.uint32(8).bool(message.claimedAllPoints);
+    }
+    if (message.totalUnclaimedScore !== "0") {
+      writer.uint32(16).int64(message.totalUnclaimedScore);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ExpChangeData {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseExpChangeData();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.claimedAllPoints = reader.bool();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.totalUnclaimedScore = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseExtra(): Extra {
   return {
     banInfoUrl: "",
@@ -7146,6 +7362,105 @@ export const GameAction: MessageFns<GameAction> = {
           }
 
           message.icon = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGetUnclaimedPoints(): GetUnclaimedPoints {
+  return {
+    unclaimedPoints: "0",
+    expireTimestamp: "0",
+    totalUnclaimedScore: "0",
+    memberJoinTime: "0",
+    dailyTasksFinished: false,
+    afterDailyTasksFinished: undefined,
+  };
+}
+
+export const GetUnclaimedPoints: MessageFns<GetUnclaimedPoints> = {
+  encode(message: GetUnclaimedPoints, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.unclaimedPoints !== "0") {
+      writer.uint32(8).int64(message.unclaimedPoints);
+    }
+    if (message.expireTimestamp !== "0") {
+      writer.uint32(16).int64(message.expireTimestamp);
+    }
+    if (message.totalUnclaimedScore !== "0") {
+      writer.uint32(24).int64(message.totalUnclaimedScore);
+    }
+    if (message.memberJoinTime !== "0") {
+      writer.uint32(32).int64(message.memberJoinTime);
+    }
+    if (message.dailyTasksFinished !== false) {
+      writer.uint32(40).bool(message.dailyTasksFinished);
+    }
+    if (message.afterDailyTasksFinished !== undefined) {
+      Text.encode(message.afterDailyTasksFinished, writer.uint32(50).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GetUnclaimedPoints {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGetUnclaimedPoints();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.unclaimedPoints = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.expireTimestamp = reader.int64().toString();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.totalUnclaimedScore = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.memberJoinTime = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.dailyTasksFinished = reader.bool();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.afterDailyTasksFinished = Text.decode(reader, reader.uint32());
           continue;
         }
       }
@@ -9220,6 +9535,54 @@ export const MusicEffectNotice: MessageFns<MusicEffectNotice> = {
   },
 };
 
+function createBaseNewFansData(): NewFansData {
+  return { fansCount: "0", fragmentId: "0" };
+}
+
+export const NewFansData: MessageFns<NewFansData> = {
+  encode(message: NewFansData, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.fansCount !== "0") {
+      writer.uint32(8).int64(message.fansCount);
+    }
+    if (message.fragmentId !== "0") {
+      writer.uint32(16).int64(message.fragmentId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): NewFansData {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseNewFansData();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.fansCount = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.fragmentId = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseNotifyHighlightContent(): NotifyHighlightContent {
   return { content: "", needHighLight: false };
 }
@@ -9558,6 +9921,54 @@ export const OperationState: MessageFns<OperationState> = {
           }
 
           message.duration = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBasePersonalisedGift(): PersonalisedGift {
+  return { giftId: "0", versionId: "" };
+}
+
+export const PersonalisedGift: MessageFns<PersonalisedGift> = {
+  encode(message: PersonalisedGift, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.giftId !== "0") {
+      writer.uint32(8).int64(message.giftId);
+    }
+    if (message.versionId !== "") {
+      writer.uint32(18).string(message.versionId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PersonalisedGift {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePersonalisedGift();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.giftId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.versionId = reader.string();
           continue;
         }
       }
@@ -12111,6 +12522,102 @@ export const TagItem_EventTrackingFieldsEntry: MessageFns<TagItem_EventTrackingF
           }
 
           message.value = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTaskCompleteData(): TaskCompleteData {
+  return { taskType: 0, isClearToday: false };
+}
+
+export const TaskCompleteData: MessageFns<TaskCompleteData> = {
+  encode(message: TaskCompleteData, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.taskType !== 0) {
+      writer.uint32(8).int32(message.taskType);
+    }
+    if (message.isClearToday !== false) {
+      writer.uint32(16).bool(message.isClearToday);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TaskCompleteData {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTaskCompleteData();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.taskType = reader.int32() as any;
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.isClearToday = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseTeamRankUpdate(): TeamRankUpdate {
+  return { updatedRank: "0", updatedScore: "0" };
+}
+
+export const TeamRankUpdate: MessageFns<TeamRankUpdate> = {
+  encode(message: TeamRankUpdate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.updatedRank !== "0") {
+      writer.uint32(8).int64(message.updatedRank);
+    }
+    if (message.updatedScore !== "0") {
+      writer.uint32(16).int64(message.updatedScore);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TeamRankUpdate {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseTeamRankUpdate();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.updatedRank = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.updatedScore = reader.int64().toString();
           continue;
         }
       }
