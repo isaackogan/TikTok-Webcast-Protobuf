@@ -26,7 +26,9 @@ __all__ = (
     "ContentInviteSource",
     "ControlAction",
     "DisplayStyle",
+    "EntranceGuidanceType",
     "ExhibitionType",
+    "FansEventType",
     "FollowType",
     "GameActionType",
     "GameRankNotifyMessageMsgType",
@@ -368,6 +370,20 @@ class DisplayStyle(betterproto2.Enum):
     CHAT = 2
 
 
+class EntranceGuidanceType(betterproto2.Enum):
+    ENTRANCE_GUIDANCE_TYPE_UNKNOWN = 0
+
+    ABOUT_TO_UPGRADE = 1
+
+    HIGHLIGHT_IS_READY = 2
+
+    COMMUNITY_UPGRADE = 50
+
+    COMMUNITY_REDEEM = 51
+
+    CONTAINER_I_ZED = 101
+
+
 class ExhibitionType(betterproto2.Enum):
     EXHIBITION_TYPE_DEFAULT = 0
 
@@ -380,6 +396,34 @@ class ExhibitionType(betterproto2.Enum):
     PUBLIC_SCREEN = 2
 
     EXHIBITION_TYPE_PUBLIC_SCREEN = 2
+
+
+class FansEventType(betterproto2.Enum):
+    FANS_EVENT_TYPE_UNKNOWN = 0
+
+    NEW_FANS = 1
+
+    EXP_CHANGE = 2
+
+    TASK_COMPLETE = 3
+
+    LEVEL_UPGRADE = 4
+
+    GET_UNCLAIMED_POINTS = 5
+
+    TEAM_RANK_UPDATE = 6
+
+    ENTRANCE_GUIDANCE = 7
+
+    FANS_EVENT_TYPE_FANS_LEVEL_UPGRADE = 8
+
+    PERSONALISED_GIFT = 9
+
+    SUPER_FAN_PURCHASE = 10
+
+    FE_TRIGGER_EXP_CHANGE = 11
+
+    REFRESH_TASK_PAGE = 1001
 
 
 class FollowType(betterproto2.Enum):
