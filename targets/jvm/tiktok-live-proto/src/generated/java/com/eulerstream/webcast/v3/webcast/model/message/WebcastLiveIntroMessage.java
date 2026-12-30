@@ -2,6 +2,7 @@
 // Source: webcast.model.message.WebcastLiveIntroMessage in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.AuditStatus;
 import com.eulerstream.webcast.v3.webcast.model.base.user.BadgeStruct;
 import com.eulerstream.webcast.v3.webcast.model.base.user.User;
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData;
@@ -46,11 +47,11 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
 
   @WireField(
       tag = 3,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.AuditStatus#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "auditStatus"
   )
-  public final int audit_status;
+  public final AuditStatus audit_status;
 
   @WireField(
       tag = 4,
@@ -89,18 +90,21 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
   )
   public final String content_language;
 
-  public WebcastLiveIntroMessage(CommonMessageData common, long id, int audit_status,
+  public WebcastLiveIntroMessage(CommonMessageData common, long id, AuditStatus audit_status,
       String content, User user, int intro_mode, List<BadgeStruct> badges,
       String content_language) {
     this(common, id, audit_status, content, user, intro_mode, badges, content_language, ByteString.EMPTY);
   }
 
-  public WebcastLiveIntroMessage(CommonMessageData common, long id, int audit_status,
+  public WebcastLiveIntroMessage(CommonMessageData common, long id, AuditStatus audit_status,
       String content, User user, int intro_mode, List<BadgeStruct> badges, String content_language,
       ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.common = common;
     this.id = id;
+    if (audit_status == null) {
+      throw new IllegalArgumentException("audit_status == null");
+    }
     this.audit_status = audit_status;
     if (content == null) {
       throw new IllegalArgumentException("content == null");
@@ -153,7 +157,7 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
       result = unknownFields().hashCode();
       result = result * 37 + (common != null ? common.hashCode() : 0);
       result = result * 37 + Long.hashCode(id);
-      result = result * 37 + Integer.hashCode(audit_status);
+      result = result * 37 + (audit_status != null ? audit_status.hashCode() : 0);
       result = result * 37 + (content != null ? content.hashCode() : 0);
       result = result * 37 + (user != null ? user.hashCode() : 0);
       result = result * 37 + Integer.hashCode(intro_mode);
@@ -169,7 +173,7 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
     StringBuilder builder = new StringBuilder();
     if (common != null) builder.append(", common=").append(common);
     builder.append(", id=").append(id);
-    builder.append(", audit_status=").append(audit_status);
+    if (audit_status != null) builder.append(", audit_status=").append(audit_status);
     if (content != null) builder.append(", content=").append(Internal.sanitize(content));
     if (user != null) builder.append(", user=").append(user);
     builder.append(", intro_mode=").append(intro_mode);
@@ -183,7 +187,7 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
 
     public long id;
 
-    public int audit_status;
+    public AuditStatus audit_status;
 
     public String content;
 
@@ -197,7 +201,7 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
 
     public Builder() {
       id = 0L;
-      audit_status = 0;
+      audit_status = AuditStatus.INTRO_AUDIT_STATUS_INVALID;
       content = "";
       intro_mode = 0;
       badges = Internal.newMutableList();
@@ -214,7 +218,7 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
       return this;
     }
 
-    public Builder audit_status(int audit_status) {
+    public Builder audit_status(AuditStatus audit_status) {
       this.audit_status = audit_status;
       return this;
     }
@@ -265,8 +269,8 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
       if (!Objects.equals(value.id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(2, value.id);
       }
-      if (!Objects.equals(value.audit_status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(3, value.audit_status);
+      if (!Objects.equals(value.audit_status, AuditStatus.INTRO_AUDIT_STATUS_INVALID)) {
+        result += AuditStatus.ADAPTER.encodedSizeWithTag(3, value.audit_status);
       }
       if (!Objects.equals(value.content, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(4, value.content);
@@ -289,7 +293,7 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
     public void encode(ProtoWriter writer, WebcastLiveIntroMessage value) throws IOException {
       if (!Objects.equals(value.common, null)) CommonMessageData.ADAPTER.encodeWithTag(writer, 1, value.common);
       if (!Objects.equals(value.id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.id);
-      if (!Objects.equals(value.audit_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.audit_status);
+      if (!Objects.equals(value.audit_status, AuditStatus.INTRO_AUDIT_STATUS_INVALID)) AuditStatus.ADAPTER.encodeWithTag(writer, 3, value.audit_status);
       if (!Objects.equals(value.content, "")) ProtoAdapter.STRING.encodeWithTag(writer, 4, value.content);
       if (!Objects.equals(value.user, null)) User.ADAPTER.encodeWithTag(writer, 5, value.user);
       if (!Objects.equals(value.intro_mode, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.intro_mode);
@@ -307,7 +311,7 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
       if (!Objects.equals(value.intro_mode, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.intro_mode);
       if (!Objects.equals(value.user, null)) User.ADAPTER.encodeWithTag(writer, 5, value.user);
       if (!Objects.equals(value.content, "")) ProtoAdapter.STRING.encodeWithTag(writer, 4, value.content);
-      if (!Objects.equals(value.audit_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.audit_status);
+      if (!Objects.equals(value.audit_status, AuditStatus.INTRO_AUDIT_STATUS_INVALID)) AuditStatus.ADAPTER.encodeWithTag(writer, 3, value.audit_status);
       if (!Objects.equals(value.id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.id);
       if (!Objects.equals(value.common, null)) CommonMessageData.ADAPTER.encodeWithTag(writer, 1, value.common);
     }
@@ -320,7 +324,14 @@ public final class WebcastLiveIntroMessage extends Message<WebcastLiveIntroMessa
         switch (tag) {
           case 1: builder.common(CommonMessageData.ADAPTER.decode(reader)); break;
           case 2: builder.id(ProtoAdapter.INT64.decode(reader)); break;
-          case 3: builder.audit_status(ProtoAdapter.INT32.decode(reader)); break;
+          case 3: {
+            try {
+              builder.audit_status(AuditStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 4: builder.content(ProtoAdapter.STRING.decode(reader)); break;
           case 5: builder.user(User.ADAPTER.decode(reader)); break;
           case 6: builder.intro_mode(ProtoAdapter.INT32.decode(reader)); break;

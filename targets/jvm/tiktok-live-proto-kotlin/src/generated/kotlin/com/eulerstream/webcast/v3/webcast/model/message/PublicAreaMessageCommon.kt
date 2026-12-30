@@ -8,6 +8,8 @@
 package com.eulerstream.webcast.v3.webcast.model.message
 
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text
+import com.eulerstream.webcast.v3.webcast.shared.MessageDisplayInfo
+import com.eulerstream.webcast.v3.webcast.shared.OperationInfo
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -104,7 +106,7 @@ public class PublicAreaMessageCommon(
   public val admin_fold_type: Long = 0L,
   @field:WireField(
     tag = 10,
-    adapter = "com.eulerstream.webcast.v3.webcast.model.message.MessageDisplayInfo#ADAPTER",
+    adapter = "com.eulerstream.webcast.v3.webcast.shared.MessageDisplayInfo#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "displayInfo",
     schemaIndex = 9,
@@ -120,7 +122,7 @@ public class PublicAreaMessageCommon(
   public val hide_above_scroll_area: Boolean = false,
   @field:WireField(
     tag = 12,
-    adapter = "com.eulerstream.webcast.v3.webcast.model.message.OperationInfo#ADAPTER",
+    adapter = "com.eulerstream.webcast.v3.webcast.shared.OperationInfo#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "operationInfo",
     schemaIndex = 11,

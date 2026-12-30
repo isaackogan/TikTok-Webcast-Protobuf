@@ -36,25 +36,25 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.LiveFlashSaleInfo_Type#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int type;
+  public final LiveFlashSaleInfo_Type type;
 
   @WireField(
       tag = 3,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.LiveFlashSaleInfo_Status#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int status;
+  public final LiveFlashSaleInfo_Status status;
 
   @WireField(
       tag = 4,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.LiveFlashSaleInfo_StockStatus#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "stockStatus"
   )
-  public final int stock_status;
+  public final LiveFlashSaleInfo_StockStatus stock_status;
 
   @WireField(
       tag = 5,
@@ -88,19 +88,30 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
   )
   public final int pdp_viewer_count;
 
-  public LiveFlashSaleInfo(long activity_id, int type, int status, int stock_status,
+  public LiveFlashSaleInfo(long activity_id, LiveFlashSaleInfo_Type type,
+      LiveFlashSaleInfo_Status status, LiveFlashSaleInfo_StockStatus stock_status,
       int available_stock, int total_stock, FlashSaleEnhancementInfo enhancement_info,
       int pdp_viewer_count) {
     this(activity_id, type, status, stock_status, available_stock, total_stock, enhancement_info, pdp_viewer_count, ByteString.EMPTY);
   }
 
-  public LiveFlashSaleInfo(long activity_id, int type, int status, int stock_status,
+  public LiveFlashSaleInfo(long activity_id, LiveFlashSaleInfo_Type type,
+      LiveFlashSaleInfo_Status status, LiveFlashSaleInfo_StockStatus stock_status,
       int available_stock, int total_stock, FlashSaleEnhancementInfo enhancement_info,
       int pdp_viewer_count, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.activity_id = activity_id;
+    if (type == null) {
+      throw new IllegalArgumentException("type == null");
+    }
     this.type = type;
+    if (status == null) {
+      throw new IllegalArgumentException("status == null");
+    }
     this.status = status;
+    if (stock_status == null) {
+      throw new IllegalArgumentException("stock_status == null");
+    }
     this.stock_status = stock_status;
     this.available_stock = available_stock;
     this.total_stock = total_stock;
@@ -145,9 +156,9 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + Long.hashCode(activity_id);
-      result = result * 37 + Integer.hashCode(type);
-      result = result * 37 + Integer.hashCode(status);
-      result = result * 37 + Integer.hashCode(stock_status);
+      result = result * 37 + (type != null ? type.hashCode() : 0);
+      result = result * 37 + (status != null ? status.hashCode() : 0);
+      result = result * 37 + (stock_status != null ? stock_status.hashCode() : 0);
       result = result * 37 + Integer.hashCode(available_stock);
       result = result * 37 + Integer.hashCode(total_stock);
       result = result * 37 + (enhancement_info != null ? enhancement_info.hashCode() : 0);
@@ -161,9 +172,9 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
   public String toString() {
     StringBuilder builder = new StringBuilder();
     builder.append(", activity_id=").append(activity_id);
-    builder.append(", type=").append(type);
-    builder.append(", status=").append(status);
-    builder.append(", stock_status=").append(stock_status);
+    if (type != null) builder.append(", type=").append(type);
+    if (status != null) builder.append(", status=").append(status);
+    if (stock_status != null) builder.append(", stock_status=").append(stock_status);
     builder.append(", available_stock=").append(available_stock);
     builder.append(", total_stock=").append(total_stock);
     if (enhancement_info != null) builder.append(", enhancement_info=").append(enhancement_info);
@@ -174,11 +185,11 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
   public static final class Builder extends Message.Builder<LiveFlashSaleInfo, Builder> {
     public long activity_id;
 
-    public int type;
+    public LiveFlashSaleInfo_Type type;
 
-    public int status;
+    public LiveFlashSaleInfo_Status status;
 
-    public int stock_status;
+    public LiveFlashSaleInfo_StockStatus stock_status;
 
     public int available_stock;
 
@@ -190,9 +201,9 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
 
     public Builder() {
       activity_id = 0L;
-      type = 0;
-      status = 0;
-      stock_status = 0;
+      type = LiveFlashSaleInfo_Type.NONE;
+      status = LiveFlashSaleInfo_Status.LIVE_FLASH_SALE_INFO_STATUS_DEFAULT;
+      stock_status = LiveFlashSaleInfo_StockStatus.LIVE_FLASH_SALE_INFO_STOCK_STATUS_UNKNOWN;
       available_stock = 0;
       total_stock = 0;
       pdp_viewer_count = 0;
@@ -203,17 +214,17 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
       return this;
     }
 
-    public Builder type(int type) {
+    public Builder type(LiveFlashSaleInfo_Type type) {
       this.type = type;
       return this;
     }
 
-    public Builder status(int status) {
+    public Builder status(LiveFlashSaleInfo_Status status) {
       this.status = status;
       return this;
     }
 
-    public Builder stock_status(int stock_status) {
+    public Builder stock_status(LiveFlashSaleInfo_StockStatus stock_status) {
       this.stock_status = stock_status;
       return this;
     }
@@ -255,14 +266,14 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
       if (!Objects.equals(value.activity_id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(1, value.activity_id);
       }
-      if (!Objects.equals(value.type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.type);
+      if (!Objects.equals(value.type, LiveFlashSaleInfo_Type.NONE)) {
+        result += LiveFlashSaleInfo_Type.ADAPTER.encodedSizeWithTag(2, value.type);
       }
-      if (!Objects.equals(value.status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(3, value.status);
+      if (!Objects.equals(value.status, LiveFlashSaleInfo_Status.LIVE_FLASH_SALE_INFO_STATUS_DEFAULT)) {
+        result += LiveFlashSaleInfo_Status.ADAPTER.encodedSizeWithTag(3, value.status);
       }
-      if (!Objects.equals(value.stock_status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(4, value.stock_status);
+      if (!Objects.equals(value.stock_status, LiveFlashSaleInfo_StockStatus.LIVE_FLASH_SALE_INFO_STOCK_STATUS_UNKNOWN)) {
+        result += LiveFlashSaleInfo_StockStatus.ADAPTER.encodedSizeWithTag(4, value.stock_status);
       }
       if (!Objects.equals(value.available_stock, 0)) {
         result += ProtoAdapter.INT32.encodedSizeWithTag(5, value.available_stock);
@@ -283,9 +294,9 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
     @Override
     public void encode(ProtoWriter writer, LiveFlashSaleInfo value) throws IOException {
       if (!Objects.equals(value.activity_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.activity_id);
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.type);
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.status);
-      if (!Objects.equals(value.stock_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.stock_status);
+      if (!Objects.equals(value.type, LiveFlashSaleInfo_Type.NONE)) LiveFlashSaleInfo_Type.ADAPTER.encodeWithTag(writer, 2, value.type);
+      if (!Objects.equals(value.status, LiveFlashSaleInfo_Status.LIVE_FLASH_SALE_INFO_STATUS_DEFAULT)) LiveFlashSaleInfo_Status.ADAPTER.encodeWithTag(writer, 3, value.status);
+      if (!Objects.equals(value.stock_status, LiveFlashSaleInfo_StockStatus.LIVE_FLASH_SALE_INFO_STOCK_STATUS_UNKNOWN)) LiveFlashSaleInfo_StockStatus.ADAPTER.encodeWithTag(writer, 4, value.stock_status);
       if (!Objects.equals(value.available_stock, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.available_stock);
       if (!Objects.equals(value.total_stock, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.total_stock);
       if (!Objects.equals(value.enhancement_info, null)) FlashSaleEnhancementInfo.ADAPTER.encodeWithTag(writer, 7, value.enhancement_info);
@@ -300,9 +311,9 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
       if (!Objects.equals(value.enhancement_info, null)) FlashSaleEnhancementInfo.ADAPTER.encodeWithTag(writer, 7, value.enhancement_info);
       if (!Objects.equals(value.total_stock, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.total_stock);
       if (!Objects.equals(value.available_stock, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.available_stock);
-      if (!Objects.equals(value.stock_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.stock_status);
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.status);
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.type);
+      if (!Objects.equals(value.stock_status, LiveFlashSaleInfo_StockStatus.LIVE_FLASH_SALE_INFO_STOCK_STATUS_UNKNOWN)) LiveFlashSaleInfo_StockStatus.ADAPTER.encodeWithTag(writer, 4, value.stock_status);
+      if (!Objects.equals(value.status, LiveFlashSaleInfo_Status.LIVE_FLASH_SALE_INFO_STATUS_DEFAULT)) LiveFlashSaleInfo_Status.ADAPTER.encodeWithTag(writer, 3, value.status);
+      if (!Objects.equals(value.type, LiveFlashSaleInfo_Type.NONE)) LiveFlashSaleInfo_Type.ADAPTER.encodeWithTag(writer, 2, value.type);
       if (!Objects.equals(value.activity_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.activity_id);
     }
 
@@ -313,9 +324,30 @@ public final class LiveFlashSaleInfo extends Message<LiveFlashSaleInfo, LiveFlas
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.activity_id(ProtoAdapter.INT64.decode(reader)); break;
-          case 2: builder.type(ProtoAdapter.INT32.decode(reader)); break;
-          case 3: builder.status(ProtoAdapter.INT32.decode(reader)); break;
-          case 4: builder.stock_status(ProtoAdapter.INT32.decode(reader)); break;
+          case 2: {
+            try {
+              builder.type(LiveFlashSaleInfo_Type.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 3: {
+            try {
+              builder.status(LiveFlashSaleInfo_Status.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 4: {
+            try {
+              builder.stock_status(LiveFlashSaleInfo_StockStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 5: builder.available_stock(ProtoAdapter.INT32.decode(reader)); break;
           case 6: builder.total_stock(ProtoAdapter.INT32.decode(reader)); break;
           case 7: builder.enhancement_info(FlashSaleEnhancementInfo.ADAPTER.decode(reader)); break;

@@ -13,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -29,11 +28,11 @@ public final class FlashSaleEnhancementInfo extends Message<FlashSaleEnhancement
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.FlashSaleActivityStockShowStatus#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "stockShowStatus"
   )
-  public final int stock_show_status;
+  public final FlashSaleActivityStockShowStatus stock_show_status;
 
   @WireField(
       tag = 2,
@@ -51,14 +50,18 @@ public final class FlashSaleEnhancementInfo extends Message<FlashSaleEnhancement
   )
   public final EnhancementTextInfo enhancement_text_info;
 
-  public FlashSaleEnhancementInfo(int stock_show_status, List<UserInfo> buyer_infos,
-      EnhancementTextInfo enhancement_text_info) {
+  public FlashSaleEnhancementInfo(FlashSaleActivityStockShowStatus stock_show_status,
+      List<UserInfo> buyer_infos, EnhancementTextInfo enhancement_text_info) {
     this(stock_show_status, buyer_infos, enhancement_text_info, ByteString.EMPTY);
   }
 
-  public FlashSaleEnhancementInfo(int stock_show_status, List<UserInfo> buyer_infos,
-      EnhancementTextInfo enhancement_text_info, ByteString unknownFields) {
+  public FlashSaleEnhancementInfo(FlashSaleActivityStockShowStatus stock_show_status,
+      List<UserInfo> buyer_infos, EnhancementTextInfo enhancement_text_info,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (stock_show_status == null) {
+      throw new IllegalArgumentException("stock_show_status == null");
+    }
     this.stock_show_status = stock_show_status;
     this.buyer_infos = Internal.immutableCopyOf("buyer_infos", buyer_infos);
     this.enhancement_text_info = enhancement_text_info;
@@ -90,7 +93,7 @@ public final class FlashSaleEnhancementInfo extends Message<FlashSaleEnhancement
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(stock_show_status);
+      result = result * 37 + (stock_show_status != null ? stock_show_status.hashCode() : 0);
       result = result * 37 + buyer_infos.hashCode();
       result = result * 37 + (enhancement_text_info != null ? enhancement_text_info.hashCode() : 0);
       super.hashCode = result;
@@ -101,25 +104,25 @@ public final class FlashSaleEnhancementInfo extends Message<FlashSaleEnhancement
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", stock_show_status=").append(stock_show_status);
+    if (stock_show_status != null) builder.append(", stock_show_status=").append(stock_show_status);
     if (!buyer_infos.isEmpty()) builder.append(", buyer_infos=").append(buyer_infos);
     if (enhancement_text_info != null) builder.append(", enhancement_text_info=").append(enhancement_text_info);
     return builder.replace(0, 2, "FlashSaleEnhancementInfo{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<FlashSaleEnhancementInfo, Builder> {
-    public int stock_show_status;
+    public FlashSaleActivityStockShowStatus stock_show_status;
 
     public List<UserInfo> buyer_infos;
 
     public EnhancementTextInfo enhancement_text_info;
 
     public Builder() {
-      stock_show_status = 0;
+      stock_show_status = FlashSaleActivityStockShowStatus.DEFAULT;
       buyer_infos = Internal.newMutableList();
     }
 
-    public Builder stock_show_status(int stock_show_status) {
+    public Builder stock_show_status(FlashSaleActivityStockShowStatus stock_show_status) {
       this.stock_show_status = stock_show_status;
       return this;
     }
@@ -149,8 +152,8 @@ public final class FlashSaleEnhancementInfo extends Message<FlashSaleEnhancement
     @Override
     public int encodedSize(FlashSaleEnhancementInfo value) {
       int result = 0;
-      if (!Objects.equals(value.stock_show_status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.stock_show_status);
+      if (!Objects.equals(value.stock_show_status, FlashSaleActivityStockShowStatus.DEFAULT)) {
+        result += FlashSaleActivityStockShowStatus.ADAPTER.encodedSizeWithTag(1, value.stock_show_status);
       }
       result += UserInfo.ADAPTER.asRepeated().encodedSizeWithTag(2, value.buyer_infos);
       if (!Objects.equals(value.enhancement_text_info, null)) {
@@ -162,7 +165,7 @@ public final class FlashSaleEnhancementInfo extends Message<FlashSaleEnhancement
 
     @Override
     public void encode(ProtoWriter writer, FlashSaleEnhancementInfo value) throws IOException {
-      if (!Objects.equals(value.stock_show_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.stock_show_status);
+      if (!Objects.equals(value.stock_show_status, FlashSaleActivityStockShowStatus.DEFAULT)) FlashSaleActivityStockShowStatus.ADAPTER.encodeWithTag(writer, 1, value.stock_show_status);
       UserInfo.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.buyer_infos);
       if (!Objects.equals(value.enhancement_text_info, null)) EnhancementTextInfo.ADAPTER.encodeWithTag(writer, 3, value.enhancement_text_info);
       writer.writeBytes(value.unknownFields());
@@ -174,7 +177,7 @@ public final class FlashSaleEnhancementInfo extends Message<FlashSaleEnhancement
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.enhancement_text_info, null)) EnhancementTextInfo.ADAPTER.encodeWithTag(writer, 3, value.enhancement_text_info);
       UserInfo.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.buyer_infos);
-      if (!Objects.equals(value.stock_show_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.stock_show_status);
+      if (!Objects.equals(value.stock_show_status, FlashSaleActivityStockShowStatus.DEFAULT)) FlashSaleActivityStockShowStatus.ADAPTER.encodeWithTag(writer, 1, value.stock_show_status);
     }
 
     @Override
@@ -183,7 +186,14 @@ public final class FlashSaleEnhancementInfo extends Message<FlashSaleEnhancement
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.stock_show_status(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.stock_show_status(FlashSaleActivityStockShowStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.buyer_infos.add(UserInfo.ADAPTER.decode(reader)); break;
           case 3: builder.enhancement_text_info(EnhancementTextInfo.ADAPTER.decode(reader)); break;
           default: {

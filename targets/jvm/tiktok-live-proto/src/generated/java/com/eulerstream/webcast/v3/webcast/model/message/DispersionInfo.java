@@ -2,6 +2,7 @@
 // Source: webcast.model.message.DispersionInfo in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.DispersionPath;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,11 +27,11 @@ public final class DispersionInfo extends Message<DispersionInfo, DispersionInfo
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.DispersionPath#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "dispersionPath"
   )
-  public final int dispersion_path;
+  public final DispersionPath dispersion_path;
 
   @WireField(
       tag = 2,
@@ -41,12 +41,16 @@ public final class DispersionInfo extends Message<DispersionInfo, DispersionInfo
   )
   public final DelayParam delay_param;
 
-  public DispersionInfo(int dispersion_path, DelayParam delay_param) {
+  public DispersionInfo(DispersionPath dispersion_path, DelayParam delay_param) {
     this(dispersion_path, delay_param, ByteString.EMPTY);
   }
 
-  public DispersionInfo(int dispersion_path, DelayParam delay_param, ByteString unknownFields) {
+  public DispersionInfo(DispersionPath dispersion_path, DelayParam delay_param,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (dispersion_path == null) {
+      throw new IllegalArgumentException("dispersion_path == null");
+    }
     this.dispersion_path = dispersion_path;
     this.delay_param = delay_param;
   }
@@ -75,7 +79,7 @@ public final class DispersionInfo extends Message<DispersionInfo, DispersionInfo
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(dispersion_path);
+      result = result * 37 + (dispersion_path != null ? dispersion_path.hashCode() : 0);
       result = result * 37 + (delay_param != null ? delay_param.hashCode() : 0);
       super.hashCode = result;
     }
@@ -85,21 +89,21 @@ public final class DispersionInfo extends Message<DispersionInfo, DispersionInfo
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", dispersion_path=").append(dispersion_path);
+    if (dispersion_path != null) builder.append(", dispersion_path=").append(dispersion_path);
     if (delay_param != null) builder.append(", delay_param=").append(delay_param);
     return builder.replace(0, 2, "DispersionInfo{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<DispersionInfo, Builder> {
-    public int dispersion_path;
+    public DispersionPath dispersion_path;
 
     public DelayParam delay_param;
 
     public Builder() {
-      dispersion_path = 0;
+      dispersion_path = DispersionPath.DEFAULT_UN_KNOW_PATH;
     }
 
-    public Builder dispersion_path(int dispersion_path) {
+    public Builder dispersion_path(DispersionPath dispersion_path) {
       this.dispersion_path = dispersion_path;
       return this;
     }
@@ -123,8 +127,8 @@ public final class DispersionInfo extends Message<DispersionInfo, DispersionInfo
     @Override
     public int encodedSize(DispersionInfo value) {
       int result = 0;
-      if (!Objects.equals(value.dispersion_path, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.dispersion_path);
+      if (!Objects.equals(value.dispersion_path, DispersionPath.DEFAULT_UN_KNOW_PATH)) {
+        result += DispersionPath.ADAPTER.encodedSizeWithTag(1, value.dispersion_path);
       }
       if (!Objects.equals(value.delay_param, null)) {
         result += DelayParam.ADAPTER.encodedSizeWithTag(2, value.delay_param);
@@ -135,7 +139,7 @@ public final class DispersionInfo extends Message<DispersionInfo, DispersionInfo
 
     @Override
     public void encode(ProtoWriter writer, DispersionInfo value) throws IOException {
-      if (!Objects.equals(value.dispersion_path, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.dispersion_path);
+      if (!Objects.equals(value.dispersion_path, DispersionPath.DEFAULT_UN_KNOW_PATH)) DispersionPath.ADAPTER.encodeWithTag(writer, 1, value.dispersion_path);
       if (!Objects.equals(value.delay_param, null)) DelayParam.ADAPTER.encodeWithTag(writer, 2, value.delay_param);
       writer.writeBytes(value.unknownFields());
     }
@@ -144,7 +148,7 @@ public final class DispersionInfo extends Message<DispersionInfo, DispersionInfo
     public void encode(ReverseProtoWriter writer, DispersionInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.delay_param, null)) DelayParam.ADAPTER.encodeWithTag(writer, 2, value.delay_param);
-      if (!Objects.equals(value.dispersion_path, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.dispersion_path);
+      if (!Objects.equals(value.dispersion_path, DispersionPath.DEFAULT_UN_KNOW_PATH)) DispersionPath.ADAPTER.encodeWithTag(writer, 1, value.dispersion_path);
     }
 
     @Override
@@ -153,7 +157,14 @@ public final class DispersionInfo extends Message<DispersionInfo, DispersionInfo
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.dispersion_path(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.dispersion_path(DispersionPath.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.delay_param(DelayParam.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

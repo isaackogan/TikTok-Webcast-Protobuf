@@ -2,6 +2,7 @@
 // Source: webcast.model.message.ProductSnapShot in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.StockType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -50,11 +50,11 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
 
   @WireField(
       tag = 4,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.StockType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "stockType"
   )
-  public final int stock_type;
+  public final StockType stock_type;
 
   @WireField(
       tag = 5,
@@ -71,13 +71,13 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
   )
   public final AddToCartButton add_to_cart_button;
 
-  public ProductSnapShot(String product_id, String title, Img cover, int stock_type, long timestamp,
-      AddToCartButton add_to_cart_button) {
+  public ProductSnapShot(String product_id, String title, Img cover, StockType stock_type,
+      long timestamp, AddToCartButton add_to_cart_button) {
     this(product_id, title, cover, stock_type, timestamp, add_to_cart_button, ByteString.EMPTY);
   }
 
-  public ProductSnapShot(String product_id, String title, Img cover, int stock_type, long timestamp,
-      AddToCartButton add_to_cart_button, ByteString unknownFields) {
+  public ProductSnapShot(String product_id, String title, Img cover, StockType stock_type,
+      long timestamp, AddToCartButton add_to_cart_button, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (product_id == null) {
       throw new IllegalArgumentException("product_id == null");
@@ -88,6 +88,9 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
     }
     this.title = title;
     this.cover = cover;
+    if (stock_type == null) {
+      throw new IllegalArgumentException("stock_type == null");
+    }
     this.stock_type = stock_type;
     this.timestamp = timestamp;
     this.add_to_cart_button = add_to_cart_button;
@@ -128,7 +131,7 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
       result = result * 37 + (product_id != null ? product_id.hashCode() : 0);
       result = result * 37 + (title != null ? title.hashCode() : 0);
       result = result * 37 + (cover != null ? cover.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(stock_type);
+      result = result * 37 + (stock_type != null ? stock_type.hashCode() : 0);
       result = result * 37 + Long.hashCode(timestamp);
       result = result * 37 + (add_to_cart_button != null ? add_to_cart_button.hashCode() : 0);
       super.hashCode = result;
@@ -142,7 +145,7 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
     if (product_id != null) builder.append(", product_id=").append(Internal.sanitize(product_id));
     if (title != null) builder.append(", title=").append(Internal.sanitize(title));
     if (cover != null) builder.append(", cover=").append(cover);
-    builder.append(", stock_type=").append(stock_type);
+    if (stock_type != null) builder.append(", stock_type=").append(stock_type);
     builder.append(", timestamp=").append(timestamp);
     if (add_to_cart_button != null) builder.append(", add_to_cart_button=").append(add_to_cart_button);
     return builder.replace(0, 2, "ProductSnapShot{").append('}').toString();
@@ -155,7 +158,7 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
 
     public Img cover;
 
-    public int stock_type;
+    public StockType stock_type;
 
     public long timestamp;
 
@@ -164,7 +167,7 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
     public Builder() {
       product_id = "";
       title = "";
-      stock_type = 0;
+      stock_type = StockType.UNKNOWN_TYPE;
       timestamp = 0L;
     }
 
@@ -183,7 +186,7 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
       return this;
     }
 
-    public Builder stock_type(int stock_type) {
+    public Builder stock_type(StockType stock_type) {
       this.stock_type = stock_type;
       return this;
     }
@@ -221,8 +224,8 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
       if (!Objects.equals(value.cover, null)) {
         result += Img.ADAPTER.encodedSizeWithTag(3, value.cover);
       }
-      if (!Objects.equals(value.stock_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(4, value.stock_type);
+      if (!Objects.equals(value.stock_type, StockType.UNKNOWN_TYPE)) {
+        result += StockType.ADAPTER.encodedSizeWithTag(4, value.stock_type);
       }
       if (!Objects.equals(value.timestamp, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(5, value.timestamp);
@@ -239,7 +242,7 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
       if (!Objects.equals(value.product_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 1, value.product_id);
       if (!Objects.equals(value.title, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.title);
       if (!Objects.equals(value.cover, null)) Img.ADAPTER.encodeWithTag(writer, 3, value.cover);
-      if (!Objects.equals(value.stock_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.stock_type);
+      if (!Objects.equals(value.stock_type, StockType.UNKNOWN_TYPE)) StockType.ADAPTER.encodeWithTag(writer, 4, value.stock_type);
       if (!Objects.equals(value.timestamp, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.timestamp);
       if (!Objects.equals(value.add_to_cart_button, null)) AddToCartButton.ADAPTER.encodeWithTag(writer, 6, value.add_to_cart_button);
       writer.writeBytes(value.unknownFields());
@@ -250,7 +253,7 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.add_to_cart_button, null)) AddToCartButton.ADAPTER.encodeWithTag(writer, 6, value.add_to_cart_button);
       if (!Objects.equals(value.timestamp, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.timestamp);
-      if (!Objects.equals(value.stock_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.stock_type);
+      if (!Objects.equals(value.stock_type, StockType.UNKNOWN_TYPE)) StockType.ADAPTER.encodeWithTag(writer, 4, value.stock_type);
       if (!Objects.equals(value.cover, null)) Img.ADAPTER.encodeWithTag(writer, 3, value.cover);
       if (!Objects.equals(value.title, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.title);
       if (!Objects.equals(value.product_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 1, value.product_id);
@@ -265,7 +268,14 @@ public final class ProductSnapShot extends Message<ProductSnapShot, ProductSnapS
           case 1: builder.product_id(ProtoAdapter.STRING.decode(reader)); break;
           case 2: builder.title(ProtoAdapter.STRING.decode(reader)); break;
           case 3: builder.cover(Img.ADAPTER.decode(reader)); break;
-          case 4: builder.stock_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 4: {
+            try {
+              builder.stock_type(StockType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 5: builder.timestamp(ProtoAdapter.INT64.decode(reader)); break;
           case 6: builder.add_to_cart_button(AddToCartButton.ADAPTER.decode(reader)); break;
           default: {

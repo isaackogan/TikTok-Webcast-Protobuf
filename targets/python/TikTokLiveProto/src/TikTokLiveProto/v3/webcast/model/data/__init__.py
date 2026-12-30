@@ -45,6 +45,7 @@ __all__ = (
     "EnvelopeBusinessType",
     "EnvelopeDisplay",
     "EnvelopeFollowShowStatus",
+    "EnvelopeRewardType",
     "EventUserInfo",
     "FansClubJoinStatus",
     "FansLevelInfo",
@@ -150,6 +151,9 @@ __all__ = (
     "UserIdentity",
     "UserSubscribeInfoPayStatus",
     "VerticalPaddingRule",
+    "ViewerPicksDisplayMode",
+    "ViewerPicksScene",
+    "ViewerPicksStatus",
 )
 
 import typing
@@ -1204,6 +1208,28 @@ class EnvelopeFollowShowStatus(betterproto2.Enum):
     ENVELOPE_FOLLOW_SHOW = 1
 
     ENVELOPE_FOLLOW_NOT_SHOW = 2
+
+
+class EnvelopeRewardType(betterproto2.Enum):
+    ENVELOPE_REWARD_TYPE_UNKNOWN = 0
+
+    DIAMOND = 1
+
+    ACTIVITY_SHELL = 2
+
+    ACTIVITY_MER_CH = 3
+
+    CONTAINER_EXAMPLE = 4
+
+    POPULARITY_TICKET = 5
+
+    VOTE = 6
+
+    ENVELOPE_REWARD_TYPE_SUPER_FAN = 7
+
+    MATCH_VIRTUAL_TICKET = 8
+
+    ENVELOPE_REWARD_TYPE_GIFT = 9
 
 
 class FansClubJoinStatus(betterproto2.Enum):
@@ -2980,6 +3006,42 @@ class VerticalPaddingRule(betterproto2.Enum):
     USE_TOP_AND_BOTTOM = 1
 
     VERTICAL_PADDING_RULE_USE_TOP_AND_BOTTOM = 1
+
+
+class ViewerPicksDisplayMode(betterproto2.Enum):
+    HORIZONTAL_FIXED = 0
+
+    VERTICAL_FIXED = 1
+
+    VERTICAL_COLLAPSE = 2
+
+
+class ViewerPicksScene(betterproto2.Enum):
+    VIEWER_PICKS_SCENE_UNKNOWN = 0
+
+    VIEWER_PICKS_SCENE_DEFAULT = 1
+
+    GROUP_LIVE = 2
+
+    VIEWER_PICKS_SCENE_GAMING = 3
+
+    CAMPAIGN = 4
+
+    GAME_TRICKS = 5
+
+    GAME_INTERACTION = 6
+
+
+class ViewerPicksStatus(betterproto2.Enum):
+    VIEWER_PICKS_STATUS_UNKNOWN = 0
+
+    STARTED = 1
+
+    VIEWER_PICKS_STATUS_SETTLED = 2
+
+    CUT_SHORT = 3
+
+    VIEWER_PICKS_STATUS_FINISHED = 4
 
 
 @dataclass(eq=False, repr=False)

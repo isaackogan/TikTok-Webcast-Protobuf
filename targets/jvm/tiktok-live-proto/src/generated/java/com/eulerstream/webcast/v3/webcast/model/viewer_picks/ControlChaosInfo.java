@@ -2,6 +2,8 @@
 // Source: webcast.model.viewer_picks.ControlChaosInfo in webcast/model/viewer_picks.proto
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks;
 
+import com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.ControlChaosActionType;
+import com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.ControlChaosCommandType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +14,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -28,11 +29,11 @@ public final class ControlChaosInfo extends Message<ControlChaosInfo, ControlCha
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.ControlChaosCommandType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "commandType"
   )
-  public final int command_type;
+  public final ControlChaosCommandType command_type;
 
   @WireField(
       tag = 2,
@@ -44,21 +45,28 @@ public final class ControlChaosInfo extends Message<ControlChaosInfo, ControlCha
 
   @WireField(
       tag = 3,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.ControlChaosActionType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "actionType"
   )
-  public final int action_type;
+  public final ControlChaosActionType action_type;
 
-  public ControlChaosInfo(int command_type, List<HotKey> hot_keys, int action_type) {
+  public ControlChaosInfo(ControlChaosCommandType command_type, List<HotKey> hot_keys,
+      ControlChaosActionType action_type) {
     this(command_type, hot_keys, action_type, ByteString.EMPTY);
   }
 
-  public ControlChaosInfo(int command_type, List<HotKey> hot_keys, int action_type,
-      ByteString unknownFields) {
+  public ControlChaosInfo(ControlChaosCommandType command_type, List<HotKey> hot_keys,
+      ControlChaosActionType action_type, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (command_type == null) {
+      throw new IllegalArgumentException("command_type == null");
+    }
     this.command_type = command_type;
     this.hot_keys = Internal.immutableCopyOf("hot_keys", hot_keys);
+    if (action_type == null) {
+      throw new IllegalArgumentException("action_type == null");
+    }
     this.action_type = action_type;
   }
 
@@ -88,9 +96,9 @@ public final class ControlChaosInfo extends Message<ControlChaosInfo, ControlCha
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(command_type);
+      result = result * 37 + (command_type != null ? command_type.hashCode() : 0);
       result = result * 37 + hot_keys.hashCode();
-      result = result * 37 + Integer.hashCode(action_type);
+      result = result * 37 + (action_type != null ? action_type.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -99,26 +107,26 @@ public final class ControlChaosInfo extends Message<ControlChaosInfo, ControlCha
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", command_type=").append(command_type);
+    if (command_type != null) builder.append(", command_type=").append(command_type);
     if (!hot_keys.isEmpty()) builder.append(", hot_keys=").append(hot_keys);
-    builder.append(", action_type=").append(action_type);
+    if (action_type != null) builder.append(", action_type=").append(action_type);
     return builder.replace(0, 2, "ControlChaosInfo{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<ControlChaosInfo, Builder> {
-    public int command_type;
+    public ControlChaosCommandType command_type;
 
     public List<HotKey> hot_keys;
 
-    public int action_type;
+    public ControlChaosActionType action_type;
 
     public Builder() {
-      command_type = 0;
+      command_type = ControlChaosCommandType.CONTROL_CHAOS_COMMAND_TYPE_UNKNOWN;
       hot_keys = Internal.newMutableList();
-      action_type = 0;
+      action_type = ControlChaosActionType.UNKNOWN;
     }
 
-    public Builder command_type(int command_type) {
+    public Builder command_type(ControlChaosCommandType command_type) {
       this.command_type = command_type;
       return this;
     }
@@ -129,7 +137,7 @@ public final class ControlChaosInfo extends Message<ControlChaosInfo, ControlCha
       return this;
     }
 
-    public Builder action_type(int action_type) {
+    public Builder action_type(ControlChaosActionType action_type) {
       this.action_type = action_type;
       return this;
     }
@@ -148,12 +156,12 @@ public final class ControlChaosInfo extends Message<ControlChaosInfo, ControlCha
     @Override
     public int encodedSize(ControlChaosInfo value) {
       int result = 0;
-      if (!Objects.equals(value.command_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.command_type);
+      if (!Objects.equals(value.command_type, ControlChaosCommandType.CONTROL_CHAOS_COMMAND_TYPE_UNKNOWN)) {
+        result += ControlChaosCommandType.ADAPTER.encodedSizeWithTag(1, value.command_type);
       }
       result += HotKey.ADAPTER.asRepeated().encodedSizeWithTag(2, value.hot_keys);
-      if (!Objects.equals(value.action_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(3, value.action_type);
+      if (!Objects.equals(value.action_type, ControlChaosActionType.UNKNOWN)) {
+        result += ControlChaosActionType.ADAPTER.encodedSizeWithTag(3, value.action_type);
       }
       result += value.unknownFields().size();
       return result;
@@ -161,18 +169,18 @@ public final class ControlChaosInfo extends Message<ControlChaosInfo, ControlCha
 
     @Override
     public void encode(ProtoWriter writer, ControlChaosInfo value) throws IOException {
-      if (!Objects.equals(value.command_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.command_type);
+      if (!Objects.equals(value.command_type, ControlChaosCommandType.CONTROL_CHAOS_COMMAND_TYPE_UNKNOWN)) ControlChaosCommandType.ADAPTER.encodeWithTag(writer, 1, value.command_type);
       HotKey.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.hot_keys);
-      if (!Objects.equals(value.action_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.action_type);
+      if (!Objects.equals(value.action_type, ControlChaosActionType.UNKNOWN)) ControlChaosActionType.ADAPTER.encodeWithTag(writer, 3, value.action_type);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, ControlChaosInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.action_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.action_type);
+      if (!Objects.equals(value.action_type, ControlChaosActionType.UNKNOWN)) ControlChaosActionType.ADAPTER.encodeWithTag(writer, 3, value.action_type);
       HotKey.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.hot_keys);
-      if (!Objects.equals(value.command_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.command_type);
+      if (!Objects.equals(value.command_type, ControlChaosCommandType.CONTROL_CHAOS_COMMAND_TYPE_UNKNOWN)) ControlChaosCommandType.ADAPTER.encodeWithTag(writer, 1, value.command_type);
     }
 
     @Override
@@ -181,9 +189,23 @@ public final class ControlChaosInfo extends Message<ControlChaosInfo, ControlCha
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.command_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.command_type(ControlChaosCommandType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.hot_keys.add(HotKey.ADAPTER.decode(reader)); break;
-          case 3: builder.action_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 3: {
+            try {
+              builder.action_type(ControlChaosActionType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

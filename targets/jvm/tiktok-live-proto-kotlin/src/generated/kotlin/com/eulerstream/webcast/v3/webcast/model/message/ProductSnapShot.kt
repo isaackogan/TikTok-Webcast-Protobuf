@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.StockType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -54,12 +55,12 @@ public class ProductSnapShot(
   public val cover: Img? = null,
   @field:WireField(
     tag = 4,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.StockType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "stockType",
     schemaIndex = 3,
   )
-  public val stock_type: Int = 0,
+  public val stock_type: StockType = StockType.UNKNOWN_TYPE,
   @field:WireField(
     tag = 5,
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
@@ -126,7 +127,7 @@ public class ProductSnapShot(
     product_id: String = this.product_id,
     title: String = this.title,
     cover: Img? = this.cover,
-    stock_type: Int = this.stock_type,
+    stock_type: StockType = this.stock_type,
     timestamp: Long = this.timestamp,
     add_to_cart_button: AddToCartButton? = this.add_to_cart_button,
     unknownFields: ByteString = this.unknownFields,
@@ -153,8 +154,8 @@ public class ProductSnapShot(
         if (value.cover != null) {
           size += Img.ADAPTER.encodedSizeWithTag(3, value.cover)
         }
-        if (value.stock_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(4, value.stock_type)
+        if (value.stock_type != com.eulerstream.webcast.v3.webcast.im.StockType.UNKNOWN_TYPE) {
+          size += StockType.ADAPTER.encodedSizeWithTag(4, value.stock_type)
         }
         if (value.timestamp != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(5, value.timestamp)
@@ -175,8 +176,8 @@ public class ProductSnapShot(
         if (value.cover != null) {
           Img.ADAPTER.encodeWithTag(writer, 3, value.cover)
         }
-        if (value.stock_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.stock_type)
+        if (value.stock_type != com.eulerstream.webcast.v3.webcast.im.StockType.UNKNOWN_TYPE) {
+          StockType.ADAPTER.encodeWithTag(writer, 4, value.stock_type)
         }
         if (value.timestamp != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 5, value.timestamp)
@@ -195,8 +196,8 @@ public class ProductSnapShot(
         if (value.timestamp != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 5, value.timestamp)
         }
-        if (value.stock_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.stock_type)
+        if (value.stock_type != com.eulerstream.webcast.v3.webcast.im.StockType.UNKNOWN_TYPE) {
+          StockType.ADAPTER.encodeWithTag(writer, 4, value.stock_type)
         }
         if (value.cover != null) {
           Img.ADAPTER.encodeWithTag(writer, 3, value.cover)
@@ -213,7 +214,7 @@ public class ProductSnapShot(
         var product_id: String = ""
         var title: String = ""
         var cover: Img? = null
-        var stock_type: Int = 0
+        var stock_type: StockType = StockType.UNKNOWN_TYPE
         var timestamp: Long = 0L
         var add_to_cart_button: AddToCartButton? = null
         val unknownFields = reader.forEachTag { tag ->
@@ -221,7 +222,11 @@ public class ProductSnapShot(
             1 -> product_id = ProtoAdapter.STRING.decode(reader)
             2 -> title = ProtoAdapter.STRING.decode(reader)
             3 -> cover = Img.ADAPTER.decode(reader)
-            4 -> stock_type = ProtoAdapter.INT32.decode(reader)
+            4 -> try {
+              stock_type = StockType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             5 -> timestamp = ProtoAdapter.INT64.decode(reader)
             6 -> add_to_cart_button = AddToCartButton.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)

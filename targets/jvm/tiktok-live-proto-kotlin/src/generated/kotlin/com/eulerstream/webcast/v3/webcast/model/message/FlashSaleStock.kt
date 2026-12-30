@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleActivityStockStatus
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -32,12 +33,13 @@ import okio.ByteString
 public class FlashSaleStock(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleActivityStockStatus#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "activityStockStatus",
     schemaIndex = 0,
   )
-  public val activity_stock_status: Int = 0,
+  public val activity_stock_status:
+      LiveFlashSaleActivityStockStatus = LiveFlashSaleActivityStockStatus.LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#INT32",
@@ -104,7 +106,7 @@ public class FlashSaleStock(
   }
 
   public fun copy(
-    activity_stock_status: Int = this.activity_stock_status,
+    activity_stock_status: LiveFlashSaleActivityStockStatus = this.activity_stock_status,
     activity_stock: Int = this.activity_stock,
     activity_stock_text: String = this.activity_stock_text,
     total_stock: Int = this.total_stock,
@@ -123,8 +125,8 @@ public class FlashSaleStock(
     ) {
       override fun encodedSize(`value`: FlashSaleStock): Int {
         var size = value.unknownFields.size
-        if (value.activity_stock_status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.activity_stock_status)
+        if (value.activity_stock_status != com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleActivityStockStatus.LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_UNKNOWN) {
+          size += LiveFlashSaleActivityStockStatus.ADAPTER.encodedSizeWithTag(1, value.activity_stock_status)
         }
         if (value.activity_stock != 0) {
           size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.activity_stock)
@@ -139,8 +141,8 @@ public class FlashSaleStock(
       }
 
       override fun encode(writer: ProtoWriter, `value`: FlashSaleStock) {
-        if (value.activity_stock_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.activity_stock_status)
+        if (value.activity_stock_status != com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleActivityStockStatus.LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_UNKNOWN) {
+          LiveFlashSaleActivityStockStatus.ADAPTER.encodeWithTag(writer, 1, value.activity_stock_status)
         }
         if (value.activity_stock != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 2, value.activity_stock)
@@ -165,19 +167,23 @@ public class FlashSaleStock(
         if (value.activity_stock != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 2, value.activity_stock)
         }
-        if (value.activity_stock_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.activity_stock_status)
+        if (value.activity_stock_status != com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleActivityStockStatus.LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_UNKNOWN) {
+          LiveFlashSaleActivityStockStatus.ADAPTER.encodeWithTag(writer, 1, value.activity_stock_status)
         }
       }
 
       override fun decode(reader: ProtoReader): FlashSaleStock {
-        var activity_stock_status: Int = 0
+        var activity_stock_status: LiveFlashSaleActivityStockStatus = LiveFlashSaleActivityStockStatus.LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_UNKNOWN
         var activity_stock: Int = 0
         var activity_stock_text: String = ""
         var total_stock: Int = 0
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> activity_stock_status = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              activity_stock_status = LiveFlashSaleActivityStockStatus.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> activity_stock = ProtoAdapter.INT32.decode(reader)
             3 -> activity_stock_text = ProtoAdapter.STRING.decode(reader)
             4 -> total_stock = ProtoAdapter.INT32.decode(reader)

@@ -2,6 +2,7 @@
 // Source: webcast.model.message.CapsuleBizParamsMultiGuestInviteGuide in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceInviteNoticeDisplayStrategy;
 import com.eulerstream.webcast.v3.webcast.model.base.user.User;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
@@ -36,11 +37,11 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceInviteNoticeDisplayStrategy#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "displayStrategy"
   )
-  public final int display_strategy;
+  public final LinkmicAudienceInviteNoticeDisplayStrategy display_strategy;
 
   @WireField(
       tag = 3,
@@ -82,20 +83,25 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
   )
   public final LinkmicAudienceInviteGroupChatMemberGuide group_chat_member_invite_guide;
 
-  public CapsuleBizParamsMultiGuestInviteGuide(User invitee_user, int display_strategy,
+  public CapsuleBizParamsMultiGuestInviteGuide(User invitee_user,
+      LinkmicAudienceInviteNoticeDisplayStrategy display_strategy,
       String linkmic_audience_invite_notice_reason, int notice_type,
       LinkMicAudienceTurnOnGuide turn_on_guide, LinkMicAudienceInviteGuide notice_guide,
       LinkmicAudienceInviteGroupChatMemberGuide group_chat_member_invite_guide) {
     this(invitee_user, display_strategy, linkmic_audience_invite_notice_reason, notice_type, turn_on_guide, notice_guide, group_chat_member_invite_guide, ByteString.EMPTY);
   }
 
-  public CapsuleBizParamsMultiGuestInviteGuide(User invitee_user, int display_strategy,
+  public CapsuleBizParamsMultiGuestInviteGuide(User invitee_user,
+      LinkmicAudienceInviteNoticeDisplayStrategy display_strategy,
       String linkmic_audience_invite_notice_reason, int notice_type,
       LinkMicAudienceTurnOnGuide turn_on_guide, LinkMicAudienceInviteGuide notice_guide,
       LinkmicAudienceInviteGroupChatMemberGuide group_chat_member_invite_guide,
       ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.invitee_user = invitee_user;
+    if (display_strategy == null) {
+      throw new IllegalArgumentException("display_strategy == null");
+    }
     this.display_strategy = display_strategy;
     if (linkmic_audience_invite_notice_reason == null) {
       throw new IllegalArgumentException("linkmic_audience_invite_notice_reason == null");
@@ -142,7 +148,7 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + (invitee_user != null ? invitee_user.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(display_strategy);
+      result = result * 37 + (display_strategy != null ? display_strategy.hashCode() : 0);
       result = result * 37 + (linkmic_audience_invite_notice_reason != null ? linkmic_audience_invite_notice_reason.hashCode() : 0);
       result = result * 37 + Integer.hashCode(notice_type);
       result = result * 37 + (turn_on_guide != null ? turn_on_guide.hashCode() : 0);
@@ -157,7 +163,7 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
   public String toString() {
     StringBuilder builder = new StringBuilder();
     if (invitee_user != null) builder.append(", invitee_user=").append(invitee_user);
-    builder.append(", display_strategy=").append(display_strategy);
+    if (display_strategy != null) builder.append(", display_strategy=").append(display_strategy);
     if (linkmic_audience_invite_notice_reason != null) builder.append(", linkmic_audience_invite_notice_reason=").append(Internal.sanitize(linkmic_audience_invite_notice_reason));
     builder.append(", notice_type=").append(notice_type);
     if (turn_on_guide != null) builder.append(", turn_on_guide=").append(turn_on_guide);
@@ -169,7 +175,7 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
   public static final class Builder extends Message.Builder<CapsuleBizParamsMultiGuestInviteGuide, Builder> {
     public User invitee_user;
 
-    public int display_strategy;
+    public LinkmicAudienceInviteNoticeDisplayStrategy display_strategy;
 
     public String linkmic_audience_invite_notice_reason;
 
@@ -182,7 +188,7 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
     public LinkmicAudienceInviteGroupChatMemberGuide group_chat_member_invite_guide;
 
     public Builder() {
-      display_strategy = 0;
+      display_strategy = LinkmicAudienceInviteNoticeDisplayStrategy.ALWAYS_CAPSULE;
       linkmic_audience_invite_notice_reason = "";
       notice_type = 0;
     }
@@ -192,7 +198,7 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
       return this;
     }
 
-    public Builder display_strategy(int display_strategy) {
+    public Builder display_strategy(LinkmicAudienceInviteNoticeDisplayStrategy display_strategy) {
       this.display_strategy = display_strategy;
       return this;
     }
@@ -241,8 +247,8 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
       if (!Objects.equals(value.invitee_user, null)) {
         result += User.ADAPTER.encodedSizeWithTag(1, value.invitee_user);
       }
-      if (!Objects.equals(value.display_strategy, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.display_strategy);
+      if (!Objects.equals(value.display_strategy, LinkmicAudienceInviteNoticeDisplayStrategy.ALWAYS_CAPSULE)) {
+        result += LinkmicAudienceInviteNoticeDisplayStrategy.ADAPTER.encodedSizeWithTag(2, value.display_strategy);
       }
       if (!Objects.equals(value.linkmic_audience_invite_notice_reason, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(3, value.linkmic_audience_invite_notice_reason);
@@ -267,7 +273,7 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
     public void encode(ProtoWriter writer, CapsuleBizParamsMultiGuestInviteGuide value) throws
         IOException {
       if (!Objects.equals(value.invitee_user, null)) User.ADAPTER.encodeWithTag(writer, 1, value.invitee_user);
-      if (!Objects.equals(value.display_strategy, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.display_strategy);
+      if (!Objects.equals(value.display_strategy, LinkmicAudienceInviteNoticeDisplayStrategy.ALWAYS_CAPSULE)) LinkmicAudienceInviteNoticeDisplayStrategy.ADAPTER.encodeWithTag(writer, 2, value.display_strategy);
       if (!Objects.equals(value.linkmic_audience_invite_notice_reason, "")) ProtoAdapter.STRING.encodeWithTag(writer, 3, value.linkmic_audience_invite_notice_reason);
       if (!Objects.equals(value.notice_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.notice_type);
       if (!Objects.equals(value.turn_on_guide, null)) LinkMicAudienceTurnOnGuide.ADAPTER.encodeWithTag(writer, 5, value.turn_on_guide);
@@ -285,7 +291,7 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
       if (!Objects.equals(value.turn_on_guide, null)) LinkMicAudienceTurnOnGuide.ADAPTER.encodeWithTag(writer, 5, value.turn_on_guide);
       if (!Objects.equals(value.notice_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.notice_type);
       if (!Objects.equals(value.linkmic_audience_invite_notice_reason, "")) ProtoAdapter.STRING.encodeWithTag(writer, 3, value.linkmic_audience_invite_notice_reason);
-      if (!Objects.equals(value.display_strategy, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.display_strategy);
+      if (!Objects.equals(value.display_strategy, LinkmicAudienceInviteNoticeDisplayStrategy.ALWAYS_CAPSULE)) LinkmicAudienceInviteNoticeDisplayStrategy.ADAPTER.encodeWithTag(writer, 2, value.display_strategy);
       if (!Objects.equals(value.invitee_user, null)) User.ADAPTER.encodeWithTag(writer, 1, value.invitee_user);
     }
 
@@ -296,7 +302,14 @@ public final class CapsuleBizParamsMultiGuestInviteGuide extends Message<Capsule
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.invitee_user(User.ADAPTER.decode(reader)); break;
-          case 2: builder.display_strategy(ProtoAdapter.INT32.decode(reader)); break;
+          case 2: {
+            try {
+              builder.display_strategy(LinkmicAudienceInviteNoticeDisplayStrategy.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 3: builder.linkmic_audience_invite_notice_reason(ProtoAdapter.STRING.decode(reader)); break;
           case 4: builder.notice_type(ProtoAdapter.INT32.decode(reader)); break;
           case 5: builder.turn_on_guide(LinkMicAudienceTurnOnGuide.ADAPTER.decode(reader)); break;

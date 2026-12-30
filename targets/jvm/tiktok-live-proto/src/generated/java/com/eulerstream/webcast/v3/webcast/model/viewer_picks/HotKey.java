@@ -2,6 +2,7 @@
 // Source: webcast.model.viewer_picks.HotKey in webcast/model/viewer_picks.proto
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks;
 
+import com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.HotKeyType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -28,11 +28,11 @@ public final class HotKey extends Message<HotKey, HotKey.Builder> {
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.HotKeyType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "keyType"
   )
-  public final int key_type;
+  public final HotKeyType key_type;
 
   @WireField(
       tag = 2,
@@ -50,13 +50,17 @@ public final class HotKey extends Message<HotKey, HotKey.Builder> {
   )
   public final List<MouseHotKey> mouse_keys;
 
-  public HotKey(int key_type, List<KeyBoardHotKey> keyboard_keys, List<MouseHotKey> mouse_keys) {
+  public HotKey(HotKeyType key_type, List<KeyBoardHotKey> keyboard_keys,
+      List<MouseHotKey> mouse_keys) {
     this(key_type, keyboard_keys, mouse_keys, ByteString.EMPTY);
   }
 
-  public HotKey(int key_type, List<KeyBoardHotKey> keyboard_keys, List<MouseHotKey> mouse_keys,
-      ByteString unknownFields) {
+  public HotKey(HotKeyType key_type, List<KeyBoardHotKey> keyboard_keys,
+      List<MouseHotKey> mouse_keys, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (key_type == null) {
+      throw new IllegalArgumentException("key_type == null");
+    }
     this.key_type = key_type;
     this.keyboard_keys = Internal.immutableCopyOf("keyboard_keys", keyboard_keys);
     this.mouse_keys = Internal.immutableCopyOf("mouse_keys", mouse_keys);
@@ -88,7 +92,7 @@ public final class HotKey extends Message<HotKey, HotKey.Builder> {
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(key_type);
+      result = result * 37 + (key_type != null ? key_type.hashCode() : 0);
       result = result * 37 + keyboard_keys.hashCode();
       result = result * 37 + mouse_keys.hashCode();
       super.hashCode = result;
@@ -99,26 +103,26 @@ public final class HotKey extends Message<HotKey, HotKey.Builder> {
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", key_type=").append(key_type);
+    if (key_type != null) builder.append(", key_type=").append(key_type);
     if (!keyboard_keys.isEmpty()) builder.append(", keyboard_keys=").append(keyboard_keys);
     if (!mouse_keys.isEmpty()) builder.append(", mouse_keys=").append(mouse_keys);
     return builder.replace(0, 2, "HotKey{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<HotKey, Builder> {
-    public int key_type;
+    public HotKeyType key_type;
 
     public List<KeyBoardHotKey> keyboard_keys;
 
     public List<MouseHotKey> mouse_keys;
 
     public Builder() {
-      key_type = 0;
+      key_type = HotKeyType.HOT_KEY_TYPE_UNKNOWN;
       keyboard_keys = Internal.newMutableList();
       mouse_keys = Internal.newMutableList();
     }
 
-    public Builder key_type(int key_type) {
+    public Builder key_type(HotKeyType key_type) {
       this.key_type = key_type;
       return this;
     }
@@ -149,8 +153,8 @@ public final class HotKey extends Message<HotKey, HotKey.Builder> {
     @Override
     public int encodedSize(HotKey value) {
       int result = 0;
-      if (!Objects.equals(value.key_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.key_type);
+      if (!Objects.equals(value.key_type, HotKeyType.HOT_KEY_TYPE_UNKNOWN)) {
+        result += HotKeyType.ADAPTER.encodedSizeWithTag(1, value.key_type);
       }
       result += KeyBoardHotKey.ADAPTER.asRepeated().encodedSizeWithTag(2, value.keyboard_keys);
       result += MouseHotKey.ADAPTER.asRepeated().encodedSizeWithTag(3, value.mouse_keys);
@@ -160,7 +164,7 @@ public final class HotKey extends Message<HotKey, HotKey.Builder> {
 
     @Override
     public void encode(ProtoWriter writer, HotKey value) throws IOException {
-      if (!Objects.equals(value.key_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.key_type);
+      if (!Objects.equals(value.key_type, HotKeyType.HOT_KEY_TYPE_UNKNOWN)) HotKeyType.ADAPTER.encodeWithTag(writer, 1, value.key_type);
       KeyBoardHotKey.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.keyboard_keys);
       MouseHotKey.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.mouse_keys);
       writer.writeBytes(value.unknownFields());
@@ -171,7 +175,7 @@ public final class HotKey extends Message<HotKey, HotKey.Builder> {
       writer.writeBytes(value.unknownFields());
       MouseHotKey.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.mouse_keys);
       KeyBoardHotKey.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.keyboard_keys);
-      if (!Objects.equals(value.key_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.key_type);
+      if (!Objects.equals(value.key_type, HotKeyType.HOT_KEY_TYPE_UNKNOWN)) HotKeyType.ADAPTER.encodeWithTag(writer, 1, value.key_type);
     }
 
     @Override
@@ -180,7 +184,14 @@ public final class HotKey extends Message<HotKey, HotKey.Builder> {
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.key_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.key_type(HotKeyType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.keyboard_keys.add(KeyBoardHotKey.ADAPTER.decode(reader)); break;
           case 3: builder.mouse_keys.add(MouseHotKey.ADAPTER.decode(reader)); break;
           default: {

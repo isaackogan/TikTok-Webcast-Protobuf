@@ -2,6 +2,8 @@
 // Source: webcast.model.message.BillboardDisplayResult in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.BillboardType;
+import com.eulerstream.webcast.v3.webcast.im.DisplayResult;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +14,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,11 +28,11 @@ public final class BillboardDisplayResult extends Message<BillboardDisplayResult
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.BillboardType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "billboardType"
   )
-  public final int billboard_type;
+  public final BillboardType billboard_type;
 
   @WireField(
       tag = 2,
@@ -43,24 +44,31 @@ public final class BillboardDisplayResult extends Message<BillboardDisplayResult
 
   @WireField(
       tag = 3,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.DisplayResult#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "displayResult"
   )
-  public final int display_result;
+  public final DisplayResult display_result;
 
-  public BillboardDisplayResult(int billboard_type, String billboard_id, int display_result) {
+  public BillboardDisplayResult(BillboardType billboard_type, String billboard_id,
+      DisplayResult display_result) {
     this(billboard_type, billboard_id, display_result, ByteString.EMPTY);
   }
 
-  public BillboardDisplayResult(int billboard_type, String billboard_id, int display_result,
-      ByteString unknownFields) {
+  public BillboardDisplayResult(BillboardType billboard_type, String billboard_id,
+      DisplayResult display_result, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (billboard_type == null) {
+      throw new IllegalArgumentException("billboard_type == null");
+    }
     this.billboard_type = billboard_type;
     if (billboard_id == null) {
       throw new IllegalArgumentException("billboard_id == null");
     }
     this.billboard_id = billboard_id;
+    if (display_result == null) {
+      throw new IllegalArgumentException("display_result == null");
+    }
     this.display_result = display_result;
   }
 
@@ -90,9 +98,9 @@ public final class BillboardDisplayResult extends Message<BillboardDisplayResult
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(billboard_type);
+      result = result * 37 + (billboard_type != null ? billboard_type.hashCode() : 0);
       result = result * 37 + (billboard_id != null ? billboard_id.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(display_result);
+      result = result * 37 + (display_result != null ? display_result.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -101,26 +109,26 @@ public final class BillboardDisplayResult extends Message<BillboardDisplayResult
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", billboard_type=").append(billboard_type);
+    if (billboard_type != null) builder.append(", billboard_type=").append(billboard_type);
     if (billboard_id != null) builder.append(", billboard_id=").append(Internal.sanitize(billboard_id));
-    builder.append(", display_result=").append(display_result);
+    if (display_result != null) builder.append(", display_result=").append(display_result);
     return builder.replace(0, 2, "BillboardDisplayResult{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<BillboardDisplayResult, Builder> {
-    public int billboard_type;
+    public BillboardType billboard_type;
 
     public String billboard_id;
 
-    public int display_result;
+    public DisplayResult display_result;
 
     public Builder() {
-      billboard_type = 0;
+      billboard_type = BillboardType.TEMPLATE_TYPE;
       billboard_id = "";
-      display_result = 0;
+      display_result = DisplayResult.DEFAULT_RESULT;
     }
 
-    public Builder billboard_type(int billboard_type) {
+    public Builder billboard_type(BillboardType billboard_type) {
       this.billboard_type = billboard_type;
       return this;
     }
@@ -130,7 +138,7 @@ public final class BillboardDisplayResult extends Message<BillboardDisplayResult
       return this;
     }
 
-    public Builder display_result(int display_result) {
+    public Builder display_result(DisplayResult display_result) {
       this.display_result = display_result;
       return this;
     }
@@ -149,14 +157,14 @@ public final class BillboardDisplayResult extends Message<BillboardDisplayResult
     @Override
     public int encodedSize(BillboardDisplayResult value) {
       int result = 0;
-      if (!Objects.equals(value.billboard_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.billboard_type);
+      if (!Objects.equals(value.billboard_type, BillboardType.TEMPLATE_TYPE)) {
+        result += BillboardType.ADAPTER.encodedSizeWithTag(1, value.billboard_type);
       }
       if (!Objects.equals(value.billboard_id, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(2, value.billboard_id);
       }
-      if (!Objects.equals(value.display_result, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(3, value.display_result);
+      if (!Objects.equals(value.display_result, DisplayResult.DEFAULT_RESULT)) {
+        result += DisplayResult.ADAPTER.encodedSizeWithTag(3, value.display_result);
       }
       result += value.unknownFields().size();
       return result;
@@ -164,18 +172,18 @@ public final class BillboardDisplayResult extends Message<BillboardDisplayResult
 
     @Override
     public void encode(ProtoWriter writer, BillboardDisplayResult value) throws IOException {
-      if (!Objects.equals(value.billboard_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.billboard_type);
+      if (!Objects.equals(value.billboard_type, BillboardType.TEMPLATE_TYPE)) BillboardType.ADAPTER.encodeWithTag(writer, 1, value.billboard_type);
       if (!Objects.equals(value.billboard_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.billboard_id);
-      if (!Objects.equals(value.display_result, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.display_result);
+      if (!Objects.equals(value.display_result, DisplayResult.DEFAULT_RESULT)) DisplayResult.ADAPTER.encodeWithTag(writer, 3, value.display_result);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, BillboardDisplayResult value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.display_result, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.display_result);
+      if (!Objects.equals(value.display_result, DisplayResult.DEFAULT_RESULT)) DisplayResult.ADAPTER.encodeWithTag(writer, 3, value.display_result);
       if (!Objects.equals(value.billboard_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.billboard_id);
-      if (!Objects.equals(value.billboard_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.billboard_type);
+      if (!Objects.equals(value.billboard_type, BillboardType.TEMPLATE_TYPE)) BillboardType.ADAPTER.encodeWithTag(writer, 1, value.billboard_type);
     }
 
     @Override
@@ -184,9 +192,23 @@ public final class BillboardDisplayResult extends Message<BillboardDisplayResult
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.billboard_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.billboard_type(BillboardType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.billboard_id(ProtoAdapter.STRING.decode(reader)); break;
-          case 3: builder.display_result(ProtoAdapter.INT32.decode(reader)); break;
+          case 3: {
+            try {
+              builder.display_result(DisplayResult.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

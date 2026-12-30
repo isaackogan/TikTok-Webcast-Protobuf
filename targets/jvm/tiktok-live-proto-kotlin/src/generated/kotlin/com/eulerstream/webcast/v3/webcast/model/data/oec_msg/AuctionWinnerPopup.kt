@@ -88,12 +88,12 @@ public class AuctionWinnerPopup(
   public val schema: String = "",
   @field:WireField(
     tag = 8,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.PopupPageStyle#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "popupPageStyle",
     schemaIndex = 7,
   )
-  public val popup_page_style: Int = 0,
+  public val popup_page_style: PopupPageStyle = PopupPageStyle.STYLE_UNKNOWN,
   @field:WireField(
     tag = 9,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -166,7 +166,7 @@ public class AuctionWinnerPopup(
     payment_expire_timestamp: String = this.payment_expire_timestamp,
     product_img: ImageModel? = this.product_img,
     schema: String = this.schema,
-    popup_page_style: Int = this.popup_page_style,
+    popup_page_style: PopupPageStyle = this.popup_page_style,
     lynx_popup_info: String = this.lynx_popup_info,
     unknownFields: ByteString = this.unknownFields,
   ): AuctionWinnerPopup = AuctionWinnerPopup(auction_id, winner_user_id, product_id, notify_type, payment_expire_timestamp, product_img, schema, popup_page_style, lynx_popup_info, unknownFields)
@@ -205,8 +205,8 @@ public class AuctionWinnerPopup(
         if (value.schema != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(7, value.schema)
         }
-        if (value.popup_page_style != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(8, value.popup_page_style)
+        if (value.popup_page_style != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.PopupPageStyle.STYLE_UNKNOWN) {
+          size += PopupPageStyle.ADAPTER.encodedSizeWithTag(8, value.popup_page_style)
         }
         if (value.lynx_popup_info != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(9, value.lynx_popup_info)
@@ -236,8 +236,8 @@ public class AuctionWinnerPopup(
         if (value.schema != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 7, value.schema)
         }
-        if (value.popup_page_style != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 8, value.popup_page_style)
+        if (value.popup_page_style != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.PopupPageStyle.STYLE_UNKNOWN) {
+          PopupPageStyle.ADAPTER.encodeWithTag(writer, 8, value.popup_page_style)
         }
         if (value.lynx_popup_info != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 9, value.lynx_popup_info)
@@ -250,8 +250,8 @@ public class AuctionWinnerPopup(
         if (value.lynx_popup_info != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 9, value.lynx_popup_info)
         }
-        if (value.popup_page_style != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 8, value.popup_page_style)
+        if (value.popup_page_style != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.PopupPageStyle.STYLE_UNKNOWN) {
+          PopupPageStyle.ADAPTER.encodeWithTag(writer, 8, value.popup_page_style)
         }
         if (value.schema != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 7, value.schema)
@@ -284,7 +284,7 @@ public class AuctionWinnerPopup(
         var payment_expire_timestamp: String = ""
         var product_img: ImageModel? = null
         var schema: String = ""
-        var popup_page_style: Int = 0
+        var popup_page_style: PopupPageStyle = PopupPageStyle.STYLE_UNKNOWN
         var lynx_popup_info: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
@@ -295,7 +295,11 @@ public class AuctionWinnerPopup(
             5 -> payment_expire_timestamp = ProtoAdapter.STRING.decode(reader)
             6 -> product_img = ImageModel.ADAPTER.decode(reader)
             7 -> schema = ProtoAdapter.STRING.decode(reader)
-            8 -> popup_page_style = ProtoAdapter.INT32.decode(reader)
+            8 -> try {
+              popup_page_style = PopupPageStyle.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             9 -> lynx_popup_info = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)
           }

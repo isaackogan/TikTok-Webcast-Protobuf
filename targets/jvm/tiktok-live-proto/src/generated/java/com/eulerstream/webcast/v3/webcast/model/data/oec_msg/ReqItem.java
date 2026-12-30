@@ -12,7 +12,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,10 +26,10 @@ public final class ReqItem extends Message<ReqItem, ReqItem.Builder> {
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.PathScene#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int scene;
+  public final PathScene scene;
 
   @WireField(
       tag = 2,
@@ -40,12 +39,15 @@ public final class ReqItem extends Message<ReqItem, ReqItem.Builder> {
   )
   public final DispersionParam dispersion_param;
 
-  public ReqItem(int scene, DispersionParam dispersion_param) {
+  public ReqItem(PathScene scene, DispersionParam dispersion_param) {
     this(scene, dispersion_param, ByteString.EMPTY);
   }
 
-  public ReqItem(int scene, DispersionParam dispersion_param, ByteString unknownFields) {
+  public ReqItem(PathScene scene, DispersionParam dispersion_param, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (scene == null) {
+      throw new IllegalArgumentException("scene == null");
+    }
     this.scene = scene;
     this.dispersion_param = dispersion_param;
   }
@@ -74,7 +76,7 @@ public final class ReqItem extends Message<ReqItem, ReqItem.Builder> {
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(scene);
+      result = result * 37 + (scene != null ? scene.hashCode() : 0);
       result = result * 37 + (dispersion_param != null ? dispersion_param.hashCode() : 0);
       super.hashCode = result;
     }
@@ -84,21 +86,21 @@ public final class ReqItem extends Message<ReqItem, ReqItem.Builder> {
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", scene=").append(scene);
+    if (scene != null) builder.append(", scene=").append(scene);
     if (dispersion_param != null) builder.append(", dispersion_param=").append(dispersion_param);
     return builder.replace(0, 2, "ReqItem{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<ReqItem, Builder> {
-    public int scene;
+    public PathScene scene;
 
     public DispersionParam dispersion_param;
 
     public Builder() {
-      scene = 0;
+      scene = PathScene.PATH_SCENE_UNKNOWN;
     }
 
-    public Builder scene(int scene) {
+    public Builder scene(PathScene scene) {
       this.scene = scene;
       return this;
     }
@@ -122,8 +124,8 @@ public final class ReqItem extends Message<ReqItem, ReqItem.Builder> {
     @Override
     public int encodedSize(ReqItem value) {
       int result = 0;
-      if (!Objects.equals(value.scene, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.scene);
+      if (!Objects.equals(value.scene, PathScene.PATH_SCENE_UNKNOWN)) {
+        result += PathScene.ADAPTER.encodedSizeWithTag(1, value.scene);
       }
       if (!Objects.equals(value.dispersion_param, null)) {
         result += DispersionParam.ADAPTER.encodedSizeWithTag(2, value.dispersion_param);
@@ -134,7 +136,7 @@ public final class ReqItem extends Message<ReqItem, ReqItem.Builder> {
 
     @Override
     public void encode(ProtoWriter writer, ReqItem value) throws IOException {
-      if (!Objects.equals(value.scene, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.scene);
+      if (!Objects.equals(value.scene, PathScene.PATH_SCENE_UNKNOWN)) PathScene.ADAPTER.encodeWithTag(writer, 1, value.scene);
       if (!Objects.equals(value.dispersion_param, null)) DispersionParam.ADAPTER.encodeWithTag(writer, 2, value.dispersion_param);
       writer.writeBytes(value.unknownFields());
     }
@@ -143,7 +145,7 @@ public final class ReqItem extends Message<ReqItem, ReqItem.Builder> {
     public void encode(ReverseProtoWriter writer, ReqItem value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.dispersion_param, null)) DispersionParam.ADAPTER.encodeWithTag(writer, 2, value.dispersion_param);
-      if (!Objects.equals(value.scene, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.scene);
+      if (!Objects.equals(value.scene, PathScene.PATH_SCENE_UNKNOWN)) PathScene.ADAPTER.encodeWithTag(writer, 1, value.scene);
     }
 
     @Override
@@ -152,7 +154,14 @@ public final class ReqItem extends Message<ReqItem, ReqItem.Builder> {
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.scene(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.scene(PathScene.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.dispersion_param(DispersionParam.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

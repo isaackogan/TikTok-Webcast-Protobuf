@@ -116,12 +116,12 @@ public class AuctionInfo(
   public val extend_auction_cfg: ExtendAuctionCfg? = null,
   @field:WireField(
     tag = 11,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AuctionTextType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "auctionTextType",
     schemaIndex = 10,
   )
-  public val auction_text_type: Int = 0,
+  public val auction_text_type: AuctionTextType = AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN,
   scroll_element_list: List<ScrollElement> = emptyList(),
   @field:WireField(
     tag = 13,
@@ -133,12 +133,12 @@ public class AuctionInfo(
   public val reward_item: ScrollElement? = null,
   @field:WireField(
     tag = 14,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AuctionTextType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "drawingStateTextType",
     schemaIndex = 13,
   )
-  public val drawing_state_text_type: Int = 0,
+  public val drawing_state_text_type: AuctionTextType = AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN,
   @field:WireField(
     tag = 15,
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
@@ -149,20 +149,20 @@ public class AuctionInfo(
   public val auction_config_id: Long = 0L,
   @field:WireField(
     tag = 16,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AuctionType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "auctionType",
     schemaIndex = 15,
   )
-  public val auction_type: Int = 0,
+  public val auction_type: AuctionType = AuctionType.REGULAR_AUCTION,
   @field:WireField(
     tag = 17,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AuctionStatus#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "auctionStatus",
     schemaIndex = 16,
   )
-  public val auction_status: Int = 0,
+  public val auction_status: AuctionStatus = AuctionStatus.AUCTION_STATUS_UNKNOWN,
   @field:WireField(
     tag = 18,
     adapter = "com.squareup.wire.ProtoAdapter#BOOL",
@@ -453,13 +453,13 @@ public class AuctionInfo(
     next_bid_price: PriceItem? = this.next_bid_price,
     suffix: String = this.suffix,
     extend_auction_cfg: ExtendAuctionCfg? = this.extend_auction_cfg,
-    auction_text_type: Int = this.auction_text_type,
+    auction_text_type: AuctionTextType = this.auction_text_type,
     scroll_element_list: List<ScrollElement> = this.scroll_element_list,
     reward_item: ScrollElement? = this.reward_item,
-    drawing_state_text_type: Int = this.drawing_state_text_type,
+    drawing_state_text_type: AuctionTextType = this.drawing_state_text_type,
     auction_config_id: Long = this.auction_config_id,
-    auction_type: Int = this.auction_type,
-    auction_status: Int = this.auction_status,
+    auction_type: AuctionType = this.auction_type,
+    auction_status: AuctionStatus = this.auction_status,
     is_carousel: Boolean = this.is_carousel,
     carousel_cfg: CarouselCfg? = this.carousel_cfg,
     auction_text_type_int: Int = this.auction_text_type_int,
@@ -525,24 +525,24 @@ public class AuctionInfo(
         if (value.extend_auction_cfg != null) {
           size += ExtendAuctionCfg.ADAPTER.encodedSizeWithTag(10, value.extend_auction_cfg)
         }
-        if (value.auction_text_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(11, value.auction_text_type)
+        if (value.auction_text_type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN) {
+          size += AuctionTextType.ADAPTER.encodedSizeWithTag(11, value.auction_text_type)
         }
         size += ScrollElement.ADAPTER.asRepeated().encodedSizeWithTag(12, value.scroll_element_list)
         if (value.reward_item != null) {
           size += ScrollElement.ADAPTER.encodedSizeWithTag(13, value.reward_item)
         }
-        if (value.drawing_state_text_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(14, value.drawing_state_text_type)
+        if (value.drawing_state_text_type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN) {
+          size += AuctionTextType.ADAPTER.encodedSizeWithTag(14, value.drawing_state_text_type)
         }
         if (value.auction_config_id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(15, value.auction_config_id)
         }
-        if (value.auction_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(16, value.auction_type)
+        if (value.auction_type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionType.REGULAR_AUCTION) {
+          size += AuctionType.ADAPTER.encodedSizeWithTag(16, value.auction_type)
         }
-        if (value.auction_status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(17, value.auction_status)
+        if (value.auction_status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionStatus.AUCTION_STATUS_UNKNOWN) {
+          size += AuctionStatus.ADAPTER.encodedSizeWithTag(17, value.auction_status)
         }
         if (value.is_carousel != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(18, value.is_carousel)
@@ -627,24 +627,24 @@ public class AuctionInfo(
         if (value.extend_auction_cfg != null) {
           ExtendAuctionCfg.ADAPTER.encodeWithTag(writer, 10, value.extend_auction_cfg)
         }
-        if (value.auction_text_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 11, value.auction_text_type)
+        if (value.auction_text_type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN) {
+          AuctionTextType.ADAPTER.encodeWithTag(writer, 11, value.auction_text_type)
         }
         ScrollElement.ADAPTER.asRepeated().encodeWithTag(writer, 12, value.scroll_element_list)
         if (value.reward_item != null) {
           ScrollElement.ADAPTER.encodeWithTag(writer, 13, value.reward_item)
         }
-        if (value.drawing_state_text_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 14, value.drawing_state_text_type)
+        if (value.drawing_state_text_type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN) {
+          AuctionTextType.ADAPTER.encodeWithTag(writer, 14, value.drawing_state_text_type)
         }
         if (value.auction_config_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 15, value.auction_config_id)
         }
-        if (value.auction_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 16, value.auction_type)
+        if (value.auction_type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionType.REGULAR_AUCTION) {
+          AuctionType.ADAPTER.encodeWithTag(writer, 16, value.auction_type)
         }
-        if (value.auction_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 17, value.auction_status)
+        if (value.auction_status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionStatus.AUCTION_STATUS_UNKNOWN) {
+          AuctionStatus.ADAPTER.encodeWithTag(writer, 17, value.auction_status)
         }
         if (value.is_carousel != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 18, value.is_carousel)
@@ -749,24 +749,24 @@ public class AuctionInfo(
         if (value.is_carousel != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 18, value.is_carousel)
         }
-        if (value.auction_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 17, value.auction_status)
+        if (value.auction_status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionStatus.AUCTION_STATUS_UNKNOWN) {
+          AuctionStatus.ADAPTER.encodeWithTag(writer, 17, value.auction_status)
         }
-        if (value.auction_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 16, value.auction_type)
+        if (value.auction_type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionType.REGULAR_AUCTION) {
+          AuctionType.ADAPTER.encodeWithTag(writer, 16, value.auction_type)
         }
         if (value.auction_config_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 15, value.auction_config_id)
         }
-        if (value.drawing_state_text_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 14, value.drawing_state_text_type)
+        if (value.drawing_state_text_type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN) {
+          AuctionTextType.ADAPTER.encodeWithTag(writer, 14, value.drawing_state_text_type)
         }
         if (value.reward_item != null) {
           ScrollElement.ADAPTER.encodeWithTag(writer, 13, value.reward_item)
         }
         ScrollElement.ADAPTER.asRepeated().encodeWithTag(writer, 12, value.scroll_element_list)
-        if (value.auction_text_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 11, value.auction_text_type)
+        if (value.auction_text_type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN) {
+          AuctionTextType.ADAPTER.encodeWithTag(writer, 11, value.auction_text_type)
         }
         if (value.extend_auction_cfg != null) {
           ExtendAuctionCfg.ADAPTER.encodeWithTag(writer, 10, value.extend_auction_cfg)
@@ -811,13 +811,13 @@ public class AuctionInfo(
         var next_bid_price: PriceItem? = null
         var suffix: String = ""
         var extend_auction_cfg: ExtendAuctionCfg? = null
-        var auction_text_type: Int = 0
+        var auction_text_type: AuctionTextType = AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN
         val scroll_element_list = mutableListOf<ScrollElement>()
         var reward_item: ScrollElement? = null
-        var drawing_state_text_type: Int = 0
+        var drawing_state_text_type: AuctionTextType = AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN
         var auction_config_id: Long = 0L
-        var auction_type: Int = 0
-        var auction_status: Int = 0
+        var auction_type: AuctionType = AuctionType.REGULAR_AUCTION
+        var auction_status: AuctionStatus = AuctionStatus.AUCTION_STATUS_UNKNOWN
         var is_carousel: Boolean = false
         var carousel_cfg: CarouselCfg? = null
         var auction_text_type_int: Int = 0
@@ -847,13 +847,29 @@ public class AuctionInfo(
             8 -> next_bid_price = PriceItem.ADAPTER.decode(reader)
             9 -> suffix = ProtoAdapter.STRING.decode(reader)
             10 -> extend_auction_cfg = ExtendAuctionCfg.ADAPTER.decode(reader)
-            11 -> auction_text_type = ProtoAdapter.INT32.decode(reader)
+            11 -> try {
+              auction_text_type = AuctionTextType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             12 -> scroll_element_list.add(ScrollElement.ADAPTER.decode(reader))
             13 -> reward_item = ScrollElement.ADAPTER.decode(reader)
-            14 -> drawing_state_text_type = ProtoAdapter.INT32.decode(reader)
+            14 -> try {
+              drawing_state_text_type = AuctionTextType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             15 -> auction_config_id = ProtoAdapter.INT64.decode(reader)
-            16 -> auction_type = ProtoAdapter.INT32.decode(reader)
-            17 -> auction_status = ProtoAdapter.INT32.decode(reader)
+            16 -> try {
+              auction_type = AuctionType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            17 -> try {
+              auction_status = AuctionStatus.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             18 -> is_carousel = ProtoAdapter.BOOL.decode(reader)
             19 -> carousel_cfg = CarouselCfg.ADAPTER.decode(reader)
             20 -> auction_text_type_int = ProtoAdapter.INT32.decode(reader)

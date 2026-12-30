@@ -2,6 +2,8 @@
 // Source: webcast.model.message.BillboardInfo in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.BillboardType;
+import com.eulerstream.webcast.v3.webcast.im.BillboardVersion;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -29,11 +31,11 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.BillboardType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "billboardType"
   )
-  public final int billboard_type;
+  public final BillboardType billboard_type;
 
   @WireField(
       tag = 2,
@@ -61,11 +63,11 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
 
   @WireField(
       tag = 5,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.BillboardVersion#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "billboardVersion"
   )
-  public final int billboard_version;
+  public final BillboardVersion billboard_version;
 
   @WireField(
       tag = 6,
@@ -75,15 +77,18 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
   )
   public final Map<String, String> da_info;
 
-  public BillboardInfo(int billboard_type, List<String> billboard_ids, int source_from,
-      String born_time_ms, int billboard_version, Map<String, String> da_info) {
+  public BillboardInfo(BillboardType billboard_type, List<String> billboard_ids, int source_from,
+      String born_time_ms, BillboardVersion billboard_version, Map<String, String> da_info) {
     this(billboard_type, billboard_ids, source_from, born_time_ms, billboard_version, da_info, ByteString.EMPTY);
   }
 
-  public BillboardInfo(int billboard_type, List<String> billboard_ids, int source_from,
-      String born_time_ms, int billboard_version, Map<String, String> da_info,
+  public BillboardInfo(BillboardType billboard_type, List<String> billboard_ids, int source_from,
+      String born_time_ms, BillboardVersion billboard_version, Map<String, String> da_info,
       ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (billboard_type == null) {
+      throw new IllegalArgumentException("billboard_type == null");
+    }
     this.billboard_type = billboard_type;
     this.billboard_ids = Internal.immutableCopyOf("billboard_ids", billboard_ids);
     this.source_from = source_from;
@@ -91,6 +96,9 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
       throw new IllegalArgumentException("born_time_ms == null");
     }
     this.born_time_ms = born_time_ms;
+    if (billboard_version == null) {
+      throw new IllegalArgumentException("billboard_version == null");
+    }
     this.billboard_version = billboard_version;
     this.da_info = Internal.immutableCopyOf("da_info", da_info);
   }
@@ -127,11 +135,11 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(billboard_type);
+      result = result * 37 + (billboard_type != null ? billboard_type.hashCode() : 0);
       result = result * 37 + billboard_ids.hashCode();
       result = result * 37 + Integer.hashCode(source_from);
       result = result * 37 + (born_time_ms != null ? born_time_ms.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(billboard_version);
+      result = result * 37 + (billboard_version != null ? billboard_version.hashCode() : 0);
       result = result * 37 + da_info.hashCode();
       super.hashCode = result;
     }
@@ -141,17 +149,17 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", billboard_type=").append(billboard_type);
+    if (billboard_type != null) builder.append(", billboard_type=").append(billboard_type);
     if (!billboard_ids.isEmpty()) builder.append(", billboard_ids=").append(Internal.sanitize(billboard_ids));
     builder.append(", source_from=").append(source_from);
     if (born_time_ms != null) builder.append(", born_time_ms=").append(Internal.sanitize(born_time_ms));
-    builder.append(", billboard_version=").append(billboard_version);
+    if (billboard_version != null) builder.append(", billboard_version=").append(billboard_version);
     if (!da_info.isEmpty()) builder.append(", da_info=").append(da_info);
     return builder.replace(0, 2, "BillboardInfo{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<BillboardInfo, Builder> {
-    public int billboard_type;
+    public BillboardType billboard_type;
 
     public List<String> billboard_ids;
 
@@ -159,20 +167,20 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
 
     public String born_time_ms;
 
-    public int billboard_version;
+    public BillboardVersion billboard_version;
 
     public Map<String, String> da_info;
 
     public Builder() {
-      billboard_type = 0;
+      billboard_type = BillboardType.TEMPLATE_TYPE;
       billboard_ids = Internal.newMutableList();
       source_from = 0;
       born_time_ms = "";
-      billboard_version = 0;
+      billboard_version = BillboardVersion.BILLBOARD_DEFAULT_VERSION;
       da_info = Internal.newMutableMap();
     }
 
-    public Builder billboard_type(int billboard_type) {
+    public Builder billboard_type(BillboardType billboard_type) {
       this.billboard_type = billboard_type;
       return this;
     }
@@ -193,7 +201,7 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
       return this;
     }
 
-    public Builder billboard_version(int billboard_version) {
+    public Builder billboard_version(BillboardVersion billboard_version) {
       this.billboard_version = billboard_version;
       return this;
     }
@@ -220,8 +228,8 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
     @Override
     public int encodedSize(BillboardInfo value) {
       int result = 0;
-      if (!Objects.equals(value.billboard_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.billboard_type);
+      if (!Objects.equals(value.billboard_type, BillboardType.TEMPLATE_TYPE)) {
+        result += BillboardType.ADAPTER.encodedSizeWithTag(1, value.billboard_type);
       }
       result += ProtoAdapter.STRING.asRepeated().encodedSizeWithTag(2, value.billboard_ids);
       if (!Objects.equals(value.source_from, 0)) {
@@ -230,8 +238,8 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
       if (!Objects.equals(value.born_time_ms, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(4, value.born_time_ms);
       }
-      if (!Objects.equals(value.billboard_version, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(5, value.billboard_version);
+      if (!Objects.equals(value.billboard_version, BillboardVersion.BILLBOARD_DEFAULT_VERSION)) {
+        result += BillboardVersion.ADAPTER.encodedSizeWithTag(5, value.billboard_version);
       }
       result += da_infoAdapter().encodedSizeWithTag(6, value.da_info);
       result += value.unknownFields().size();
@@ -240,11 +248,11 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
 
     @Override
     public void encode(ProtoWriter writer, BillboardInfo value) throws IOException {
-      if (!Objects.equals(value.billboard_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.billboard_type);
+      if (!Objects.equals(value.billboard_type, BillboardType.TEMPLATE_TYPE)) BillboardType.ADAPTER.encodeWithTag(writer, 1, value.billboard_type);
       ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 2, value.billboard_ids);
       if (!Objects.equals(value.source_from, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.source_from);
       if (!Objects.equals(value.born_time_ms, "")) ProtoAdapter.STRING.encodeWithTag(writer, 4, value.born_time_ms);
-      if (!Objects.equals(value.billboard_version, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.billboard_version);
+      if (!Objects.equals(value.billboard_version, BillboardVersion.BILLBOARD_DEFAULT_VERSION)) BillboardVersion.ADAPTER.encodeWithTag(writer, 5, value.billboard_version);
       da_infoAdapter().encodeWithTag(writer, 6, value.da_info);
       writer.writeBytes(value.unknownFields());
     }
@@ -253,11 +261,11 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
     public void encode(ReverseProtoWriter writer, BillboardInfo value) throws IOException {
       writer.writeBytes(value.unknownFields());
       da_infoAdapter().encodeWithTag(writer, 6, value.da_info);
-      if (!Objects.equals(value.billboard_version, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.billboard_version);
+      if (!Objects.equals(value.billboard_version, BillboardVersion.BILLBOARD_DEFAULT_VERSION)) BillboardVersion.ADAPTER.encodeWithTag(writer, 5, value.billboard_version);
       if (!Objects.equals(value.born_time_ms, "")) ProtoAdapter.STRING.encodeWithTag(writer, 4, value.born_time_ms);
       if (!Objects.equals(value.source_from, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.source_from);
       ProtoAdapter.STRING.asRepeated().encodeWithTag(writer, 2, value.billboard_ids);
-      if (!Objects.equals(value.billboard_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.billboard_type);
+      if (!Objects.equals(value.billboard_type, BillboardType.TEMPLATE_TYPE)) BillboardType.ADAPTER.encodeWithTag(writer, 1, value.billboard_type);
     }
 
     @Override
@@ -266,11 +274,25 @@ public final class BillboardInfo extends Message<BillboardInfo, BillboardInfo.Bu
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.billboard_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.billboard_type(BillboardType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.billboard_ids.add(ProtoAdapter.STRING.decode(reader)); break;
           case 3: builder.source_from(ProtoAdapter.INT32.decode(reader)); break;
           case 4: builder.born_time_ms(ProtoAdapter.STRING.decode(reader)); break;
-          case 5: builder.billboard_version(ProtoAdapter.INT32.decode(reader)); break;
+          case 5: {
+            try {
+              builder.billboard_version(BillboardVersion.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 6: builder.da_info.putAll(da_infoAdapter().decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

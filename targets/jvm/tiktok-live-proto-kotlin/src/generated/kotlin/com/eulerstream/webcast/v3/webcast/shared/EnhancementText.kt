@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.shared
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.FlashSaleEnhancementTextType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -34,11 +35,12 @@ import okio.ByteString
 public class EnhancementText(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.FlashSaleEnhancementTextType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 0,
   )
-  public val type: Int = 0,
+  public val type:
+      FlashSaleEnhancementTextType = FlashSaleEnhancementTextType.FLASH_SALE_ENHANCEMENT_TEXT_TYPE_DEFAULT,
   placeholder_info: List<PlaceholderInfo> = emptyList(),
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<EnhancementText, Nothing>(ADAPTER, unknownFields) {
@@ -86,7 +88,7 @@ public class EnhancementText(
   }
 
   public fun copy(
-    type: Int = this.type,
+    type: FlashSaleEnhancementTextType = this.type,
     placeholder_info: List<PlaceholderInfo> = this.placeholder_info,
     unknownFields: ByteString = this.unknownFields,
   ): EnhancementText = EnhancementText(type, placeholder_info, unknownFields)
@@ -103,16 +105,16 @@ public class EnhancementText(
     ) {
       override fun encodedSize(`value`: EnhancementText): Int {
         var size = value.unknownFields.size
-        if (value.type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.FlashSaleEnhancementTextType.FLASH_SALE_ENHANCEMENT_TEXT_TYPE_DEFAULT) {
+          size += FlashSaleEnhancementTextType.ADAPTER.encodedSizeWithTag(1, value.type)
         }
         size += PlaceholderInfo.ADAPTER.asRepeated().encodedSizeWithTag(2, value.placeholder_info)
         return size
       }
 
       override fun encode(writer: ProtoWriter, `value`: EnhancementText) {
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.FlashSaleEnhancementTextType.FLASH_SALE_ENHANCEMENT_TEXT_TYPE_DEFAULT) {
+          FlashSaleEnhancementTextType.ADAPTER.encodeWithTag(writer, 1, value.type)
         }
         PlaceholderInfo.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.placeholder_info)
         writer.writeBytes(value.unknownFields)
@@ -121,17 +123,21 @@ public class EnhancementText(
       override fun encode(writer: ReverseProtoWriter, `value`: EnhancementText) {
         writer.writeBytes(value.unknownFields)
         PlaceholderInfo.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.placeholder_info)
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.FlashSaleEnhancementTextType.FLASH_SALE_ENHANCEMENT_TEXT_TYPE_DEFAULT) {
+          FlashSaleEnhancementTextType.ADAPTER.encodeWithTag(writer, 1, value.type)
         }
       }
 
       override fun decode(reader: ProtoReader): EnhancementText {
-        var type: Int = 0
+        var type: FlashSaleEnhancementTextType = FlashSaleEnhancementTextType.FLASH_SALE_ENHANCEMENT_TEXT_TYPE_DEFAULT
         val placeholder_info = mutableListOf<PlaceholderInfo>()
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              type = FlashSaleEnhancementTextType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> placeholder_info.add(PlaceholderInfo.ADAPTER.decode(reader))
             else -> reader.readUnknownField(tag)
           }

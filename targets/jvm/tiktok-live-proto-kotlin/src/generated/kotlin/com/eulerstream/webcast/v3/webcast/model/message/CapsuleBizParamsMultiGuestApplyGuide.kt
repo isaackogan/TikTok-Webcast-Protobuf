@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceApplyNoticeDisplayStrategy
 import com.eulerstream.webcast.v3.webcast.model.base.user.User
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
@@ -41,12 +42,13 @@ public class CapsuleBizParamsMultiGuestApplyGuide(
   public val apply_user: User? = null,
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceApplyNoticeDisplayStrategy#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "displayStrategy",
     schemaIndex = 1,
   )
-  public val display_strategy: Int = 0,
+  public val display_strategy:
+      LinkmicAudienceApplyNoticeDisplayStrategy = LinkmicAudienceApplyNoticeDisplayStrategy.CAPSULE,
   @field:WireField(
     tag = 3,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -117,7 +119,7 @@ public class CapsuleBizParamsMultiGuestApplyGuide(
 
   public fun copy(
     apply_user: User? = this.apply_user,
-    display_strategy: Int = this.display_strategy,
+    display_strategy: LinkmicAudienceApplyNoticeDisplayStrategy = this.display_strategy,
     linkmic_audience_apply_notice_reason: String = this.linkmic_audience_apply_notice_reason,
     notice_type: Int = this.notice_type,
     apply_notice_guide: LinkmicAudienceApplyGuide? = this.apply_notice_guide,
@@ -140,8 +142,8 @@ public class CapsuleBizParamsMultiGuestApplyGuide(
         if (value.apply_user != null) {
           size += User.ADAPTER.encodedSizeWithTag(1, value.apply_user)
         }
-        if (value.display_strategy != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.display_strategy)
+        if (value.display_strategy != com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceApplyNoticeDisplayStrategy.CAPSULE) {
+          size += LinkmicAudienceApplyNoticeDisplayStrategy.ADAPTER.encodedSizeWithTag(2, value.display_strategy)
         }
         if (value.linkmic_audience_apply_notice_reason != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(3, value.linkmic_audience_apply_notice_reason)
@@ -159,8 +161,8 @@ public class CapsuleBizParamsMultiGuestApplyGuide(
         if (value.apply_user != null) {
           User.ADAPTER.encodeWithTag(writer, 1, value.apply_user)
         }
-        if (value.display_strategy != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.display_strategy)
+        if (value.display_strategy != com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceApplyNoticeDisplayStrategy.CAPSULE) {
+          LinkmicAudienceApplyNoticeDisplayStrategy.ADAPTER.encodeWithTag(writer, 2, value.display_strategy)
         }
         if (value.linkmic_audience_apply_notice_reason != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 3, value.linkmic_audience_apply_notice_reason)
@@ -185,8 +187,8 @@ public class CapsuleBizParamsMultiGuestApplyGuide(
         if (value.linkmic_audience_apply_notice_reason != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 3, value.linkmic_audience_apply_notice_reason)
         }
-        if (value.display_strategy != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.display_strategy)
+        if (value.display_strategy != com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceApplyNoticeDisplayStrategy.CAPSULE) {
+          LinkmicAudienceApplyNoticeDisplayStrategy.ADAPTER.encodeWithTag(writer, 2, value.display_strategy)
         }
         if (value.apply_user != null) {
           User.ADAPTER.encodeWithTag(writer, 1, value.apply_user)
@@ -195,14 +197,18 @@ public class CapsuleBizParamsMultiGuestApplyGuide(
 
       override fun decode(reader: ProtoReader): CapsuleBizParamsMultiGuestApplyGuide {
         var apply_user: User? = null
-        var display_strategy: Int = 0
+        var display_strategy: LinkmicAudienceApplyNoticeDisplayStrategy = LinkmicAudienceApplyNoticeDisplayStrategy.CAPSULE
         var linkmic_audience_apply_notice_reason: String = ""
         var notice_type: Int = 0
         var apply_notice_guide: LinkmicAudienceApplyGuide? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> apply_user = User.ADAPTER.decode(reader)
-            2 -> display_strategy = ProtoAdapter.INT32.decode(reader)
+            2 -> try {
+              display_strategy = LinkmicAudienceApplyNoticeDisplayStrategy.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             3 -> linkmic_audience_apply_notice_reason = ProtoAdapter.STRING.decode(reader)
             4 -> notice_type = ProtoAdapter.INT32.decode(reader)
             5 -> apply_notice_guide = LinkmicAudienceApplyGuide.ADAPTER.decode(reader)

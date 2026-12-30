@@ -2,6 +2,9 @@
 // Source: webcast.model.viewer_picks.ViewerPicksInfo in webcast/model/viewer_picks.proto
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks;
 
+import com.eulerstream.webcast.v3.webcast.model.data.ViewerPicksDisplayMode;
+import com.eulerstream.webcast.v3.webcast.model.data.ViewerPicksScene;
+import com.eulerstream.webcast.v3.webcast.model.data.ViewerPicksStatus;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -13,7 +16,6 @@ import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
 import java.lang.Boolean;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -46,10 +48,10 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
 
   @WireField(
       tag = 3,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.ViewerPicksStatus#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int status;
+  public final ViewerPicksStatus status;
 
   @WireField(
       tag = 4,
@@ -117,18 +119,18 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
 
   @WireField(
       tag = 12,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.ViewerPicksDisplayMode#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "displayMode"
   )
-  public final int display_mode;
+  public final ViewerPicksDisplayMode display_mode;
 
   @WireField(
       tag = 13,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.ViewerPicksScene#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int scene;
+  public final ViewerPicksScene scene;
 
   @WireField(
       tag = 14,
@@ -165,6 +167,9 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
     super(ADAPTER, unknownFields);
     this.viewer_picks_id = builder.viewer_picks_id;
     this.gift_pick_list = Internal.immutableCopyOf("gift_pick_list", builder.gift_pick_list);
+    if (builder.status == null) {
+      throw new IllegalArgumentException("builder.status == null");
+    }
     this.status = builder.status;
     this.round_duration_sec = builder.round_duration_sec;
     this.start_time_ms = builder.start_time_ms;
@@ -177,7 +182,13 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
       throw new IllegalArgumentException("builder.viewer_picks_id_str == null");
     }
     this.viewer_picks_id_str = builder.viewer_picks_id_str;
+    if (builder.display_mode == null) {
+      throw new IllegalArgumentException("builder.display_mode == null");
+    }
     this.display_mode = builder.display_mode;
+    if (builder.scene == null) {
+      throw new IllegalArgumentException("builder.scene == null");
+    }
     this.scene = builder.scene;
     this.header_image = builder.header_image;
     this.anchor_param = builder.anchor_param;
@@ -241,7 +252,7 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
       result = unknownFields().hashCode();
       result = result * 37 + Long.hashCode(viewer_picks_id);
       result = result * 37 + gift_pick_list.hashCode();
-      result = result * 37 + Integer.hashCode(status);
+      result = result * 37 + (status != null ? status.hashCode() : 0);
       result = result * 37 + Long.hashCode(round_duration_sec);
       result = result * 37 + Long.hashCode(start_time_ms);
       result = result * 37 + Long.hashCode(end_time_ms);
@@ -250,8 +261,8 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
       result = result * 37 + Boolean.hashCode(enable_auto_restart);
       result = result * 37 + Boolean.hashCode(started_from_auto_restart);
       result = result * 37 + (viewer_picks_id_str != null ? viewer_picks_id_str.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(display_mode);
-      result = result * 37 + Integer.hashCode(scene);
+      result = result * 37 + (display_mode != null ? display_mode.hashCode() : 0);
+      result = result * 37 + (scene != null ? scene.hashCode() : 0);
       result = result * 37 + (header_image != null ? header_image.hashCode() : 0);
       result = result * 37 + (anchor_param != null ? anchor_param.hashCode() : 0);
       result = result * 37 + (extra != null ? extra.hashCode() : 0);
@@ -266,7 +277,7 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
     StringBuilder builder = new StringBuilder();
     builder.append(", viewer_picks_id=").append(viewer_picks_id);
     if (!gift_pick_list.isEmpty()) builder.append(", gift_pick_list=").append(gift_pick_list);
-    builder.append(", status=").append(status);
+    if (status != null) builder.append(", status=").append(status);
     builder.append(", round_duration_sec=").append(round_duration_sec);
     builder.append(", start_time_ms=").append(start_time_ms);
     builder.append(", end_time_ms=").append(end_time_ms);
@@ -275,8 +286,8 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
     builder.append(", enable_auto_restart=").append(enable_auto_restart);
     builder.append(", started_from_auto_restart=").append(started_from_auto_restart);
     if (viewer_picks_id_str != null) builder.append(", viewer_picks_id_str=").append(Internal.sanitize(viewer_picks_id_str));
-    builder.append(", display_mode=").append(display_mode);
-    builder.append(", scene=").append(scene);
+    if (display_mode != null) builder.append(", display_mode=").append(display_mode);
+    if (scene != null) builder.append(", scene=").append(scene);
     if (header_image != null) builder.append(", header_image=").append(header_image);
     if (anchor_param != null) builder.append(", anchor_param=").append(anchor_param);
     if (extra != null) builder.append(", extra=").append(extra);
@@ -289,7 +300,7 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
 
     public List<GiftPickWithScore> gift_pick_list;
 
-    public int status;
+    public ViewerPicksStatus status;
 
     public long round_duration_sec;
 
@@ -307,9 +318,9 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
 
     public String viewer_picks_id_str;
 
-    public int display_mode;
+    public ViewerPicksDisplayMode display_mode;
 
-    public int scene;
+    public ViewerPicksScene scene;
 
     public ViewerPicksHeaderImage header_image;
 
@@ -322,7 +333,7 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
     public Builder() {
       viewer_picks_id = 0L;
       gift_pick_list = Internal.newMutableList();
-      status = 0;
+      status = ViewerPicksStatus.VIEWER_PICKS_STATUS_UNKNOWN;
       round_duration_sec = 0L;
       start_time_ms = 0L;
       end_time_ms = 0L;
@@ -331,8 +342,8 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
       enable_auto_restart = false;
       started_from_auto_restart = false;
       viewer_picks_id_str = "";
-      display_mode = 0;
-      scene = 0;
+      display_mode = ViewerPicksDisplayMode.HORIZONTAL_FIXED;
+      scene = ViewerPicksScene.VIEWER_PICKS_SCENE_UNKNOWN;
       started_from_auto_start = false;
     }
 
@@ -347,7 +358,7 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
       return this;
     }
 
-    public Builder status(int status) {
+    public Builder status(ViewerPicksStatus status) {
       this.status = status;
       return this;
     }
@@ -392,12 +403,12 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
       return this;
     }
 
-    public Builder display_mode(int display_mode) {
+    public Builder display_mode(ViewerPicksDisplayMode display_mode) {
       this.display_mode = display_mode;
       return this;
     }
 
-    public Builder scene(int scene) {
+    public Builder scene(ViewerPicksScene scene) {
       this.scene = scene;
       return this;
     }
@@ -440,8 +451,8 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
         result += ProtoAdapter.INT64.encodedSizeWithTag(1, value.viewer_picks_id);
       }
       result += GiftPickWithScore.ADAPTER.asRepeated().encodedSizeWithTag(2, value.gift_pick_list);
-      if (!Objects.equals(value.status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(3, value.status);
+      if (!Objects.equals(value.status, ViewerPicksStatus.VIEWER_PICKS_STATUS_UNKNOWN)) {
+        result += ViewerPicksStatus.ADAPTER.encodedSizeWithTag(3, value.status);
       }
       if (!Objects.equals(value.round_duration_sec, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(4, value.round_duration_sec);
@@ -467,11 +478,11 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
       if (!Objects.equals(value.viewer_picks_id_str, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(11, value.viewer_picks_id_str);
       }
-      if (!Objects.equals(value.display_mode, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(12, value.display_mode);
+      if (!Objects.equals(value.display_mode, ViewerPicksDisplayMode.HORIZONTAL_FIXED)) {
+        result += ViewerPicksDisplayMode.ADAPTER.encodedSizeWithTag(12, value.display_mode);
       }
-      if (!Objects.equals(value.scene, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(13, value.scene);
+      if (!Objects.equals(value.scene, ViewerPicksScene.VIEWER_PICKS_SCENE_UNKNOWN)) {
+        result += ViewerPicksScene.ADAPTER.encodedSizeWithTag(13, value.scene);
       }
       if (!Objects.equals(value.header_image, null)) {
         result += ViewerPicksHeaderImage.ADAPTER.encodedSizeWithTag(14, value.header_image);
@@ -493,7 +504,7 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
     public void encode(ProtoWriter writer, ViewerPicksInfo value) throws IOException {
       if (!Objects.equals(value.viewer_picks_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.viewer_picks_id);
       GiftPickWithScore.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.gift_pick_list);
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.status);
+      if (!Objects.equals(value.status, ViewerPicksStatus.VIEWER_PICKS_STATUS_UNKNOWN)) ViewerPicksStatus.ADAPTER.encodeWithTag(writer, 3, value.status);
       if (!Objects.equals(value.round_duration_sec, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.round_duration_sec);
       if (!Objects.equals(value.start_time_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.start_time_ms);
       if (!Objects.equals(value.end_time_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 6, value.end_time_ms);
@@ -502,8 +513,8 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
       if (!Objects.equals(value.enable_auto_restart, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 9, value.enable_auto_restart);
       if (!Objects.equals(value.started_from_auto_restart, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 10, value.started_from_auto_restart);
       if (!Objects.equals(value.viewer_picks_id_str, "")) ProtoAdapter.STRING.encodeWithTag(writer, 11, value.viewer_picks_id_str);
-      if (!Objects.equals(value.display_mode, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 12, value.display_mode);
-      if (!Objects.equals(value.scene, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 13, value.scene);
+      if (!Objects.equals(value.display_mode, ViewerPicksDisplayMode.HORIZONTAL_FIXED)) ViewerPicksDisplayMode.ADAPTER.encodeWithTag(writer, 12, value.display_mode);
+      if (!Objects.equals(value.scene, ViewerPicksScene.VIEWER_PICKS_SCENE_UNKNOWN)) ViewerPicksScene.ADAPTER.encodeWithTag(writer, 13, value.scene);
       if (!Objects.equals(value.header_image, null)) ViewerPicksHeaderImage.ADAPTER.encodeWithTag(writer, 14, value.header_image);
       if (!Objects.equals(value.anchor_param, null)) ViewerPickAnchorParam.ADAPTER.encodeWithTag(writer, 15, value.anchor_param);
       if (!Objects.equals(value.extra, null)) ProfileExtra.ADAPTER.encodeWithTag(writer, 16, value.extra);
@@ -518,8 +529,8 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
       if (!Objects.equals(value.extra, null)) ProfileExtra.ADAPTER.encodeWithTag(writer, 16, value.extra);
       if (!Objects.equals(value.anchor_param, null)) ViewerPickAnchorParam.ADAPTER.encodeWithTag(writer, 15, value.anchor_param);
       if (!Objects.equals(value.header_image, null)) ViewerPicksHeaderImage.ADAPTER.encodeWithTag(writer, 14, value.header_image);
-      if (!Objects.equals(value.scene, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 13, value.scene);
-      if (!Objects.equals(value.display_mode, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 12, value.display_mode);
+      if (!Objects.equals(value.scene, ViewerPicksScene.VIEWER_PICKS_SCENE_UNKNOWN)) ViewerPicksScene.ADAPTER.encodeWithTag(writer, 13, value.scene);
+      if (!Objects.equals(value.display_mode, ViewerPicksDisplayMode.HORIZONTAL_FIXED)) ViewerPicksDisplayMode.ADAPTER.encodeWithTag(writer, 12, value.display_mode);
       if (!Objects.equals(value.viewer_picks_id_str, "")) ProtoAdapter.STRING.encodeWithTag(writer, 11, value.viewer_picks_id_str);
       if (!Objects.equals(value.started_from_auto_restart, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 10, value.started_from_auto_restart);
       if (!Objects.equals(value.enable_auto_restart, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 9, value.enable_auto_restart);
@@ -528,7 +539,7 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
       if (!Objects.equals(value.end_time_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 6, value.end_time_ms);
       if (!Objects.equals(value.start_time_ms, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.start_time_ms);
       if (!Objects.equals(value.round_duration_sec, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.round_duration_sec);
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.status);
+      if (!Objects.equals(value.status, ViewerPicksStatus.VIEWER_PICKS_STATUS_UNKNOWN)) ViewerPicksStatus.ADAPTER.encodeWithTag(writer, 3, value.status);
       GiftPickWithScore.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.gift_pick_list);
       if (!Objects.equals(value.viewer_picks_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.viewer_picks_id);
     }
@@ -541,7 +552,14 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
         switch (tag) {
           case 1: builder.viewer_picks_id(ProtoAdapter.INT64.decode(reader)); break;
           case 2: builder.gift_pick_list.add(GiftPickWithScore.ADAPTER.decode(reader)); break;
-          case 3: builder.status(ProtoAdapter.INT32.decode(reader)); break;
+          case 3: {
+            try {
+              builder.status(ViewerPicksStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 4: builder.round_duration_sec(ProtoAdapter.INT64.decode(reader)); break;
           case 5: builder.start_time_ms(ProtoAdapter.INT64.decode(reader)); break;
           case 6: builder.end_time_ms(ProtoAdapter.INT64.decode(reader)); break;
@@ -550,8 +568,22 @@ public final class ViewerPicksInfo extends Message<ViewerPicksInfo, ViewerPicksI
           case 9: builder.enable_auto_restart(ProtoAdapter.BOOL.decode(reader)); break;
           case 10: builder.started_from_auto_restart(ProtoAdapter.BOOL.decode(reader)); break;
           case 11: builder.viewer_picks_id_str(ProtoAdapter.STRING.decode(reader)); break;
-          case 12: builder.display_mode(ProtoAdapter.INT32.decode(reader)); break;
-          case 13: builder.scene(ProtoAdapter.INT32.decode(reader)); break;
+          case 12: {
+            try {
+              builder.display_mode(ViewerPicksDisplayMode.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 13: {
+            try {
+              builder.scene(ViewerPicksScene.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 14: builder.header_image(ViewerPicksHeaderImage.ADAPTER.decode(reader)); break;
           case 15: builder.anchor_param(ViewerPickAnchorParam.ADAPTER.decode(reader)); break;
           case 16: builder.extra(ProfileExtra.ADAPTER.decode(reader)); break;

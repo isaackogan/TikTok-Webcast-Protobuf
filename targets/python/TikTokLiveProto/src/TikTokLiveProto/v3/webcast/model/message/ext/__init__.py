@@ -130,8 +130,10 @@ class WebcastOecLiveShoppingMessage(betterproto2.Message):
         1, betterproto2.TYPE_MESSAGE, optional=True
     )
 
-    action_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(2, betterproto2.TYPE_INT32)
+    action_type: "___im__.OecLiveShoppingMessageActionType" = betterproto2.field(
+        2,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ___im__.OecLiveShoppingMessageActionType(0),
     )
 
     live_product_number: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
@@ -170,8 +172,8 @@ class WebcastOecLiveShoppingMessage(betterproto2.Message):
         betterproto2.field(11, betterproto2.TYPE_MESSAGE, repeated=True)
     )
 
-    card_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(12, betterproto2.TYPE_INT32)
+    card_type: "___im__.CardType" = betterproto2.field(
+        12, betterproto2.TYPE_ENUM, default_factory=lambda: ___im__.CardType(0)
     )
 
     billboard_info: "__message__.BillboardInfo | None" = betterproto2.field(
@@ -202,8 +204,10 @@ class WebcastOecLiveShoppingMessage(betterproto2.Message):
         19, betterproto2.TYPE_MESSAGE, optional=True
     )
 
-    anchor_pin_card_reset_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        20, betterproto2.TYPE_INT32
+    anchor_pin_card_reset_type: "___im__.AnchorPinCardResetType" = betterproto2.field(
+        20,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: ___im__.AnchorPinCardResetType(0),
     )
 
     voucher: "__message__.Voucher | None" = betterproto2.field(
@@ -226,6 +230,7 @@ default_message_pool.register_message(
 )
 
 
+from .... import im as ___im__
 from ....shared import message as ___shared__message__
 from ... import message as __message__
 from ...data import oec_msg as __data__oec_msg__

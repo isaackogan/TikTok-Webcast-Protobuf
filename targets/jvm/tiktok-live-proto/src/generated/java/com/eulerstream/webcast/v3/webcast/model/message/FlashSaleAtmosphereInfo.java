@@ -2,6 +2,7 @@
 // Source: webcast.model.message.FlashSaleAtmosphereInfo in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.CreatorLimitType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -13,7 +14,6 @@ import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
 import java.lang.Boolean;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -77,21 +77,21 @@ public final class FlashSaleAtmosphereInfo extends Message<FlashSaleAtmosphereIn
 
   @WireField(
       tag = 7,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.CreatorLimitType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "creatorLimitType"
   )
-  public final int creator_limit_type;
+  public final CreatorLimitType creator_limit_type;
 
   public FlashSaleAtmosphereInfo(String product_id, long activity_id,
       FlashSaleAtmosphere flash_sale_atmosphere, FlashSaleStock flash_sale_stock,
-      boolean pinned_product, boolean live_only_channel, int creator_limit_type) {
+      boolean pinned_product, boolean live_only_channel, CreatorLimitType creator_limit_type) {
     this(product_id, activity_id, flash_sale_atmosphere, flash_sale_stock, pinned_product, live_only_channel, creator_limit_type, ByteString.EMPTY);
   }
 
   public FlashSaleAtmosphereInfo(String product_id, long activity_id,
       FlashSaleAtmosphere flash_sale_atmosphere, FlashSaleStock flash_sale_stock,
-      boolean pinned_product, boolean live_only_channel, int creator_limit_type,
+      boolean pinned_product, boolean live_only_channel, CreatorLimitType creator_limit_type,
       ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (product_id == null) {
@@ -103,6 +103,9 @@ public final class FlashSaleAtmosphereInfo extends Message<FlashSaleAtmosphereIn
     this.flash_sale_stock = flash_sale_stock;
     this.pinned_product = pinned_product;
     this.live_only_channel = live_only_channel;
+    if (creator_limit_type == null) {
+      throw new IllegalArgumentException("creator_limit_type == null");
+    }
     this.creator_limit_type = creator_limit_type;
   }
 
@@ -146,7 +149,7 @@ public final class FlashSaleAtmosphereInfo extends Message<FlashSaleAtmosphereIn
       result = result * 37 + (flash_sale_stock != null ? flash_sale_stock.hashCode() : 0);
       result = result * 37 + Boolean.hashCode(pinned_product);
       result = result * 37 + Boolean.hashCode(live_only_channel);
-      result = result * 37 + Integer.hashCode(creator_limit_type);
+      result = result * 37 + (creator_limit_type != null ? creator_limit_type.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -161,7 +164,7 @@ public final class FlashSaleAtmosphereInfo extends Message<FlashSaleAtmosphereIn
     if (flash_sale_stock != null) builder.append(", flash_sale_stock=").append(flash_sale_stock);
     builder.append(", pinned_product=").append(pinned_product);
     builder.append(", live_only_channel=").append(live_only_channel);
-    builder.append(", creator_limit_type=").append(creator_limit_type);
+    if (creator_limit_type != null) builder.append(", creator_limit_type=").append(creator_limit_type);
     return builder.replace(0, 2, "FlashSaleAtmosphereInfo{").append('}').toString();
   }
 
@@ -178,14 +181,14 @@ public final class FlashSaleAtmosphereInfo extends Message<FlashSaleAtmosphereIn
 
     public boolean live_only_channel;
 
-    public int creator_limit_type;
+    public CreatorLimitType creator_limit_type;
 
     public Builder() {
       product_id = "";
       activity_id = 0L;
       pinned_product = false;
       live_only_channel = false;
-      creator_limit_type = 0;
+      creator_limit_type = CreatorLimitType.NOT_LIMIT;
     }
 
     public Builder product_id(String product_id) {
@@ -218,7 +221,7 @@ public final class FlashSaleAtmosphereInfo extends Message<FlashSaleAtmosphereIn
       return this;
     }
 
-    public Builder creator_limit_type(int creator_limit_type) {
+    public Builder creator_limit_type(CreatorLimitType creator_limit_type) {
       this.creator_limit_type = creator_limit_type;
       return this;
     }
@@ -255,8 +258,8 @@ public final class FlashSaleAtmosphereInfo extends Message<FlashSaleAtmosphereIn
       if (!Objects.equals(value.live_only_channel, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(6, value.live_only_channel);
       }
-      if (!Objects.equals(value.creator_limit_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(7, value.creator_limit_type);
+      if (!Objects.equals(value.creator_limit_type, CreatorLimitType.NOT_LIMIT)) {
+        result += CreatorLimitType.ADAPTER.encodedSizeWithTag(7, value.creator_limit_type);
       }
       result += value.unknownFields().size();
       return result;
@@ -270,7 +273,7 @@ public final class FlashSaleAtmosphereInfo extends Message<FlashSaleAtmosphereIn
       if (!Objects.equals(value.flash_sale_stock, null)) FlashSaleStock.ADAPTER.encodeWithTag(writer, 4, value.flash_sale_stock);
       if (!Objects.equals(value.pinned_product, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 5, value.pinned_product);
       if (!Objects.equals(value.live_only_channel, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 6, value.live_only_channel);
-      if (!Objects.equals(value.creator_limit_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 7, value.creator_limit_type);
+      if (!Objects.equals(value.creator_limit_type, CreatorLimitType.NOT_LIMIT)) CreatorLimitType.ADAPTER.encodeWithTag(writer, 7, value.creator_limit_type);
       writer.writeBytes(value.unknownFields());
     }
 
@@ -278,7 +281,7 @@ public final class FlashSaleAtmosphereInfo extends Message<FlashSaleAtmosphereIn
     public void encode(ReverseProtoWriter writer, FlashSaleAtmosphereInfo value) throws
         IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.creator_limit_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 7, value.creator_limit_type);
+      if (!Objects.equals(value.creator_limit_type, CreatorLimitType.NOT_LIMIT)) CreatorLimitType.ADAPTER.encodeWithTag(writer, 7, value.creator_limit_type);
       if (!Objects.equals(value.live_only_channel, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 6, value.live_only_channel);
       if (!Objects.equals(value.pinned_product, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 5, value.pinned_product);
       if (!Objects.equals(value.flash_sale_stock, null)) FlashSaleStock.ADAPTER.encodeWithTag(writer, 4, value.flash_sale_stock);
@@ -299,7 +302,14 @@ public final class FlashSaleAtmosphereInfo extends Message<FlashSaleAtmosphereIn
           case 4: builder.flash_sale_stock(FlashSaleStock.ADAPTER.decode(reader)); break;
           case 5: builder.pinned_product(ProtoAdapter.BOOL.decode(reader)); break;
           case 6: builder.live_only_channel(ProtoAdapter.BOOL.decode(reader)); break;
-          case 7: builder.creator_limit_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 7: {
+            try {
+              builder.creator_limit_type(CreatorLimitType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

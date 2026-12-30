@@ -2,6 +2,9 @@
 // Source: webcast.model.message.ext.WebcastOecLiveShoppingMessage in webcast/model/message/ext.proto
 package com.eulerstream.webcast.v3.webcast.model.message.ext;
 
+import com.eulerstream.webcast.v3.webcast.im.AnchorPinCardResetType;
+import com.eulerstream.webcast.v3.webcast.im.CardType;
+import com.eulerstream.webcast.v3.webcast.im.OecLiveShoppingMessage_ActionType;
 import com.eulerstream.webcast.v3.webcast.model.data.oec_msg.OecLiveShoppingMessageV2;
 import com.eulerstream.webcast.v3.webcast.model.message.AtmosphereTagInfo;
 import com.eulerstream.webcast.v3.webcast.model.message.BillboardDisplayResult;
@@ -50,11 +53,11 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
 
   @WireField(
       tag = 2,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.OecLiveShoppingMessage_ActionType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "actionType"
   )
-  public final int action_type;
+  public final OecLiveShoppingMessage_ActionType action_type;
 
   @WireField(
       tag = 3,
@@ -130,11 +133,11 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
 
   @WireField(
       tag = 12,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.CardType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "cardType"
   )
-  public final int card_type;
+  public final CardType card_type;
 
   @WireField(
       tag = 13,
@@ -194,11 +197,11 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
 
   @WireField(
       tag = 20,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.AnchorPinCardResetType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "anchorPinCardResetType"
   )
-  public final int anchor_pin_card_reset_type;
+  public final AnchorPinCardResetType anchor_pin_card_reset_type;
 
   @WireField(
       tag = 21,
@@ -226,6 +229,9 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
   public WebcastOecLiveShoppingMessage(Builder builder, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.common = builder.common;
+    if (builder.action_type == null) {
+      throw new IllegalArgumentException("builder.action_type == null");
+    }
     this.action_type = builder.action_type;
     this.live_product_number = builder.live_product_number;
     this.pop_product = builder.pop_product;
@@ -236,6 +242,9 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
     this.product_snap_shot = builder.product_snap_shot;
     this.pin_card_delay_time = builder.pin_card_delay_time;
     this.flash_sale_atmosphere_info = Internal.immutableCopyOf("flash_sale_atmosphere_info", builder.flash_sale_atmosphere_info);
+    if (builder.card_type == null) {
+      throw new IllegalArgumentException("builder.card_type == null");
+    }
     this.card_type = builder.card_type;
     this.billboard_info = builder.billboard_info;
     this.billboard_display_result = builder.billboard_display_result;
@@ -244,6 +253,9 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
     this.campaign_banner_display_result = builder.campaign_banner_display_result;
     this.campaign_banner_display = builder.campaign_banner_display;
     this.refresh_live_bag_info = builder.refresh_live_bag_info;
+    if (builder.anchor_pin_card_reset_type == null) {
+      throw new IllegalArgumentException("builder.anchor_pin_card_reset_type == null");
+    }
     this.anchor_pin_card_reset_type = builder.anchor_pin_card_reset_type;
     this.voucher = builder.voucher;
     this.oec_live_shopping_message_v2 = builder.oec_live_shopping_message_v2;
@@ -320,7 +332,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
     if (result == 0) {
       result = unknownFields().hashCode();
       result = result * 37 + (common != null ? common.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(action_type);
+      result = result * 37 + (action_type != null ? action_type.hashCode() : 0);
       result = result * 37 + Integer.hashCode(live_product_number);
       result = result * 37 + (pop_product != null ? pop_product.hashCode() : 0);
       result = result * 37 + (trace_info != null ? trace_info.hashCode() : 0);
@@ -330,7 +342,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       result = result * 37 + (product_snap_shot != null ? product_snap_shot.hashCode() : 0);
       result = result * 37 + Long.hashCode(pin_card_delay_time);
       result = result * 37 + flash_sale_atmosphere_info.hashCode();
-      result = result * 37 + Integer.hashCode(card_type);
+      result = result * 37 + (card_type != null ? card_type.hashCode() : 0);
       result = result * 37 + (billboard_info != null ? billboard_info.hashCode() : 0);
       result = result * 37 + (billboard_display_result != null ? billboard_display_result.hashCode() : 0);
       result = result * 37 + dispersion_info.hashCode();
@@ -338,7 +350,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       result = result * 37 + (campaign_banner_display_result != null ? campaign_banner_display_result.hashCode() : 0);
       result = result * 37 + (campaign_banner_display != null ? campaign_banner_display.hashCode() : 0);
       result = result * 37 + (refresh_live_bag_info != null ? refresh_live_bag_info.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(anchor_pin_card_reset_type);
+      result = result * 37 + (anchor_pin_card_reset_type != null ? anchor_pin_card_reset_type.hashCode() : 0);
       result = result * 37 + (voucher != null ? voucher.hashCode() : 0);
       result = result * 37 + (oec_live_shopping_message_v2 != null ? oec_live_shopping_message_v2.hashCode() : 0);
       result = result * 37 + (message_info != null ? message_info.hashCode() : 0);
@@ -351,7 +363,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
   public String toString() {
     StringBuilder builder = new StringBuilder();
     if (common != null) builder.append(", common=").append(common);
-    builder.append(", action_type=").append(action_type);
+    if (action_type != null) builder.append(", action_type=").append(action_type);
     builder.append(", live_product_number=").append(live_product_number);
     if (pop_product != null) builder.append(", pop_product=").append(pop_product);
     if (trace_info != null) builder.append(", trace_info=").append(trace_info);
@@ -361,7 +373,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
     if (product_snap_shot != null) builder.append(", product_snap_shot=").append(product_snap_shot);
     builder.append(", pin_card_delay_time=").append(pin_card_delay_time);
     if (!flash_sale_atmosphere_info.isEmpty()) builder.append(", flash_sale_atmosphere_info=").append(flash_sale_atmosphere_info);
-    builder.append(", card_type=").append(card_type);
+    if (card_type != null) builder.append(", card_type=").append(card_type);
     if (billboard_info != null) builder.append(", billboard_info=").append(billboard_info);
     if (billboard_display_result != null) builder.append(", billboard_display_result=").append(billboard_display_result);
     if (!dispersion_info.isEmpty()) builder.append(", dispersion_info=").append(dispersion_info);
@@ -369,7 +381,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
     if (campaign_banner_display_result != null) builder.append(", campaign_banner_display_result=").append(campaign_banner_display_result);
     if (campaign_banner_display != null) builder.append(", campaign_banner_display=").append(campaign_banner_display);
     if (refresh_live_bag_info != null) builder.append(", refresh_live_bag_info=").append(refresh_live_bag_info);
-    builder.append(", anchor_pin_card_reset_type=").append(anchor_pin_card_reset_type);
+    if (anchor_pin_card_reset_type != null) builder.append(", anchor_pin_card_reset_type=").append(anchor_pin_card_reset_type);
     if (voucher != null) builder.append(", voucher=").append(voucher);
     if (oec_live_shopping_message_v2 != null) builder.append(", oec_live_shopping_message_v2=").append(oec_live_shopping_message_v2);
     if (message_info != null) builder.append(", message_info=").append(Internal.sanitize(message_info));
@@ -379,7 +391,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
   public static final class Builder extends Message.Builder<WebcastOecLiveShoppingMessage, Builder> {
     public CommonMessageData common;
 
-    public int action_type;
+    public OecLiveShoppingMessage_ActionType action_type;
 
     public int live_product_number;
 
@@ -399,7 +411,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
 
     public List<FlashSaleAtmosphereInfo> flash_sale_atmosphere_info;
 
-    public int card_type;
+    public CardType card_type;
 
     public BillboardInfo billboard_info;
 
@@ -415,7 +427,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
 
     public RefreshLiveBagInfo refresh_live_bag_info;
 
-    public int anchor_pin_card_reset_type;
+    public AnchorPinCardResetType anchor_pin_card_reset_type;
 
     public Voucher voucher;
 
@@ -424,14 +436,14 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
     public String message_info;
 
     public Builder() {
-      action_type = 0;
+      action_type = OecLiveShoppingMessage_ActionType.LIVE_PRODUCT_NUMBER_CHANGE;
       live_product_number = 0;
       hot_tags = Internal.newMutableList();
       pin_card_delay_time = 0L;
       flash_sale_atmosphere_info = Internal.newMutableList();
-      card_type = 0;
+      card_type = CardType.NOT_EXIST;
       dispersion_info = Internal.newMutableList();
-      anchor_pin_card_reset_type = 0;
+      anchor_pin_card_reset_type = AnchorPinCardResetType.RESET_TYPE_UNKNOWN;
       message_info = "";
     }
 
@@ -440,7 +452,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       return this;
     }
 
-    public Builder action_type(int action_type) {
+    public Builder action_type(OecLiveShoppingMessage_ActionType action_type) {
       this.action_type = action_type;
       return this;
     }
@@ -493,7 +505,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       return this;
     }
 
-    public Builder card_type(int card_type) {
+    public Builder card_type(CardType card_type) {
       this.card_type = card_type;
       return this;
     }
@@ -535,7 +547,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       return this;
     }
 
-    public Builder anchor_pin_card_reset_type(int anchor_pin_card_reset_type) {
+    public Builder anchor_pin_card_reset_type(AnchorPinCardResetType anchor_pin_card_reset_type) {
       this.anchor_pin_card_reset_type = anchor_pin_card_reset_type;
       return this;
     }
@@ -573,8 +585,8 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       if (!Objects.equals(value.common, null)) {
         result += CommonMessageData.ADAPTER.encodedSizeWithTag(1, value.common);
       }
-      if (!Objects.equals(value.action_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.action_type);
+      if (!Objects.equals(value.action_type, OecLiveShoppingMessage_ActionType.LIVE_PRODUCT_NUMBER_CHANGE)) {
+        result += OecLiveShoppingMessage_ActionType.ADAPTER.encodedSizeWithTag(2, value.action_type);
       }
       if (!Objects.equals(value.live_product_number, 0)) {
         result += ProtoAdapter.INT32.encodedSizeWithTag(3, value.live_product_number);
@@ -599,8 +611,8 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
         result += ProtoAdapter.INT64.encodedSizeWithTag(10, value.pin_card_delay_time);
       }
       result += FlashSaleAtmosphereInfo.ADAPTER.asRepeated().encodedSizeWithTag(11, value.flash_sale_atmosphere_info);
-      if (!Objects.equals(value.card_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(12, value.card_type);
+      if (!Objects.equals(value.card_type, CardType.NOT_EXIST)) {
+        result += CardType.ADAPTER.encodedSizeWithTag(12, value.card_type);
       }
       if (!Objects.equals(value.billboard_info, null)) {
         result += BillboardInfo.ADAPTER.encodedSizeWithTag(13, value.billboard_info);
@@ -621,8 +633,8 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       if (!Objects.equals(value.refresh_live_bag_info, null)) {
         result += RefreshLiveBagInfo.ADAPTER.encodedSizeWithTag(19, value.refresh_live_bag_info);
       }
-      if (!Objects.equals(value.anchor_pin_card_reset_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(20, value.anchor_pin_card_reset_type);
+      if (!Objects.equals(value.anchor_pin_card_reset_type, AnchorPinCardResetType.RESET_TYPE_UNKNOWN)) {
+        result += AnchorPinCardResetType.ADAPTER.encodedSizeWithTag(20, value.anchor_pin_card_reset_type);
       }
       if (!Objects.equals(value.voucher, null)) {
         result += Voucher.ADAPTER.encodedSizeWithTag(21, value.voucher);
@@ -640,7 +652,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
     @Override
     public void encode(ProtoWriter writer, WebcastOecLiveShoppingMessage value) throws IOException {
       if (!Objects.equals(value.common, null)) CommonMessageData.ADAPTER.encodeWithTag(writer, 1, value.common);
-      if (!Objects.equals(value.action_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.action_type);
+      if (!Objects.equals(value.action_type, OecLiveShoppingMessage_ActionType.LIVE_PRODUCT_NUMBER_CHANGE)) OecLiveShoppingMessage_ActionType.ADAPTER.encodeWithTag(writer, 2, value.action_type);
       if (!Objects.equals(value.live_product_number, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.live_product_number);
       if (!Objects.equals(value.pop_product, null)) PopProduct.ADAPTER.encodeWithTag(writer, 4, value.pop_product);
       if (!Objects.equals(value.trace_info, null)) TraceInfo.ADAPTER.encodeWithTag(writer, 5, value.trace_info);
@@ -650,7 +662,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       if (!Objects.equals(value.product_snap_shot, null)) ProductSnapShot.ADAPTER.encodeWithTag(writer, 9, value.product_snap_shot);
       if (!Objects.equals(value.pin_card_delay_time, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 10, value.pin_card_delay_time);
       FlashSaleAtmosphereInfo.ADAPTER.asRepeated().encodeWithTag(writer, 11, value.flash_sale_atmosphere_info);
-      if (!Objects.equals(value.card_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 12, value.card_type);
+      if (!Objects.equals(value.card_type, CardType.NOT_EXIST)) CardType.ADAPTER.encodeWithTag(writer, 12, value.card_type);
       if (!Objects.equals(value.billboard_info, null)) BillboardInfo.ADAPTER.encodeWithTag(writer, 13, value.billboard_info);
       if (!Objects.equals(value.billboard_display_result, null)) BillboardDisplayResult.ADAPTER.encodeWithTag(writer, 14, value.billboard_display_result);
       DispersionInfo.ADAPTER.asRepeated().encodeWithTag(writer, 15, value.dispersion_info);
@@ -658,7 +670,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       if (!Objects.equals(value.campaign_banner_display_result, null)) CampaignBannerDisplayResult.ADAPTER.encodeWithTag(writer, 17, value.campaign_banner_display_result);
       if (!Objects.equals(value.campaign_banner_display, null)) CampaignBannerDisplay.ADAPTER.encodeWithTag(writer, 18, value.campaign_banner_display);
       if (!Objects.equals(value.refresh_live_bag_info, null)) RefreshLiveBagInfo.ADAPTER.encodeWithTag(writer, 19, value.refresh_live_bag_info);
-      if (!Objects.equals(value.anchor_pin_card_reset_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 20, value.anchor_pin_card_reset_type);
+      if (!Objects.equals(value.anchor_pin_card_reset_type, AnchorPinCardResetType.RESET_TYPE_UNKNOWN)) AnchorPinCardResetType.ADAPTER.encodeWithTag(writer, 20, value.anchor_pin_card_reset_type);
       if (!Objects.equals(value.voucher, null)) Voucher.ADAPTER.encodeWithTag(writer, 21, value.voucher);
       if (!Objects.equals(value.oec_live_shopping_message_v2, null)) OecLiveShoppingMessageV2.ADAPTER.encodeWithTag(writer, 100, value.oec_live_shopping_message_v2);
       if (!Objects.equals(value.message_info, "")) ProtoAdapter.STRING.encodeWithTag(writer, 200, value.message_info);
@@ -672,7 +684,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       if (!Objects.equals(value.message_info, "")) ProtoAdapter.STRING.encodeWithTag(writer, 200, value.message_info);
       if (!Objects.equals(value.oec_live_shopping_message_v2, null)) OecLiveShoppingMessageV2.ADAPTER.encodeWithTag(writer, 100, value.oec_live_shopping_message_v2);
       if (!Objects.equals(value.voucher, null)) Voucher.ADAPTER.encodeWithTag(writer, 21, value.voucher);
-      if (!Objects.equals(value.anchor_pin_card_reset_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 20, value.anchor_pin_card_reset_type);
+      if (!Objects.equals(value.anchor_pin_card_reset_type, AnchorPinCardResetType.RESET_TYPE_UNKNOWN)) AnchorPinCardResetType.ADAPTER.encodeWithTag(writer, 20, value.anchor_pin_card_reset_type);
       if (!Objects.equals(value.refresh_live_bag_info, null)) RefreshLiveBagInfo.ADAPTER.encodeWithTag(writer, 19, value.refresh_live_bag_info);
       if (!Objects.equals(value.campaign_banner_display, null)) CampaignBannerDisplay.ADAPTER.encodeWithTag(writer, 18, value.campaign_banner_display);
       if (!Objects.equals(value.campaign_banner_display_result, null)) CampaignBannerDisplayResult.ADAPTER.encodeWithTag(writer, 17, value.campaign_banner_display_result);
@@ -680,7 +692,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       DispersionInfo.ADAPTER.asRepeated().encodeWithTag(writer, 15, value.dispersion_info);
       if (!Objects.equals(value.billboard_display_result, null)) BillboardDisplayResult.ADAPTER.encodeWithTag(writer, 14, value.billboard_display_result);
       if (!Objects.equals(value.billboard_info, null)) BillboardInfo.ADAPTER.encodeWithTag(writer, 13, value.billboard_info);
-      if (!Objects.equals(value.card_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 12, value.card_type);
+      if (!Objects.equals(value.card_type, CardType.NOT_EXIST)) CardType.ADAPTER.encodeWithTag(writer, 12, value.card_type);
       FlashSaleAtmosphereInfo.ADAPTER.asRepeated().encodeWithTag(writer, 11, value.flash_sale_atmosphere_info);
       if (!Objects.equals(value.pin_card_delay_time, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 10, value.pin_card_delay_time);
       if (!Objects.equals(value.product_snap_shot, null)) ProductSnapShot.ADAPTER.encodeWithTag(writer, 9, value.product_snap_shot);
@@ -690,7 +702,7 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       if (!Objects.equals(value.trace_info, null)) TraceInfo.ADAPTER.encodeWithTag(writer, 5, value.trace_info);
       if (!Objects.equals(value.pop_product, null)) PopProduct.ADAPTER.encodeWithTag(writer, 4, value.pop_product);
       if (!Objects.equals(value.live_product_number, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.live_product_number);
-      if (!Objects.equals(value.action_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.action_type);
+      if (!Objects.equals(value.action_type, OecLiveShoppingMessage_ActionType.LIVE_PRODUCT_NUMBER_CHANGE)) OecLiveShoppingMessage_ActionType.ADAPTER.encodeWithTag(writer, 2, value.action_type);
       if (!Objects.equals(value.common, null)) CommonMessageData.ADAPTER.encodeWithTag(writer, 1, value.common);
     }
 
@@ -701,7 +713,14 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
           case 1: builder.common(CommonMessageData.ADAPTER.decode(reader)); break;
-          case 2: builder.action_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 2: {
+            try {
+              builder.action_type(OecLiveShoppingMessage_ActionType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 3: builder.live_product_number(ProtoAdapter.INT32.decode(reader)); break;
           case 4: builder.pop_product(PopProduct.ADAPTER.decode(reader)); break;
           case 5: builder.trace_info(TraceInfo.ADAPTER.decode(reader)); break;
@@ -711,7 +730,14 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
           case 9: builder.product_snap_shot(ProductSnapShot.ADAPTER.decode(reader)); break;
           case 10: builder.pin_card_delay_time(ProtoAdapter.INT64.decode(reader)); break;
           case 11: builder.flash_sale_atmosphere_info.add(FlashSaleAtmosphereInfo.ADAPTER.decode(reader)); break;
-          case 12: builder.card_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 12: {
+            try {
+              builder.card_type(CardType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 13: builder.billboard_info(BillboardInfo.ADAPTER.decode(reader)); break;
           case 14: builder.billboard_display_result(BillboardDisplayResult.ADAPTER.decode(reader)); break;
           case 15: builder.dispersion_info.add(DispersionInfo.ADAPTER.decode(reader)); break;
@@ -719,7 +745,14 @@ public final class WebcastOecLiveShoppingMessage extends Message<WebcastOecLiveS
           case 17: builder.campaign_banner_display_result(CampaignBannerDisplayResult.ADAPTER.decode(reader)); break;
           case 18: builder.campaign_banner_display(CampaignBannerDisplay.ADAPTER.decode(reader)); break;
           case 19: builder.refresh_live_bag_info(RefreshLiveBagInfo.ADAPTER.decode(reader)); break;
-          case 20: builder.anchor_pin_card_reset_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 20: {
+            try {
+              builder.anchor_pin_card_reset_type(AnchorPinCardResetType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 21: builder.voucher(Voucher.ADAPTER.decode(reader)); break;
           case 100: builder.oec_live_shopping_message_v2(OecLiveShoppingMessageV2.ADAPTER.decode(reader)); break;
           case 200: builder.message_info(ProtoAdapter.STRING.decode(reader)); break;

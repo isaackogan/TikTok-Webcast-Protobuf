@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.CapsuleType
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData
@@ -71,11 +72,11 @@ public class WebcastCapsuleMessage(
   public val schema: String = "",
   @field:WireField(
     tag = 6,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.CapsuleType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 5,
   )
-  public val type: Int = 0,
+  public val type: CapsuleType = CapsuleType.CAPSULE_TYPE_DEFAULT,
   @field:WireField(
     tag = 7,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -204,7 +205,7 @@ public class WebcastCapsuleMessage(
     desc: Text? = this.desc,
     button_text: Text? = this.button_text,
     schema: String = this.schema,
-    type: Int = this.type,
+    type: CapsuleType = this.type,
     scene: String = this.scene,
     biz_params: CapsuleBizParams? = this.biz_params,
     sub_scene: String = this.sub_scene,
@@ -243,8 +244,8 @@ public class WebcastCapsuleMessage(
         if (value.schema != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(5, value.schema)
         }
-        if (value.type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(6, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.im.CapsuleType.CAPSULE_TYPE_DEFAULT) {
+          size += CapsuleType.ADAPTER.encodedSizeWithTag(6, value.type)
         }
         if (value.scene != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(7, value.scene)
@@ -286,8 +287,8 @@ public class WebcastCapsuleMessage(
         if (value.schema != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 5, value.schema)
         }
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 6, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.im.CapsuleType.CAPSULE_TYPE_DEFAULT) {
+          CapsuleType.ADAPTER.encodeWithTag(writer, 6, value.type)
         }
         if (value.scene != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 7, value.scene)
@@ -336,8 +337,8 @@ public class WebcastCapsuleMessage(
         if (value.scene != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 7, value.scene)
         }
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 6, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.im.CapsuleType.CAPSULE_TYPE_DEFAULT) {
+          CapsuleType.ADAPTER.encodeWithTag(writer, 6, value.type)
         }
         if (value.schema != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 5, value.schema)
@@ -362,7 +363,7 @@ public class WebcastCapsuleMessage(
         var desc: Text? = null
         var button_text: Text? = null
         var schema: String = ""
-        var type: Int = 0
+        var type: CapsuleType = CapsuleType.CAPSULE_TYPE_DEFAULT
         var scene: String = ""
         var biz_params: CapsuleBizParams? = null
         var sub_scene: String = ""
@@ -377,7 +378,11 @@ public class WebcastCapsuleMessage(
             3 -> desc = Text.ADAPTER.decode(reader)
             4 -> button_text = Text.ADAPTER.decode(reader)
             5 -> schema = ProtoAdapter.STRING.decode(reader)
-            6 -> type = ProtoAdapter.INT32.decode(reader)
+            6 -> try {
+              type = CapsuleType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             7 -> scene = ProtoAdapter.STRING.decode(reader)
             8 -> biz_params = CapsuleBizParams.ADAPTER.decode(reader)
             9 -> sub_scene = ProtoAdapter.STRING.decode(reader)

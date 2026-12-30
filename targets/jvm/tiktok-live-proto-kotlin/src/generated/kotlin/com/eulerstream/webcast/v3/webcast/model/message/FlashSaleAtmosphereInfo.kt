@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.CreatorLimitType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -80,12 +81,12 @@ public class FlashSaleAtmosphereInfo(
   public val live_only_channel: Boolean = false,
   @field:WireField(
     tag = 7,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.CreatorLimitType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "creatorLimitType",
     schemaIndex = 6,
   )
-  public val creator_limit_type: Int = 0,
+  public val creator_limit_type: CreatorLimitType = CreatorLimitType.NOT_LIMIT,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<FlashSaleAtmosphereInfo, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -143,7 +144,7 @@ public class FlashSaleAtmosphereInfo(
     flash_sale_stock: FlashSaleStock? = this.flash_sale_stock,
     pinned_product: Boolean = this.pinned_product,
     live_only_channel: Boolean = this.live_only_channel,
-    creator_limit_type: Int = this.creator_limit_type,
+    creator_limit_type: CreatorLimitType = this.creator_limit_type,
     unknownFields: ByteString = this.unknownFields,
   ): FlashSaleAtmosphereInfo = FlashSaleAtmosphereInfo(product_id, activity_id, flash_sale_atmosphere, flash_sale_stock, pinned_product, live_only_channel, creator_limit_type, unknownFields)
 
@@ -178,8 +179,8 @@ public class FlashSaleAtmosphereInfo(
         if (value.live_only_channel != false) {
           size += ProtoAdapter.BOOL.encodedSizeWithTag(6, value.live_only_channel)
         }
-        if (value.creator_limit_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(7, value.creator_limit_type)
+        if (value.creator_limit_type != com.eulerstream.webcast.v3.webcast.im.CreatorLimitType.NOT_LIMIT) {
+          size += CreatorLimitType.ADAPTER.encodedSizeWithTag(7, value.creator_limit_type)
         }
         return size
       }
@@ -203,16 +204,16 @@ public class FlashSaleAtmosphereInfo(
         if (value.live_only_channel != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 6, value.live_only_channel)
         }
-        if (value.creator_limit_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 7, value.creator_limit_type)
+        if (value.creator_limit_type != com.eulerstream.webcast.v3.webcast.im.CreatorLimitType.NOT_LIMIT) {
+          CreatorLimitType.ADAPTER.encodeWithTag(writer, 7, value.creator_limit_type)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: FlashSaleAtmosphereInfo) {
         writer.writeBytes(value.unknownFields)
-        if (value.creator_limit_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 7, value.creator_limit_type)
+        if (value.creator_limit_type != com.eulerstream.webcast.v3.webcast.im.CreatorLimitType.NOT_LIMIT) {
+          CreatorLimitType.ADAPTER.encodeWithTag(writer, 7, value.creator_limit_type)
         }
         if (value.live_only_channel != false) {
           ProtoAdapter.BOOL.encodeWithTag(writer, 6, value.live_only_channel)
@@ -241,7 +242,7 @@ public class FlashSaleAtmosphereInfo(
         var flash_sale_stock: FlashSaleStock? = null
         var pinned_product: Boolean = false
         var live_only_channel: Boolean = false
-        var creator_limit_type: Int = 0
+        var creator_limit_type: CreatorLimitType = CreatorLimitType.NOT_LIMIT
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> product_id = ProtoAdapter.STRING.decode(reader)
@@ -250,7 +251,11 @@ public class FlashSaleAtmosphereInfo(
             4 -> flash_sale_stock = FlashSaleStock.ADAPTER.decode(reader)
             5 -> pinned_product = ProtoAdapter.BOOL.decode(reader)
             6 -> live_only_channel = ProtoAdapter.BOOL.decode(reader)
-            7 -> creator_limit_type = ProtoAdapter.INT32.decode(reader)
+            7 -> try {
+              creator_limit_type = CreatorLimitType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

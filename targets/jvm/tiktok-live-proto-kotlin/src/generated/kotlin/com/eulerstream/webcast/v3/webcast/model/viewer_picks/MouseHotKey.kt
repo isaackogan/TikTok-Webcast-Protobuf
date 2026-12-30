@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.MouseType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -31,12 +32,12 @@ import okio.ByteString
 public class MouseHotKey(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.MouseType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "mouseType",
     schemaIndex = 0,
   )
-  public val mouse_type: Int = 0,
+  public val mouse_type: MouseType = MouseType.MOUSE_TYPE_UNKNOWN,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<MouseHotKey, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -69,7 +70,7 @@ public class MouseHotKey(
     return result.joinToString(prefix = "MouseHotKey{", separator = ", ", postfix = "}")
   }
 
-  public fun copy(mouse_type: Int = this.mouse_type, unknownFields: ByteString = this.unknownFields): MouseHotKey = MouseHotKey(mouse_type, unknownFields)
+  public fun copy(mouse_type: MouseType = this.mouse_type, unknownFields: ByteString = this.unknownFields): MouseHotKey = MouseHotKey(mouse_type, unknownFields)
 
   public companion object {
     @JvmField
@@ -83,31 +84,35 @@ public class MouseHotKey(
     ) {
       override fun encodedSize(`value`: MouseHotKey): Int {
         var size = value.unknownFields.size
-        if (value.mouse_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.mouse_type)
+        if (value.mouse_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.MouseType.MOUSE_TYPE_UNKNOWN) {
+          size += MouseType.ADAPTER.encodedSizeWithTag(1, value.mouse_type)
         }
         return size
       }
 
       override fun encode(writer: ProtoWriter, `value`: MouseHotKey) {
-        if (value.mouse_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.mouse_type)
+        if (value.mouse_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.MouseType.MOUSE_TYPE_UNKNOWN) {
+          MouseType.ADAPTER.encodeWithTag(writer, 1, value.mouse_type)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: MouseHotKey) {
         writer.writeBytes(value.unknownFields)
-        if (value.mouse_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.mouse_type)
+        if (value.mouse_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.MouseType.MOUSE_TYPE_UNKNOWN) {
+          MouseType.ADAPTER.encodeWithTag(writer, 1, value.mouse_type)
         }
       }
 
       override fun decode(reader: ProtoReader): MouseHotKey {
-        var mouse_type: Int = 0
+        var mouse_type: MouseType = MouseType.MOUSE_TYPE_UNKNOWN
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> mouse_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              mouse_type = MouseType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

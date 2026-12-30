@@ -59,8 +59,10 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class EnvelopeReward(betterproto2.Message):
-    type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    type: "__model__data__.EnvelopeRewardType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __model__data__.EnvelopeRewardType(0),
     )
 
     count: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
@@ -112,4 +114,5 @@ default_message_pool.register_message(
 
 
 from ...model import base as __model__base__
+from ...model import data as __model__data__
 from ...model.message import common as __model__message__common__

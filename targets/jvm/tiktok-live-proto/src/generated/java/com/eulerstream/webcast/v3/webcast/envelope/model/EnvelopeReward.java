@@ -2,6 +2,7 @@
 // Source: webcast.envelope.model.EnvelopeReward in webcast/envelope_model.proto
 package com.eulerstream.webcast.v3.webcast.envelope.model;
 
+import com.eulerstream.webcast.v3.webcast.model.data.EnvelopeRewardType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -28,10 +28,10 @@ public final class EnvelopeReward extends Message<EnvelopeReward, EnvelopeReward
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.EnvelopeRewardType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int type;
+  public final EnvelopeRewardType type;
 
   @WireField(
       tag = 2,
@@ -55,12 +55,16 @@ public final class EnvelopeReward extends Message<EnvelopeReward, EnvelopeReward
   )
   public final long price;
 
-  public EnvelopeReward(int type, long count, long gift_id, long price) {
+  public EnvelopeReward(EnvelopeRewardType type, long count, long gift_id, long price) {
     this(type, count, gift_id, price, ByteString.EMPTY);
   }
 
-  public EnvelopeReward(int type, long count, long gift_id, long price, ByteString unknownFields) {
+  public EnvelopeReward(EnvelopeRewardType type, long count, long gift_id, long price,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (type == null) {
+      throw new IllegalArgumentException("type == null");
+    }
     this.type = type;
     this.count = count;
     this.gift_id = gift_id;
@@ -95,7 +99,7 @@ public final class EnvelopeReward extends Message<EnvelopeReward, EnvelopeReward
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(type);
+      result = result * 37 + (type != null ? type.hashCode() : 0);
       result = result * 37 + Long.hashCode(count);
       result = result * 37 + Long.hashCode(gift_id);
       result = result * 37 + Long.hashCode(price);
@@ -107,7 +111,7 @@ public final class EnvelopeReward extends Message<EnvelopeReward, EnvelopeReward
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", type=").append(type);
+    if (type != null) builder.append(", type=").append(type);
     builder.append(", count=").append(count);
     builder.append(", gift_id=").append(gift_id);
     builder.append(", price=").append(price);
@@ -115,7 +119,7 @@ public final class EnvelopeReward extends Message<EnvelopeReward, EnvelopeReward
   }
 
   public static final class Builder extends Message.Builder<EnvelopeReward, Builder> {
-    public int type;
+    public EnvelopeRewardType type;
 
     public long count;
 
@@ -124,13 +128,13 @@ public final class EnvelopeReward extends Message<EnvelopeReward, EnvelopeReward
     public long price;
 
     public Builder() {
-      type = 0;
+      type = EnvelopeRewardType.ENVELOPE_REWARD_TYPE_UNKNOWN;
       count = 0L;
       gift_id = 0L;
       price = 0L;
     }
 
-    public Builder type(int type) {
+    public Builder type(EnvelopeRewardType type) {
       this.type = type;
       return this;
     }
@@ -164,8 +168,8 @@ public final class EnvelopeReward extends Message<EnvelopeReward, EnvelopeReward
     @Override
     public int encodedSize(EnvelopeReward value) {
       int result = 0;
-      if (!Objects.equals(value.type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.type);
+      if (!Objects.equals(value.type, EnvelopeRewardType.ENVELOPE_REWARD_TYPE_UNKNOWN)) {
+        result += EnvelopeRewardType.ADAPTER.encodedSizeWithTag(1, value.type);
       }
       if (!Objects.equals(value.count, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(2, value.count);
@@ -182,7 +186,7 @@ public final class EnvelopeReward extends Message<EnvelopeReward, EnvelopeReward
 
     @Override
     public void encode(ProtoWriter writer, EnvelopeReward value) throws IOException {
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type);
+      if (!Objects.equals(value.type, EnvelopeRewardType.ENVELOPE_REWARD_TYPE_UNKNOWN)) EnvelopeRewardType.ADAPTER.encodeWithTag(writer, 1, value.type);
       if (!Objects.equals(value.count, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.count);
       if (!Objects.equals(value.gift_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.gift_id);
       if (!Objects.equals(value.price, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.price);
@@ -195,7 +199,7 @@ public final class EnvelopeReward extends Message<EnvelopeReward, EnvelopeReward
       if (!Objects.equals(value.price, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 5, value.price);
       if (!Objects.equals(value.gift_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.gift_id);
       if (!Objects.equals(value.count, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.count);
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type);
+      if (!Objects.equals(value.type, EnvelopeRewardType.ENVELOPE_REWARD_TYPE_UNKNOWN)) EnvelopeRewardType.ADAPTER.encodeWithTag(writer, 1, value.type);
     }
 
     @Override
@@ -204,7 +208,14 @@ public final class EnvelopeReward extends Message<EnvelopeReward, EnvelopeReward
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.type(EnvelopeRewardType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.count(ProtoAdapter.INT64.decode(reader)); break;
           case 4: builder.gift_id(ProtoAdapter.INT64.decode(reader)); break;
           case 5: builder.price(ProtoAdapter.INT64.decode(reader)); break;

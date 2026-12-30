@@ -2,6 +2,7 @@
 // Source: webcast.model.message.CampaignBannerDisplay in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.BillboardVersion;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -61,11 +62,11 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
 
   @WireField(
       tag = 5,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.BillboardVersion#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "billboardVersion"
   )
-  public final int billboard_version;
+  public final BillboardVersion billboard_version;
 
   @WireField(
       tag = 6,
@@ -76,13 +77,14 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
   public final Map<String, String> da_info;
 
   public CampaignBannerDisplay(String image_url, boolean campaign_banner_is_display,
-      int source_from, String born_time_ms, int billboard_version, Map<String, String> da_info) {
+      int source_from, String born_time_ms, BillboardVersion billboard_version,
+      Map<String, String> da_info) {
     this(image_url, campaign_banner_is_display, source_from, born_time_ms, billboard_version, da_info, ByteString.EMPTY);
   }
 
   public CampaignBannerDisplay(String image_url, boolean campaign_banner_is_display,
-      int source_from, String born_time_ms, int billboard_version, Map<String, String> da_info,
-      ByteString unknownFields) {
+      int source_from, String born_time_ms, BillboardVersion billboard_version,
+      Map<String, String> da_info, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (image_url == null) {
       throw new IllegalArgumentException("image_url == null");
@@ -94,6 +96,9 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
       throw new IllegalArgumentException("born_time_ms == null");
     }
     this.born_time_ms = born_time_ms;
+    if (billboard_version == null) {
+      throw new IllegalArgumentException("billboard_version == null");
+    }
     this.billboard_version = billboard_version;
     this.da_info = Internal.immutableCopyOf("da_info", da_info);
   }
@@ -134,7 +139,7 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
       result = result * 37 + Boolean.hashCode(campaign_banner_is_display);
       result = result * 37 + Integer.hashCode(source_from);
       result = result * 37 + (born_time_ms != null ? born_time_ms.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(billboard_version);
+      result = result * 37 + (billboard_version != null ? billboard_version.hashCode() : 0);
       result = result * 37 + da_info.hashCode();
       super.hashCode = result;
     }
@@ -148,7 +153,7 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
     builder.append(", campaign_banner_is_display=").append(campaign_banner_is_display);
     builder.append(", source_from=").append(source_from);
     if (born_time_ms != null) builder.append(", born_time_ms=").append(Internal.sanitize(born_time_ms));
-    builder.append(", billboard_version=").append(billboard_version);
+    if (billboard_version != null) builder.append(", billboard_version=").append(billboard_version);
     if (!da_info.isEmpty()) builder.append(", da_info=").append(da_info);
     return builder.replace(0, 2, "CampaignBannerDisplay{").append('}').toString();
   }
@@ -162,7 +167,7 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
 
     public String born_time_ms;
 
-    public int billboard_version;
+    public BillboardVersion billboard_version;
 
     public Map<String, String> da_info;
 
@@ -171,7 +176,7 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
       campaign_banner_is_display = false;
       source_from = 0;
       born_time_ms = "";
-      billboard_version = 0;
+      billboard_version = BillboardVersion.BILLBOARD_DEFAULT_VERSION;
       da_info = Internal.newMutableMap();
     }
 
@@ -195,7 +200,7 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
       return this;
     }
 
-    public Builder billboard_version(int billboard_version) {
+    public Builder billboard_version(BillboardVersion billboard_version) {
       this.billboard_version = billboard_version;
       return this;
     }
@@ -234,8 +239,8 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
       if (!Objects.equals(value.born_time_ms, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(4, value.born_time_ms);
       }
-      if (!Objects.equals(value.billboard_version, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(5, value.billboard_version);
+      if (!Objects.equals(value.billboard_version, BillboardVersion.BILLBOARD_DEFAULT_VERSION)) {
+        result += BillboardVersion.ADAPTER.encodedSizeWithTag(5, value.billboard_version);
       }
       result += da_infoAdapter().encodedSizeWithTag(6, value.da_info);
       result += value.unknownFields().size();
@@ -248,7 +253,7 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
       if (!Objects.equals(value.campaign_banner_is_display, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.campaign_banner_is_display);
       if (!Objects.equals(value.source_from, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.source_from);
       if (!Objects.equals(value.born_time_ms, "")) ProtoAdapter.STRING.encodeWithTag(writer, 4, value.born_time_ms);
-      if (!Objects.equals(value.billboard_version, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.billboard_version);
+      if (!Objects.equals(value.billboard_version, BillboardVersion.BILLBOARD_DEFAULT_VERSION)) BillboardVersion.ADAPTER.encodeWithTag(writer, 5, value.billboard_version);
       da_infoAdapter().encodeWithTag(writer, 6, value.da_info);
       writer.writeBytes(value.unknownFields());
     }
@@ -257,7 +262,7 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
     public void encode(ReverseProtoWriter writer, CampaignBannerDisplay value) throws IOException {
       writer.writeBytes(value.unknownFields());
       da_infoAdapter().encodeWithTag(writer, 6, value.da_info);
-      if (!Objects.equals(value.billboard_version, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.billboard_version);
+      if (!Objects.equals(value.billboard_version, BillboardVersion.BILLBOARD_DEFAULT_VERSION)) BillboardVersion.ADAPTER.encodeWithTag(writer, 5, value.billboard_version);
       if (!Objects.equals(value.born_time_ms, "")) ProtoAdapter.STRING.encodeWithTag(writer, 4, value.born_time_ms);
       if (!Objects.equals(value.source_from, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.source_from);
       if (!Objects.equals(value.campaign_banner_is_display, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 2, value.campaign_banner_is_display);
@@ -274,7 +279,14 @@ public final class CampaignBannerDisplay extends Message<CampaignBannerDisplay, 
           case 2: builder.campaign_banner_is_display(ProtoAdapter.BOOL.decode(reader)); break;
           case 3: builder.source_from(ProtoAdapter.INT32.decode(reader)); break;
           case 4: builder.born_time_ms(ProtoAdapter.STRING.decode(reader)); break;
-          case 5: builder.billboard_version(ProtoAdapter.INT32.decode(reader)); break;
+          case 5: {
+            try {
+              builder.billboard_version(BillboardVersion.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 6: builder.da_info.putAll(da_infoAdapter().decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

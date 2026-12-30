@@ -2,6 +2,7 @@
 // Source: webcast.model.message.AtmosphereTagInfo in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.AtmosphereTagType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -28,11 +28,11 @@ public final class AtmosphereTagInfo extends Message<AtmosphereTagInfo, Atmosphe
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.AtmosphereTagType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "tagType"
   )
-  public final int tag_type;
+  public final AtmosphereTagType tag_type;
 
   @WireField(
       tag = 2,
@@ -50,14 +50,17 @@ public final class AtmosphereTagInfo extends Message<AtmosphereTagInfo, Atmosphe
   )
   public final List<ProductAtmosphereTag> pin_atmosphere_tags;
 
-  public AtmosphereTagInfo(int tag_type, List<ProductAtmosphereTag> atmosphere_tags,
+  public AtmosphereTagInfo(AtmosphereTagType tag_type, List<ProductAtmosphereTag> atmosphere_tags,
       List<ProductAtmosphereTag> pin_atmosphere_tags) {
     this(tag_type, atmosphere_tags, pin_atmosphere_tags, ByteString.EMPTY);
   }
 
-  public AtmosphereTagInfo(int tag_type, List<ProductAtmosphereTag> atmosphere_tags,
+  public AtmosphereTagInfo(AtmosphereTagType tag_type, List<ProductAtmosphereTag> atmosphere_tags,
       List<ProductAtmosphereTag> pin_atmosphere_tags, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (tag_type == null) {
+      throw new IllegalArgumentException("tag_type == null");
+    }
     this.tag_type = tag_type;
     this.atmosphere_tags = Internal.immutableCopyOf("atmosphere_tags", atmosphere_tags);
     this.pin_atmosphere_tags = Internal.immutableCopyOf("pin_atmosphere_tags", pin_atmosphere_tags);
@@ -89,7 +92,7 @@ public final class AtmosphereTagInfo extends Message<AtmosphereTagInfo, Atmosphe
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(tag_type);
+      result = result * 37 + (tag_type != null ? tag_type.hashCode() : 0);
       result = result * 37 + atmosphere_tags.hashCode();
       result = result * 37 + pin_atmosphere_tags.hashCode();
       super.hashCode = result;
@@ -100,26 +103,26 @@ public final class AtmosphereTagInfo extends Message<AtmosphereTagInfo, Atmosphe
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", tag_type=").append(tag_type);
+    if (tag_type != null) builder.append(", tag_type=").append(tag_type);
     if (!atmosphere_tags.isEmpty()) builder.append(", atmosphere_tags=").append(atmosphere_tags);
     if (!pin_atmosphere_tags.isEmpty()) builder.append(", pin_atmosphere_tags=").append(pin_atmosphere_tags);
     return builder.replace(0, 2, "AtmosphereTagInfo{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<AtmosphereTagInfo, Builder> {
-    public int tag_type;
+    public AtmosphereTagType tag_type;
 
     public List<ProductAtmosphereTag> atmosphere_tags;
 
     public List<ProductAtmosphereTag> pin_atmosphere_tags;
 
     public Builder() {
-      tag_type = 0;
+      tag_type = AtmosphereTagType.ATMOSPHERE_TAG_TYPE_UNKNOWN;
       atmosphere_tags = Internal.newMutableList();
       pin_atmosphere_tags = Internal.newMutableList();
     }
 
-    public Builder tag_type(int tag_type) {
+    public Builder tag_type(AtmosphereTagType tag_type) {
       this.tag_type = tag_type;
       return this;
     }
@@ -150,8 +153,8 @@ public final class AtmosphereTagInfo extends Message<AtmosphereTagInfo, Atmosphe
     @Override
     public int encodedSize(AtmosphereTagInfo value) {
       int result = 0;
-      if (!Objects.equals(value.tag_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.tag_type);
+      if (!Objects.equals(value.tag_type, AtmosphereTagType.ATMOSPHERE_TAG_TYPE_UNKNOWN)) {
+        result += AtmosphereTagType.ADAPTER.encodedSizeWithTag(1, value.tag_type);
       }
       result += ProductAtmosphereTag.ADAPTER.asRepeated().encodedSizeWithTag(2, value.atmosphere_tags);
       result += ProductAtmosphereTag.ADAPTER.asRepeated().encodedSizeWithTag(3, value.pin_atmosphere_tags);
@@ -161,7 +164,7 @@ public final class AtmosphereTagInfo extends Message<AtmosphereTagInfo, Atmosphe
 
     @Override
     public void encode(ProtoWriter writer, AtmosphereTagInfo value) throws IOException {
-      if (!Objects.equals(value.tag_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.tag_type);
+      if (!Objects.equals(value.tag_type, AtmosphereTagType.ATMOSPHERE_TAG_TYPE_UNKNOWN)) AtmosphereTagType.ADAPTER.encodeWithTag(writer, 1, value.tag_type);
       ProductAtmosphereTag.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.atmosphere_tags);
       ProductAtmosphereTag.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.pin_atmosphere_tags);
       writer.writeBytes(value.unknownFields());
@@ -172,7 +175,7 @@ public final class AtmosphereTagInfo extends Message<AtmosphereTagInfo, Atmosphe
       writer.writeBytes(value.unknownFields());
       ProductAtmosphereTag.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.pin_atmosphere_tags);
       ProductAtmosphereTag.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.atmosphere_tags);
-      if (!Objects.equals(value.tag_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.tag_type);
+      if (!Objects.equals(value.tag_type, AtmosphereTagType.ATMOSPHERE_TAG_TYPE_UNKNOWN)) AtmosphereTagType.ADAPTER.encodeWithTag(writer, 1, value.tag_type);
     }
 
     @Override
@@ -181,7 +184,14 @@ public final class AtmosphereTagInfo extends Message<AtmosphereTagInfo, Atmosphe
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.tag_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.tag_type(AtmosphereTagType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.atmosphere_tags.add(ProductAtmosphereTag.ADAPTER.decode(reader)); break;
           case 3: builder.pin_atmosphere_tags.add(ProductAtmosphereTag.ADAPTER.decode(reader)); break;
           default: {

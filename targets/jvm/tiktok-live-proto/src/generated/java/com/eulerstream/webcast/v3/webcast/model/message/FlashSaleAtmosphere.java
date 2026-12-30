@@ -2,6 +2,7 @@
 // Source: webcast.model.message.FlashSaleAtmosphere in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleStatus;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -28,10 +29,10 @@ public final class FlashSaleAtmosphere extends Message<FlashSaleAtmosphere, Flas
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleStatus#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int status;
+  public final LiveFlashSaleStatus status;
 
   @WireField(
       tag = 2,
@@ -73,14 +74,18 @@ public final class FlashSaleAtmosphere extends Message<FlashSaleAtmosphere, Flas
   )
   public final int pdp_viewer_count;
 
-  public FlashSaleAtmosphere(int status, long start_time, long end_time, long preheat_time,
-      FlashSaleEnhancementInfo enhancement_info, int pdp_viewer_count) {
+  public FlashSaleAtmosphere(LiveFlashSaleStatus status, long start_time, long end_time,
+      long preheat_time, FlashSaleEnhancementInfo enhancement_info, int pdp_viewer_count) {
     this(status, start_time, end_time, preheat_time, enhancement_info, pdp_viewer_count, ByteString.EMPTY);
   }
 
-  public FlashSaleAtmosphere(int status, long start_time, long end_time, long preheat_time,
-      FlashSaleEnhancementInfo enhancement_info, int pdp_viewer_count, ByteString unknownFields) {
+  public FlashSaleAtmosphere(LiveFlashSaleStatus status, long start_time, long end_time,
+      long preheat_time, FlashSaleEnhancementInfo enhancement_info, int pdp_viewer_count,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (status == null) {
+      throw new IllegalArgumentException("status == null");
+    }
     this.status = status;
     this.start_time = start_time;
     this.end_time = end_time;
@@ -121,7 +126,7 @@ public final class FlashSaleAtmosphere extends Message<FlashSaleAtmosphere, Flas
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(status);
+      result = result * 37 + (status != null ? status.hashCode() : 0);
       result = result * 37 + Long.hashCode(start_time);
       result = result * 37 + Long.hashCode(end_time);
       result = result * 37 + Long.hashCode(preheat_time);
@@ -135,7 +140,7 @@ public final class FlashSaleAtmosphere extends Message<FlashSaleAtmosphere, Flas
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", status=").append(status);
+    if (status != null) builder.append(", status=").append(status);
     builder.append(", start_time=").append(start_time);
     builder.append(", end_time=").append(end_time);
     builder.append(", preheat_time=").append(preheat_time);
@@ -145,7 +150,7 @@ public final class FlashSaleAtmosphere extends Message<FlashSaleAtmosphere, Flas
   }
 
   public static final class Builder extends Message.Builder<FlashSaleAtmosphere, Builder> {
-    public int status;
+    public LiveFlashSaleStatus status;
 
     public long start_time;
 
@@ -158,14 +163,14 @@ public final class FlashSaleAtmosphere extends Message<FlashSaleAtmosphere, Flas
     public int pdp_viewer_count;
 
     public Builder() {
-      status = 0;
+      status = LiveFlashSaleStatus.LIVE_FLASH_SALE_STATUS_UNKNOWN;
       start_time = 0L;
       end_time = 0L;
       preheat_time = 0L;
       pdp_viewer_count = 0;
     }
 
-    public Builder status(int status) {
+    public Builder status(LiveFlashSaleStatus status) {
       this.status = status;
       return this;
     }
@@ -209,8 +214,8 @@ public final class FlashSaleAtmosphere extends Message<FlashSaleAtmosphere, Flas
     @Override
     public int encodedSize(FlashSaleAtmosphere value) {
       int result = 0;
-      if (!Objects.equals(value.status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.status);
+      if (!Objects.equals(value.status, LiveFlashSaleStatus.LIVE_FLASH_SALE_STATUS_UNKNOWN)) {
+        result += LiveFlashSaleStatus.ADAPTER.encodedSizeWithTag(1, value.status);
       }
       if (!Objects.equals(value.start_time, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(2, value.start_time);
@@ -233,7 +238,7 @@ public final class FlashSaleAtmosphere extends Message<FlashSaleAtmosphere, Flas
 
     @Override
     public void encode(ProtoWriter writer, FlashSaleAtmosphere value) throws IOException {
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status);
+      if (!Objects.equals(value.status, LiveFlashSaleStatus.LIVE_FLASH_SALE_STATUS_UNKNOWN)) LiveFlashSaleStatus.ADAPTER.encodeWithTag(writer, 1, value.status);
       if (!Objects.equals(value.start_time, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.start_time);
       if (!Objects.equals(value.end_time, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.end_time);
       if (!Objects.equals(value.preheat_time, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.preheat_time);
@@ -250,7 +255,7 @@ public final class FlashSaleAtmosphere extends Message<FlashSaleAtmosphere, Flas
       if (!Objects.equals(value.preheat_time, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 4, value.preheat_time);
       if (!Objects.equals(value.end_time, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.end_time);
       if (!Objects.equals(value.start_time, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.start_time);
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status);
+      if (!Objects.equals(value.status, LiveFlashSaleStatus.LIVE_FLASH_SALE_STATUS_UNKNOWN)) LiveFlashSaleStatus.ADAPTER.encodeWithTag(writer, 1, value.status);
     }
 
     @Override
@@ -259,7 +264,14 @@ public final class FlashSaleAtmosphere extends Message<FlashSaleAtmosphere, Flas
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.status(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.status(LiveFlashSaleStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.start_time(ProtoAdapter.INT64.decode(reader)); break;
           case 3: builder.end_time(ProtoAdapter.INT64.decode(reader)); break;
           case 4: builder.preheat_time(ProtoAdapter.INT64.decode(reader)); break;

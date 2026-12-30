@@ -2,6 +2,7 @@
 // Source: webcast.shared.EnhancementText in webcast/shared/messages.proto
 package com.eulerstream.webcast.v3.webcast.shared;
 
+import com.eulerstream.webcast.v3.webcast.model.data.oec_msg.FlashSaleEnhancementTextType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -28,10 +28,10 @@ public final class EnhancementText extends Message<EnhancementText, EnhancementT
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.FlashSaleEnhancementTextType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int type;
+  public final FlashSaleEnhancementTextType type;
 
   @WireField(
       tag = 2,
@@ -41,13 +41,17 @@ public final class EnhancementText extends Message<EnhancementText, EnhancementT
   )
   public final List<PlaceholderInfo> placeholder_info;
 
-  public EnhancementText(int type, List<PlaceholderInfo> placeholder_info) {
+  public EnhancementText(FlashSaleEnhancementTextType type,
+      List<PlaceholderInfo> placeholder_info) {
     this(type, placeholder_info, ByteString.EMPTY);
   }
 
-  public EnhancementText(int type, List<PlaceholderInfo> placeholder_info,
+  public EnhancementText(FlashSaleEnhancementTextType type, List<PlaceholderInfo> placeholder_info,
       ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (type == null) {
+      throw new IllegalArgumentException("type == null");
+    }
     this.type = type;
     this.placeholder_info = Internal.immutableCopyOf("placeholder_info", placeholder_info);
   }
@@ -76,7 +80,7 @@ public final class EnhancementText extends Message<EnhancementText, EnhancementT
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(type);
+      result = result * 37 + (type != null ? type.hashCode() : 0);
       result = result * 37 + placeholder_info.hashCode();
       super.hashCode = result;
     }
@@ -86,22 +90,22 @@ public final class EnhancementText extends Message<EnhancementText, EnhancementT
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", type=").append(type);
+    if (type != null) builder.append(", type=").append(type);
     if (!placeholder_info.isEmpty()) builder.append(", placeholder_info=").append(placeholder_info);
     return builder.replace(0, 2, "EnhancementText{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<EnhancementText, Builder> {
-    public int type;
+    public FlashSaleEnhancementTextType type;
 
     public List<PlaceholderInfo> placeholder_info;
 
     public Builder() {
-      type = 0;
+      type = FlashSaleEnhancementTextType.FLASH_SALE_ENHANCEMENT_TEXT_TYPE_DEFAULT;
       placeholder_info = Internal.newMutableList();
     }
 
-    public Builder type(int type) {
+    public Builder type(FlashSaleEnhancementTextType type) {
       this.type = type;
       return this;
     }
@@ -126,8 +130,8 @@ public final class EnhancementText extends Message<EnhancementText, EnhancementT
     @Override
     public int encodedSize(EnhancementText value) {
       int result = 0;
-      if (!Objects.equals(value.type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.type);
+      if (!Objects.equals(value.type, FlashSaleEnhancementTextType.FLASH_SALE_ENHANCEMENT_TEXT_TYPE_DEFAULT)) {
+        result += FlashSaleEnhancementTextType.ADAPTER.encodedSizeWithTag(1, value.type);
       }
       result += PlaceholderInfo.ADAPTER.asRepeated().encodedSizeWithTag(2, value.placeholder_info);
       result += value.unknownFields().size();
@@ -136,7 +140,7 @@ public final class EnhancementText extends Message<EnhancementText, EnhancementT
 
     @Override
     public void encode(ProtoWriter writer, EnhancementText value) throws IOException {
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type);
+      if (!Objects.equals(value.type, FlashSaleEnhancementTextType.FLASH_SALE_ENHANCEMENT_TEXT_TYPE_DEFAULT)) FlashSaleEnhancementTextType.ADAPTER.encodeWithTag(writer, 1, value.type);
       PlaceholderInfo.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.placeholder_info);
       writer.writeBytes(value.unknownFields());
     }
@@ -145,7 +149,7 @@ public final class EnhancementText extends Message<EnhancementText, EnhancementT
     public void encode(ReverseProtoWriter writer, EnhancementText value) throws IOException {
       writer.writeBytes(value.unknownFields());
       PlaceholderInfo.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.placeholder_info);
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type);
+      if (!Objects.equals(value.type, FlashSaleEnhancementTextType.FLASH_SALE_ENHANCEMENT_TEXT_TYPE_DEFAULT)) FlashSaleEnhancementTextType.ADAPTER.encodeWithTag(writer, 1, value.type);
     }
 
     @Override
@@ -154,7 +158,14 @@ public final class EnhancementText extends Message<EnhancementText, EnhancementT
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.type(FlashSaleEnhancementTextType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.placeholder_info.add(PlaceholderInfo.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

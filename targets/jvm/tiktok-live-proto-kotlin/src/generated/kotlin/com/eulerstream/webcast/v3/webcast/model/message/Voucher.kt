@@ -7,6 +7,8 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.InteractiveTaskType
+import com.eulerstream.webcast.v3.webcast.im.LiveVoucherType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -48,20 +50,20 @@ public class Voucher(
   public val task_id: Long = 0L,
   @field:WireField(
     tag = 3,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.InteractiveTaskType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "taskType",
     schemaIndex = 2,
   )
-  public val task_type: Int = 0,
+  public val task_type: InteractiveTaskType = InteractiveTaskType.INTERACTIVE_TASK_TYPE_UNSPECIFIED,
   @field:WireField(
     tag = 4,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.LiveVoucherType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "liveVoucherType",
     schemaIndex = 3,
   )
-  public val live_voucher_type: Int = 0,
+  public val live_voucher_type: LiveVoucherType = LiveVoucherType.LIVE_VOUCHER_TYPE_DEFAULT,
   @field:WireField(
     tag = 5,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -128,8 +130,8 @@ public class Voucher(
   public fun copy(
     voucher_type_id: Long = this.voucher_type_id,
     task_id: Long = this.task_id,
-    task_type: Int = this.task_type,
-    live_voucher_type: Int = this.live_voucher_type,
+    task_type: InteractiveTaskType = this.task_type,
+    live_voucher_type: LiveVoucherType = this.live_voucher_type,
     creator_operation_unique_id: String = this.creator_operation_unique_id,
     voucher_max_face_value: String = this.voucher_max_face_value,
     unknownFields: ByteString = this.unknownFields,
@@ -153,11 +155,11 @@ public class Voucher(
         if (value.task_id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(2, value.task_id)
         }
-        if (value.task_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(3, value.task_type)
+        if (value.task_type != com.eulerstream.webcast.v3.webcast.im.InteractiveTaskType.INTERACTIVE_TASK_TYPE_UNSPECIFIED) {
+          size += InteractiveTaskType.ADAPTER.encodedSizeWithTag(3, value.task_type)
         }
-        if (value.live_voucher_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(4, value.live_voucher_type)
+        if (value.live_voucher_type != com.eulerstream.webcast.v3.webcast.im.LiveVoucherType.LIVE_VOUCHER_TYPE_DEFAULT) {
+          size += LiveVoucherType.ADAPTER.encodedSizeWithTag(4, value.live_voucher_type)
         }
         if (value.creator_operation_unique_id != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(5, value.creator_operation_unique_id)
@@ -175,11 +177,11 @@ public class Voucher(
         if (value.task_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.task_id)
         }
-        if (value.task_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.task_type)
+        if (value.task_type != com.eulerstream.webcast.v3.webcast.im.InteractiveTaskType.INTERACTIVE_TASK_TYPE_UNSPECIFIED) {
+          InteractiveTaskType.ADAPTER.encodeWithTag(writer, 3, value.task_type)
         }
-        if (value.live_voucher_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.live_voucher_type)
+        if (value.live_voucher_type != com.eulerstream.webcast.v3.webcast.im.LiveVoucherType.LIVE_VOUCHER_TYPE_DEFAULT) {
+          LiveVoucherType.ADAPTER.encodeWithTag(writer, 4, value.live_voucher_type)
         }
         if (value.creator_operation_unique_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 5, value.creator_operation_unique_id)
@@ -198,11 +200,11 @@ public class Voucher(
         if (value.creator_operation_unique_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 5, value.creator_operation_unique_id)
         }
-        if (value.live_voucher_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.live_voucher_type)
+        if (value.live_voucher_type != com.eulerstream.webcast.v3.webcast.im.LiveVoucherType.LIVE_VOUCHER_TYPE_DEFAULT) {
+          LiveVoucherType.ADAPTER.encodeWithTag(writer, 4, value.live_voucher_type)
         }
-        if (value.task_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.task_type)
+        if (value.task_type != com.eulerstream.webcast.v3.webcast.im.InteractiveTaskType.INTERACTIVE_TASK_TYPE_UNSPECIFIED) {
+          InteractiveTaskType.ADAPTER.encodeWithTag(writer, 3, value.task_type)
         }
         if (value.task_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.task_id)
@@ -215,16 +217,24 @@ public class Voucher(
       override fun decode(reader: ProtoReader): Voucher {
         var voucher_type_id: Long = 0L
         var task_id: Long = 0L
-        var task_type: Int = 0
-        var live_voucher_type: Int = 0
+        var task_type: InteractiveTaskType = InteractiveTaskType.INTERACTIVE_TASK_TYPE_UNSPECIFIED
+        var live_voucher_type: LiveVoucherType = LiveVoucherType.LIVE_VOUCHER_TYPE_DEFAULT
         var creator_operation_unique_id: String = ""
         var voucher_max_face_value: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> voucher_type_id = ProtoAdapter.INT64.decode(reader)
             2 -> task_id = ProtoAdapter.INT64.decode(reader)
-            3 -> task_type = ProtoAdapter.INT32.decode(reader)
-            4 -> live_voucher_type = ProtoAdapter.INT32.decode(reader)
+            3 -> try {
+              task_type = InteractiveTaskType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            4 -> try {
+              live_voucher_type = LiveVoucherType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             5 -> creator_operation_unique_id = ProtoAdapter.STRING.decode(reader)
             6 -> voucher_max_face_value = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)

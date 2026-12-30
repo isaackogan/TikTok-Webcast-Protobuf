@@ -31,11 +31,11 @@ import okio.ByteString
 public class AtomAction(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AtomActionType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 0,
   )
-  public val type: Int = 0,
+  public val type: AtomActionType = AtomActionType.UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.ReqItem#ADAPTER",
@@ -80,7 +80,7 @@ public class AtomAction(
   }
 
   public fun copy(
-    type: Int = this.type,
+    type: AtomActionType = this.type,
     request_item: ReqItem? = this.request_item,
     unknownFields: ByteString = this.unknownFields,
   ): AtomAction = AtomAction(type, request_item, unknownFields)
@@ -97,8 +97,8 @@ public class AtomAction(
     ) {
       override fun encodedSize(`value`: AtomAction): Int {
         var size = value.unknownFields.size
-        if (value.type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AtomActionType.UNKNOWN) {
+          size += AtomActionType.ADAPTER.encodedSizeWithTag(1, value.type)
         }
         if (value.request_item != null) {
           size += ReqItem.ADAPTER.encodedSizeWithTag(2, value.request_item)
@@ -107,8 +107,8 @@ public class AtomAction(
       }
 
       override fun encode(writer: ProtoWriter, `value`: AtomAction) {
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AtomActionType.UNKNOWN) {
+          AtomActionType.ADAPTER.encodeWithTag(writer, 1, value.type)
         }
         if (value.request_item != null) {
           ReqItem.ADAPTER.encodeWithTag(writer, 2, value.request_item)
@@ -121,17 +121,21 @@ public class AtomAction(
         if (value.request_item != null) {
           ReqItem.ADAPTER.encodeWithTag(writer, 2, value.request_item)
         }
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AtomActionType.UNKNOWN) {
+          AtomActionType.ADAPTER.encodeWithTag(writer, 1, value.type)
         }
       }
 
       override fun decode(reader: ProtoReader): AtomAction {
-        var type: Int = 0
+        var type: AtomActionType = AtomActionType.UNKNOWN
         var request_item: ReqItem? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              type = AtomActionType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> request_item = ReqItem.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }

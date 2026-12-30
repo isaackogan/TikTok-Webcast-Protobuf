@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.MsgDetectMessage_TriggerBy
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
@@ -64,12 +65,12 @@ public class WebcastMsgDetectMessage(
   public val t_info: TimeInfo? = null,
   @field:WireField(
     tag = 5,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.MsgDetectMessage_TriggerBy#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "triggerBy",
     schemaIndex = 4,
   )
-  public val trigger_by: Int = 0,
+  public val trigger_by: MsgDetectMessage_TriggerBy = MsgDetectMessage_TriggerBy.CRONJOB,
   @field:WireField(
     tag = 6,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -130,7 +131,7 @@ public class WebcastMsgDetectMessage(
     d_type: Int = this.d_type,
     t_condition: TriggerCondition? = this.t_condition,
     t_info: TimeInfo? = this.t_info,
-    trigger_by: Int = this.trigger_by,
+    trigger_by: MsgDetectMessage_TriggerBy = this.trigger_by,
     from_region: String = this.from_region,
     unknownFields: ByteString = this.unknownFields,
   ): WebcastMsgDetectMessage = WebcastMsgDetectMessage(common, d_type, t_condition, t_info, trigger_by, from_region, unknownFields)
@@ -160,8 +161,8 @@ public class WebcastMsgDetectMessage(
         if (value.t_info != null) {
           size += TimeInfo.ADAPTER.encodedSizeWithTag(4, value.t_info)
         }
-        if (value.trigger_by != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(5, value.trigger_by)
+        if (value.trigger_by != com.eulerstream.webcast.v3.webcast.im.MsgDetectMessage_TriggerBy.CRONJOB) {
+          size += MsgDetectMessage_TriggerBy.ADAPTER.encodedSizeWithTag(5, value.trigger_by)
         }
         if (value.from_region != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(6, value.from_region)
@@ -182,8 +183,8 @@ public class WebcastMsgDetectMessage(
         if (value.t_info != null) {
           TimeInfo.ADAPTER.encodeWithTag(writer, 4, value.t_info)
         }
-        if (value.trigger_by != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 5, value.trigger_by)
+        if (value.trigger_by != com.eulerstream.webcast.v3.webcast.im.MsgDetectMessage_TriggerBy.CRONJOB) {
+          MsgDetectMessage_TriggerBy.ADAPTER.encodeWithTag(writer, 5, value.trigger_by)
         }
         if (value.from_region != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 6, value.from_region)
@@ -196,8 +197,8 @@ public class WebcastMsgDetectMessage(
         if (value.from_region != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 6, value.from_region)
         }
-        if (value.trigger_by != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 5, value.trigger_by)
+        if (value.trigger_by != com.eulerstream.webcast.v3.webcast.im.MsgDetectMessage_TriggerBy.CRONJOB) {
+          MsgDetectMessage_TriggerBy.ADAPTER.encodeWithTag(writer, 5, value.trigger_by)
         }
         if (value.t_info != null) {
           TimeInfo.ADAPTER.encodeWithTag(writer, 4, value.t_info)
@@ -218,7 +219,7 @@ public class WebcastMsgDetectMessage(
         var d_type: Int = 0
         var t_condition: TriggerCondition? = null
         var t_info: TimeInfo? = null
-        var trigger_by: Int = 0
+        var trigger_by: MsgDetectMessage_TriggerBy = MsgDetectMessage_TriggerBy.CRONJOB
         var from_region: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
@@ -226,7 +227,11 @@ public class WebcastMsgDetectMessage(
             2 -> d_type = ProtoAdapter.INT32.decode(reader)
             3 -> t_condition = TriggerCondition.ADAPTER.decode(reader)
             4 -> t_info = TimeInfo.ADAPTER.decode(reader)
-            5 -> trigger_by = ProtoAdapter.INT32.decode(reader)
+            5 -> try {
+              trigger_by = MsgDetectMessage_TriggerBy.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             6 -> from_region = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)
           }

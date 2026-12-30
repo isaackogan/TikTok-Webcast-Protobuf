@@ -2,6 +2,7 @@
 // Source: webcast.model.viewer_picks.GiftPickExtraGameTricksStorage in webcast/model/viewer_picks.proto
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks;
 
+import com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.GameTricksType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,11 +27,11 @@ public final class GiftPickExtraGameTricksStorage extends Message<GiftPickExtraG
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.GameTricksType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "gameTricksType"
   )
-  public final int game_tricks_type;
+  public final GameTricksType game_tricks_type;
 
   @WireField(
       tag = 2,
@@ -41,13 +41,17 @@ public final class GiftPickExtraGameTricksStorage extends Message<GiftPickExtraG
   )
   public final ControlChaosInfo control_chaos_info;
 
-  public GiftPickExtraGameTricksStorage(int game_tricks_type, ControlChaosInfo control_chaos_info) {
+  public GiftPickExtraGameTricksStorage(GameTricksType game_tricks_type,
+      ControlChaosInfo control_chaos_info) {
     this(game_tricks_type, control_chaos_info, ByteString.EMPTY);
   }
 
-  public GiftPickExtraGameTricksStorage(int game_tricks_type, ControlChaosInfo control_chaos_info,
-      ByteString unknownFields) {
+  public GiftPickExtraGameTricksStorage(GameTricksType game_tricks_type,
+      ControlChaosInfo control_chaos_info, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (game_tricks_type == null) {
+      throw new IllegalArgumentException("game_tricks_type == null");
+    }
     this.game_tricks_type = game_tricks_type;
     this.control_chaos_info = control_chaos_info;
   }
@@ -76,7 +80,7 @@ public final class GiftPickExtraGameTricksStorage extends Message<GiftPickExtraG
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(game_tricks_type);
+      result = result * 37 + (game_tricks_type != null ? game_tricks_type.hashCode() : 0);
       result = result * 37 + (control_chaos_info != null ? control_chaos_info.hashCode() : 0);
       super.hashCode = result;
     }
@@ -86,21 +90,21 @@ public final class GiftPickExtraGameTricksStorage extends Message<GiftPickExtraG
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", game_tricks_type=").append(game_tricks_type);
+    if (game_tricks_type != null) builder.append(", game_tricks_type=").append(game_tricks_type);
     if (control_chaos_info != null) builder.append(", control_chaos_info=").append(control_chaos_info);
     return builder.replace(0, 2, "GiftPickExtraGameTricksStorage{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<GiftPickExtraGameTricksStorage, Builder> {
-    public int game_tricks_type;
+    public GameTricksType game_tricks_type;
 
     public ControlChaosInfo control_chaos_info;
 
     public Builder() {
-      game_tricks_type = 0;
+      game_tricks_type = GameTricksType.GAME_TRICKS_TYPE_UNKNOWN;
     }
 
-    public Builder game_tricks_type(int game_tricks_type) {
+    public Builder game_tricks_type(GameTricksType game_tricks_type) {
       this.game_tricks_type = game_tricks_type;
       return this;
     }
@@ -124,8 +128,8 @@ public final class GiftPickExtraGameTricksStorage extends Message<GiftPickExtraG
     @Override
     public int encodedSize(GiftPickExtraGameTricksStorage value) {
       int result = 0;
-      if (!Objects.equals(value.game_tricks_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.game_tricks_type);
+      if (!Objects.equals(value.game_tricks_type, GameTricksType.GAME_TRICKS_TYPE_UNKNOWN)) {
+        result += GameTricksType.ADAPTER.encodedSizeWithTag(1, value.game_tricks_type);
       }
       if (!Objects.equals(value.control_chaos_info, null)) {
         result += ControlChaosInfo.ADAPTER.encodedSizeWithTag(2, value.control_chaos_info);
@@ -137,7 +141,7 @@ public final class GiftPickExtraGameTricksStorage extends Message<GiftPickExtraG
     @Override
     public void encode(ProtoWriter writer, GiftPickExtraGameTricksStorage value) throws
         IOException {
-      if (!Objects.equals(value.game_tricks_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_tricks_type);
+      if (!Objects.equals(value.game_tricks_type, GameTricksType.GAME_TRICKS_TYPE_UNKNOWN)) GameTricksType.ADAPTER.encodeWithTag(writer, 1, value.game_tricks_type);
       if (!Objects.equals(value.control_chaos_info, null)) ControlChaosInfo.ADAPTER.encodeWithTag(writer, 2, value.control_chaos_info);
       writer.writeBytes(value.unknownFields());
     }
@@ -147,7 +151,7 @@ public final class GiftPickExtraGameTricksStorage extends Message<GiftPickExtraG
         IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.control_chaos_info, null)) ControlChaosInfo.ADAPTER.encodeWithTag(writer, 2, value.control_chaos_info);
-      if (!Objects.equals(value.game_tricks_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_tricks_type);
+      if (!Objects.equals(value.game_tricks_type, GameTricksType.GAME_TRICKS_TYPE_UNKNOWN)) GameTricksType.ADAPTER.encodeWithTag(writer, 1, value.game_tricks_type);
     }
 
     @Override
@@ -156,7 +160,14 @@ public final class GiftPickExtraGameTricksStorage extends Message<GiftPickExtraG
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.game_tricks_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.game_tricks_type(GameTricksType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.control_chaos_info(ControlChaosInfo.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

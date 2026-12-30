@@ -12,7 +12,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -28,10 +27,10 @@ public final class Tag extends Message<Tag, Tag.Builder> {
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AtmosphereInfo_Tag_Type#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int type;
+  public final AtmosphereInfo_Tag_Type type;
 
   @WireField(
       tag = 2,
@@ -49,23 +48,31 @@ public final class Tag extends Message<Tag, Tag.Builder> {
 
   @WireField(
       tag = 4,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AtmosphereInfo_Tag_Status#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int status;
+  public final AtmosphereInfo_Tag_Status status;
 
-  public Tag(int type, String desc, long count, int status) {
+  public Tag(AtmosphereInfo_Tag_Type type, String desc, long count,
+      AtmosphereInfo_Tag_Status status) {
     this(type, desc, count, status, ByteString.EMPTY);
   }
 
-  public Tag(int type, String desc, long count, int status, ByteString unknownFields) {
+  public Tag(AtmosphereInfo_Tag_Type type, String desc, long count,
+      AtmosphereInfo_Tag_Status status, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (type == null) {
+      throw new IllegalArgumentException("type == null");
+    }
     this.type = type;
     if (desc == null) {
       throw new IllegalArgumentException("desc == null");
     }
     this.desc = desc;
     this.count = count;
+    if (status == null) {
+      throw new IllegalArgumentException("status == null");
+    }
     this.status = status;
   }
 
@@ -97,10 +104,10 @@ public final class Tag extends Message<Tag, Tag.Builder> {
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(type);
+      result = result * 37 + (type != null ? type.hashCode() : 0);
       result = result * 37 + (desc != null ? desc.hashCode() : 0);
       result = result * 37 + Long.hashCode(count);
-      result = result * 37 + Integer.hashCode(status);
+      result = result * 37 + (status != null ? status.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -109,30 +116,30 @@ public final class Tag extends Message<Tag, Tag.Builder> {
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", type=").append(type);
+    if (type != null) builder.append(", type=").append(type);
     if (desc != null) builder.append(", desc=").append(Internal.sanitize(desc));
     builder.append(", count=").append(count);
-    builder.append(", status=").append(status);
+    if (status != null) builder.append(", status=").append(status);
     return builder.replace(0, 2, "Tag{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<Tag, Builder> {
-    public int type;
+    public AtmosphereInfo_Tag_Type type;
 
     public String desc;
 
     public long count;
 
-    public int status;
+    public AtmosphereInfo_Tag_Status status;
 
     public Builder() {
-      type = 0;
+      type = AtmosphereInfo_Tag_Type.TYPE_UNKNOWN;
       desc = "";
       count = 0L;
-      status = 0;
+      status = AtmosphereInfo_Tag_Status.STATUS_UNKNOWN;
     }
 
-    public Builder type(int type) {
+    public Builder type(AtmosphereInfo_Tag_Type type) {
       this.type = type;
       return this;
     }
@@ -147,7 +154,7 @@ public final class Tag extends Message<Tag, Tag.Builder> {
       return this;
     }
 
-    public Builder status(int status) {
+    public Builder status(AtmosphereInfo_Tag_Status status) {
       this.status = status;
       return this;
     }
@@ -166,8 +173,8 @@ public final class Tag extends Message<Tag, Tag.Builder> {
     @Override
     public int encodedSize(Tag value) {
       int result = 0;
-      if (!Objects.equals(value.type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.type);
+      if (!Objects.equals(value.type, AtmosphereInfo_Tag_Type.TYPE_UNKNOWN)) {
+        result += AtmosphereInfo_Tag_Type.ADAPTER.encodedSizeWithTag(1, value.type);
       }
       if (!Objects.equals(value.desc, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(2, value.desc);
@@ -175,8 +182,8 @@ public final class Tag extends Message<Tag, Tag.Builder> {
       if (!Objects.equals(value.count, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(3, value.count);
       }
-      if (!Objects.equals(value.status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(4, value.status);
+      if (!Objects.equals(value.status, AtmosphereInfo_Tag_Status.STATUS_UNKNOWN)) {
+        result += AtmosphereInfo_Tag_Status.ADAPTER.encodedSizeWithTag(4, value.status);
       }
       result += value.unknownFields().size();
       return result;
@@ -184,20 +191,20 @@ public final class Tag extends Message<Tag, Tag.Builder> {
 
     @Override
     public void encode(ProtoWriter writer, Tag value) throws IOException {
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type);
+      if (!Objects.equals(value.type, AtmosphereInfo_Tag_Type.TYPE_UNKNOWN)) AtmosphereInfo_Tag_Type.ADAPTER.encodeWithTag(writer, 1, value.type);
       if (!Objects.equals(value.desc, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.desc);
       if (!Objects.equals(value.count, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.count);
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.status);
+      if (!Objects.equals(value.status, AtmosphereInfo_Tag_Status.STATUS_UNKNOWN)) AtmosphereInfo_Tag_Status.ADAPTER.encodeWithTag(writer, 4, value.status);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, Tag value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.status);
+      if (!Objects.equals(value.status, AtmosphereInfo_Tag_Status.STATUS_UNKNOWN)) AtmosphereInfo_Tag_Status.ADAPTER.encodeWithTag(writer, 4, value.status);
       if (!Objects.equals(value.count, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 3, value.count);
       if (!Objects.equals(value.desc, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.desc);
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type);
+      if (!Objects.equals(value.type, AtmosphereInfo_Tag_Type.TYPE_UNKNOWN)) AtmosphereInfo_Tag_Type.ADAPTER.encodeWithTag(writer, 1, value.type);
     }
 
     @Override
@@ -206,10 +213,24 @@ public final class Tag extends Message<Tag, Tag.Builder> {
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.type(AtmosphereInfo_Tag_Type.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.desc(ProtoAdapter.STRING.decode(reader)); break;
           case 3: builder.count(ProtoAdapter.INT64.decode(reader)); break;
-          case 4: builder.status(ProtoAdapter.INT32.decode(reader)); break;
+          case 4: {
+            try {
+              builder.status(AtmosphereInfo_Tag_Status.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

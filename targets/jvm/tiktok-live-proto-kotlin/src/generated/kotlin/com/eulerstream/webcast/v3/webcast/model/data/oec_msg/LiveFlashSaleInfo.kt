@@ -39,26 +39,28 @@ public class LiveFlashSaleInfo(
   public val activity_id: Long = 0L,
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.LiveFlashSaleInfo_Type#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 1,
   )
-  public val type: Int = 0,
+  public val type: LiveFlashSaleInfo_Type = LiveFlashSaleInfo_Type.NONE,
   @field:WireField(
     tag = 3,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.LiveFlashSaleInfo_Status#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 2,
   )
-  public val status: Int = 0,
+  public val status:
+      LiveFlashSaleInfo_Status = LiveFlashSaleInfo_Status.LIVE_FLASH_SALE_INFO_STATUS_DEFAULT,
   @field:WireField(
     tag = 4,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.LiveFlashSaleInfo_StockStatus#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "stockStatus",
     schemaIndex = 3,
   )
-  public val stock_status: Int = 0,
+  public val stock_status:
+      LiveFlashSaleInfo_StockStatus = LiveFlashSaleInfo_StockStatus.LIVE_FLASH_SALE_INFO_STOCK_STATUS_UNKNOWN,
   @field:WireField(
     tag = 5,
     adapter = "com.squareup.wire.ProtoAdapter#INT32",
@@ -146,9 +148,9 @@ public class LiveFlashSaleInfo(
 
   public fun copy(
     activity_id: Long = this.activity_id,
-    type: Int = this.type,
-    status: Int = this.status,
-    stock_status: Int = this.stock_status,
+    type: LiveFlashSaleInfo_Type = this.type,
+    status: LiveFlashSaleInfo_Status = this.status,
+    stock_status: LiveFlashSaleInfo_StockStatus = this.stock_status,
     available_stock: Int = this.available_stock,
     total_stock: Int = this.total_stock,
     enhancement_info: FlashSaleEnhancementInfo? = this.enhancement_info,
@@ -171,14 +173,14 @@ public class LiveFlashSaleInfo(
         if (value.activity_id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(1, value.activity_id)
         }
-        if (value.type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.LiveFlashSaleInfo_Type.NONE) {
+          size += LiveFlashSaleInfo_Type.ADAPTER.encodedSizeWithTag(2, value.type)
         }
-        if (value.status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(3, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.LiveFlashSaleInfo_Status.LIVE_FLASH_SALE_INFO_STATUS_DEFAULT) {
+          size += LiveFlashSaleInfo_Status.ADAPTER.encodedSizeWithTag(3, value.status)
         }
-        if (value.stock_status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(4, value.stock_status)
+        if (value.stock_status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.LiveFlashSaleInfo_StockStatus.LIVE_FLASH_SALE_INFO_STOCK_STATUS_UNKNOWN) {
+          size += LiveFlashSaleInfo_StockStatus.ADAPTER.encodedSizeWithTag(4, value.stock_status)
         }
         if (value.available_stock != 0) {
           size += ProtoAdapter.INT32.encodedSizeWithTag(5, value.available_stock)
@@ -199,14 +201,14 @@ public class LiveFlashSaleInfo(
         if (value.activity_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 1, value.activity_id)
         }
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.LiveFlashSaleInfo_Type.NONE) {
+          LiveFlashSaleInfo_Type.ADAPTER.encodeWithTag(writer, 2, value.type)
         }
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.LiveFlashSaleInfo_Status.LIVE_FLASH_SALE_INFO_STATUS_DEFAULT) {
+          LiveFlashSaleInfo_Status.ADAPTER.encodeWithTag(writer, 3, value.status)
         }
-        if (value.stock_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.stock_status)
+        if (value.stock_status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.LiveFlashSaleInfo_StockStatus.LIVE_FLASH_SALE_INFO_STOCK_STATUS_UNKNOWN) {
+          LiveFlashSaleInfo_StockStatus.ADAPTER.encodeWithTag(writer, 4, value.stock_status)
         }
         if (value.available_stock != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 5, value.available_stock)
@@ -237,14 +239,14 @@ public class LiveFlashSaleInfo(
         if (value.available_stock != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 5, value.available_stock)
         }
-        if (value.stock_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.stock_status)
+        if (value.stock_status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.LiveFlashSaleInfo_StockStatus.LIVE_FLASH_SALE_INFO_STOCK_STATUS_UNKNOWN) {
+          LiveFlashSaleInfo_StockStatus.ADAPTER.encodeWithTag(writer, 4, value.stock_status)
         }
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.LiveFlashSaleInfo_Status.LIVE_FLASH_SALE_INFO_STATUS_DEFAULT) {
+          LiveFlashSaleInfo_Status.ADAPTER.encodeWithTag(writer, 3, value.status)
         }
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.LiveFlashSaleInfo_Type.NONE) {
+          LiveFlashSaleInfo_Type.ADAPTER.encodeWithTag(writer, 2, value.type)
         }
         if (value.activity_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 1, value.activity_id)
@@ -253,9 +255,9 @@ public class LiveFlashSaleInfo(
 
       override fun decode(reader: ProtoReader): LiveFlashSaleInfo {
         var activity_id: Long = 0L
-        var type: Int = 0
-        var status: Int = 0
-        var stock_status: Int = 0
+        var type: LiveFlashSaleInfo_Type = LiveFlashSaleInfo_Type.NONE
+        var status: LiveFlashSaleInfo_Status = LiveFlashSaleInfo_Status.LIVE_FLASH_SALE_INFO_STATUS_DEFAULT
+        var stock_status: LiveFlashSaleInfo_StockStatus = LiveFlashSaleInfo_StockStatus.LIVE_FLASH_SALE_INFO_STOCK_STATUS_UNKNOWN
         var available_stock: Int = 0
         var total_stock: Int = 0
         var enhancement_info: FlashSaleEnhancementInfo? = null
@@ -263,9 +265,21 @@ public class LiveFlashSaleInfo(
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> activity_id = ProtoAdapter.INT64.decode(reader)
-            2 -> type = ProtoAdapter.INT32.decode(reader)
-            3 -> status = ProtoAdapter.INT32.decode(reader)
-            4 -> stock_status = ProtoAdapter.INT32.decode(reader)
+            2 -> try {
+              type = LiveFlashSaleInfo_Type.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            3 -> try {
+              status = LiveFlashSaleInfo_Status.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            4 -> try {
+              stock_status = LiveFlashSaleInfo_StockStatus.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             5 -> available_stock = ProtoAdapter.INT32.decode(reader)
             6 -> total_stock = ProtoAdapter.INT32.decode(reader)
             7 -> enhancement_info = FlashSaleEnhancementInfo.ADAPTER.decode(reader)

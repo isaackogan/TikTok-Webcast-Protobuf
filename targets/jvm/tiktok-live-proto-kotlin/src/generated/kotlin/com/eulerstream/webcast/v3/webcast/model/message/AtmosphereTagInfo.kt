@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.AtmosphereTagType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -34,12 +35,12 @@ import okio.ByteString
 public class AtmosphereTagInfo(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.AtmosphereTagType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "tagType",
     schemaIndex = 0,
   )
-  public val tag_type: Int = 0,
+  public val tag_type: AtmosphereTagType = AtmosphereTagType.ATMOSPHERE_TAG_TYPE_UNKNOWN,
   atmosphere_tags: List<ProductAtmosphereTag> = emptyList(),
   pin_atmosphere_tags: List<ProductAtmosphereTag> = emptyList(),
   unknownFields: ByteString = ByteString.EMPTY,
@@ -101,7 +102,7 @@ public class AtmosphereTagInfo(
   }
 
   public fun copy(
-    tag_type: Int = this.tag_type,
+    tag_type: AtmosphereTagType = this.tag_type,
     atmosphere_tags: List<ProductAtmosphereTag> = this.atmosphere_tags,
     pin_atmosphere_tags: List<ProductAtmosphereTag> = this.pin_atmosphere_tags,
     unknownFields: ByteString = this.unknownFields,
@@ -119,8 +120,8 @@ public class AtmosphereTagInfo(
     ) {
       override fun encodedSize(`value`: AtmosphereTagInfo): Int {
         var size = value.unknownFields.size
-        if (value.tag_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.tag_type)
+        if (value.tag_type != com.eulerstream.webcast.v3.webcast.im.AtmosphereTagType.ATMOSPHERE_TAG_TYPE_UNKNOWN) {
+          size += AtmosphereTagType.ADAPTER.encodedSizeWithTag(1, value.tag_type)
         }
         size += ProductAtmosphereTag.ADAPTER.asRepeated().encodedSizeWithTag(2, value.atmosphere_tags)
         size += ProductAtmosphereTag.ADAPTER.asRepeated().encodedSizeWithTag(3, value.pin_atmosphere_tags)
@@ -128,8 +129,8 @@ public class AtmosphereTagInfo(
       }
 
       override fun encode(writer: ProtoWriter, `value`: AtmosphereTagInfo) {
-        if (value.tag_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.tag_type)
+        if (value.tag_type != com.eulerstream.webcast.v3.webcast.im.AtmosphereTagType.ATMOSPHERE_TAG_TYPE_UNKNOWN) {
+          AtmosphereTagType.ADAPTER.encodeWithTag(writer, 1, value.tag_type)
         }
         ProductAtmosphereTag.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.atmosphere_tags)
         ProductAtmosphereTag.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.pin_atmosphere_tags)
@@ -140,18 +141,22 @@ public class AtmosphereTagInfo(
         writer.writeBytes(value.unknownFields)
         ProductAtmosphereTag.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.pin_atmosphere_tags)
         ProductAtmosphereTag.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.atmosphere_tags)
-        if (value.tag_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.tag_type)
+        if (value.tag_type != com.eulerstream.webcast.v3.webcast.im.AtmosphereTagType.ATMOSPHERE_TAG_TYPE_UNKNOWN) {
+          AtmosphereTagType.ADAPTER.encodeWithTag(writer, 1, value.tag_type)
         }
       }
 
       override fun decode(reader: ProtoReader): AtmosphereTagInfo {
-        var tag_type: Int = 0
+        var tag_type: AtmosphereTagType = AtmosphereTagType.ATMOSPHERE_TAG_TYPE_UNKNOWN
         val atmosphere_tags = mutableListOf<ProductAtmosphereTag>()
         val pin_atmosphere_tags = mutableListOf<ProductAtmosphereTag>()
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> tag_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              tag_type = AtmosphereTagType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> atmosphere_tags.add(ProductAtmosphereTag.ADAPTER.decode(reader))
             3 -> pin_atmosphere_tags.add(ProductAtmosphereTag.ADAPTER.decode(reader))
             else -> reader.readUnknownField(tag)

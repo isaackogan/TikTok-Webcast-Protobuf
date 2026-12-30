@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.HotKeyType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -34,12 +35,12 @@ import okio.ByteString
 public class HotKey(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.HotKeyType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "keyType",
     schemaIndex = 0,
   )
-  public val key_type: Int = 0,
+  public val key_type: HotKeyType = HotKeyType.HOT_KEY_TYPE_UNKNOWN,
   keyboard_keys: List<KeyBoardHotKey> = emptyList(),
   mouse_keys: List<MouseHotKey> = emptyList(),
   unknownFields: ByteString = ByteString.EMPTY,
@@ -99,7 +100,7 @@ public class HotKey(
   }
 
   public fun copy(
-    key_type: Int = this.key_type,
+    key_type: HotKeyType = this.key_type,
     keyboard_keys: List<KeyBoardHotKey> = this.keyboard_keys,
     mouse_keys: List<MouseHotKey> = this.mouse_keys,
     unknownFields: ByteString = this.unknownFields,
@@ -117,8 +118,8 @@ public class HotKey(
     ) {
       override fun encodedSize(`value`: HotKey): Int {
         var size = value.unknownFields.size
-        if (value.key_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.key_type)
+        if (value.key_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.HotKeyType.HOT_KEY_TYPE_UNKNOWN) {
+          size += HotKeyType.ADAPTER.encodedSizeWithTag(1, value.key_type)
         }
         size += KeyBoardHotKey.ADAPTER.asRepeated().encodedSizeWithTag(2, value.keyboard_keys)
         size += MouseHotKey.ADAPTER.asRepeated().encodedSizeWithTag(3, value.mouse_keys)
@@ -126,8 +127,8 @@ public class HotKey(
       }
 
       override fun encode(writer: ProtoWriter, `value`: HotKey) {
-        if (value.key_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.key_type)
+        if (value.key_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.HotKeyType.HOT_KEY_TYPE_UNKNOWN) {
+          HotKeyType.ADAPTER.encodeWithTag(writer, 1, value.key_type)
         }
         KeyBoardHotKey.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.keyboard_keys)
         MouseHotKey.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.mouse_keys)
@@ -138,18 +139,22 @@ public class HotKey(
         writer.writeBytes(value.unknownFields)
         MouseHotKey.ADAPTER.asRepeated().encodeWithTag(writer, 3, value.mouse_keys)
         KeyBoardHotKey.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.keyboard_keys)
-        if (value.key_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.key_type)
+        if (value.key_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.HotKeyType.HOT_KEY_TYPE_UNKNOWN) {
+          HotKeyType.ADAPTER.encodeWithTag(writer, 1, value.key_type)
         }
       }
 
       override fun decode(reader: ProtoReader): HotKey {
-        var key_type: Int = 0
+        var key_type: HotKeyType = HotKeyType.HOT_KEY_TYPE_UNKNOWN
         val keyboard_keys = mutableListOf<KeyBoardHotKey>()
         val mouse_keys = mutableListOf<MouseHotKey>()
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> key_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              key_type = HotKeyType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> keyboard_keys.add(KeyBoardHotKey.ADAPTER.decode(reader))
             3 -> mouse_keys.add(MouseHotKey.ADAPTER.decode(reader))
             else -> reader.readUnknownField(tag)

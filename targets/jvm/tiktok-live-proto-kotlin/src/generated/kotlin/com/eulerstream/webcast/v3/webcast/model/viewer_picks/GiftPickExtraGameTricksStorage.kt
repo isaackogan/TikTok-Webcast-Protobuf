@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.GameTricksType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -31,12 +32,12 @@ import okio.ByteString
 public class GiftPickExtraGameTricksStorage(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.GameTricksType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "gameTricksType",
     schemaIndex = 0,
   )
-  public val game_tricks_type: Int = 0,
+  public val game_tricks_type: GameTricksType = GameTricksType.GAME_TRICKS_TYPE_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.eulerstream.webcast.v3.webcast.model.viewer_picks.ControlChaosInfo#ADAPTER",
@@ -81,7 +82,7 @@ public class GiftPickExtraGameTricksStorage(
   }
 
   public fun copy(
-    game_tricks_type: Int = this.game_tricks_type,
+    game_tricks_type: GameTricksType = this.game_tricks_type,
     control_chaos_info: ControlChaosInfo? = this.control_chaos_info,
     unknownFields: ByteString = this.unknownFields,
   ): GiftPickExtraGameTricksStorage = GiftPickExtraGameTricksStorage(game_tricks_type, control_chaos_info, unknownFields)
@@ -99,8 +100,8 @@ public class GiftPickExtraGameTricksStorage(
     ) {
       override fun encodedSize(`value`: GiftPickExtraGameTricksStorage): Int {
         var size = value.unknownFields.size
-        if (value.game_tricks_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.game_tricks_type)
+        if (value.game_tricks_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.GameTricksType.GAME_TRICKS_TYPE_UNKNOWN) {
+          size += GameTricksType.ADAPTER.encodedSizeWithTag(1, value.game_tricks_type)
         }
         if (value.control_chaos_info != null) {
           size += ControlChaosInfo.ADAPTER.encodedSizeWithTag(2, value.control_chaos_info)
@@ -109,8 +110,8 @@ public class GiftPickExtraGameTricksStorage(
       }
 
       override fun encode(writer: ProtoWriter, `value`: GiftPickExtraGameTricksStorage) {
-        if (value.game_tricks_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_tricks_type)
+        if (value.game_tricks_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.GameTricksType.GAME_TRICKS_TYPE_UNKNOWN) {
+          GameTricksType.ADAPTER.encodeWithTag(writer, 1, value.game_tricks_type)
         }
         if (value.control_chaos_info != null) {
           ControlChaosInfo.ADAPTER.encodeWithTag(writer, 2, value.control_chaos_info)
@@ -123,17 +124,21 @@ public class GiftPickExtraGameTricksStorage(
         if (value.control_chaos_info != null) {
           ControlChaosInfo.ADAPTER.encodeWithTag(writer, 2, value.control_chaos_info)
         }
-        if (value.game_tricks_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_tricks_type)
+        if (value.game_tricks_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.GameTricksType.GAME_TRICKS_TYPE_UNKNOWN) {
+          GameTricksType.ADAPTER.encodeWithTag(writer, 1, value.game_tricks_type)
         }
       }
 
       override fun decode(reader: ProtoReader): GiftPickExtraGameTricksStorage {
-        var game_tricks_type: Int = 0
+        var game_tricks_type: GameTricksType = GameTricksType.GAME_TRICKS_TYPE_UNKNOWN
         var control_chaos_info: ControlChaosInfo? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> game_tricks_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              game_tricks_type = GameTricksType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> control_chaos_info = ControlChaosInfo.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }

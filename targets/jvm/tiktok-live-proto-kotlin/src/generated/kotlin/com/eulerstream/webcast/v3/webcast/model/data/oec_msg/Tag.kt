@@ -32,11 +32,11 @@ import okio.ByteString
 public class Tag(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AtmosphereInfo_Tag_Type#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 0,
   )
-  public val type: Int = 0,
+  public val type: AtmosphereInfo_Tag_Type = AtmosphereInfo_Tag_Type.TYPE_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -53,11 +53,11 @@ public class Tag(
   public val count: Long = 0L,
   @field:WireField(
     tag = 4,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AtmosphereInfo_Tag_Status#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 3,
   )
-  public val status: Int = 0,
+  public val status: AtmosphereInfo_Tag_Status = AtmosphereInfo_Tag_Status.STATUS_UNKNOWN,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<Tag, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -100,10 +100,10 @@ public class Tag(
   }
 
   public fun copy(
-    type: Int = this.type,
+    type: AtmosphereInfo_Tag_Type = this.type,
     desc: String = this.desc,
     count: Long = this.count,
-    status: Int = this.status,
+    status: AtmosphereInfo_Tag_Status = this.status,
     unknownFields: ByteString = this.unknownFields,
   ): Tag = Tag(type, desc, count, status, unknownFields)
 
@@ -119,8 +119,8 @@ public class Tag(
     ) {
       override fun encodedSize(`value`: Tag): Int {
         var size = value.unknownFields.size
-        if (value.type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AtmosphereInfo_Tag_Type.TYPE_UNKNOWN) {
+          size += AtmosphereInfo_Tag_Type.ADAPTER.encodedSizeWithTag(1, value.type)
         }
         if (value.desc != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(2, value.desc)
@@ -128,15 +128,15 @@ public class Tag(
         if (value.count != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(3, value.count)
         }
-        if (value.status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(4, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AtmosphereInfo_Tag_Status.STATUS_UNKNOWN) {
+          size += AtmosphereInfo_Tag_Status.ADAPTER.encodedSizeWithTag(4, value.status)
         }
         return size
       }
 
       override fun encode(writer: ProtoWriter, `value`: Tag) {
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AtmosphereInfo_Tag_Type.TYPE_UNKNOWN) {
+          AtmosphereInfo_Tag_Type.ADAPTER.encodeWithTag(writer, 1, value.type)
         }
         if (value.desc != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 2, value.desc)
@@ -144,16 +144,16 @@ public class Tag(
         if (value.count != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 3, value.count)
         }
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AtmosphereInfo_Tag_Status.STATUS_UNKNOWN) {
+          AtmosphereInfo_Tag_Status.ADAPTER.encodeWithTag(writer, 4, value.status)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: Tag) {
         writer.writeBytes(value.unknownFields)
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 4, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AtmosphereInfo_Tag_Status.STATUS_UNKNOWN) {
+          AtmosphereInfo_Tag_Status.ADAPTER.encodeWithTag(writer, 4, value.status)
         }
         if (value.count != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 3, value.count)
@@ -161,22 +161,30 @@ public class Tag(
         if (value.desc != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 2, value.desc)
         }
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.AtmosphereInfo_Tag_Type.TYPE_UNKNOWN) {
+          AtmosphereInfo_Tag_Type.ADAPTER.encodeWithTag(writer, 1, value.type)
         }
       }
 
       override fun decode(reader: ProtoReader): Tag {
-        var type: Int = 0
+        var type: AtmosphereInfo_Tag_Type = AtmosphereInfo_Tag_Type.TYPE_UNKNOWN
         var desc: String = ""
         var count: Long = 0L
-        var status: Int = 0
+        var status: AtmosphereInfo_Tag_Status = AtmosphereInfo_Tag_Status.STATUS_UNKNOWN
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              type = AtmosphereInfo_Tag_Type.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> desc = ProtoAdapter.STRING.decode(reader)
             3 -> count = ProtoAdapter.INT64.decode(reader)
-            4 -> status = ProtoAdapter.INT32.decode(reader)
+            4 -> try {
+              status = AtmosphereInfo_Tag_Status.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

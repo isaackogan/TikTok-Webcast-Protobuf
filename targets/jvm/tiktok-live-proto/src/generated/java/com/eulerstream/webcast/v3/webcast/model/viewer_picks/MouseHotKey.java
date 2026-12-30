@@ -2,6 +2,7 @@
 // Source: webcast.model.viewer_picks.MouseHotKey in webcast/model/viewer_picks.proto
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks;
 
+import com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.MouseType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,18 +27,21 @@ public final class MouseHotKey extends Message<MouseHotKey, MouseHotKey.Builder>
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.MouseType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "mouseType"
   )
-  public final int mouse_type;
+  public final MouseType mouse_type;
 
-  public MouseHotKey(int mouse_type) {
+  public MouseHotKey(MouseType mouse_type) {
     this(mouse_type, ByteString.EMPTY);
   }
 
-  public MouseHotKey(int mouse_type, ByteString unknownFields) {
+  public MouseHotKey(MouseType mouse_type, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (mouse_type == null) {
+      throw new IllegalArgumentException("mouse_type == null");
+    }
     this.mouse_type = mouse_type;
   }
 
@@ -64,7 +67,7 @@ public final class MouseHotKey extends Message<MouseHotKey, MouseHotKey.Builder>
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(mouse_type);
+      result = result * 37 + (mouse_type != null ? mouse_type.hashCode() : 0);
       super.hashCode = result;
     }
     return result;
@@ -73,18 +76,18 @@ public final class MouseHotKey extends Message<MouseHotKey, MouseHotKey.Builder>
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", mouse_type=").append(mouse_type);
+    if (mouse_type != null) builder.append(", mouse_type=").append(mouse_type);
     return builder.replace(0, 2, "MouseHotKey{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<MouseHotKey, Builder> {
-    public int mouse_type;
+    public MouseType mouse_type;
 
     public Builder() {
-      mouse_type = 0;
+      mouse_type = MouseType.MOUSE_TYPE_UNKNOWN;
     }
 
-    public Builder mouse_type(int mouse_type) {
+    public Builder mouse_type(MouseType mouse_type) {
       this.mouse_type = mouse_type;
       return this;
     }
@@ -103,8 +106,8 @@ public final class MouseHotKey extends Message<MouseHotKey, MouseHotKey.Builder>
     @Override
     public int encodedSize(MouseHotKey value) {
       int result = 0;
-      if (!Objects.equals(value.mouse_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.mouse_type);
+      if (!Objects.equals(value.mouse_type, MouseType.MOUSE_TYPE_UNKNOWN)) {
+        result += MouseType.ADAPTER.encodedSizeWithTag(1, value.mouse_type);
       }
       result += value.unknownFields().size();
       return result;
@@ -112,14 +115,14 @@ public final class MouseHotKey extends Message<MouseHotKey, MouseHotKey.Builder>
 
     @Override
     public void encode(ProtoWriter writer, MouseHotKey value) throws IOException {
-      if (!Objects.equals(value.mouse_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.mouse_type);
+      if (!Objects.equals(value.mouse_type, MouseType.MOUSE_TYPE_UNKNOWN)) MouseType.ADAPTER.encodeWithTag(writer, 1, value.mouse_type);
       writer.writeBytes(value.unknownFields());
     }
 
     @Override
     public void encode(ReverseProtoWriter writer, MouseHotKey value) throws IOException {
       writer.writeBytes(value.unknownFields());
-      if (!Objects.equals(value.mouse_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.mouse_type);
+      if (!Objects.equals(value.mouse_type, MouseType.MOUSE_TYPE_UNKNOWN)) MouseType.ADAPTER.encodeWithTag(writer, 1, value.mouse_type);
     }
 
     @Override
@@ -128,7 +131,14 @@ public final class MouseHotKey extends Message<MouseHotKey, MouseHotKey.Builder>
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.mouse_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.mouse_type(MouseType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           default: {
             reader.readUnknownField(tag);
           }

@@ -2,6 +2,7 @@
 // Source: webcast.model.message.WebcastMsgDetectMessage in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.MsgDetectMessage_TriggerBy;
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
@@ -59,11 +60,11 @@ public final class WebcastMsgDetectMessage extends Message<WebcastMsgDetectMessa
 
   @WireField(
       tag = 5,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.MsgDetectMessage_TriggerBy#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "triggerBy"
   )
-  public final int trigger_by;
+  public final MsgDetectMessage_TriggerBy trigger_by;
 
   @WireField(
       tag = 6,
@@ -74,17 +75,21 @@ public final class WebcastMsgDetectMessage extends Message<WebcastMsgDetectMessa
   public final String from_region;
 
   public WebcastMsgDetectMessage(CommonMessageData common, int d_type, TriggerCondition t_condition,
-      TimeInfo t_info, int trigger_by, String from_region) {
+      TimeInfo t_info, MsgDetectMessage_TriggerBy trigger_by, String from_region) {
     this(common, d_type, t_condition, t_info, trigger_by, from_region, ByteString.EMPTY);
   }
 
   public WebcastMsgDetectMessage(CommonMessageData common, int d_type, TriggerCondition t_condition,
-      TimeInfo t_info, int trigger_by, String from_region, ByteString unknownFields) {
+      TimeInfo t_info, MsgDetectMessage_TriggerBy trigger_by, String from_region,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.common = common;
     this.d_type = d_type;
     this.t_condition = t_condition;
     this.t_info = t_info;
+    if (trigger_by == null) {
+      throw new IllegalArgumentException("trigger_by == null");
+    }
     this.trigger_by = trigger_by;
     if (from_region == null) {
       throw new IllegalArgumentException("from_region == null");
@@ -128,7 +133,7 @@ public final class WebcastMsgDetectMessage extends Message<WebcastMsgDetectMessa
       result = result * 37 + Integer.hashCode(d_type);
       result = result * 37 + (t_condition != null ? t_condition.hashCode() : 0);
       result = result * 37 + (t_info != null ? t_info.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(trigger_by);
+      result = result * 37 + (trigger_by != null ? trigger_by.hashCode() : 0);
       result = result * 37 + (from_region != null ? from_region.hashCode() : 0);
       super.hashCode = result;
     }
@@ -142,7 +147,7 @@ public final class WebcastMsgDetectMessage extends Message<WebcastMsgDetectMessa
     builder.append(", d_type=").append(d_type);
     if (t_condition != null) builder.append(", t_condition=").append(t_condition);
     if (t_info != null) builder.append(", t_info=").append(t_info);
-    builder.append(", trigger_by=").append(trigger_by);
+    if (trigger_by != null) builder.append(", trigger_by=").append(trigger_by);
     if (from_region != null) builder.append(", from_region=").append(Internal.sanitize(from_region));
     return builder.replace(0, 2, "WebcastMsgDetectMessage{").append('}').toString();
   }
@@ -156,13 +161,13 @@ public final class WebcastMsgDetectMessage extends Message<WebcastMsgDetectMessa
 
     public TimeInfo t_info;
 
-    public int trigger_by;
+    public MsgDetectMessage_TriggerBy trigger_by;
 
     public String from_region;
 
     public Builder() {
       d_type = 0;
-      trigger_by = 0;
+      trigger_by = MsgDetectMessage_TriggerBy.CRONJOB;
       from_region = "";
     }
 
@@ -186,7 +191,7 @@ public final class WebcastMsgDetectMessage extends Message<WebcastMsgDetectMessa
       return this;
     }
 
-    public Builder trigger_by(int trigger_by) {
+    public Builder trigger_by(MsgDetectMessage_TriggerBy trigger_by) {
       this.trigger_by = trigger_by;
       return this;
     }
@@ -222,8 +227,8 @@ public final class WebcastMsgDetectMessage extends Message<WebcastMsgDetectMessa
       if (!Objects.equals(value.t_info, null)) {
         result += TimeInfo.ADAPTER.encodedSizeWithTag(4, value.t_info);
       }
-      if (!Objects.equals(value.trigger_by, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(5, value.trigger_by);
+      if (!Objects.equals(value.trigger_by, MsgDetectMessage_TriggerBy.CRONJOB)) {
+        result += MsgDetectMessage_TriggerBy.ADAPTER.encodedSizeWithTag(5, value.trigger_by);
       }
       if (!Objects.equals(value.from_region, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(6, value.from_region);
@@ -238,7 +243,7 @@ public final class WebcastMsgDetectMessage extends Message<WebcastMsgDetectMessa
       if (!Objects.equals(value.d_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.d_type);
       if (!Objects.equals(value.t_condition, null)) TriggerCondition.ADAPTER.encodeWithTag(writer, 3, value.t_condition);
       if (!Objects.equals(value.t_info, null)) TimeInfo.ADAPTER.encodeWithTag(writer, 4, value.t_info);
-      if (!Objects.equals(value.trigger_by, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.trigger_by);
+      if (!Objects.equals(value.trigger_by, MsgDetectMessage_TriggerBy.CRONJOB)) MsgDetectMessage_TriggerBy.ADAPTER.encodeWithTag(writer, 5, value.trigger_by);
       if (!Objects.equals(value.from_region, "")) ProtoAdapter.STRING.encodeWithTag(writer, 6, value.from_region);
       writer.writeBytes(value.unknownFields());
     }
@@ -248,7 +253,7 @@ public final class WebcastMsgDetectMessage extends Message<WebcastMsgDetectMessa
         IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.from_region, "")) ProtoAdapter.STRING.encodeWithTag(writer, 6, value.from_region);
-      if (!Objects.equals(value.trigger_by, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 5, value.trigger_by);
+      if (!Objects.equals(value.trigger_by, MsgDetectMessage_TriggerBy.CRONJOB)) MsgDetectMessage_TriggerBy.ADAPTER.encodeWithTag(writer, 5, value.trigger_by);
       if (!Objects.equals(value.t_info, null)) TimeInfo.ADAPTER.encodeWithTag(writer, 4, value.t_info);
       if (!Objects.equals(value.t_condition, null)) TriggerCondition.ADAPTER.encodeWithTag(writer, 3, value.t_condition);
       if (!Objects.equals(value.d_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.d_type);
@@ -265,7 +270,14 @@ public final class WebcastMsgDetectMessage extends Message<WebcastMsgDetectMessa
           case 2: builder.d_type(ProtoAdapter.INT32.decode(reader)); break;
           case 3: builder.t_condition(TriggerCondition.ADAPTER.decode(reader)); break;
           case 4: builder.t_info(TimeInfo.ADAPTER.decode(reader)); break;
-          case 5: builder.trigger_by(ProtoAdapter.INT32.decode(reader)); break;
+          case 5: {
+            try {
+              builder.trigger_by(MsgDetectMessage_TriggerBy.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 6: builder.from_region(ProtoAdapter.STRING.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

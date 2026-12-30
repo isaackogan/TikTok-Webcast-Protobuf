@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceInviteNoticeDisplayStrategy
 import com.eulerstream.webcast.v3.webcast.model.base.user.User
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
@@ -41,12 +42,13 @@ public class CapsuleBizParamsMultiGuestInviteGuide(
   public val invitee_user: User? = null,
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceInviteNoticeDisplayStrategy#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "displayStrategy",
     schemaIndex = 1,
   )
-  public val display_strategy: Int = 0,
+  public val display_strategy:
+      LinkmicAudienceInviteNoticeDisplayStrategy = LinkmicAudienceInviteNoticeDisplayStrategy.ALWAYS_CAPSULE,
   @field:WireField(
     tag = 3,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -139,7 +141,7 @@ public class CapsuleBizParamsMultiGuestInviteGuide(
 
   public fun copy(
     invitee_user: User? = this.invitee_user,
-    display_strategy: Int = this.display_strategy,
+    display_strategy: LinkmicAudienceInviteNoticeDisplayStrategy = this.display_strategy,
     linkmic_audience_invite_notice_reason: String = this.linkmic_audience_invite_notice_reason,
     notice_type: Int = this.notice_type,
     turn_on_guide: LinkMicAudienceTurnOnGuide? = this.turn_on_guide,
@@ -164,8 +166,8 @@ public class CapsuleBizParamsMultiGuestInviteGuide(
         if (value.invitee_user != null) {
           size += User.ADAPTER.encodedSizeWithTag(1, value.invitee_user)
         }
-        if (value.display_strategy != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.display_strategy)
+        if (value.display_strategy != com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceInviteNoticeDisplayStrategy.ALWAYS_CAPSULE) {
+          size += LinkmicAudienceInviteNoticeDisplayStrategy.ADAPTER.encodedSizeWithTag(2, value.display_strategy)
         }
         if (value.linkmic_audience_invite_notice_reason != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(3, value.linkmic_audience_invite_notice_reason)
@@ -189,8 +191,8 @@ public class CapsuleBizParamsMultiGuestInviteGuide(
         if (value.invitee_user != null) {
           User.ADAPTER.encodeWithTag(writer, 1, value.invitee_user)
         }
-        if (value.display_strategy != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.display_strategy)
+        if (value.display_strategy != com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceInviteNoticeDisplayStrategy.ALWAYS_CAPSULE) {
+          LinkmicAudienceInviteNoticeDisplayStrategy.ADAPTER.encodeWithTag(writer, 2, value.display_strategy)
         }
         if (value.linkmic_audience_invite_notice_reason != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 3, value.linkmic_audience_invite_notice_reason)
@@ -227,8 +229,8 @@ public class CapsuleBizParamsMultiGuestInviteGuide(
         if (value.linkmic_audience_invite_notice_reason != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 3, value.linkmic_audience_invite_notice_reason)
         }
-        if (value.display_strategy != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.display_strategy)
+        if (value.display_strategy != com.eulerstream.webcast.v3.webcast.im.LinkmicAudienceInviteNoticeDisplayStrategy.ALWAYS_CAPSULE) {
+          LinkmicAudienceInviteNoticeDisplayStrategy.ADAPTER.encodeWithTag(writer, 2, value.display_strategy)
         }
         if (value.invitee_user != null) {
           User.ADAPTER.encodeWithTag(writer, 1, value.invitee_user)
@@ -237,7 +239,7 @@ public class CapsuleBizParamsMultiGuestInviteGuide(
 
       override fun decode(reader: ProtoReader): CapsuleBizParamsMultiGuestInviteGuide {
         var invitee_user: User? = null
-        var display_strategy: Int = 0
+        var display_strategy: LinkmicAudienceInviteNoticeDisplayStrategy = LinkmicAudienceInviteNoticeDisplayStrategy.ALWAYS_CAPSULE
         var linkmic_audience_invite_notice_reason: String = ""
         var notice_type: Int = 0
         var turn_on_guide: LinkMicAudienceTurnOnGuide? = null
@@ -246,7 +248,11 @@ public class CapsuleBizParamsMultiGuestInviteGuide(
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> invitee_user = User.ADAPTER.decode(reader)
-            2 -> display_strategy = ProtoAdapter.INT32.decode(reader)
+            2 -> try {
+              display_strategy = LinkmicAudienceInviteNoticeDisplayStrategy.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             3 -> linkmic_audience_invite_notice_reason = ProtoAdapter.STRING.decode(reader)
             4 -> notice_type = ProtoAdapter.INT32.decode(reader)
             5 -> turn_on_guide = LinkMicAudienceTurnOnGuide.ADAPTER.decode(reader)

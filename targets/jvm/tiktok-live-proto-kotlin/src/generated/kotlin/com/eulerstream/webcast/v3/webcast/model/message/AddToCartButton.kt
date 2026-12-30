@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.AddToCartButtonStatus
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -32,11 +33,11 @@ import okio.ByteString
 public class AddToCartButton(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.AddToCartButtonStatus#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 0,
   )
-  public val status: Int = 0,
+  public val status: AddToCartButtonStatus = AddToCartButtonStatus.UN_KNOW_TYPE,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -81,7 +82,7 @@ public class AddToCartButton(
   }
 
   public fun copy(
-    status: Int = this.status,
+    status: AddToCartButtonStatus = this.status,
     click_hint_starling: String = this.click_hint_starling,
     unknownFields: ByteString = this.unknownFields,
   ): AddToCartButton = AddToCartButton(status, click_hint_starling, unknownFields)
@@ -98,8 +99,8 @@ public class AddToCartButton(
     ) {
       override fun encodedSize(`value`: AddToCartButton): Int {
         var size = value.unknownFields.size
-        if (value.status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.im.AddToCartButtonStatus.UN_KNOW_TYPE) {
+          size += AddToCartButtonStatus.ADAPTER.encodedSizeWithTag(1, value.status)
         }
         if (value.click_hint_starling != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(2, value.click_hint_starling)
@@ -108,8 +109,8 @@ public class AddToCartButton(
       }
 
       override fun encode(writer: ProtoWriter, `value`: AddToCartButton) {
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.im.AddToCartButtonStatus.UN_KNOW_TYPE) {
+          AddToCartButtonStatus.ADAPTER.encodeWithTag(writer, 1, value.status)
         }
         if (value.click_hint_starling != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 2, value.click_hint_starling)
@@ -122,17 +123,21 @@ public class AddToCartButton(
         if (value.click_hint_starling != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 2, value.click_hint_starling)
         }
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.im.AddToCartButtonStatus.UN_KNOW_TYPE) {
+          AddToCartButtonStatus.ADAPTER.encodeWithTag(writer, 1, value.status)
         }
       }
 
       override fun decode(reader: ProtoReader): AddToCartButton {
-        var status: Int = 0
+        var status: AddToCartButtonStatus = AddToCartButtonStatus.UN_KNOW_TYPE
         var click_hint_starling: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> status = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              status = AddToCartButtonStatus.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> click_hint_starling = ProtoAdapter.STRING.decode(reader)
             else -> reader.readUnknownField(tag)
           }

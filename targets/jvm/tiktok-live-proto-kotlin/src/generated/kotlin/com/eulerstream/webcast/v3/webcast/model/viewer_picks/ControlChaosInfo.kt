@@ -7,6 +7,8 @@
 
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.ControlChaosActionType
+import com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.ControlChaosCommandType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -34,21 +36,22 @@ import okio.ByteString
 public class ControlChaosInfo(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.ControlChaosCommandType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "commandType",
     schemaIndex = 0,
   )
-  public val command_type: Int = 0,
+  public val command_type:
+      ControlChaosCommandType = ControlChaosCommandType.CONTROL_CHAOS_COMMAND_TYPE_UNKNOWN,
   hot_keys: List<HotKey> = emptyList(),
   @field:WireField(
     tag = 3,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.ControlChaosActionType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "actionType",
     schemaIndex = 2,
   )
-  public val action_type: Int = 0,
+  public val action_type: ControlChaosActionType = ControlChaosActionType.UNKNOWN,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<ControlChaosInfo, Nothing>(ADAPTER, unknownFields) {
   @field:WireField(
@@ -97,9 +100,9 @@ public class ControlChaosInfo(
   }
 
   public fun copy(
-    command_type: Int = this.command_type,
+    command_type: ControlChaosCommandType = this.command_type,
     hot_keys: List<HotKey> = this.hot_keys,
-    action_type: Int = this.action_type,
+    action_type: ControlChaosActionType = this.action_type,
     unknownFields: ByteString = this.unknownFields,
   ): ControlChaosInfo = ControlChaosInfo(command_type, hot_keys, action_type, unknownFields)
 
@@ -115,47 +118,55 @@ public class ControlChaosInfo(
     ) {
       override fun encodedSize(`value`: ControlChaosInfo): Int {
         var size = value.unknownFields.size
-        if (value.command_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.command_type)
+        if (value.command_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.ControlChaosCommandType.CONTROL_CHAOS_COMMAND_TYPE_UNKNOWN) {
+          size += ControlChaosCommandType.ADAPTER.encodedSizeWithTag(1, value.command_type)
         }
         size += HotKey.ADAPTER.asRepeated().encodedSizeWithTag(2, value.hot_keys)
-        if (value.action_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(3, value.action_type)
+        if (value.action_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.ControlChaosActionType.UNKNOWN) {
+          size += ControlChaosActionType.ADAPTER.encodedSizeWithTag(3, value.action_type)
         }
         return size
       }
 
       override fun encode(writer: ProtoWriter, `value`: ControlChaosInfo) {
-        if (value.command_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.command_type)
+        if (value.command_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.ControlChaosCommandType.CONTROL_CHAOS_COMMAND_TYPE_UNKNOWN) {
+          ControlChaosCommandType.ADAPTER.encodeWithTag(writer, 1, value.command_type)
         }
         HotKey.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.hot_keys)
-        if (value.action_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.action_type)
+        if (value.action_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.ControlChaosActionType.UNKNOWN) {
+          ControlChaosActionType.ADAPTER.encodeWithTag(writer, 3, value.action_type)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: ControlChaosInfo) {
         writer.writeBytes(value.unknownFields)
-        if (value.action_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.action_type)
+        if (value.action_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.ControlChaosActionType.UNKNOWN) {
+          ControlChaosActionType.ADAPTER.encodeWithTag(writer, 3, value.action_type)
         }
         HotKey.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.hot_keys)
-        if (value.command_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.command_type)
+        if (value.command_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.ControlChaosCommandType.CONTROL_CHAOS_COMMAND_TYPE_UNKNOWN) {
+          ControlChaosCommandType.ADAPTER.encodeWithTag(writer, 1, value.command_type)
         }
       }
 
       override fun decode(reader: ProtoReader): ControlChaosInfo {
-        var command_type: Int = 0
+        var command_type: ControlChaosCommandType = ControlChaosCommandType.CONTROL_CHAOS_COMMAND_TYPE_UNKNOWN
         val hot_keys = mutableListOf<HotKey>()
-        var action_type: Int = 0
+        var action_type: ControlChaosActionType = ControlChaosActionType.UNKNOWN
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> command_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              command_type = ControlChaosCommandType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> hot_keys.add(HotKey.ADAPTER.decode(reader))
-            3 -> action_type = ProtoAdapter.INT32.decode(reader)
+            3 -> try {
+              action_type = ControlChaosActionType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

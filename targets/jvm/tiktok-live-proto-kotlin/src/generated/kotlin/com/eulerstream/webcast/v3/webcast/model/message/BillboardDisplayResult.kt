@@ -7,6 +7,8 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.BillboardType
+import com.eulerstream.webcast.v3.webcast.im.DisplayResult
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -32,12 +34,12 @@ import okio.ByteString
 public class BillboardDisplayResult(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.BillboardType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "billboardType",
     schemaIndex = 0,
   )
-  public val billboard_type: Int = 0,
+  public val billboard_type: BillboardType = BillboardType.TEMPLATE_TYPE,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -48,12 +50,12 @@ public class BillboardDisplayResult(
   public val billboard_id: String = "",
   @field:WireField(
     tag = 3,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.DisplayResult#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "displayResult",
     schemaIndex = 2,
   )
-  public val display_result: Int = 0,
+  public val display_result: DisplayResult = DisplayResult.DEFAULT_RESULT,
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<BillboardDisplayResult, Nothing>(ADAPTER, unknownFields) {
   @Deprecated(
@@ -93,9 +95,9 @@ public class BillboardDisplayResult(
   }
 
   public fun copy(
-    billboard_type: Int = this.billboard_type,
+    billboard_type: BillboardType = this.billboard_type,
     billboard_id: String = this.billboard_id,
-    display_result: Int = this.display_result,
+    display_result: DisplayResult = this.display_result,
     unknownFields: ByteString = this.unknownFields,
   ): BillboardDisplayResult = BillboardDisplayResult(billboard_type, billboard_id, display_result, unknownFields)
 
@@ -112,53 +114,61 @@ public class BillboardDisplayResult(
     ) {
       override fun encodedSize(`value`: BillboardDisplayResult): Int {
         var size = value.unknownFields.size
-        if (value.billboard_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.billboard_type)
+        if (value.billboard_type != com.eulerstream.webcast.v3.webcast.im.BillboardType.TEMPLATE_TYPE) {
+          size += BillboardType.ADAPTER.encodedSizeWithTag(1, value.billboard_type)
         }
         if (value.billboard_id != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(2, value.billboard_id)
         }
-        if (value.display_result != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(3, value.display_result)
+        if (value.display_result != com.eulerstream.webcast.v3.webcast.im.DisplayResult.DEFAULT_RESULT) {
+          size += DisplayResult.ADAPTER.encodedSizeWithTag(3, value.display_result)
         }
         return size
       }
 
       override fun encode(writer: ProtoWriter, `value`: BillboardDisplayResult) {
-        if (value.billboard_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.billboard_type)
+        if (value.billboard_type != com.eulerstream.webcast.v3.webcast.im.BillboardType.TEMPLATE_TYPE) {
+          BillboardType.ADAPTER.encodeWithTag(writer, 1, value.billboard_type)
         }
         if (value.billboard_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 2, value.billboard_id)
         }
-        if (value.display_result != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.display_result)
+        if (value.display_result != com.eulerstream.webcast.v3.webcast.im.DisplayResult.DEFAULT_RESULT) {
+          DisplayResult.ADAPTER.encodeWithTag(writer, 3, value.display_result)
         }
         writer.writeBytes(value.unknownFields)
       }
 
       override fun encode(writer: ReverseProtoWriter, `value`: BillboardDisplayResult) {
         writer.writeBytes(value.unknownFields)
-        if (value.display_result != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.display_result)
+        if (value.display_result != com.eulerstream.webcast.v3.webcast.im.DisplayResult.DEFAULT_RESULT) {
+          DisplayResult.ADAPTER.encodeWithTag(writer, 3, value.display_result)
         }
         if (value.billboard_id != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 2, value.billboard_id)
         }
-        if (value.billboard_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.billboard_type)
+        if (value.billboard_type != com.eulerstream.webcast.v3.webcast.im.BillboardType.TEMPLATE_TYPE) {
+          BillboardType.ADAPTER.encodeWithTag(writer, 1, value.billboard_type)
         }
       }
 
       override fun decode(reader: ProtoReader): BillboardDisplayResult {
-        var billboard_type: Int = 0
+        var billboard_type: BillboardType = BillboardType.TEMPLATE_TYPE
         var billboard_id: String = ""
-        var display_result: Int = 0
+        var display_result: DisplayResult = DisplayResult.DEFAULT_RESULT
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> billboard_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              billboard_type = BillboardType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> billboard_id = ProtoAdapter.STRING.decode(reader)
-            3 -> display_result = ProtoAdapter.INT32.decode(reader)
+            3 -> try {
+              display_result = DisplayResult.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             else -> reader.readUnknownField(tag)
           }
         }

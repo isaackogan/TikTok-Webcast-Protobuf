@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.GameTricksType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -31,12 +32,12 @@ import okio.ByteString
 public class ProfileExtraGameTricksStorage(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.viewer_picks_extra.GameTricksType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "gameTricksType",
     schemaIndex = 0,
   )
-  public val game_tricks_type: Int = 0,
+  public val game_tricks_type: GameTricksType = GameTricksType.GAME_TRICKS_TYPE_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
@@ -92,7 +93,7 @@ public class ProfileExtraGameTricksStorage(
   }
 
   public fun copy(
-    game_tricks_type: Int = this.game_tricks_type,
+    game_tricks_type: GameTricksType = this.game_tricks_type,
     game_tag_id: Long = this.game_tag_id,
     game_tricks_shortcut: GameTricksShortcut? = this.game_tricks_shortcut,
     unknownFields: ByteString = this.unknownFields,
@@ -111,8 +112,8 @@ public class ProfileExtraGameTricksStorage(
     ) {
       override fun encodedSize(`value`: ProfileExtraGameTricksStorage): Int {
         var size = value.unknownFields.size
-        if (value.game_tricks_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.game_tricks_type)
+        if (value.game_tricks_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.GameTricksType.GAME_TRICKS_TYPE_UNKNOWN) {
+          size += GameTricksType.ADAPTER.encodedSizeWithTag(1, value.game_tricks_type)
         }
         if (value.game_tag_id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(2, value.game_tag_id)
@@ -124,8 +125,8 @@ public class ProfileExtraGameTricksStorage(
       }
 
       override fun encode(writer: ProtoWriter, `value`: ProfileExtraGameTricksStorage) {
-        if (value.game_tricks_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_tricks_type)
+        if (value.game_tricks_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.GameTricksType.GAME_TRICKS_TYPE_UNKNOWN) {
+          GameTricksType.ADAPTER.encodeWithTag(writer, 1, value.game_tricks_type)
         }
         if (value.game_tag_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.game_tag_id)
@@ -144,18 +145,22 @@ public class ProfileExtraGameTricksStorage(
         if (value.game_tag_id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.game_tag_id)
         }
-        if (value.game_tricks_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.game_tricks_type)
+        if (value.game_tricks_type != com.eulerstream.webcast.v3.webcast.model.`data`.viewer_picks_extra.GameTricksType.GAME_TRICKS_TYPE_UNKNOWN) {
+          GameTricksType.ADAPTER.encodeWithTag(writer, 1, value.game_tricks_type)
         }
       }
 
       override fun decode(reader: ProtoReader): ProfileExtraGameTricksStorage {
-        var game_tricks_type: Int = 0
+        var game_tricks_type: GameTricksType = GameTricksType.GAME_TRICKS_TYPE_UNKNOWN
         var game_tag_id: Long = 0L
         var game_tricks_shortcut: GameTricksShortcut? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> game_tricks_type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              game_tricks_type = GameTricksType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> game_tag_id = ProtoAdapter.INT64.decode(reader)
             3 -> game_tricks_shortcut = GameTricksShortcut.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)

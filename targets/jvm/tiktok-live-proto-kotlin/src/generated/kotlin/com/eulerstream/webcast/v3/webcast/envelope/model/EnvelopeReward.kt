@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.envelope.model
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.EnvelopeRewardType
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -31,11 +32,11 @@ import okio.ByteString
 public class EnvelopeReward(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.EnvelopeRewardType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 0,
   )
-  public val type: Int = 0,
+  public val type: EnvelopeRewardType = EnvelopeRewardType.ENVELOPE_REWARD_TYPE_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
@@ -100,7 +101,7 @@ public class EnvelopeReward(
   }
 
   public fun copy(
-    type: Int = this.type,
+    type: EnvelopeRewardType = this.type,
     count: Long = this.count,
     gift_id: Long = this.gift_id,
     price: Long = this.price,
@@ -119,8 +120,8 @@ public class EnvelopeReward(
     ) {
       override fun encodedSize(`value`: EnvelopeReward): Int {
         var size = value.unknownFields.size
-        if (value.type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.EnvelopeRewardType.ENVELOPE_REWARD_TYPE_UNKNOWN) {
+          size += EnvelopeRewardType.ADAPTER.encodedSizeWithTag(1, value.type)
         }
         if (value.count != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(2, value.count)
@@ -135,8 +136,8 @@ public class EnvelopeReward(
       }
 
       override fun encode(writer: ProtoWriter, `value`: EnvelopeReward) {
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.EnvelopeRewardType.ENVELOPE_REWARD_TYPE_UNKNOWN) {
+          EnvelopeRewardType.ADAPTER.encodeWithTag(writer, 1, value.type)
         }
         if (value.count != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.count)
@@ -161,19 +162,23 @@ public class EnvelopeReward(
         if (value.count != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.count)
         }
-        if (value.type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type)
+        if (value.type != com.eulerstream.webcast.v3.webcast.model.`data`.EnvelopeRewardType.ENVELOPE_REWARD_TYPE_UNKNOWN) {
+          EnvelopeRewardType.ADAPTER.encodeWithTag(writer, 1, value.type)
         }
       }
 
       override fun decode(reader: ProtoReader): EnvelopeReward {
-        var type: Int = 0
+        var type: EnvelopeRewardType = EnvelopeRewardType.ENVELOPE_REWARD_TYPE_UNKNOWN
         var count: Long = 0L
         var gift_id: Long = 0L
         var price: Long = 0L
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> type = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              type = EnvelopeRewardType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> count = ProtoAdapter.INT64.decode(reader)
             4 -> gift_id = ProtoAdapter.INT64.decode(reader)
             5 -> price = ProtoAdapter.INT64.decode(reader)

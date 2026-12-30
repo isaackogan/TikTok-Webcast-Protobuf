@@ -31,11 +31,11 @@ import okio.ByteString
 public class ReqItem(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.PathScene#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 0,
   )
-  public val scene: Int = 0,
+  public val scene: PathScene = PathScene.PATH_SCENE_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.DispersionParam#ADAPTER",
@@ -80,7 +80,7 @@ public class ReqItem(
   }
 
   public fun copy(
-    scene: Int = this.scene,
+    scene: PathScene = this.scene,
     dispersion_param: DispersionParam? = this.dispersion_param,
     unknownFields: ByteString = this.unknownFields,
   ): ReqItem = ReqItem(scene, dispersion_param, unknownFields)
@@ -97,8 +97,8 @@ public class ReqItem(
     ) {
       override fun encodedSize(`value`: ReqItem): Int {
         var size = value.unknownFields.size
-        if (value.scene != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.scene)
+        if (value.scene != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.PathScene.PATH_SCENE_UNKNOWN) {
+          size += PathScene.ADAPTER.encodedSizeWithTag(1, value.scene)
         }
         if (value.dispersion_param != null) {
           size += DispersionParam.ADAPTER.encodedSizeWithTag(2, value.dispersion_param)
@@ -107,8 +107,8 @@ public class ReqItem(
       }
 
       override fun encode(writer: ProtoWriter, `value`: ReqItem) {
-        if (value.scene != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.scene)
+        if (value.scene != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.PathScene.PATH_SCENE_UNKNOWN) {
+          PathScene.ADAPTER.encodeWithTag(writer, 1, value.scene)
         }
         if (value.dispersion_param != null) {
           DispersionParam.ADAPTER.encodeWithTag(writer, 2, value.dispersion_param)
@@ -121,17 +121,21 @@ public class ReqItem(
         if (value.dispersion_param != null) {
           DispersionParam.ADAPTER.encodeWithTag(writer, 2, value.dispersion_param)
         }
-        if (value.scene != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.scene)
+        if (value.scene != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.PathScene.PATH_SCENE_UNKNOWN) {
+          PathScene.ADAPTER.encodeWithTag(writer, 1, value.scene)
         }
       }
 
       override fun decode(reader: ProtoReader): ReqItem {
-        var scene: Int = 0
+        var scene: PathScene = PathScene.PATH_SCENE_UNKNOWN
         var dispersion_param: DispersionParam? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> scene = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              scene = PathScene.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> dispersion_param = DispersionParam.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)
           }

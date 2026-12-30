@@ -2,6 +2,7 @@
 // Source: webcast.model.message.WebcastCapsuleMessage in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.CapsuleType;
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel;
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text;
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData;
@@ -67,10 +68,10 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
 
   @WireField(
       tag = 6,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.CapsuleType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int type;
+  public final CapsuleType type;
 
   @WireField(
       tag = 7,
@@ -127,14 +128,14 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
   public final boolean report_action;
 
   public WebcastCapsuleMessage(CommonMessageData common, ImageModel icon, Text desc,
-      Text button_text, String schema, int type, String scene, CapsuleBizParams biz_params,
+      Text button_text, String schema, CapsuleType type, String scene, CapsuleBizParams biz_params,
       String sub_scene, int style, boolean skip_fc,
       PublicAreaMessageCommon public_area_message_common, boolean report_action) {
     this(common, icon, desc, button_text, schema, type, scene, biz_params, sub_scene, style, skip_fc, public_area_message_common, report_action, ByteString.EMPTY);
   }
 
   public WebcastCapsuleMessage(CommonMessageData common, ImageModel icon, Text desc,
-      Text button_text, String schema, int type, String scene, CapsuleBizParams biz_params,
+      Text button_text, String schema, CapsuleType type, String scene, CapsuleBizParams biz_params,
       String sub_scene, int style, boolean skip_fc,
       PublicAreaMessageCommon public_area_message_common, boolean report_action,
       ByteString unknownFields) {
@@ -147,6 +148,9 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
       throw new IllegalArgumentException("schema == null");
     }
     this.schema = schema;
+    if (type == null) {
+      throw new IllegalArgumentException("type == null");
+    }
     this.type = type;
     if (scene == null) {
       throw new IllegalArgumentException("scene == null");
@@ -214,7 +218,7 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
       result = result * 37 + (desc != null ? desc.hashCode() : 0);
       result = result * 37 + (button_text != null ? button_text.hashCode() : 0);
       result = result * 37 + (schema != null ? schema.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(type);
+      result = result * 37 + (type != null ? type.hashCode() : 0);
       result = result * 37 + (scene != null ? scene.hashCode() : 0);
       result = result * 37 + (biz_params != null ? biz_params.hashCode() : 0);
       result = result * 37 + (sub_scene != null ? sub_scene.hashCode() : 0);
@@ -235,7 +239,7 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
     if (desc != null) builder.append(", desc=").append(desc);
     if (button_text != null) builder.append(", button_text=").append(button_text);
     if (schema != null) builder.append(", schema=").append(Internal.sanitize(schema));
-    builder.append(", type=").append(type);
+    if (type != null) builder.append(", type=").append(type);
     if (scene != null) builder.append(", scene=").append(Internal.sanitize(scene));
     if (biz_params != null) builder.append(", biz_params=").append(biz_params);
     if (sub_scene != null) builder.append(", sub_scene=").append(Internal.sanitize(sub_scene));
@@ -257,7 +261,7 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
 
     public String schema;
 
-    public int type;
+    public CapsuleType type;
 
     public String scene;
 
@@ -275,7 +279,7 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
 
     public Builder() {
       schema = "";
-      type = 0;
+      type = CapsuleType.CAPSULE_TYPE_DEFAULT;
       scene = "";
       sub_scene = "";
       style = 0;
@@ -308,7 +312,7 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
       return this;
     }
 
-    public Builder type(int type) {
+    public Builder type(CapsuleType type) {
       this.type = type;
       return this;
     }
@@ -377,8 +381,8 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
       if (!Objects.equals(value.schema, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(5, value.schema);
       }
-      if (!Objects.equals(value.type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(6, value.type);
+      if (!Objects.equals(value.type, CapsuleType.CAPSULE_TYPE_DEFAULT)) {
+        result += CapsuleType.ADAPTER.encodedSizeWithTag(6, value.type);
       }
       if (!Objects.equals(value.scene, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(7, value.scene);
@@ -412,7 +416,7 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
       if (!Objects.equals(value.desc, null)) Text.ADAPTER.encodeWithTag(writer, 3, value.desc);
       if (!Objects.equals(value.button_text, null)) Text.ADAPTER.encodeWithTag(writer, 4, value.button_text);
       if (!Objects.equals(value.schema, "")) ProtoAdapter.STRING.encodeWithTag(writer, 5, value.schema);
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.type);
+      if (!Objects.equals(value.type, CapsuleType.CAPSULE_TYPE_DEFAULT)) CapsuleType.ADAPTER.encodeWithTag(writer, 6, value.type);
       if (!Objects.equals(value.scene, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.scene);
       if (!Objects.equals(value.biz_params, null)) CapsuleBizParams.ADAPTER.encodeWithTag(writer, 8, value.biz_params);
       if (!Objects.equals(value.sub_scene, "")) ProtoAdapter.STRING.encodeWithTag(writer, 9, value.sub_scene);
@@ -433,7 +437,7 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
       if (!Objects.equals(value.sub_scene, "")) ProtoAdapter.STRING.encodeWithTag(writer, 9, value.sub_scene);
       if (!Objects.equals(value.biz_params, null)) CapsuleBizParams.ADAPTER.encodeWithTag(writer, 8, value.biz_params);
       if (!Objects.equals(value.scene, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.scene);
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 6, value.type);
+      if (!Objects.equals(value.type, CapsuleType.CAPSULE_TYPE_DEFAULT)) CapsuleType.ADAPTER.encodeWithTag(writer, 6, value.type);
       if (!Objects.equals(value.schema, "")) ProtoAdapter.STRING.encodeWithTag(writer, 5, value.schema);
       if (!Objects.equals(value.button_text, null)) Text.ADAPTER.encodeWithTag(writer, 4, value.button_text);
       if (!Objects.equals(value.desc, null)) Text.ADAPTER.encodeWithTag(writer, 3, value.desc);
@@ -452,7 +456,14 @@ public final class WebcastCapsuleMessage extends Message<WebcastCapsuleMessage, 
           case 3: builder.desc(Text.ADAPTER.decode(reader)); break;
           case 4: builder.button_text(Text.ADAPTER.decode(reader)); break;
           case 5: builder.schema(ProtoAdapter.STRING.decode(reader)); break;
-          case 6: builder.type(ProtoAdapter.INT32.decode(reader)); break;
+          case 6: {
+            try {
+              builder.type(CapsuleType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 7: builder.scene(ProtoAdapter.STRING.decode(reader)); break;
           case 8: builder.biz_params(CapsuleBizParams.ADAPTER.decode(reader)); break;
           case 9: builder.sub_scene(ProtoAdapter.STRING.decode(reader)); break;

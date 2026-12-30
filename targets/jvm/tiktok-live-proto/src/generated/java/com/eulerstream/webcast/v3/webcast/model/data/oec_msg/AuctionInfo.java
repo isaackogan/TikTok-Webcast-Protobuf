@@ -110,11 +110,11 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
 
   @WireField(
       tag = 11,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AuctionTextType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "auctionTextType"
   )
-  public final int auction_text_type;
+  public final AuctionTextType auction_text_type;
 
   @WireField(
       tag = 12,
@@ -134,11 +134,11 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
 
   @WireField(
       tag = 14,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AuctionTextType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "drawingStateTextType"
   )
-  public final int drawing_state_text_type;
+  public final AuctionTextType drawing_state_text_type;
 
   @WireField(
       tag = 15,
@@ -150,19 +150,19 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
 
   @WireField(
       tag = 16,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AuctionType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "auctionType"
   )
-  public final int auction_type;
+  public final AuctionType auction_type;
 
   @WireField(
       tag = 17,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AuctionStatus#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "auctionStatus"
   )
-  public final int auction_status;
+  public final AuctionStatus auction_status;
 
   @WireField(
       tag = 18,
@@ -315,12 +315,24 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
     }
     this.suffix = builder.suffix;
     this.extend_auction_cfg = builder.extend_auction_cfg;
+    if (builder.auction_text_type == null) {
+      throw new IllegalArgumentException("builder.auction_text_type == null");
+    }
     this.auction_text_type = builder.auction_text_type;
     this.scroll_element_list = Internal.immutableCopyOf("scroll_element_list", builder.scroll_element_list);
     this.reward_item = builder.reward_item;
+    if (builder.drawing_state_text_type == null) {
+      throw new IllegalArgumentException("builder.drawing_state_text_type == null");
+    }
     this.drawing_state_text_type = builder.drawing_state_text_type;
     this.auction_config_id = builder.auction_config_id;
+    if (builder.auction_type == null) {
+      throw new IllegalArgumentException("builder.auction_type == null");
+    }
     this.auction_type = builder.auction_type;
+    if (builder.auction_status == null) {
+      throw new IllegalArgumentException("builder.auction_status == null");
+    }
     this.auction_status = builder.auction_status;
     this.is_carousel = builder.is_carousel;
     this.carousel_cfg = builder.carousel_cfg;
@@ -451,13 +463,13 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
       result = result * 37 + (next_bid_price != null ? next_bid_price.hashCode() : 0);
       result = result * 37 + (suffix != null ? suffix.hashCode() : 0);
       result = result * 37 + (extend_auction_cfg != null ? extend_auction_cfg.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(auction_text_type);
+      result = result * 37 + (auction_text_type != null ? auction_text_type.hashCode() : 0);
       result = result * 37 + scroll_element_list.hashCode();
       result = result * 37 + (reward_item != null ? reward_item.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(drawing_state_text_type);
+      result = result * 37 + (drawing_state_text_type != null ? drawing_state_text_type.hashCode() : 0);
       result = result * 37 + Long.hashCode(auction_config_id);
-      result = result * 37 + Integer.hashCode(auction_type);
-      result = result * 37 + Integer.hashCode(auction_status);
+      result = result * 37 + (auction_type != null ? auction_type.hashCode() : 0);
+      result = result * 37 + (auction_status != null ? auction_status.hashCode() : 0);
       result = result * 37 + Boolean.hashCode(is_carousel);
       result = result * 37 + (carousel_cfg != null ? carousel_cfg.hashCode() : 0);
       result = result * 37 + Integer.hashCode(auction_text_type_int);
@@ -493,13 +505,13 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
     if (next_bid_price != null) builder.append(", next_bid_price=").append(next_bid_price);
     if (suffix != null) builder.append(", suffix=").append(Internal.sanitize(suffix));
     if (extend_auction_cfg != null) builder.append(", extend_auction_cfg=").append(extend_auction_cfg);
-    builder.append(", auction_text_type=").append(auction_text_type);
+    if (auction_text_type != null) builder.append(", auction_text_type=").append(auction_text_type);
     if (!scroll_element_list.isEmpty()) builder.append(", scroll_element_list=").append(scroll_element_list);
     if (reward_item != null) builder.append(", reward_item=").append(reward_item);
-    builder.append(", drawing_state_text_type=").append(drawing_state_text_type);
+    if (drawing_state_text_type != null) builder.append(", drawing_state_text_type=").append(drawing_state_text_type);
     builder.append(", auction_config_id=").append(auction_config_id);
-    builder.append(", auction_type=").append(auction_type);
-    builder.append(", auction_status=").append(auction_status);
+    if (auction_type != null) builder.append(", auction_type=").append(auction_type);
+    if (auction_status != null) builder.append(", auction_status=").append(auction_status);
     builder.append(", is_carousel=").append(is_carousel);
     if (carousel_cfg != null) builder.append(", carousel_cfg=").append(carousel_cfg);
     builder.append(", auction_text_type_int=").append(auction_text_type_int);
@@ -541,19 +553,19 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
 
     public ExtendAuctionCfg extend_auction_cfg;
 
-    public int auction_text_type;
+    public AuctionTextType auction_text_type;
 
     public List<ScrollElement> scroll_element_list;
 
     public ScrollElement reward_item;
 
-    public int drawing_state_text_type;
+    public AuctionTextType drawing_state_text_type;
 
     public long auction_config_id;
 
-    public int auction_type;
+    public AuctionType auction_type;
 
-    public int auction_status;
+    public AuctionStatus auction_status;
 
     public boolean is_carousel;
 
@@ -596,12 +608,12 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
       start_time = 0L;
       end_time = 0L;
       suffix = "";
-      auction_text_type = 0;
+      auction_text_type = AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN;
       scroll_element_list = Internal.newMutableList();
-      drawing_state_text_type = 0;
+      drawing_state_text_type = AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN;
       auction_config_id = 0L;
-      auction_type = 0;
-      auction_status = 0;
+      auction_type = AuctionType.REGULAR_AUCTION;
+      auction_status = AuctionStatus.AUCTION_STATUS_UNKNOWN;
       is_carousel = false;
       auction_text_type_int = 0;
       drawing_state_text_type_int = 0;
@@ -668,7 +680,7 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
       return this;
     }
 
-    public Builder auction_text_type(int auction_text_type) {
+    public Builder auction_text_type(AuctionTextType auction_text_type) {
       this.auction_text_type = auction_text_type;
       return this;
     }
@@ -684,7 +696,7 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
       return this;
     }
 
-    public Builder drawing_state_text_type(int drawing_state_text_type) {
+    public Builder drawing_state_text_type(AuctionTextType drawing_state_text_type) {
       this.drawing_state_text_type = drawing_state_text_type;
       return this;
     }
@@ -694,12 +706,12 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
       return this;
     }
 
-    public Builder auction_type(int auction_type) {
+    public Builder auction_type(AuctionType auction_type) {
       this.auction_type = auction_type;
       return this;
     }
 
-    public Builder auction_status(int auction_status) {
+    public Builder auction_status(AuctionStatus auction_status) {
       this.auction_status = auction_status;
       return this;
     }
@@ -838,24 +850,24 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
       if (!Objects.equals(value.extend_auction_cfg, null)) {
         result += ExtendAuctionCfg.ADAPTER.encodedSizeWithTag(10, value.extend_auction_cfg);
       }
-      if (!Objects.equals(value.auction_text_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(11, value.auction_text_type);
+      if (!Objects.equals(value.auction_text_type, AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN)) {
+        result += AuctionTextType.ADAPTER.encodedSizeWithTag(11, value.auction_text_type);
       }
       result += ScrollElement.ADAPTER.asRepeated().encodedSizeWithTag(12, value.scroll_element_list);
       if (!Objects.equals(value.reward_item, null)) {
         result += ScrollElement.ADAPTER.encodedSizeWithTag(13, value.reward_item);
       }
-      if (!Objects.equals(value.drawing_state_text_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(14, value.drawing_state_text_type);
+      if (!Objects.equals(value.drawing_state_text_type, AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN)) {
+        result += AuctionTextType.ADAPTER.encodedSizeWithTag(14, value.drawing_state_text_type);
       }
       if (!Objects.equals(value.auction_config_id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(15, value.auction_config_id);
       }
-      if (!Objects.equals(value.auction_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(16, value.auction_type);
+      if (!Objects.equals(value.auction_type, AuctionType.REGULAR_AUCTION)) {
+        result += AuctionType.ADAPTER.encodedSizeWithTag(16, value.auction_type);
       }
-      if (!Objects.equals(value.auction_status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(17, value.auction_status);
+      if (!Objects.equals(value.auction_status, AuctionStatus.AUCTION_STATUS_UNKNOWN)) {
+        result += AuctionStatus.ADAPTER.encodedSizeWithTag(17, value.auction_status);
       }
       if (!Objects.equals(value.is_carousel, false)) {
         result += ProtoAdapter.BOOL.encodedSizeWithTag(18, value.is_carousel);
@@ -922,13 +934,13 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
       if (!Objects.equals(value.next_bid_price, null)) PriceItem.ADAPTER.encodeWithTag(writer, 8, value.next_bid_price);
       if (!Objects.equals(value.suffix, "")) ProtoAdapter.STRING.encodeWithTag(writer, 9, value.suffix);
       if (!Objects.equals(value.extend_auction_cfg, null)) ExtendAuctionCfg.ADAPTER.encodeWithTag(writer, 10, value.extend_auction_cfg);
-      if (!Objects.equals(value.auction_text_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 11, value.auction_text_type);
+      if (!Objects.equals(value.auction_text_type, AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN)) AuctionTextType.ADAPTER.encodeWithTag(writer, 11, value.auction_text_type);
       ScrollElement.ADAPTER.asRepeated().encodeWithTag(writer, 12, value.scroll_element_list);
       if (!Objects.equals(value.reward_item, null)) ScrollElement.ADAPTER.encodeWithTag(writer, 13, value.reward_item);
-      if (!Objects.equals(value.drawing_state_text_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 14, value.drawing_state_text_type);
+      if (!Objects.equals(value.drawing_state_text_type, AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN)) AuctionTextType.ADAPTER.encodeWithTag(writer, 14, value.drawing_state_text_type);
       if (!Objects.equals(value.auction_config_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 15, value.auction_config_id);
-      if (!Objects.equals(value.auction_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 16, value.auction_type);
-      if (!Objects.equals(value.auction_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 17, value.auction_status);
+      if (!Objects.equals(value.auction_type, AuctionType.REGULAR_AUCTION)) AuctionType.ADAPTER.encodeWithTag(writer, 16, value.auction_type);
+      if (!Objects.equals(value.auction_status, AuctionStatus.AUCTION_STATUS_UNKNOWN)) AuctionStatus.ADAPTER.encodeWithTag(writer, 17, value.auction_status);
       if (!Objects.equals(value.is_carousel, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 18, value.is_carousel);
       if (!Objects.equals(value.carousel_cfg, null)) CarouselCfg.ADAPTER.encodeWithTag(writer, 19, value.carousel_cfg);
       if (!Objects.equals(value.auction_text_type_int, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 20, value.auction_text_type_int);
@@ -969,13 +981,13 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
       if (!Objects.equals(value.auction_text_type_int, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 20, value.auction_text_type_int);
       if (!Objects.equals(value.carousel_cfg, null)) CarouselCfg.ADAPTER.encodeWithTag(writer, 19, value.carousel_cfg);
       if (!Objects.equals(value.is_carousel, false)) ProtoAdapter.BOOL.encodeWithTag(writer, 18, value.is_carousel);
-      if (!Objects.equals(value.auction_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 17, value.auction_status);
-      if (!Objects.equals(value.auction_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 16, value.auction_type);
+      if (!Objects.equals(value.auction_status, AuctionStatus.AUCTION_STATUS_UNKNOWN)) AuctionStatus.ADAPTER.encodeWithTag(writer, 17, value.auction_status);
+      if (!Objects.equals(value.auction_type, AuctionType.REGULAR_AUCTION)) AuctionType.ADAPTER.encodeWithTag(writer, 16, value.auction_type);
       if (!Objects.equals(value.auction_config_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 15, value.auction_config_id);
-      if (!Objects.equals(value.drawing_state_text_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 14, value.drawing_state_text_type);
+      if (!Objects.equals(value.drawing_state_text_type, AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN)) AuctionTextType.ADAPTER.encodeWithTag(writer, 14, value.drawing_state_text_type);
       if (!Objects.equals(value.reward_item, null)) ScrollElement.ADAPTER.encodeWithTag(writer, 13, value.reward_item);
       ScrollElement.ADAPTER.asRepeated().encodeWithTag(writer, 12, value.scroll_element_list);
-      if (!Objects.equals(value.auction_text_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 11, value.auction_text_type);
+      if (!Objects.equals(value.auction_text_type, AuctionTextType.AUCTION_TEXT_TYPE_UNKNOWN)) AuctionTextType.ADAPTER.encodeWithTag(writer, 11, value.auction_text_type);
       if (!Objects.equals(value.extend_auction_cfg, null)) ExtendAuctionCfg.ADAPTER.encodeWithTag(writer, 10, value.extend_auction_cfg);
       if (!Objects.equals(value.suffix, "")) ProtoAdapter.STRING.encodeWithTag(writer, 9, value.suffix);
       if (!Objects.equals(value.next_bid_price, null)) PriceItem.ADAPTER.encodeWithTag(writer, 8, value.next_bid_price);
@@ -1004,13 +1016,41 @@ public final class AuctionInfo extends Message<AuctionInfo, AuctionInfo.Builder>
           case 8: builder.next_bid_price(PriceItem.ADAPTER.decode(reader)); break;
           case 9: builder.suffix(ProtoAdapter.STRING.decode(reader)); break;
           case 10: builder.extend_auction_cfg(ExtendAuctionCfg.ADAPTER.decode(reader)); break;
-          case 11: builder.auction_text_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 11: {
+            try {
+              builder.auction_text_type(AuctionTextType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 12: builder.scroll_element_list.add(ScrollElement.ADAPTER.decode(reader)); break;
           case 13: builder.reward_item(ScrollElement.ADAPTER.decode(reader)); break;
-          case 14: builder.drawing_state_text_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 14: {
+            try {
+              builder.drawing_state_text_type(AuctionTextType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 15: builder.auction_config_id(ProtoAdapter.INT64.decode(reader)); break;
-          case 16: builder.auction_type(ProtoAdapter.INT32.decode(reader)); break;
-          case 17: builder.auction_status(ProtoAdapter.INT32.decode(reader)); break;
+          case 16: {
+            try {
+              builder.auction_type(AuctionType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 17: {
+            try {
+              builder.auction_status(AuctionStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 18: builder.is_carousel(ProtoAdapter.BOOL.decode(reader)); break;
           case 19: builder.carousel_cfg(CarouselCfg.ADAPTER.decode(reader)); break;
           case 20: builder.auction_text_type_int(ProtoAdapter.INT32.decode(reader)); break;

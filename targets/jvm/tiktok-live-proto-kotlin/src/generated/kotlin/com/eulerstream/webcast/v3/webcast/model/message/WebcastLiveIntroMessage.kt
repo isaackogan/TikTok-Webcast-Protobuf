@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.AuditStatus
 import com.eulerstream.webcast.v3.webcast.model.base.user.BadgeStruct
 import com.eulerstream.webcast.v3.webcast.model.base.user.User
 import com.eulerstream.webcast.v3.webcast.shared.message.CommonMessageData
@@ -52,12 +53,12 @@ public class WebcastLiveIntroMessage(
   public val id: Long = 0L,
   @field:WireField(
     tag = 3,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.AuditStatus#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "auditStatus",
     schemaIndex = 2,
   )
-  public val audit_status: Int = 0,
+  public val audit_status: AuditStatus = AuditStatus.INTRO_AUDIT_STATUS_INVALID,
   @field:WireField(
     tag = 4,
     adapter = "com.squareup.wire.ProtoAdapter#STRING",
@@ -153,7 +154,7 @@ public class WebcastLiveIntroMessage(
   public fun copy(
     common: CommonMessageData? = this.common,
     id: Long = this.id,
-    audit_status: Int = this.audit_status,
+    audit_status: AuditStatus = this.audit_status,
     content: String = this.content,
     user: User? = this.user,
     intro_mode: Int = this.intro_mode,
@@ -181,8 +182,8 @@ public class WebcastLiveIntroMessage(
         if (value.id != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(2, value.id)
         }
-        if (value.audit_status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(3, value.audit_status)
+        if (value.audit_status != com.eulerstream.webcast.v3.webcast.im.AuditStatus.INTRO_AUDIT_STATUS_INVALID) {
+          size += AuditStatus.ADAPTER.encodedSizeWithTag(3, value.audit_status)
         }
         if (value.content != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(4, value.content)
@@ -207,8 +208,8 @@ public class WebcastLiveIntroMessage(
         if (value.id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.id)
         }
-        if (value.audit_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.audit_status)
+        if (value.audit_status != com.eulerstream.webcast.v3.webcast.im.AuditStatus.INTRO_AUDIT_STATUS_INVALID) {
+          AuditStatus.ADAPTER.encodeWithTag(writer, 3, value.audit_status)
         }
         if (value.content != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 4, value.content)
@@ -241,8 +242,8 @@ public class WebcastLiveIntroMessage(
         if (value.content != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 4, value.content)
         }
-        if (value.audit_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.audit_status)
+        if (value.audit_status != com.eulerstream.webcast.v3.webcast.im.AuditStatus.INTRO_AUDIT_STATUS_INVALID) {
+          AuditStatus.ADAPTER.encodeWithTag(writer, 3, value.audit_status)
         }
         if (value.id != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.id)
@@ -255,7 +256,7 @@ public class WebcastLiveIntroMessage(
       override fun decode(reader: ProtoReader): WebcastLiveIntroMessage {
         var common: CommonMessageData? = null
         var id: Long = 0L
-        var audit_status: Int = 0
+        var audit_status: AuditStatus = AuditStatus.INTRO_AUDIT_STATUS_INVALID
         var content: String = ""
         var user: User? = null
         var intro_mode: Int = 0
@@ -265,7 +266,11 @@ public class WebcastLiveIntroMessage(
           when (tag) {
             1 -> common = CommonMessageData.ADAPTER.decode(reader)
             2 -> id = ProtoAdapter.INT64.decode(reader)
-            3 -> audit_status = ProtoAdapter.INT32.decode(reader)
+            3 -> try {
+              audit_status = AuditStatus.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             4 -> content = ProtoAdapter.STRING.decode(reader)
             5 -> user = User.ADAPTER.decode(reader)
             6 -> intro_mode = ProtoAdapter.INT32.decode(reader)

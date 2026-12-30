@@ -3,6 +3,8 @@
 package com.eulerstream.webcast.v3.webcast.model.message;
 
 import com.eulerstream.webcast.v3.webcast.model.message.common.Text;
+import com.eulerstream.webcast.v3.webcast.shared.MessageDisplayInfo;
+import com.eulerstream.webcast.v3.webcast.shared.OperationInfo;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -101,7 +103,7 @@ public final class PublicAreaMessageCommon extends Message<PublicAreaMessageComm
 
   @WireField(
       tag = 10,
-      adapter = "com.eulerstream.webcast.v3.webcast.model.message.MessageDisplayInfo#ADAPTER",
+      adapter = "com.eulerstream.webcast.v3.webcast.shared.MessageDisplayInfo#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "displayInfo"
   )
@@ -117,7 +119,7 @@ public final class PublicAreaMessageCommon extends Message<PublicAreaMessageComm
 
   @WireField(
       tag = 12,
-      adapter = "com.eulerstream.webcast.v3.webcast.model.message.OperationInfo#ADAPTER",
+      adapter = "com.eulerstream.webcast.v3.webcast.shared.OperationInfo#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "operationInfo"
   )

@@ -7,6 +7,9 @@
 
 package com.eulerstream.webcast.v3.webcast.model.viewer_picks
 
+import com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksDisplayMode
+import com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksScene
+import com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksStatus
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -44,11 +47,11 @@ public class ViewerPicksInfo(
   gift_pick_list: List<GiftPickWithScore> = emptyList(),
   @field:WireField(
     tag = 3,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.ViewerPicksStatus#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 2,
   )
-  public val status: Int = 0,
+  public val status: ViewerPicksStatus = ViewerPicksStatus.VIEWER_PICKS_STATUS_UNKNOWN,
   @field:WireField(
     tag = 4,
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
@@ -115,19 +118,19 @@ public class ViewerPicksInfo(
   public val viewer_picks_id_str: String = "",
   @field:WireField(
     tag = 12,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.ViewerPicksDisplayMode#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "displayMode",
     schemaIndex = 11,
   )
-  public val display_mode: Int = 0,
+  public val display_mode: ViewerPicksDisplayMode = ViewerPicksDisplayMode.HORIZONTAL_FIXED,
   @field:WireField(
     tag = 13,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.ViewerPicksScene#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 12,
   )
-  public val scene: Int = 0,
+  public val scene: ViewerPicksScene = ViewerPicksScene.VIEWER_PICKS_SCENE_UNKNOWN,
   @field:WireField(
     tag = 14,
     adapter = "com.eulerstream.webcast.v3.webcast.model.viewer_picks.ViewerPicksHeaderImage#ADAPTER",
@@ -252,7 +255,7 @@ public class ViewerPicksInfo(
   public fun copy(
     viewer_picks_id: Long = this.viewer_picks_id,
     gift_pick_list: List<GiftPickWithScore> = this.gift_pick_list,
-    status: Int = this.status,
+    status: ViewerPicksStatus = this.status,
     round_duration_sec: Long = this.round_duration_sec,
     start_time_ms: Long = this.start_time_ms,
     end_time_ms: Long = this.end_time_ms,
@@ -261,8 +264,8 @@ public class ViewerPicksInfo(
     enable_auto_restart: Boolean = this.enable_auto_restart,
     started_from_auto_restart: Boolean = this.started_from_auto_restart,
     viewer_picks_id_str: String = this.viewer_picks_id_str,
-    display_mode: Int = this.display_mode,
-    scene: Int = this.scene,
+    display_mode: ViewerPicksDisplayMode = this.display_mode,
+    scene: ViewerPicksScene = this.scene,
     header_image: ViewerPicksHeaderImage? = this.header_image,
     anchor_param: ViewerPickAnchorParam? = this.anchor_param,
     extra: ProfileExtra? = this.extra,
@@ -286,8 +289,8 @@ public class ViewerPicksInfo(
           size += ProtoAdapter.INT64.encodedSizeWithTag(1, value.viewer_picks_id)
         }
         size += GiftPickWithScore.ADAPTER.asRepeated().encodedSizeWithTag(2, value.gift_pick_list)
-        if (value.status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(3, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksStatus.VIEWER_PICKS_STATUS_UNKNOWN) {
+          size += ViewerPicksStatus.ADAPTER.encodedSizeWithTag(3, value.status)
         }
         if (value.round_duration_sec != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(4, value.round_duration_sec)
@@ -313,11 +316,11 @@ public class ViewerPicksInfo(
         if (value.viewer_picks_id_str != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(11, value.viewer_picks_id_str)
         }
-        if (value.display_mode != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(12, value.display_mode)
+        if (value.display_mode != com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksDisplayMode.HORIZONTAL_FIXED) {
+          size += ViewerPicksDisplayMode.ADAPTER.encodedSizeWithTag(12, value.display_mode)
         }
-        if (value.scene != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(13, value.scene)
+        if (value.scene != com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksScene.VIEWER_PICKS_SCENE_UNKNOWN) {
+          size += ViewerPicksScene.ADAPTER.encodedSizeWithTag(13, value.scene)
         }
         if (value.header_image != null) {
           size += ViewerPicksHeaderImage.ADAPTER.encodedSizeWithTag(14, value.header_image)
@@ -339,8 +342,8 @@ public class ViewerPicksInfo(
           ProtoAdapter.INT64.encodeWithTag(writer, 1, value.viewer_picks_id)
         }
         GiftPickWithScore.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.gift_pick_list)
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksStatus.VIEWER_PICKS_STATUS_UNKNOWN) {
+          ViewerPicksStatus.ADAPTER.encodeWithTag(writer, 3, value.status)
         }
         if (value.round_duration_sec != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 4, value.round_duration_sec)
@@ -366,11 +369,11 @@ public class ViewerPicksInfo(
         if (value.viewer_picks_id_str != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 11, value.viewer_picks_id_str)
         }
-        if (value.display_mode != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 12, value.display_mode)
+        if (value.display_mode != com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksDisplayMode.HORIZONTAL_FIXED) {
+          ViewerPicksDisplayMode.ADAPTER.encodeWithTag(writer, 12, value.display_mode)
         }
-        if (value.scene != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 13, value.scene)
+        if (value.scene != com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksScene.VIEWER_PICKS_SCENE_UNKNOWN) {
+          ViewerPicksScene.ADAPTER.encodeWithTag(writer, 13, value.scene)
         }
         if (value.header_image != null) {
           ViewerPicksHeaderImage.ADAPTER.encodeWithTag(writer, 14, value.header_image)
@@ -401,11 +404,11 @@ public class ViewerPicksInfo(
         if (value.header_image != null) {
           ViewerPicksHeaderImage.ADAPTER.encodeWithTag(writer, 14, value.header_image)
         }
-        if (value.scene != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 13, value.scene)
+        if (value.scene != com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksScene.VIEWER_PICKS_SCENE_UNKNOWN) {
+          ViewerPicksScene.ADAPTER.encodeWithTag(writer, 13, value.scene)
         }
-        if (value.display_mode != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 12, value.display_mode)
+        if (value.display_mode != com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksDisplayMode.HORIZONTAL_FIXED) {
+          ViewerPicksDisplayMode.ADAPTER.encodeWithTag(writer, 12, value.display_mode)
         }
         if (value.viewer_picks_id_str != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 11, value.viewer_picks_id_str)
@@ -431,8 +434,8 @@ public class ViewerPicksInfo(
         if (value.round_duration_sec != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 4, value.round_duration_sec)
         }
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 3, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.model.`data`.ViewerPicksStatus.VIEWER_PICKS_STATUS_UNKNOWN) {
+          ViewerPicksStatus.ADAPTER.encodeWithTag(writer, 3, value.status)
         }
         GiftPickWithScore.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.gift_pick_list)
         if (value.viewer_picks_id != 0L) {
@@ -443,7 +446,7 @@ public class ViewerPicksInfo(
       override fun decode(reader: ProtoReader): ViewerPicksInfo {
         var viewer_picks_id: Long = 0L
         val gift_pick_list = mutableListOf<GiftPickWithScore>()
-        var status: Int = 0
+        var status: ViewerPicksStatus = ViewerPicksStatus.VIEWER_PICKS_STATUS_UNKNOWN
         var round_duration_sec: Long = 0L
         var start_time_ms: Long = 0L
         var end_time_ms: Long = 0L
@@ -452,8 +455,8 @@ public class ViewerPicksInfo(
         var enable_auto_restart: Boolean = false
         var started_from_auto_restart: Boolean = false
         var viewer_picks_id_str: String = ""
-        var display_mode: Int = 0
-        var scene: Int = 0
+        var display_mode: ViewerPicksDisplayMode = ViewerPicksDisplayMode.HORIZONTAL_FIXED
+        var scene: ViewerPicksScene = ViewerPicksScene.VIEWER_PICKS_SCENE_UNKNOWN
         var header_image: ViewerPicksHeaderImage? = null
         var anchor_param: ViewerPickAnchorParam? = null
         var extra: ProfileExtra? = null
@@ -462,7 +465,11 @@ public class ViewerPicksInfo(
           when (tag) {
             1 -> viewer_picks_id = ProtoAdapter.INT64.decode(reader)
             2 -> gift_pick_list.add(GiftPickWithScore.ADAPTER.decode(reader))
-            3 -> status = ProtoAdapter.INT32.decode(reader)
+            3 -> try {
+              status = ViewerPicksStatus.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             4 -> round_duration_sec = ProtoAdapter.INT64.decode(reader)
             5 -> start_time_ms = ProtoAdapter.INT64.decode(reader)
             6 -> end_time_ms = ProtoAdapter.INT64.decode(reader)
@@ -471,8 +478,16 @@ public class ViewerPicksInfo(
             9 -> enable_auto_restart = ProtoAdapter.BOOL.decode(reader)
             10 -> started_from_auto_restart = ProtoAdapter.BOOL.decode(reader)
             11 -> viewer_picks_id_str = ProtoAdapter.STRING.decode(reader)
-            12 -> display_mode = ProtoAdapter.INT32.decode(reader)
-            13 -> scene = ProtoAdapter.INT32.decode(reader)
+            12 -> try {
+              display_mode = ViewerPicksDisplayMode.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
+            13 -> try {
+              scene = ViewerPicksScene.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             14 -> header_image = ViewerPicksHeaderImage.ADAPTER.decode(reader)
             15 -> anchor_param = ViewerPickAnchorParam.ADAPTER.decode(reader)
             16 -> extra = ProfileExtra.ADAPTER.decode(reader)

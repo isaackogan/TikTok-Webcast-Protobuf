@@ -2,6 +2,7 @@
 // Source: webcast.model.message.GoalData in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.GoalData_Status;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -29,10 +29,10 @@ public final class GoalData extends Message<GoalData, GoalData.Builder> {
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.GoalData_Status#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int status;
+  public final GoalData_Status status;
 
   @WireField(
       tag = 2,
@@ -42,12 +42,16 @@ public final class GoalData extends Message<GoalData, GoalData.Builder> {
   )
   public final Map<Long, Progress> goal_progress;
 
-  public GoalData(int status, Map<Long, Progress> goal_progress) {
+  public GoalData(GoalData_Status status, Map<Long, Progress> goal_progress) {
     this(status, goal_progress, ByteString.EMPTY);
   }
 
-  public GoalData(int status, Map<Long, Progress> goal_progress, ByteString unknownFields) {
+  public GoalData(GoalData_Status status, Map<Long, Progress> goal_progress,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (status == null) {
+      throw new IllegalArgumentException("status == null");
+    }
     this.status = status;
     this.goal_progress = Internal.immutableCopyOf("goal_progress", goal_progress);
   }
@@ -76,7 +80,7 @@ public final class GoalData extends Message<GoalData, GoalData.Builder> {
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(status);
+      result = result * 37 + (status != null ? status.hashCode() : 0);
       result = result * 37 + goal_progress.hashCode();
       super.hashCode = result;
     }
@@ -86,22 +90,22 @@ public final class GoalData extends Message<GoalData, GoalData.Builder> {
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", status=").append(status);
+    if (status != null) builder.append(", status=").append(status);
     if (!goal_progress.isEmpty()) builder.append(", goal_progress=").append(goal_progress);
     return builder.replace(0, 2, "GoalData{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<GoalData, Builder> {
-    public int status;
+    public GoalData_Status status;
 
     public Map<Long, Progress> goal_progress;
 
     public Builder() {
-      status = 0;
+      status = GoalData_Status.GOAL_DATA_STATUS_UNKNOWN;
       goal_progress = Internal.newMutableMap();
     }
 
-    public Builder status(int status) {
+    public Builder status(GoalData_Status status) {
       this.status = status;
       return this;
     }
@@ -128,8 +132,8 @@ public final class GoalData extends Message<GoalData, GoalData.Builder> {
     @Override
     public int encodedSize(GoalData value) {
       int result = 0;
-      if (!Objects.equals(value.status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.status);
+      if (!Objects.equals(value.status, GoalData_Status.GOAL_DATA_STATUS_UNKNOWN)) {
+        result += GoalData_Status.ADAPTER.encodedSizeWithTag(1, value.status);
       }
       result += goal_progressAdapter().encodedSizeWithTag(2, value.goal_progress);
       result += value.unknownFields().size();
@@ -138,7 +142,7 @@ public final class GoalData extends Message<GoalData, GoalData.Builder> {
 
     @Override
     public void encode(ProtoWriter writer, GoalData value) throws IOException {
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status);
+      if (!Objects.equals(value.status, GoalData_Status.GOAL_DATA_STATUS_UNKNOWN)) GoalData_Status.ADAPTER.encodeWithTag(writer, 1, value.status);
       goal_progressAdapter().encodeWithTag(writer, 2, value.goal_progress);
       writer.writeBytes(value.unknownFields());
     }
@@ -147,7 +151,7 @@ public final class GoalData extends Message<GoalData, GoalData.Builder> {
     public void encode(ReverseProtoWriter writer, GoalData value) throws IOException {
       writer.writeBytes(value.unknownFields());
       goal_progressAdapter().encodeWithTag(writer, 2, value.goal_progress);
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status);
+      if (!Objects.equals(value.status, GoalData_Status.GOAL_DATA_STATUS_UNKNOWN)) GoalData_Status.ADAPTER.encodeWithTag(writer, 1, value.status);
     }
 
     @Override
@@ -156,7 +160,14 @@ public final class GoalData extends Message<GoalData, GoalData.Builder> {
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.status(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.status(GoalData_Status.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.goal_progress.putAll(goal_progressAdapter().decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

@@ -15,6 +15,8 @@ import com.eulerstream.webcast.v3.webcast.model.UserAttr;
 import com.eulerstream.webcast.v3.webcast.model.UserHonor;
 import com.eulerstream.webcast.v3.webcast.model.base.ImageModel;
 import com.eulerstream.webcast.v3.webcast.model.data.LinkmicStatus;
+import com.eulerstream.webcast.v3.webcast.shared.FollowInfo;
+import com.eulerstream.webcast.v3.webcast.shared.OwnRoom;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -198,7 +200,7 @@ public final class User extends Message<User, User.Builder> {
 
   @WireField(
       tag = 22,
-      adapter = "com.eulerstream.webcast.v3.webcast.model.base.user.FollowInfo#ADAPTER",
+      adapter = "com.eulerstream.webcast.v3.webcast.shared.FollowInfo#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "followInfo"
   )
@@ -284,7 +286,7 @@ public final class User extends Message<User, User.Builder> {
 
   @WireField(
       tag = 33,
-      adapter = "com.eulerstream.webcast.v3.webcast.model.base.user.OwnRoom#ADAPTER",
+      adapter = "com.eulerstream.webcast.v3.webcast.shared.OwnRoom#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "ownRoom"
   )

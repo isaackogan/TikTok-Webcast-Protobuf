@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.BillboardVersion
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -67,12 +68,12 @@ public class CampaignBannerDisplay(
   public val born_time_ms: String = "",
   @field:WireField(
     tag = 5,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.BillboardVersion#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "billboardVersion",
     schemaIndex = 4,
   )
-  public val billboard_version: Int = 0,
+  public val billboard_version: BillboardVersion = BillboardVersion.BILLBOARD_DEFAULT_VERSION,
   da_info: Map<String, String> = emptyMap(),
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<CampaignBannerDisplay, Nothing>(ADAPTER, unknownFields) {
@@ -135,7 +136,7 @@ public class CampaignBannerDisplay(
     campaign_banner_is_display: Boolean = this.campaign_banner_is_display,
     source_from: Int = this.source_from,
     born_time_ms: String = this.born_time_ms,
-    billboard_version: Int = this.billboard_version,
+    billboard_version: BillboardVersion = this.billboard_version,
     da_info: Map<String, String> = this.da_info,
     unknownFields: ByteString = this.unknownFields,
   ): CampaignBannerDisplay = CampaignBannerDisplay(image_url, campaign_banner_is_display, source_from, born_time_ms, billboard_version, da_info, unknownFields)
@@ -168,8 +169,8 @@ public class CampaignBannerDisplay(
         if (value.born_time_ms != "") {
           size += ProtoAdapter.STRING.encodedSizeWithTag(4, value.born_time_ms)
         }
-        if (value.billboard_version != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(5, value.billboard_version)
+        if (value.billboard_version != com.eulerstream.webcast.v3.webcast.im.BillboardVersion.BILLBOARD_DEFAULT_VERSION) {
+          size += BillboardVersion.ADAPTER.encodedSizeWithTag(5, value.billboard_version)
         }
         size += da_infoAdapter.encodedSizeWithTag(6, value.da_info)
         return size
@@ -188,8 +189,8 @@ public class CampaignBannerDisplay(
         if (value.born_time_ms != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 4, value.born_time_ms)
         }
-        if (value.billboard_version != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 5, value.billboard_version)
+        if (value.billboard_version != com.eulerstream.webcast.v3.webcast.im.BillboardVersion.BILLBOARD_DEFAULT_VERSION) {
+          BillboardVersion.ADAPTER.encodeWithTag(writer, 5, value.billboard_version)
         }
         da_infoAdapter.encodeWithTag(writer, 6, value.da_info)
         writer.writeBytes(value.unknownFields)
@@ -198,8 +199,8 @@ public class CampaignBannerDisplay(
       override fun encode(writer: ReverseProtoWriter, `value`: CampaignBannerDisplay) {
         writer.writeBytes(value.unknownFields)
         da_infoAdapter.encodeWithTag(writer, 6, value.da_info)
-        if (value.billboard_version != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 5, value.billboard_version)
+        if (value.billboard_version != com.eulerstream.webcast.v3.webcast.im.BillboardVersion.BILLBOARD_DEFAULT_VERSION) {
+          BillboardVersion.ADAPTER.encodeWithTag(writer, 5, value.billboard_version)
         }
         if (value.born_time_ms != "") {
           ProtoAdapter.STRING.encodeWithTag(writer, 4, value.born_time_ms)
@@ -220,7 +221,7 @@ public class CampaignBannerDisplay(
         var campaign_banner_is_display: Boolean = false
         var source_from: Int = 0
         var born_time_ms: String = ""
-        var billboard_version: Int = 0
+        var billboard_version: BillboardVersion = BillboardVersion.BILLBOARD_DEFAULT_VERSION
         val da_info = mutableMapOf<String, String>()
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
@@ -228,7 +229,11 @@ public class CampaignBannerDisplay(
             2 -> campaign_banner_is_display = ProtoAdapter.BOOL.decode(reader)
             3 -> source_from = ProtoAdapter.INT32.decode(reader)
             4 -> born_time_ms = ProtoAdapter.STRING.decode(reader)
-            5 -> billboard_version = ProtoAdapter.INT32.decode(reader)
+            5 -> try {
+              billboard_version = BillboardVersion.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             6 -> da_info.putAll(da_infoAdapter.decode(reader))
             else -> reader.readUnknownField(tag)
           }

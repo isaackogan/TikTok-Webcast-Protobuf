@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.GoalData_Status
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -35,11 +36,11 @@ import okio.ByteString
 public class GoalData(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.GoalData_Status#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 0,
   )
-  public val status: Int = 0,
+  public val status: GoalData_Status = GoalData_Status.GOAL_DATA_STATUS_UNKNOWN,
   goal_progress: Map<Long, Progress> = emptyMap(),
   unknownFields: ByteString = ByteString.EMPTY,
 ) : Message<GoalData, Nothing>(ADAPTER, unknownFields) {
@@ -86,7 +87,7 @@ public class GoalData(
   }
 
   public fun copy(
-    status: Int = this.status,
+    status: GoalData_Status = this.status,
     goal_progress: Map<Long, Progress> = this.goal_progress,
     unknownFields: ByteString = this.unknownFields,
   ): GoalData = GoalData(status, goal_progress, unknownFields)
@@ -106,16 +107,16 @@ public class GoalData(
 
       override fun encodedSize(`value`: GoalData): Int {
         var size = value.unknownFields.size
-        if (value.status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.im.GoalData_Status.GOAL_DATA_STATUS_UNKNOWN) {
+          size += GoalData_Status.ADAPTER.encodedSizeWithTag(1, value.status)
         }
         size += goal_progressAdapter.encodedSizeWithTag(2, value.goal_progress)
         return size
       }
 
       override fun encode(writer: ProtoWriter, `value`: GoalData) {
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.im.GoalData_Status.GOAL_DATA_STATUS_UNKNOWN) {
+          GoalData_Status.ADAPTER.encodeWithTag(writer, 1, value.status)
         }
         goal_progressAdapter.encodeWithTag(writer, 2, value.goal_progress)
         writer.writeBytes(value.unknownFields)
@@ -124,17 +125,21 @@ public class GoalData(
       override fun encode(writer: ReverseProtoWriter, `value`: GoalData) {
         writer.writeBytes(value.unknownFields)
         goal_progressAdapter.encodeWithTag(writer, 2, value.goal_progress)
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.im.GoalData_Status.GOAL_DATA_STATUS_UNKNOWN) {
+          GoalData_Status.ADAPTER.encodeWithTag(writer, 1, value.status)
         }
       }
 
       override fun decode(reader: ProtoReader): GoalData {
-        var status: Int = 0
+        var status: GoalData_Status = GoalData_Status.GOAL_DATA_STATUS_UNKNOWN
         val goal_progress = mutableMapOf<Long, Progress>()
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> status = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              status = GoalData_Status.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> goal_progress.putAll(goal_progressAdapter.decode(reader))
             else -> reader.readUnknownField(tag)
           }

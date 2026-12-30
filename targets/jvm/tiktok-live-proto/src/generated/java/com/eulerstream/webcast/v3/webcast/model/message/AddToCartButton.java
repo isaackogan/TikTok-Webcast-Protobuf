@@ -2,6 +2,7 @@
 // Source: webcast.model.message.AddToCartButton in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.AddToCartButtonStatus;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +13,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,10 +27,10 @@ public final class AddToCartButton extends Message<AddToCartButton, AddToCartBut
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.AddToCartButtonStatus#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int status;
+  public final AddToCartButtonStatus status;
 
   @WireField(
       tag = 2,
@@ -40,12 +40,16 @@ public final class AddToCartButton extends Message<AddToCartButton, AddToCartBut
   )
   public final String click_hint_starling;
 
-  public AddToCartButton(int status, String click_hint_starling) {
+  public AddToCartButton(AddToCartButtonStatus status, String click_hint_starling) {
     this(status, click_hint_starling, ByteString.EMPTY);
   }
 
-  public AddToCartButton(int status, String click_hint_starling, ByteString unknownFields) {
+  public AddToCartButton(AddToCartButtonStatus status, String click_hint_starling,
+      ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (status == null) {
+      throw new IllegalArgumentException("status == null");
+    }
     this.status = status;
     if (click_hint_starling == null) {
       throw new IllegalArgumentException("click_hint_starling == null");
@@ -77,7 +81,7 @@ public final class AddToCartButton extends Message<AddToCartButton, AddToCartBut
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(status);
+      result = result * 37 + (status != null ? status.hashCode() : 0);
       result = result * 37 + (click_hint_starling != null ? click_hint_starling.hashCode() : 0);
       super.hashCode = result;
     }
@@ -87,22 +91,22 @@ public final class AddToCartButton extends Message<AddToCartButton, AddToCartBut
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", status=").append(status);
+    if (status != null) builder.append(", status=").append(status);
     if (click_hint_starling != null) builder.append(", click_hint_starling=").append(Internal.sanitize(click_hint_starling));
     return builder.replace(0, 2, "AddToCartButton{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<AddToCartButton, Builder> {
-    public int status;
+    public AddToCartButtonStatus status;
 
     public String click_hint_starling;
 
     public Builder() {
-      status = 0;
+      status = AddToCartButtonStatus.UN_KNOW_TYPE;
       click_hint_starling = "";
     }
 
-    public Builder status(int status) {
+    public Builder status(AddToCartButtonStatus status) {
       this.status = status;
       return this;
     }
@@ -126,8 +130,8 @@ public final class AddToCartButton extends Message<AddToCartButton, AddToCartBut
     @Override
     public int encodedSize(AddToCartButton value) {
       int result = 0;
-      if (!Objects.equals(value.status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.status);
+      if (!Objects.equals(value.status, AddToCartButtonStatus.UN_KNOW_TYPE)) {
+        result += AddToCartButtonStatus.ADAPTER.encodedSizeWithTag(1, value.status);
       }
       if (!Objects.equals(value.click_hint_starling, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(2, value.click_hint_starling);
@@ -138,7 +142,7 @@ public final class AddToCartButton extends Message<AddToCartButton, AddToCartBut
 
     @Override
     public void encode(ProtoWriter writer, AddToCartButton value) throws IOException {
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status);
+      if (!Objects.equals(value.status, AddToCartButtonStatus.UN_KNOW_TYPE)) AddToCartButtonStatus.ADAPTER.encodeWithTag(writer, 1, value.status);
       if (!Objects.equals(value.click_hint_starling, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.click_hint_starling);
       writer.writeBytes(value.unknownFields());
     }
@@ -147,7 +151,7 @@ public final class AddToCartButton extends Message<AddToCartButton, AddToCartBut
     public void encode(ReverseProtoWriter writer, AddToCartButton value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.click_hint_starling, "")) ProtoAdapter.STRING.encodeWithTag(writer, 2, value.click_hint_starling);
-      if (!Objects.equals(value.status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status);
+      if (!Objects.equals(value.status, AddToCartButtonStatus.UN_KNOW_TYPE)) AddToCartButtonStatus.ADAPTER.encodeWithTag(writer, 1, value.status);
     }
 
     @Override
@@ -156,7 +160,14 @@ public final class AddToCartButton extends Message<AddToCartButton, AddToCartBut
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.status(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.status(AddToCartButtonStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.click_hint_starling(ProtoAdapter.STRING.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

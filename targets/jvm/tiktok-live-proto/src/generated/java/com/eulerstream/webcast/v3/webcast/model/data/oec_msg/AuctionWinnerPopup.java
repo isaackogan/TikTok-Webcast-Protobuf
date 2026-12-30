@@ -83,11 +83,11 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
 
   @WireField(
       tag = 8,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.PopupPageStyle#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "popupPageStyle"
   )
-  public final int popup_page_style;
+  public final PopupPageStyle popup_page_style;
 
   @WireField(
       tag = 9,
@@ -99,13 +99,13 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
 
   public AuctionWinnerPopup(String auction_id, String winner_user_id, String product_id,
       int notify_type, String payment_expire_timestamp, ImageModel product_img, String schema,
-      int popup_page_style, String lynx_popup_info) {
+      PopupPageStyle popup_page_style, String lynx_popup_info) {
     this(auction_id, winner_user_id, product_id, notify_type, payment_expire_timestamp, product_img, schema, popup_page_style, lynx_popup_info, ByteString.EMPTY);
   }
 
   public AuctionWinnerPopup(String auction_id, String winner_user_id, String product_id,
       int notify_type, String payment_expire_timestamp, ImageModel product_img, String schema,
-      int popup_page_style, String lynx_popup_info, ByteString unknownFields) {
+      PopupPageStyle popup_page_style, String lynx_popup_info, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     if (auction_id == null) {
       throw new IllegalArgumentException("auction_id == null");
@@ -129,6 +129,9 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
       throw new IllegalArgumentException("schema == null");
     }
     this.schema = schema;
+    if (popup_page_style == null) {
+      throw new IllegalArgumentException("popup_page_style == null");
+    }
     this.popup_page_style = popup_page_style;
     if (lynx_popup_info == null) {
       throw new IllegalArgumentException("lynx_popup_info == null");
@@ -181,7 +184,7 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
       result = result * 37 + (payment_expire_timestamp != null ? payment_expire_timestamp.hashCode() : 0);
       result = result * 37 + (product_img != null ? product_img.hashCode() : 0);
       result = result * 37 + (schema != null ? schema.hashCode() : 0);
-      result = result * 37 + Integer.hashCode(popup_page_style);
+      result = result * 37 + (popup_page_style != null ? popup_page_style.hashCode() : 0);
       result = result * 37 + (lynx_popup_info != null ? lynx_popup_info.hashCode() : 0);
       super.hashCode = result;
     }
@@ -198,7 +201,7 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
     if (payment_expire_timestamp != null) builder.append(", payment_expire_timestamp=").append(Internal.sanitize(payment_expire_timestamp));
     if (product_img != null) builder.append(", product_img=").append(product_img);
     if (schema != null) builder.append(", schema=").append(Internal.sanitize(schema));
-    builder.append(", popup_page_style=").append(popup_page_style);
+    if (popup_page_style != null) builder.append(", popup_page_style=").append(popup_page_style);
     if (lynx_popup_info != null) builder.append(", lynx_popup_info=").append(Internal.sanitize(lynx_popup_info));
     return builder.replace(0, 2, "AuctionWinnerPopup{").append('}').toString();
   }
@@ -218,7 +221,7 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
 
     public String schema;
 
-    public int popup_page_style;
+    public PopupPageStyle popup_page_style;
 
     public String lynx_popup_info;
 
@@ -229,7 +232,7 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
       notify_type = 0;
       payment_expire_timestamp = "";
       schema = "";
-      popup_page_style = 0;
+      popup_page_style = PopupPageStyle.STYLE_UNKNOWN;
       lynx_popup_info = "";
     }
 
@@ -268,7 +271,7 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
       return this;
     }
 
-    public Builder popup_page_style(int popup_page_style) {
+    public Builder popup_page_style(PopupPageStyle popup_page_style) {
       this.popup_page_style = popup_page_style;
       return this;
     }
@@ -313,8 +316,8 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
       if (!Objects.equals(value.schema, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(7, value.schema);
       }
-      if (!Objects.equals(value.popup_page_style, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(8, value.popup_page_style);
+      if (!Objects.equals(value.popup_page_style, PopupPageStyle.STYLE_UNKNOWN)) {
+        result += PopupPageStyle.ADAPTER.encodedSizeWithTag(8, value.popup_page_style);
       }
       if (!Objects.equals(value.lynx_popup_info, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(9, value.lynx_popup_info);
@@ -332,7 +335,7 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
       if (!Objects.equals(value.payment_expire_timestamp, "")) ProtoAdapter.STRING.encodeWithTag(writer, 5, value.payment_expire_timestamp);
       if (!Objects.equals(value.product_img, null)) ImageModel.ADAPTER.encodeWithTag(writer, 6, value.product_img);
       if (!Objects.equals(value.schema, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.schema);
-      if (!Objects.equals(value.popup_page_style, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 8, value.popup_page_style);
+      if (!Objects.equals(value.popup_page_style, PopupPageStyle.STYLE_UNKNOWN)) PopupPageStyle.ADAPTER.encodeWithTag(writer, 8, value.popup_page_style);
       if (!Objects.equals(value.lynx_popup_info, "")) ProtoAdapter.STRING.encodeWithTag(writer, 9, value.lynx_popup_info);
       writer.writeBytes(value.unknownFields());
     }
@@ -341,7 +344,7 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
     public void encode(ReverseProtoWriter writer, AuctionWinnerPopup value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.lynx_popup_info, "")) ProtoAdapter.STRING.encodeWithTag(writer, 9, value.lynx_popup_info);
-      if (!Objects.equals(value.popup_page_style, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 8, value.popup_page_style);
+      if (!Objects.equals(value.popup_page_style, PopupPageStyle.STYLE_UNKNOWN)) PopupPageStyle.ADAPTER.encodeWithTag(writer, 8, value.popup_page_style);
       if (!Objects.equals(value.schema, "")) ProtoAdapter.STRING.encodeWithTag(writer, 7, value.schema);
       if (!Objects.equals(value.product_img, null)) ImageModel.ADAPTER.encodeWithTag(writer, 6, value.product_img);
       if (!Objects.equals(value.payment_expire_timestamp, "")) ProtoAdapter.STRING.encodeWithTag(writer, 5, value.payment_expire_timestamp);
@@ -364,7 +367,14 @@ public final class AuctionWinnerPopup extends Message<AuctionWinnerPopup, Auctio
           case 5: builder.payment_expire_timestamp(ProtoAdapter.STRING.decode(reader)); break;
           case 6: builder.product_img(ImageModel.ADAPTER.decode(reader)); break;
           case 7: builder.schema(ProtoAdapter.STRING.decode(reader)); break;
-          case 8: builder.popup_page_style(ProtoAdapter.INT32.decode(reader)); break;
+          case 8: {
+            try {
+              builder.popup_page_style(PopupPageStyle.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 9: builder.lynx_popup_info(ProtoAdapter.STRING.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

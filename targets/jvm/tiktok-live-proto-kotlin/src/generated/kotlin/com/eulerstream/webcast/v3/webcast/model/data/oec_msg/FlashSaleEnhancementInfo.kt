@@ -35,12 +35,13 @@ import okio.ByteString
 public class FlashSaleEnhancementInfo(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.FlashSaleActivityStockShowStatus#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "stockShowStatus",
     schemaIndex = 0,
   )
-  public val stock_show_status: Int = 0,
+  public val stock_show_status:
+      FlashSaleActivityStockShowStatus = FlashSaleActivityStockShowStatus.DEFAULT,
   buyer_infos: List<UserInfo> = emptyList(),
   @field:WireField(
     tag = 3,
@@ -98,7 +99,7 @@ public class FlashSaleEnhancementInfo(
   }
 
   public fun copy(
-    stock_show_status: Int = this.stock_show_status,
+    stock_show_status: FlashSaleActivityStockShowStatus = this.stock_show_status,
     buyer_infos: List<UserInfo> = this.buyer_infos,
     enhancement_text_info: EnhancementTextInfo? = this.enhancement_text_info,
     unknownFields: ByteString = this.unknownFields,
@@ -117,8 +118,8 @@ public class FlashSaleEnhancementInfo(
     ) {
       override fun encodedSize(`value`: FlashSaleEnhancementInfo): Int {
         var size = value.unknownFields.size
-        if (value.stock_show_status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.stock_show_status)
+        if (value.stock_show_status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.FlashSaleActivityStockShowStatus.DEFAULT) {
+          size += FlashSaleActivityStockShowStatus.ADAPTER.encodedSizeWithTag(1, value.stock_show_status)
         }
         size += UserInfo.ADAPTER.asRepeated().encodedSizeWithTag(2, value.buyer_infos)
         if (value.enhancement_text_info != null) {
@@ -128,8 +129,8 @@ public class FlashSaleEnhancementInfo(
       }
 
       override fun encode(writer: ProtoWriter, `value`: FlashSaleEnhancementInfo) {
-        if (value.stock_show_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.stock_show_status)
+        if (value.stock_show_status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.FlashSaleActivityStockShowStatus.DEFAULT) {
+          FlashSaleActivityStockShowStatus.ADAPTER.encodeWithTag(writer, 1, value.stock_show_status)
         }
         UserInfo.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.buyer_infos)
         if (value.enhancement_text_info != null) {
@@ -144,18 +145,22 @@ public class FlashSaleEnhancementInfo(
           EnhancementTextInfo.ADAPTER.encodeWithTag(writer, 3, value.enhancement_text_info)
         }
         UserInfo.ADAPTER.asRepeated().encodeWithTag(writer, 2, value.buyer_infos)
-        if (value.stock_show_status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.stock_show_status)
+        if (value.stock_show_status != com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.FlashSaleActivityStockShowStatus.DEFAULT) {
+          FlashSaleActivityStockShowStatus.ADAPTER.encodeWithTag(writer, 1, value.stock_show_status)
         }
       }
 
       override fun decode(reader: ProtoReader): FlashSaleEnhancementInfo {
-        var stock_show_status: Int = 0
+        var stock_show_status: FlashSaleActivityStockShowStatus = FlashSaleActivityStockShowStatus.DEFAULT
         val buyer_infos = mutableListOf<UserInfo>()
         var enhancement_text_info: EnhancementTextInfo? = null
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> stock_show_status = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              stock_show_status = FlashSaleActivityStockShowStatus.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> buyer_infos.add(UserInfo.ADAPTER.decode(reader))
             3 -> enhancement_text_info = EnhancementTextInfo.ADAPTER.decode(reader)
             else -> reader.readUnknownField(tag)

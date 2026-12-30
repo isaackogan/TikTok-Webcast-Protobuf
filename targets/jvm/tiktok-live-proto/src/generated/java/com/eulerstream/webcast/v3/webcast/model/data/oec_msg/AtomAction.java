@@ -12,7 +12,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -27,10 +26,10 @@ public final class AtomAction extends Message<AtomAction, AtomAction.Builder> {
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.model.data.oec_msg.AtomActionType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY
   )
-  public final int type;
+  public final AtomActionType type;
 
   @WireField(
       tag = 2,
@@ -40,12 +39,15 @@ public final class AtomAction extends Message<AtomAction, AtomAction.Builder> {
   )
   public final ReqItem request_item;
 
-  public AtomAction(int type, ReqItem request_item) {
+  public AtomAction(AtomActionType type, ReqItem request_item) {
     this(type, request_item, ByteString.EMPTY);
   }
 
-  public AtomAction(int type, ReqItem request_item, ByteString unknownFields) {
+  public AtomAction(AtomActionType type, ReqItem request_item, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (type == null) {
+      throw new IllegalArgumentException("type == null");
+    }
     this.type = type;
     this.request_item = request_item;
   }
@@ -74,7 +76,7 @@ public final class AtomAction extends Message<AtomAction, AtomAction.Builder> {
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(type);
+      result = result * 37 + (type != null ? type.hashCode() : 0);
       result = result * 37 + (request_item != null ? request_item.hashCode() : 0);
       super.hashCode = result;
     }
@@ -84,21 +86,21 @@ public final class AtomAction extends Message<AtomAction, AtomAction.Builder> {
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", type=").append(type);
+    if (type != null) builder.append(", type=").append(type);
     if (request_item != null) builder.append(", request_item=").append(request_item);
     return builder.replace(0, 2, "AtomAction{").append('}').toString();
   }
 
   public static final class Builder extends Message.Builder<AtomAction, Builder> {
-    public int type;
+    public AtomActionType type;
 
     public ReqItem request_item;
 
     public Builder() {
-      type = 0;
+      type = AtomActionType.UNKNOWN;
     }
 
-    public Builder type(int type) {
+    public Builder type(AtomActionType type) {
       this.type = type;
       return this;
     }
@@ -122,8 +124,8 @@ public final class AtomAction extends Message<AtomAction, AtomAction.Builder> {
     @Override
     public int encodedSize(AtomAction value) {
       int result = 0;
-      if (!Objects.equals(value.type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.type);
+      if (!Objects.equals(value.type, AtomActionType.UNKNOWN)) {
+        result += AtomActionType.ADAPTER.encodedSizeWithTag(1, value.type);
       }
       if (!Objects.equals(value.request_item, null)) {
         result += ReqItem.ADAPTER.encodedSizeWithTag(2, value.request_item);
@@ -134,7 +136,7 @@ public final class AtomAction extends Message<AtomAction, AtomAction.Builder> {
 
     @Override
     public void encode(ProtoWriter writer, AtomAction value) throws IOException {
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type);
+      if (!Objects.equals(value.type, AtomActionType.UNKNOWN)) AtomActionType.ADAPTER.encodeWithTag(writer, 1, value.type);
       if (!Objects.equals(value.request_item, null)) ReqItem.ADAPTER.encodeWithTag(writer, 2, value.request_item);
       writer.writeBytes(value.unknownFields());
     }
@@ -143,7 +145,7 @@ public final class AtomAction extends Message<AtomAction, AtomAction.Builder> {
     public void encode(ReverseProtoWriter writer, AtomAction value) throws IOException {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.request_item, null)) ReqItem.ADAPTER.encodeWithTag(writer, 2, value.request_item);
-      if (!Objects.equals(value.type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.type);
+      if (!Objects.equals(value.type, AtomActionType.UNKNOWN)) AtomActionType.ADAPTER.encodeWithTag(writer, 1, value.type);
     }
 
     @Override
@@ -152,7 +154,14 @@ public final class AtomAction extends Message<AtomAction, AtomAction.Builder> {
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.type(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.type(AtomActionType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.request_item(ReqItem.ADAPTER.decode(reader)); break;
           default: {
             reader.readUnknownField(tag);

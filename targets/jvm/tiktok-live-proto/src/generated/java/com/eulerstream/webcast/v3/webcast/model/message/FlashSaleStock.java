@@ -2,6 +2,7 @@
 // Source: webcast.model.message.FlashSaleStock in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleActivityStockStatus;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -27,11 +28,11 @@ public final class FlashSaleStock extends Message<FlashSaleStock, FlashSaleStock
 
   @WireField(
       tag = 1,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleActivityStockStatus#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "activityStockStatus"
   )
-  public final int activity_stock_status;
+  public final LiveFlashSaleActivityStockStatus activity_stock_status;
 
   @WireField(
       tag = 2,
@@ -57,14 +58,17 @@ public final class FlashSaleStock extends Message<FlashSaleStock, FlashSaleStock
   )
   public final int total_stock;
 
-  public FlashSaleStock(int activity_stock_status, int activity_stock, String activity_stock_text,
-      int total_stock) {
+  public FlashSaleStock(LiveFlashSaleActivityStockStatus activity_stock_status, int activity_stock,
+      String activity_stock_text, int total_stock) {
     this(activity_stock_status, activity_stock, activity_stock_text, total_stock, ByteString.EMPTY);
   }
 
-  public FlashSaleStock(int activity_stock_status, int activity_stock, String activity_stock_text,
-      int total_stock, ByteString unknownFields) {
+  public FlashSaleStock(LiveFlashSaleActivityStockStatus activity_stock_status, int activity_stock,
+      String activity_stock_text, int total_stock, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
+    if (activity_stock_status == null) {
+      throw new IllegalArgumentException("activity_stock_status == null");
+    }
     this.activity_stock_status = activity_stock_status;
     this.activity_stock = activity_stock;
     if (activity_stock_text == null) {
@@ -102,7 +106,7 @@ public final class FlashSaleStock extends Message<FlashSaleStock, FlashSaleStock
     int result = super.hashCode;
     if (result == 0) {
       result = unknownFields().hashCode();
-      result = result * 37 + Integer.hashCode(activity_stock_status);
+      result = result * 37 + (activity_stock_status != null ? activity_stock_status.hashCode() : 0);
       result = result * 37 + Integer.hashCode(activity_stock);
       result = result * 37 + (activity_stock_text != null ? activity_stock_text.hashCode() : 0);
       result = result * 37 + Integer.hashCode(total_stock);
@@ -114,7 +118,7 @@ public final class FlashSaleStock extends Message<FlashSaleStock, FlashSaleStock
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
-    builder.append(", activity_stock_status=").append(activity_stock_status);
+    if (activity_stock_status != null) builder.append(", activity_stock_status=").append(activity_stock_status);
     builder.append(", activity_stock=").append(activity_stock);
     if (activity_stock_text != null) builder.append(", activity_stock_text=").append(Internal.sanitize(activity_stock_text));
     builder.append(", total_stock=").append(total_stock);
@@ -122,7 +126,7 @@ public final class FlashSaleStock extends Message<FlashSaleStock, FlashSaleStock
   }
 
   public static final class Builder extends Message.Builder<FlashSaleStock, Builder> {
-    public int activity_stock_status;
+    public LiveFlashSaleActivityStockStatus activity_stock_status;
 
     public int activity_stock;
 
@@ -131,13 +135,13 @@ public final class FlashSaleStock extends Message<FlashSaleStock, FlashSaleStock
     public int total_stock;
 
     public Builder() {
-      activity_stock_status = 0;
+      activity_stock_status = LiveFlashSaleActivityStockStatus.LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_UNKNOWN;
       activity_stock = 0;
       activity_stock_text = "";
       total_stock = 0;
     }
 
-    public Builder activity_stock_status(int activity_stock_status) {
+    public Builder activity_stock_status(LiveFlashSaleActivityStockStatus activity_stock_status) {
       this.activity_stock_status = activity_stock_status;
       return this;
     }
@@ -171,8 +175,8 @@ public final class FlashSaleStock extends Message<FlashSaleStock, FlashSaleStock
     @Override
     public int encodedSize(FlashSaleStock value) {
       int result = 0;
-      if (!Objects.equals(value.activity_stock_status, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(1, value.activity_stock_status);
+      if (!Objects.equals(value.activity_stock_status, LiveFlashSaleActivityStockStatus.LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_UNKNOWN)) {
+        result += LiveFlashSaleActivityStockStatus.ADAPTER.encodedSizeWithTag(1, value.activity_stock_status);
       }
       if (!Objects.equals(value.activity_stock, 0)) {
         result += ProtoAdapter.INT32.encodedSizeWithTag(2, value.activity_stock);
@@ -189,7 +193,7 @@ public final class FlashSaleStock extends Message<FlashSaleStock, FlashSaleStock
 
     @Override
     public void encode(ProtoWriter writer, FlashSaleStock value) throws IOException {
-      if (!Objects.equals(value.activity_stock_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.activity_stock_status);
+      if (!Objects.equals(value.activity_stock_status, LiveFlashSaleActivityStockStatus.LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_UNKNOWN)) LiveFlashSaleActivityStockStatus.ADAPTER.encodeWithTag(writer, 1, value.activity_stock_status);
       if (!Objects.equals(value.activity_stock, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.activity_stock);
       if (!Objects.equals(value.activity_stock_text, "")) ProtoAdapter.STRING.encodeWithTag(writer, 3, value.activity_stock_text);
       if (!Objects.equals(value.total_stock, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.total_stock);
@@ -202,7 +206,7 @@ public final class FlashSaleStock extends Message<FlashSaleStock, FlashSaleStock
       if (!Objects.equals(value.total_stock, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.total_stock);
       if (!Objects.equals(value.activity_stock_text, "")) ProtoAdapter.STRING.encodeWithTag(writer, 3, value.activity_stock_text);
       if (!Objects.equals(value.activity_stock, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 2, value.activity_stock);
-      if (!Objects.equals(value.activity_stock_status, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 1, value.activity_stock_status);
+      if (!Objects.equals(value.activity_stock_status, LiveFlashSaleActivityStockStatus.LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_UNKNOWN)) LiveFlashSaleActivityStockStatus.ADAPTER.encodeWithTag(writer, 1, value.activity_stock_status);
     }
 
     @Override
@@ -211,7 +215,14 @@ public final class FlashSaleStock extends Message<FlashSaleStock, FlashSaleStock
       long token = reader.beginMessage();
       for (int tag; (tag = reader.nextTag()) != -1;) {
         switch (tag) {
-          case 1: builder.activity_stock_status(ProtoAdapter.INT32.decode(reader)); break;
+          case 1: {
+            try {
+              builder.activity_stock_status(LiveFlashSaleActivityStockStatus.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 2: builder.activity_stock(ProtoAdapter.INT32.decode(reader)); break;
           case 3: builder.activity_stock_text(ProtoAdapter.STRING.decode(reader)); break;
           case 4: builder.total_stock(ProtoAdapter.INT32.decode(reader)); break;

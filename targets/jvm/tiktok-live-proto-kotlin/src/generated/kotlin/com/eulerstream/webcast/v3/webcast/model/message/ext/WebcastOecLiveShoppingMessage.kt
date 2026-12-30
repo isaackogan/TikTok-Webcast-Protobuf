@@ -7,6 +7,9 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message.ext
 
+import com.eulerstream.webcast.v3.webcast.im.AnchorPinCardResetType
+import com.eulerstream.webcast.v3.webcast.im.CardType
+import com.eulerstream.webcast.v3.webcast.im.OecLiveShoppingMessage_ActionType
 import com.eulerstream.webcast.v3.webcast.model.`data`.oec_msg.OecLiveShoppingMessageV2
 import com.eulerstream.webcast.v3.webcast.model.message.AtmosphereTagInfo
 import com.eulerstream.webcast.v3.webcast.model.message.BillboardDisplayResult
@@ -56,12 +59,13 @@ public class WebcastOecLiveShoppingMessage(
   public val common: CommonMessageData? = null,
   @field:WireField(
     tag = 2,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.OecLiveShoppingMessage_ActionType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "actionType",
     schemaIndex = 1,
   )
-  public val action_type: Int = 0,
+  public val action_type:
+      OecLiveShoppingMessage_ActionType = OecLiveShoppingMessage_ActionType.LIVE_PRODUCT_NUMBER_CHANGE,
   @field:WireField(
     tag = 3,
     adapter = "com.squareup.wire.ProtoAdapter#INT32",
@@ -122,12 +126,12 @@ public class WebcastOecLiveShoppingMessage(
   flash_sale_atmosphere_info: List<FlashSaleAtmosphereInfo> = emptyList(),
   @field:WireField(
     tag = 12,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.CardType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "cardType",
     schemaIndex = 11,
   )
-  public val card_type: Int = 0,
+  public val card_type: CardType = CardType.NOT_EXIST,
   @field:WireField(
     tag = 13,
     adapter = "com.eulerstream.webcast.v3.webcast.model.message.BillboardInfo#ADAPTER",
@@ -179,12 +183,13 @@ public class WebcastOecLiveShoppingMessage(
   public val refresh_live_bag_info: RefreshLiveBagInfo? = null,
   @field:WireField(
     tag = 20,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.AnchorPinCardResetType#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     jsonName = "anchorPinCardResetType",
     schemaIndex = 19,
   )
-  public val anchor_pin_card_reset_type: Int = 0,
+  public val anchor_pin_card_reset_type:
+      AnchorPinCardResetType = AnchorPinCardResetType.RESET_TYPE_UNKNOWN,
   @field:WireField(
     tag = 21,
     adapter = "com.eulerstream.webcast.v3.webcast.model.message.Voucher#ADAPTER",
@@ -337,7 +342,7 @@ public class WebcastOecLiveShoppingMessage(
 
   public fun copy(
     common: CommonMessageData? = this.common,
-    action_type: Int = this.action_type,
+    action_type: OecLiveShoppingMessage_ActionType = this.action_type,
     live_product_number: Int = this.live_product_number,
     pop_product: PopProduct? = this.pop_product,
     trace_info: TraceInfo? = this.trace_info,
@@ -347,7 +352,7 @@ public class WebcastOecLiveShoppingMessage(
     product_snap_shot: ProductSnapShot? = this.product_snap_shot,
     pin_card_delay_time: Long = this.pin_card_delay_time,
     flash_sale_atmosphere_info: List<FlashSaleAtmosphereInfo> = this.flash_sale_atmosphere_info,
-    card_type: Int = this.card_type,
+    card_type: CardType = this.card_type,
     billboard_info: BillboardInfo? = this.billboard_info,
     billboard_display_result: BillboardDisplayResult? = this.billboard_display_result,
     dispersion_info: List<DispersionInfo> = this.dispersion_info,
@@ -355,7 +360,7 @@ public class WebcastOecLiveShoppingMessage(
     campaign_banner_display_result: CampaignBannerDisplayResult? = this.campaign_banner_display_result,
     campaign_banner_display: CampaignBannerDisplay? = this.campaign_banner_display,
     refresh_live_bag_info: RefreshLiveBagInfo? = this.refresh_live_bag_info,
-    anchor_pin_card_reset_type: Int = this.anchor_pin_card_reset_type,
+    anchor_pin_card_reset_type: AnchorPinCardResetType = this.anchor_pin_card_reset_type,
     voucher: Voucher? = this.voucher,
     oec_live_shopping_message_v2: OecLiveShoppingMessageV2? = this.oec_live_shopping_message_v2,
     message_info: String = this.message_info,
@@ -378,8 +383,8 @@ public class WebcastOecLiveShoppingMessage(
         if (value.common != null) {
           size += CommonMessageData.ADAPTER.encodedSizeWithTag(1, value.common)
         }
-        if (value.action_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(2, value.action_type)
+        if (value.action_type != com.eulerstream.webcast.v3.webcast.im.OecLiveShoppingMessage_ActionType.LIVE_PRODUCT_NUMBER_CHANGE) {
+          size += OecLiveShoppingMessage_ActionType.ADAPTER.encodedSizeWithTag(2, value.action_type)
         }
         if (value.live_product_number != 0) {
           size += ProtoAdapter.INT32.encodedSizeWithTag(3, value.live_product_number)
@@ -404,8 +409,8 @@ public class WebcastOecLiveShoppingMessage(
           size += ProtoAdapter.INT64.encodedSizeWithTag(10, value.pin_card_delay_time)
         }
         size += FlashSaleAtmosphereInfo.ADAPTER.asRepeated().encodedSizeWithTag(11, value.flash_sale_atmosphere_info)
-        if (value.card_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(12, value.card_type)
+        if (value.card_type != com.eulerstream.webcast.v3.webcast.im.CardType.NOT_EXIST) {
+          size += CardType.ADAPTER.encodedSizeWithTag(12, value.card_type)
         }
         if (value.billboard_info != null) {
           size += BillboardInfo.ADAPTER.encodedSizeWithTag(13, value.billboard_info)
@@ -426,8 +431,8 @@ public class WebcastOecLiveShoppingMessage(
         if (value.refresh_live_bag_info != null) {
           size += RefreshLiveBagInfo.ADAPTER.encodedSizeWithTag(19, value.refresh_live_bag_info)
         }
-        if (value.anchor_pin_card_reset_type != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(20, value.anchor_pin_card_reset_type)
+        if (value.anchor_pin_card_reset_type != com.eulerstream.webcast.v3.webcast.im.AnchorPinCardResetType.RESET_TYPE_UNKNOWN) {
+          size += AnchorPinCardResetType.ADAPTER.encodedSizeWithTag(20, value.anchor_pin_card_reset_type)
         }
         if (value.voucher != null) {
           size += Voucher.ADAPTER.encodedSizeWithTag(21, value.voucher)
@@ -445,8 +450,8 @@ public class WebcastOecLiveShoppingMessage(
         if (value.common != null) {
           CommonMessageData.ADAPTER.encodeWithTag(writer, 1, value.common)
         }
-        if (value.action_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.action_type)
+        if (value.action_type != com.eulerstream.webcast.v3.webcast.im.OecLiveShoppingMessage_ActionType.LIVE_PRODUCT_NUMBER_CHANGE) {
+          OecLiveShoppingMessage_ActionType.ADAPTER.encodeWithTag(writer, 2, value.action_type)
         }
         if (value.live_product_number != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 3, value.live_product_number)
@@ -471,8 +476,8 @@ public class WebcastOecLiveShoppingMessage(
           ProtoAdapter.INT64.encodeWithTag(writer, 10, value.pin_card_delay_time)
         }
         FlashSaleAtmosphereInfo.ADAPTER.asRepeated().encodeWithTag(writer, 11, value.flash_sale_atmosphere_info)
-        if (value.card_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 12, value.card_type)
+        if (value.card_type != com.eulerstream.webcast.v3.webcast.im.CardType.NOT_EXIST) {
+          CardType.ADAPTER.encodeWithTag(writer, 12, value.card_type)
         }
         if (value.billboard_info != null) {
           BillboardInfo.ADAPTER.encodeWithTag(writer, 13, value.billboard_info)
@@ -493,8 +498,8 @@ public class WebcastOecLiveShoppingMessage(
         if (value.refresh_live_bag_info != null) {
           RefreshLiveBagInfo.ADAPTER.encodeWithTag(writer, 19, value.refresh_live_bag_info)
         }
-        if (value.anchor_pin_card_reset_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 20, value.anchor_pin_card_reset_type)
+        if (value.anchor_pin_card_reset_type != com.eulerstream.webcast.v3.webcast.im.AnchorPinCardResetType.RESET_TYPE_UNKNOWN) {
+          AnchorPinCardResetType.ADAPTER.encodeWithTag(writer, 20, value.anchor_pin_card_reset_type)
         }
         if (value.voucher != null) {
           Voucher.ADAPTER.encodeWithTag(writer, 21, value.voucher)
@@ -519,8 +524,8 @@ public class WebcastOecLiveShoppingMessage(
         if (value.voucher != null) {
           Voucher.ADAPTER.encodeWithTag(writer, 21, value.voucher)
         }
-        if (value.anchor_pin_card_reset_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 20, value.anchor_pin_card_reset_type)
+        if (value.anchor_pin_card_reset_type != com.eulerstream.webcast.v3.webcast.im.AnchorPinCardResetType.RESET_TYPE_UNKNOWN) {
+          AnchorPinCardResetType.ADAPTER.encodeWithTag(writer, 20, value.anchor_pin_card_reset_type)
         }
         if (value.refresh_live_bag_info != null) {
           RefreshLiveBagInfo.ADAPTER.encodeWithTag(writer, 19, value.refresh_live_bag_info)
@@ -541,8 +546,8 @@ public class WebcastOecLiveShoppingMessage(
         if (value.billboard_info != null) {
           BillboardInfo.ADAPTER.encodeWithTag(writer, 13, value.billboard_info)
         }
-        if (value.card_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 12, value.card_type)
+        if (value.card_type != com.eulerstream.webcast.v3.webcast.im.CardType.NOT_EXIST) {
+          CardType.ADAPTER.encodeWithTag(writer, 12, value.card_type)
         }
         FlashSaleAtmosphereInfo.ADAPTER.asRepeated().encodeWithTag(writer, 11, value.flash_sale_atmosphere_info)
         if (value.pin_card_delay_time != 0L) {
@@ -567,8 +572,8 @@ public class WebcastOecLiveShoppingMessage(
         if (value.live_product_number != 0) {
           ProtoAdapter.INT32.encodeWithTag(writer, 3, value.live_product_number)
         }
-        if (value.action_type != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 2, value.action_type)
+        if (value.action_type != com.eulerstream.webcast.v3.webcast.im.OecLiveShoppingMessage_ActionType.LIVE_PRODUCT_NUMBER_CHANGE) {
+          OecLiveShoppingMessage_ActionType.ADAPTER.encodeWithTag(writer, 2, value.action_type)
         }
         if (value.common != null) {
           CommonMessageData.ADAPTER.encodeWithTag(writer, 1, value.common)
@@ -577,7 +582,7 @@ public class WebcastOecLiveShoppingMessage(
 
       override fun decode(reader: ProtoReader): WebcastOecLiveShoppingMessage {
         var common: CommonMessageData? = null
-        var action_type: Int = 0
+        var action_type: OecLiveShoppingMessage_ActionType = OecLiveShoppingMessage_ActionType.LIVE_PRODUCT_NUMBER_CHANGE
         var live_product_number: Int = 0
         var pop_product: PopProduct? = null
         var trace_info: TraceInfo? = null
@@ -587,7 +592,7 @@ public class WebcastOecLiveShoppingMessage(
         var product_snap_shot: ProductSnapShot? = null
         var pin_card_delay_time: Long = 0L
         val flash_sale_atmosphere_info = mutableListOf<FlashSaleAtmosphereInfo>()
-        var card_type: Int = 0
+        var card_type: CardType = CardType.NOT_EXIST
         var billboard_info: BillboardInfo? = null
         var billboard_display_result: BillboardDisplayResult? = null
         val dispersion_info = mutableListOf<DispersionInfo>()
@@ -595,14 +600,18 @@ public class WebcastOecLiveShoppingMessage(
         var campaign_banner_display_result: CampaignBannerDisplayResult? = null
         var campaign_banner_display: CampaignBannerDisplay? = null
         var refresh_live_bag_info: RefreshLiveBagInfo? = null
-        var anchor_pin_card_reset_type: Int = 0
+        var anchor_pin_card_reset_type: AnchorPinCardResetType = AnchorPinCardResetType.RESET_TYPE_UNKNOWN
         var voucher: Voucher? = null
         var oec_live_shopping_message_v2: OecLiveShoppingMessageV2? = null
         var message_info: String = ""
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
             1 -> common = CommonMessageData.ADAPTER.decode(reader)
-            2 -> action_type = ProtoAdapter.INT32.decode(reader)
+            2 -> try {
+              action_type = OecLiveShoppingMessage_ActionType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             3 -> live_product_number = ProtoAdapter.INT32.decode(reader)
             4 -> pop_product = PopProduct.ADAPTER.decode(reader)
             5 -> trace_info = TraceInfo.ADAPTER.decode(reader)
@@ -612,7 +621,11 @@ public class WebcastOecLiveShoppingMessage(
             9 -> product_snap_shot = ProductSnapShot.ADAPTER.decode(reader)
             10 -> pin_card_delay_time = ProtoAdapter.INT64.decode(reader)
             11 -> flash_sale_atmosphere_info.add(FlashSaleAtmosphereInfo.ADAPTER.decode(reader))
-            12 -> card_type = ProtoAdapter.INT32.decode(reader)
+            12 -> try {
+              card_type = CardType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             13 -> billboard_info = BillboardInfo.ADAPTER.decode(reader)
             14 -> billboard_display_result = BillboardDisplayResult.ADAPTER.decode(reader)
             15 -> dispersion_info.add(DispersionInfo.ADAPTER.decode(reader))
@@ -620,7 +633,11 @@ public class WebcastOecLiveShoppingMessage(
             17 -> campaign_banner_display_result = CampaignBannerDisplayResult.ADAPTER.decode(reader)
             18 -> campaign_banner_display = CampaignBannerDisplay.ADAPTER.decode(reader)
             19 -> refresh_live_bag_info = RefreshLiveBagInfo.ADAPTER.decode(reader)
-            20 -> anchor_pin_card_reset_type = ProtoAdapter.INT32.decode(reader)
+            20 -> try {
+              anchor_pin_card_reset_type = AnchorPinCardResetType.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             21 -> voucher = Voucher.ADAPTER.decode(reader)
             100 -> oec_live_shopping_message_v2 = OecLiveShoppingMessageV2.ADAPTER.decode(reader)
             200 -> message_info = ProtoAdapter.STRING.decode(reader)

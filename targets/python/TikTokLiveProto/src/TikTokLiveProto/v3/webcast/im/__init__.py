@@ -4,6 +4,10 @@
 # This file has been @generated
 
 __all__ = (
+    "AddToCartButtonStatus",
+    "AnchorPinCardResetType",
+    "AtmosphereTagType",
+    "AuditStatus",
     "AwardReason",
     "BarrageMessageBarrageType",
     "BarrageMessageIconDisplayType",
@@ -13,18 +17,25 @@ __all__ = (
     "BattleRewardSettleRewardStatus",
     "BattleTaskMessageType",
     "BattleTaskSettleResult",
+    "BillboardType",
+    "BillboardVersion",
     "BizLayoutExtra",
     "BizLayoutState",
     "BizSpotExtra",
     "BizSpotInfo",
     "BizType",
     "CancelJoinGroupContent",
+    "CapsuleType",
+    "CardType",
     "CoHostBizLayoutExtra",
     "CoHostBizSpotExtra",
     "CohostContent",
     "CommentTag",
     "ContentInviteSource",
     "ControlAction",
+    "CreatorLimitType",
+    "DispersionPath",
+    "DisplayResult",
     "DisplayStyle",
     "EntranceGuidanceType",
     "ExhibitionType",
@@ -35,9 +46,11 @@ __all__ = (
     "GiftMessageIgnoreConfig",
     "GiftMessageVersion",
     "GiftSource",
+    "GoalDataStatus",
     "GroupChangeContent",
     "HeartBeatMessage",
     "HitAbStatus",
+    "InteractiveTaskType",
     "InvitationReorderExtra",
     "JoinGroupBizContent",
     "JoinGroupContent",
@@ -56,15 +69,22 @@ __all__ = (
     "LinkMicArmiesTriggerReason",
     "LinkMicBattleBattleAction",
     "LinkMicBattlePunishFinishReason",
+    "LinkmicAudienceApplyNoticeDisplayStrategy",
+    "LinkmicAudienceInviteNoticeDisplayStrategy",
     "ListChangeBizContent",
+    "LiveFlashSaleActivityStockStatus",
+    "LiveFlashSaleStatus",
+    "LiveVoucherType",
     "MemberMessageAction",
     "MessageDisplayStyle",
     "MessageType",
     "MicIdxOperation",
+    "MsgDetectMessageTriggerBy",
     "MultiGuestBizLayoutExtra",
     "MultiGuestBizSpotExtra",
     "MusicEffectTier",
     "MuteStatus",
+    "OecLiveShoppingMessageActionType",
     "OldSubscribeStatus",
     "OpType",
     "P2PGroupChangeContent",
@@ -87,6 +107,7 @@ __all__ = (
     "ShowType",
     "SoundWareEffectExtra",
     "SpecialEffectType",
+    "StockType",
     "SubPinEventMessageActionType",
     "SubscribeType",
     "SubscribingStatus",
@@ -110,6 +131,46 @@ from ...message_pool import default_message_pool
 
 _COMPILER_VERSION = "0.9.0"
 betterproto2.check_compiler_version(_COMPILER_VERSION)
+
+
+class AddToCartButtonStatus(betterproto2.Enum):
+    UN_KNOW_TYPE = 0
+
+    ENABLED = 1
+
+    DISABLED = 2
+
+    HIDDEN = 3
+
+
+class AnchorPinCardResetType(betterproto2.Enum):
+    RESET_TYPE_UNKNOWN = 0
+
+    RESET_TOP_IN = 1
+
+    RESET_TO_UNPIN = 2
+
+
+class AtmosphereTagType(betterproto2.Enum):
+    ATMOSPHERE_TAG_TYPE_UNKNOWN = 0
+
+    HOT = 1
+
+    UNDER_STOCK = 2
+
+    TOP_SALES = 3
+
+    ORDER_SOLD = 4
+
+
+class AuditStatus(betterproto2.Enum):
+    INTRO_AUDIT_STATUS_INVALID = 0
+
+    INTRO_AUDIT_STATUS_APPROVED = 1
+
+    INTRO_AUDIT_STATUS_UNDER_REVIEW = 2
+
+    INTRO_AUDIT_STATUS_REJECTED = 3
 
 
 class AwardReason(betterproto2.Enum):
@@ -278,6 +339,18 @@ class BattleTaskSettleResult(betterproto2.Enum):
     BOTH_SUCCEED = 2
 
 
+class BillboardType(betterproto2.Enum):
+    TEMPLATE_TYPE = 0
+
+    IMAGE_TYPE = 1
+
+
+class BillboardVersion(betterproto2.Enum):
+    BILLBOARD_DEFAULT_VERSION = 0
+
+    BILLBOARD_V1_VERSION = 1
+
+
 class BizType(betterproto2.Enum):
     DEFAULT = 0
 
@@ -292,6 +365,82 @@ class BizType(betterproto2.Enum):
     AGS_AT_RISK_OF_UNABLE_TO_COMMENT = 5
 
     PERCEPTION_CENTER = 6
+
+
+class CapsuleType(betterproto2.Enum):
+    CAPSULE_TYPE_DEFAULT = 0
+
+    E_COMP_IN_PRODUCT = 1
+
+    STREAM_GOAL_REMIND_PIN = 2
+
+    COHOST = 3
+
+    MATCH = 4
+
+    RANDOM_GIFT = 5
+
+    RANK_LIST = 6
+
+    SUBSCRIPTION_GUILD = 10
+
+    SUBSCRIPTION_UP_SELL = 11
+
+    NEW_ANCHOR_GUIDANCE = 20
+
+    COMMENT_FLAGGED_PROMPT = 21
+
+    MULTIGUEST_INVITE_GUIDE = 31
+
+    AUDIENCE_WANT_SET_GUESS = 41
+
+    REVENUE_TIPS_MODERATOR_WELCOME_COMMENT_GUIDE = 50
+
+    REVENUE_TIPS_MODERATOR_THANKS_GIFT_COMMENT_GUIDE = 51
+
+    COMMENT_MUTE_RULE_PROMPT = 52
+
+    COMMENT_FLAGGED_PROMPT_FOR_NEW_USER = 53
+
+    MODERATOR_GUIDE_EDUCATION = 54
+
+    MODERATOR_GUIDE_HV_AUDIENCE_WELCOME = 55
+
+    MODERATOR_GUI_D_MUTE_RULE_KEYWORDS = 56
+
+    S_FV_MATCH_RECORD_LIVE = 60
+
+    FANCLUB_PRIVILEGE_UP = 70
+
+    REVENUE_CATCH_BEANS_INVITE = 71
+
+    USER_LEVEL_BLAST_UP = 72
+
+    FANCLUB_BENEFIT = 73
+
+    SUPER_FAN_RENEWAL_SUCCESS = 74
+
+    AUDIO_NOISE_SUPPRESSION = 80
+
+    A_I_SUMMARY_BOARD_GUIDE = 81
+
+    E_COM_ANCHOR_RECOMMEND = 82
+
+    SMB_PIN_REMINDER = 90
+
+    MATCH_PLAY_BOOK_GUIDANCE = 100
+
+
+class CardType(betterproto2.Enum):
+    NOT_EXIST = 0
+
+    POP_PRODUCT = 1
+
+    SHOPPING_BAG_LIST = 2
+
+    VOUCHER = 3
+
+    AUCTION = 99
 
 
 class CommentTag(betterproto2.Enum):
@@ -360,6 +509,40 @@ class ControlAction(betterproto2.Enum):
             "CONTROL_ACTION_STREAM_ENDED": 3,
             "CONTROL_ACTION_STREAM_SUSPENDED": 4,
         }
+
+
+class CreatorLimitType(betterproto2.Enum):
+    NOT_LIMIT = 0
+
+    SHOP_LIMIT = 1
+
+    THIRD_PARTY_LIMIT = 2
+
+
+class DispersionPath(betterproto2.Enum):
+    DEFAULT_UN_KNOW_PATH = 0
+
+    DISPERSION_PATH_POP_PRODUCT = 1
+
+    PREVIEW_ASSEMBLE = 2
+
+    POP_REFRESH = 3
+
+    DIFF_REFRESH = 4
+
+    PRODUCT_NUM = 5
+
+    PRODUCT_PROMOTION = 6
+
+    BILLBOARD = 7
+
+
+class DisplayResult(betterproto2.Enum):
+    DEFAULT_RESULT = 0
+
+    SUCCESS = 1
+
+    FAIL = 2
 
 
 class DisplayStyle(betterproto2.Enum):
@@ -492,12 +675,36 @@ class GiftSource(betterproto2.Enum):
     GIFT_SOURCE_USER_BUY_SPECIFIC = 3
 
 
+class GoalDataStatus(betterproto2.Enum):
+    GOAL_DATA_STATUS_UNKNOWN = 0
+
+    NOT_START = 1
+
+    ONGOING = 2
+
+    FINISHED = 3
+
+    DELETED = 4
+
+
 class HitAbStatus(betterproto2.Enum):
     NO_HIT = 0
 
     ENTER_FROM_EXTERNAL_LINK_NEW_TEXT = 1
 
     ENTER_FROM_RE_POST_NEW_TEXT = 2
+
+
+class InteractiveTaskType(betterproto2.Enum):
+    INTERACTIVE_TASK_TYPE_UNSPECIFIED = 0
+
+    NO_LIMIT = 1
+
+    WATCHING_TIME = 2
+
+    INTERACTIVE_TASK_TYPE_FOLLOW = 3
+
+    LIVE_FAN_FOLLOW = 4
 
 
 class JumpPage(betterproto2.Enum):
@@ -646,6 +853,18 @@ class LinkMicArmiesTriggerReason(betterproto2.Enum):
     LINK_MIC_ARMIES_TRIGGER_REASON_EFFECT_UPDATE = 5
 
 
+class LinkmicAudienceApplyNoticeDisplayStrategy(betterproto2.Enum):
+    CAPSULE = 0
+
+    MIC_POSITION = 1
+
+
+class LinkmicAudienceInviteNoticeDisplayStrategy(betterproto2.Enum):
+    ALWAYS_CAPSULE = 0
+
+    POSITION_PRIOR_TO_CAPSULE = 1
+
+
 class LinkMicBattleBattleAction(betterproto2.Enum):
     LINK_MIC_BATTLE_ACTION_UNKNOWN = 0
 
@@ -678,6 +897,36 @@ class LinkMicBattlePunishFinishReason(betterproto2.Enum):
     CUT_SHORT = 1
 
     CUT_SHORT_REMATCH_RECOMMEND = 2
+
+
+class LiveFlashSaleActivityStockStatus(betterproto2.Enum):
+    LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_UNKNOWN = 0
+
+    SUFFICIENT = 1
+
+    INSUFFICIENT = 2
+
+    SOLD_OUT = 3
+
+
+class LiveFlashSaleStatus(betterproto2.Enum):
+    LIVE_FLASH_SALE_STATUS_UNKNOWN = 0
+
+    PRE_LAUNCH = 1
+
+    PREHEAT = 2
+
+    LAUNCH = 3
+
+    EXPIRED = 4
+
+    DEACTIVATED = 5
+
+
+class LiveVoucherType(betterproto2.Enum):
+    LIVE_VOUCHER_TYPE_DEFAULT = 0
+
+    SURPRISE = 1
 
 
 class MemberMessageAction(betterproto2.Enum):
@@ -942,6 +1191,12 @@ class MicIdxOperation(betterproto2.Enum):
     MIC_IDX_OP_OFF = 1
 
 
+class MsgDetectMessageTriggerBy(betterproto2.Enum):
+    CRONJOB = 0
+
+    DETECT_TASK = 1
+
+
 class MusicEffectTier(betterproto2.Enum):
     UNSPECIFIED = 0
 
@@ -970,6 +1225,60 @@ class MuteStatus(betterproto2.Enum):
             "MUTE_STATUS_MUTE": 0,
             "MUTE_STATUS_UN_MUTE": 1,
         }
+
+
+class OecLiveShoppingMessageActionType(betterproto2.Enum):
+    LIVE_PRODUCT_NUMBER_CHANGE = 0
+
+    SET_POP_PRODUCT = 1
+
+    CANCEL_PIN_PRODUCT = 2
+
+    CHANGE_BAG_PRODUCT_ORDER = 3
+
+    BAG_PRODUCT_STOCK_CHANGE = 4
+
+    BAG_PRODUCT_META_INFO_CHANGE = 5
+
+    SET_PRODUCT_HOT_TAG = 6
+
+    SET_PRODUCT_ATMOSPHERE_TAG = 7
+
+    BANNED_LIVE_PERMISSION = 8
+
+    UN_BANNED_LIVE_PERMISSION = 9
+
+    FLASH_SALE_ATMOSPHERE_STATUS_CHANGE = 10
+
+    FLASH_SALE_ATMOSPHERE_STOCK_CHANGE = 11
+
+    REFRESH_PIN_PRODUCT = 12
+
+    PIN_PRODUCT_LIST = 13
+
+    CANCEL_PIN_PRODUCT_LIST = 14
+
+    BILLBOARD_DISPLAY = 15
+
+    BILLBOARD_CHANGE = 16
+
+    BILLBOARD_DISPLAY_RESULT = 17
+
+    PROMOTION_STATUS_CHANGE = 18
+
+    CAMPAIGN_BANNER_DISPLAY = 19
+
+    CAMPAIGN_BANNER_DISPLAY_RESULT = 20
+
+    REFRESH_LIVE_BAG = 21
+
+    PROMOTION_CYCLE_STATUS_WITH_FAILED = 22
+
+    ANCHOR_RESET_PIN_CARD = 23
+
+    REFRESH_LIVE_BAG_SPECIFIC_PRODUCTS = 24
+
+    GENERAL_OE_CLIVE_SHOPPING_MSG_V2 = 200
 
 
 class OldSubscribeStatus(betterproto2.Enum):
@@ -1142,6 +1451,14 @@ class SpecialEffectType(betterproto2.Enum):
     SPECIAL_EFFECT_DEFAULT_STUN_HAMMER = 0
 
     SPECIAL_EFFECT_COMMUNITY_HEART_ME = 1
+
+
+class StockType(betterproto2.Enum):
+    UNKNOWN_TYPE = 0
+
+    STOCK_TYPE_SOLD_OUT = 1
+
+    REPLENISHMENT = 2
 
 
 class SubPinEventMessageActionType(betterproto2.Enum):

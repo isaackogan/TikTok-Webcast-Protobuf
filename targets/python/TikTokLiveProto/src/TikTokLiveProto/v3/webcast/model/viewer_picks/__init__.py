@@ -46,16 +46,28 @@ betterproto2.check_compiler_version(_COMPILER_VERSION)
 
 @dataclass(eq=False, repr=False)
 class ControlChaosInfo(betterproto2.Message):
-    command_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    command_type: "_data__viewer_picks_extra__.ControlChaosCommandType" = (
+        betterproto2.field(
+            1,
+            betterproto2.TYPE_ENUM,
+            default_factory=lambda: _data__viewer_picks_extra__.ControlChaosCommandType(
+                0
+            ),
+        )
     )
 
     hot_keys: "list[HotKey]" = betterproto2.field(
         2, betterproto2.TYPE_MESSAGE, repeated=True
     )
 
-    action_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(3, betterproto2.TYPE_INT32)
+    action_type: "_data__viewer_picks_extra__.ControlChaosActionType" = (
+        betterproto2.field(
+            3,
+            betterproto2.TYPE_ENUM,
+            default_factory=lambda: _data__viewer_picks_extra__.ControlChaosActionType(
+                0
+            ),
+        )
     )
 
 
@@ -298,8 +310,10 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class GiftPickExtraGameTricksStorage(betterproto2.Message):
-    game_tricks_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        1, betterproto2.TYPE_INT32
+    game_tricks_type: "_data__viewer_picks_extra__.GameTricksType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: _data__viewer_picks_extra__.GameTricksType(0),
     )
 
     control_chaos_info: "ControlChaosInfo | None" = betterproto2.field(
@@ -332,8 +346,10 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class HotKey(betterproto2.Message):
-    key_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    key_type: "_data__viewer_picks_extra__.HotKeyType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: _data__viewer_picks_extra__.HotKeyType(0),
     )
 
     keyboard_keys: "list[KeyBoardHotKey]" = betterproto2.field(
@@ -366,8 +382,10 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class MouseHotKey(betterproto2.Message):
-    mouse_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT32)
+    mouse_type: "_data__viewer_picks_extra__.MouseType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: _data__viewer_picks_extra__.MouseType(0),
     )
 
 
@@ -498,8 +516,10 @@ default_message_pool.register_message(
 
 @dataclass(eq=False, repr=False)
 class ProfileExtraGameTricksStorage(betterproto2.Message):
-    game_tricks_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
-        1, betterproto2.TYPE_INT32
+    game_tricks_type: "_data__viewer_picks_extra__.GameTricksType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: _data__viewer_picks_extra__.GameTricksType(0),
     )
 
     game_tag_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
@@ -570,8 +590,8 @@ class ViewerPicksInfo(betterproto2.Message):
         2, betterproto2.TYPE_MESSAGE, repeated=True
     )
 
-    status: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(3, betterproto2.TYPE_INT32)
+    status: "_data__.ViewerPicksStatus" = betterproto2.field(
+        3, betterproto2.TYPE_ENUM, default_factory=lambda: _data__.ViewerPicksStatus(0)
     )
 
     round_duration_sec: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
@@ -598,12 +618,14 @@ class ViewerPicksInfo(betterproto2.Message):
         11, betterproto2.TYPE_STRING
     )
 
-    display_mode: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(12, betterproto2.TYPE_INT32)
+    display_mode: "_data__.ViewerPicksDisplayMode" = betterproto2.field(
+        12,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: _data__.ViewerPicksDisplayMode(0),
     )
 
-    scene: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
-        betterproto2.field(13, betterproto2.TYPE_INT32)
+    scene: "_data__.ViewerPicksScene" = betterproto2.field(
+        13, betterproto2.TYPE_ENUM, default_factory=lambda: _data__.ViewerPicksScene(0)
     )
 
     header_image: "ViewerPicksHeaderImage | None" = betterproto2.field(
@@ -627,3 +649,5 @@ default_message_pool.register_message(
 
 
 from .. import base as _base__
+from .. import data as _data__
+from ..data import viewer_picks_extra as _data__viewer_picks_extra__

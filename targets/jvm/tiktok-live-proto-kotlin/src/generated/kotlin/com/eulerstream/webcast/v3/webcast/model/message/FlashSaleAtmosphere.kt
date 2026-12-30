@@ -7,6 +7,7 @@
 
 package com.eulerstream.webcast.v3.webcast.model.message
 
+import com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleStatus
 import com.squareup.wire.FieldEncoding
 import com.squareup.wire.Message
 import com.squareup.wire.ProtoAdapter
@@ -31,11 +32,11 @@ import okio.ByteString
 public class FlashSaleAtmosphere(
   @field:WireField(
     tag = 1,
-    adapter = "com.squareup.wire.ProtoAdapter#INT32",
+    adapter = "com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleStatus#ADAPTER",
     label = WireField.Label.OMIT_IDENTITY,
     schemaIndex = 0,
   )
-  public val status: Int = 0,
+  public val status: LiveFlashSaleStatus = LiveFlashSaleStatus.LIVE_FLASH_SALE_STATUS_UNKNOWN,
   @field:WireField(
     tag = 2,
     adapter = "com.squareup.wire.ProtoAdapter#INT64",
@@ -124,7 +125,7 @@ public class FlashSaleAtmosphere(
   }
 
   public fun copy(
-    status: Int = this.status,
+    status: LiveFlashSaleStatus = this.status,
     start_time: Long = this.start_time,
     end_time: Long = this.end_time,
     preheat_time: Long = this.preheat_time,
@@ -146,8 +147,8 @@ public class FlashSaleAtmosphere(
     ) {
       override fun encodedSize(`value`: FlashSaleAtmosphere): Int {
         var size = value.unknownFields.size
-        if (value.status != 0) {
-          size += ProtoAdapter.INT32.encodedSizeWithTag(1, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleStatus.LIVE_FLASH_SALE_STATUS_UNKNOWN) {
+          size += LiveFlashSaleStatus.ADAPTER.encodedSizeWithTag(1, value.status)
         }
         if (value.start_time != 0L) {
           size += ProtoAdapter.INT64.encodedSizeWithTag(2, value.start_time)
@@ -168,8 +169,8 @@ public class FlashSaleAtmosphere(
       }
 
       override fun encode(writer: ProtoWriter, `value`: FlashSaleAtmosphere) {
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleStatus.LIVE_FLASH_SALE_STATUS_UNKNOWN) {
+          LiveFlashSaleStatus.ADAPTER.encodeWithTag(writer, 1, value.status)
         }
         if (value.start_time != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.start_time)
@@ -206,13 +207,13 @@ public class FlashSaleAtmosphere(
         if (value.start_time != 0L) {
           ProtoAdapter.INT64.encodeWithTag(writer, 2, value.start_time)
         }
-        if (value.status != 0) {
-          ProtoAdapter.INT32.encodeWithTag(writer, 1, value.status)
+        if (value.status != com.eulerstream.webcast.v3.webcast.im.LiveFlashSaleStatus.LIVE_FLASH_SALE_STATUS_UNKNOWN) {
+          LiveFlashSaleStatus.ADAPTER.encodeWithTag(writer, 1, value.status)
         }
       }
 
       override fun decode(reader: ProtoReader): FlashSaleAtmosphere {
-        var status: Int = 0
+        var status: LiveFlashSaleStatus = LiveFlashSaleStatus.LIVE_FLASH_SALE_STATUS_UNKNOWN
         var start_time: Long = 0L
         var end_time: Long = 0L
         var preheat_time: Long = 0L
@@ -220,7 +221,11 @@ public class FlashSaleAtmosphere(
         var pdp_viewer_count: Int = 0
         val unknownFields = reader.forEachTag { tag ->
           when (tag) {
-            1 -> status = ProtoAdapter.INT32.decode(reader)
+            1 -> try {
+              status = LiveFlashSaleStatus.ADAPTER.decode(reader)
+            } catch (e: ProtoAdapter.EnumConstantNotFoundException) {
+              reader.addUnknownField(tag, FieldEncoding.VARINT, e.value.toLong())
+            }
             2 -> start_time = ProtoAdapter.INT64.decode(reader)
             3 -> end_time = ProtoAdapter.INT64.decode(reader)
             4 -> preheat_time = ProtoAdapter.INT64.decode(reader)

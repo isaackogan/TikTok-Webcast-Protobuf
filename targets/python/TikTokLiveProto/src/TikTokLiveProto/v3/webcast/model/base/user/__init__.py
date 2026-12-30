@@ -16,13 +16,11 @@ __all__ = (
     "CreatorScoreProfile",
     "EnigmaInfo",
     "FansClubInfo",
-    "FollowInfo",
     "FontStyle",
     "IconConfig",
     "ImageBadge",
     "LabelConfig",
     "NumberConfig",
-    "OwnRoom",
     "PaddingInfo",
     "PopUpInfo",
     "PrivilegeLogExtra",
@@ -398,30 +396,6 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
-class FollowInfo(betterproto2.Message):
-    following_count: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
-        1, betterproto2.TYPE_INT64
-    )
-
-    follower_count: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
-        betterproto2.field(2, betterproto2.TYPE_INT64)
-    )
-
-    follow_status: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
-        betterproto2.field(3, betterproto2.TYPE_INT64)
-    )
-
-    push_status: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
-        betterproto2.field(4, betterproto2.TYPE_INT64)
-    )
-
-
-default_message_pool.register_message(
-    "webcast.model.base.user", "FollowInfo", FollowInfo
-)
-
-
-@dataclass(eq=False, repr=False)
 class FontStyle(betterproto2.Message):
     font_size: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
         betterproto2.field(1, betterproto2.TYPE_INT32)
@@ -513,20 +487,6 @@ class NumberConfig(betterproto2.Message):
 default_message_pool.register_message(
     "webcast.model.base.user", "NumberConfig", NumberConfig
 )
-
-
-@dataclass(eq=False, repr=False)
-class OwnRoom(betterproto2.Message):
-    room_ids: "list[typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]]" = (
-        betterproto2.field(1, betterproto2.TYPE_INT64, repeated=True)
-    )
-
-    room_ids_str: "list[typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]]" = betterproto2.field(
-        2, betterproto2.TYPE_STRING, repeated=True
-    )
-
-
-default_message_pool.register_message("webcast.model.base.user", "OwnRoom", OwnRoom)
 
 
 @dataclass(eq=False, repr=False)
@@ -913,7 +873,7 @@ class User(betterproto2.Message):
         21, betterproto2.TYPE_MESSAGE, repeated=True
     )
 
-    follow_info: "FollowInfo | None" = betterproto2.field(
+    follow_info: "___shared__.FollowInfo | None" = betterproto2.field(
         22, betterproto2.TYPE_MESSAGE, optional=True
     )
 
@@ -957,7 +917,7 @@ class User(betterproto2.Message):
         32, betterproto2.TYPE_MESSAGE, optional=True
     )
 
-    own_room: "OwnRoom | None" = betterproto2.field(
+    own_room: "___shared__.OwnRoom | None" = betterproto2.field(
         33, betterproto2.TYPE_MESSAGE, optional=True
     )
 
@@ -1238,6 +1198,7 @@ default_message_pool.register_message("webcast.model.base.user", "User", User)
 
 
 from .... import model as ___model__
+from .... import shared as ___shared__
 from ....chatroom import api as ___chatroom__api__
 from ....message import proto as ___message__proto__
 from ... import base as __base__

@@ -2,6 +2,8 @@
 // Source: webcast.model.message.Voucher in webcast/model/message/messages.proto
 package com.eulerstream.webcast.v3.webcast.model.message;
 
+import com.eulerstream.webcast.v3.webcast.im.InteractiveTaskType;
+import com.eulerstream.webcast.v3.webcast.im.LiveVoucherType;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
@@ -12,7 +14,6 @@ import com.squareup.wire.Syntax;
 import com.squareup.wire.WireField;
 import com.squareup.wire.internal.Internal;
 import java.io.IOException;
-import java.lang.Integer;
 import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
@@ -44,19 +45,19 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
 
   @WireField(
       tag = 3,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.InteractiveTaskType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "taskType"
   )
-  public final int task_type;
+  public final InteractiveTaskType task_type;
 
   @WireField(
       tag = 4,
-      adapter = "com.squareup.wire.ProtoAdapter#INT32",
+      adapter = "com.eulerstream.webcast.v3.webcast.im.LiveVoucherType#ADAPTER",
       label = WireField.Label.OMIT_IDENTITY,
       jsonName = "liveVoucherType"
   )
-  public final int live_voucher_type;
+  public final LiveVoucherType live_voucher_type;
 
   @WireField(
       tag = 5,
@@ -74,17 +75,25 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
   )
   public final String voucher_max_face_value;
 
-  public Voucher(long voucher_type_id, long task_id, int task_type, int live_voucher_type,
-      String creator_operation_unique_id, String voucher_max_face_value) {
+  public Voucher(long voucher_type_id, long task_id, InteractiveTaskType task_type,
+      LiveVoucherType live_voucher_type, String creator_operation_unique_id,
+      String voucher_max_face_value) {
     this(voucher_type_id, task_id, task_type, live_voucher_type, creator_operation_unique_id, voucher_max_face_value, ByteString.EMPTY);
   }
 
-  public Voucher(long voucher_type_id, long task_id, int task_type, int live_voucher_type,
-      String creator_operation_unique_id, String voucher_max_face_value, ByteString unknownFields) {
+  public Voucher(long voucher_type_id, long task_id, InteractiveTaskType task_type,
+      LiveVoucherType live_voucher_type, String creator_operation_unique_id,
+      String voucher_max_face_value, ByteString unknownFields) {
     super(ADAPTER, unknownFields);
     this.voucher_type_id = voucher_type_id;
     this.task_id = task_id;
+    if (task_type == null) {
+      throw new IllegalArgumentException("task_type == null");
+    }
     this.task_type = task_type;
+    if (live_voucher_type == null) {
+      throw new IllegalArgumentException("live_voucher_type == null");
+    }
     this.live_voucher_type = live_voucher_type;
     if (creator_operation_unique_id == null) {
       throw new IllegalArgumentException("creator_operation_unique_id == null");
@@ -130,8 +139,8 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
       result = unknownFields().hashCode();
       result = result * 37 + Long.hashCode(voucher_type_id);
       result = result * 37 + Long.hashCode(task_id);
-      result = result * 37 + Integer.hashCode(task_type);
-      result = result * 37 + Integer.hashCode(live_voucher_type);
+      result = result * 37 + (task_type != null ? task_type.hashCode() : 0);
+      result = result * 37 + (live_voucher_type != null ? live_voucher_type.hashCode() : 0);
       result = result * 37 + (creator_operation_unique_id != null ? creator_operation_unique_id.hashCode() : 0);
       result = result * 37 + (voucher_max_face_value != null ? voucher_max_face_value.hashCode() : 0);
       super.hashCode = result;
@@ -144,8 +153,8 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
     StringBuilder builder = new StringBuilder();
     builder.append(", voucher_type_id=").append(voucher_type_id);
     builder.append(", task_id=").append(task_id);
-    builder.append(", task_type=").append(task_type);
-    builder.append(", live_voucher_type=").append(live_voucher_type);
+    if (task_type != null) builder.append(", task_type=").append(task_type);
+    if (live_voucher_type != null) builder.append(", live_voucher_type=").append(live_voucher_type);
     if (creator_operation_unique_id != null) builder.append(", creator_operation_unique_id=").append(Internal.sanitize(creator_operation_unique_id));
     if (voucher_max_face_value != null) builder.append(", voucher_max_face_value=").append(Internal.sanitize(voucher_max_face_value));
     return builder.replace(0, 2, "Voucher{").append('}').toString();
@@ -156,9 +165,9 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
 
     public long task_id;
 
-    public int task_type;
+    public InteractiveTaskType task_type;
 
-    public int live_voucher_type;
+    public LiveVoucherType live_voucher_type;
 
     public String creator_operation_unique_id;
 
@@ -167,8 +176,8 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
     public Builder() {
       voucher_type_id = 0L;
       task_id = 0L;
-      task_type = 0;
-      live_voucher_type = 0;
+      task_type = InteractiveTaskType.INTERACTIVE_TASK_TYPE_UNSPECIFIED;
+      live_voucher_type = LiveVoucherType.LIVE_VOUCHER_TYPE_DEFAULT;
       creator_operation_unique_id = "";
       voucher_max_face_value = "";
     }
@@ -183,12 +192,12 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
       return this;
     }
 
-    public Builder task_type(int task_type) {
+    public Builder task_type(InteractiveTaskType task_type) {
       this.task_type = task_type;
       return this;
     }
 
-    public Builder live_voucher_type(int live_voucher_type) {
+    public Builder live_voucher_type(LiveVoucherType live_voucher_type) {
       this.live_voucher_type = live_voucher_type;
       return this;
     }
@@ -223,11 +232,11 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
       if (!Objects.equals(value.task_id, 0L)) {
         result += ProtoAdapter.INT64.encodedSizeWithTag(2, value.task_id);
       }
-      if (!Objects.equals(value.task_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(3, value.task_type);
+      if (!Objects.equals(value.task_type, InteractiveTaskType.INTERACTIVE_TASK_TYPE_UNSPECIFIED)) {
+        result += InteractiveTaskType.ADAPTER.encodedSizeWithTag(3, value.task_type);
       }
-      if (!Objects.equals(value.live_voucher_type, 0)) {
-        result += ProtoAdapter.INT32.encodedSizeWithTag(4, value.live_voucher_type);
+      if (!Objects.equals(value.live_voucher_type, LiveVoucherType.LIVE_VOUCHER_TYPE_DEFAULT)) {
+        result += LiveVoucherType.ADAPTER.encodedSizeWithTag(4, value.live_voucher_type);
       }
       if (!Objects.equals(value.creator_operation_unique_id, "")) {
         result += ProtoAdapter.STRING.encodedSizeWithTag(5, value.creator_operation_unique_id);
@@ -243,8 +252,8 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
     public void encode(ProtoWriter writer, Voucher value) throws IOException {
       if (!Objects.equals(value.voucher_type_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.voucher_type_id);
       if (!Objects.equals(value.task_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.task_id);
-      if (!Objects.equals(value.task_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.task_type);
-      if (!Objects.equals(value.live_voucher_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.live_voucher_type);
+      if (!Objects.equals(value.task_type, InteractiveTaskType.INTERACTIVE_TASK_TYPE_UNSPECIFIED)) InteractiveTaskType.ADAPTER.encodeWithTag(writer, 3, value.task_type);
+      if (!Objects.equals(value.live_voucher_type, LiveVoucherType.LIVE_VOUCHER_TYPE_DEFAULT)) LiveVoucherType.ADAPTER.encodeWithTag(writer, 4, value.live_voucher_type);
       if (!Objects.equals(value.creator_operation_unique_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 5, value.creator_operation_unique_id);
       if (!Objects.equals(value.voucher_max_face_value, "")) ProtoAdapter.STRING.encodeWithTag(writer, 6, value.voucher_max_face_value);
       writer.writeBytes(value.unknownFields());
@@ -255,8 +264,8 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
       writer.writeBytes(value.unknownFields());
       if (!Objects.equals(value.voucher_max_face_value, "")) ProtoAdapter.STRING.encodeWithTag(writer, 6, value.voucher_max_face_value);
       if (!Objects.equals(value.creator_operation_unique_id, "")) ProtoAdapter.STRING.encodeWithTag(writer, 5, value.creator_operation_unique_id);
-      if (!Objects.equals(value.live_voucher_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 4, value.live_voucher_type);
-      if (!Objects.equals(value.task_type, 0)) ProtoAdapter.INT32.encodeWithTag(writer, 3, value.task_type);
+      if (!Objects.equals(value.live_voucher_type, LiveVoucherType.LIVE_VOUCHER_TYPE_DEFAULT)) LiveVoucherType.ADAPTER.encodeWithTag(writer, 4, value.live_voucher_type);
+      if (!Objects.equals(value.task_type, InteractiveTaskType.INTERACTIVE_TASK_TYPE_UNSPECIFIED)) InteractiveTaskType.ADAPTER.encodeWithTag(writer, 3, value.task_type);
       if (!Objects.equals(value.task_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 2, value.task_id);
       if (!Objects.equals(value.voucher_type_id, 0L)) ProtoAdapter.INT64.encodeWithTag(writer, 1, value.voucher_type_id);
     }
@@ -269,8 +278,22 @@ public final class Voucher extends Message<Voucher, Voucher.Builder> {
         switch (tag) {
           case 1: builder.voucher_type_id(ProtoAdapter.INT64.decode(reader)); break;
           case 2: builder.task_id(ProtoAdapter.INT64.decode(reader)); break;
-          case 3: builder.task_type(ProtoAdapter.INT32.decode(reader)); break;
-          case 4: builder.live_voucher_type(ProtoAdapter.INT32.decode(reader)); break;
+          case 3: {
+            try {
+              builder.task_type(InteractiveTaskType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
+          case 4: {
+            try {
+              builder.live_voucher_type(LiveVoucherType.ADAPTER.decode(reader));
+            } catch (ProtoAdapter.EnumConstantNotFoundException e) {
+              builder.addUnknownField(tag, FieldEncoding.VARINT, (long) e.value);
+            }
+            break;
+          }
           case 5: builder.creator_operation_unique_id(ProtoAdapter.STRING.decode(reader)); break;
           case 6: builder.voucher_max_face_value(ProtoAdapter.STRING.decode(reader)); break;
           default: {
