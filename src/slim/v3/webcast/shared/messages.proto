@@ -3,6 +3,7 @@ syntax = "proto3";
 package webcast.shared;
 
 import "webcast/model/base/messages.proto";
+import "webcast/model/data/oec_msg_flash_sale_enhancement_text_type.proto";
 
 message AuthenticationInfo {
   string custom_verify = 1;
@@ -11,7 +12,8 @@ message AuthenticationInfo {
 }
 
 message EnhancementText {
-  int32 type = 1;
+
+  model.data.oec_msg.FlashSaleEnhancementTextType type = 1;
   repeated PlaceholderInfo placeholder_info = 2;
 }
 

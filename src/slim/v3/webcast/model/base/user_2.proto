@@ -7,6 +7,7 @@ import "webcast/model/base/messages.proto";
 import "webcast/model/base/user.proto";
 import "webcast/model/data/messages.proto";
 import "webcast/model/messages.proto";
+import "webcast/shared/messages.proto";
 
 message User {
   int64 id = 1;
@@ -40,7 +41,7 @@ message User {
   int32 deprecated8 = 20;
 
   repeated ImageModel badge_image_list = 21;
-  FollowInfo follow_info = 22;
+  shared.FollowInfo follow_info = 22;
   UserHonor pay_grade = 23;
   FansClubMember fans_club = 24;
   BorderInfo border = 25;
@@ -51,7 +52,7 @@ message User {
   repeated ImageModel new_real_time_icons = 30;
   int32 top_vip_no = 31;
   UserAttr user_attr = 32;
-  OwnRoom own_room = 33;
+  shared.OwnRoom own_room = 33;
   int64 pay_score = 34;
   int64 ticket_count = 35;
   AnchorInfo anchor_info = 36;

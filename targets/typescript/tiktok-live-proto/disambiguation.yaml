@@ -16,6 +16,10 @@
 # you which entries to add here.
 
 v3:
+  webcast/im.ts:
+    AuditStatus: ImAuditStatus
+    GroupStatus: ImGroupStatus
+
   webcast/model/messages.ts:
     AnchorInfo: ModelAnchorInfo
     AuthenticationInfo: ModelAuthenticationInfo
@@ -24,6 +28,8 @@ v3:
   webcast/model/data/oec_msg.ts:
     Tag: OecMsgTag
     UserInfo: OecMsgUserInfo
+    InteractiveTaskType: OecMsgInteractiveTaskType
+    LiveVoucherType: OecMsgLiveVoucherType
 
   webcast/model/message/common.ts:
     Text: MessageCommonText
@@ -35,13 +41,15 @@ v3:
     AnchorInfo: MessageAnchorInfo
     CompetitionInitiateInfo: MessageCompetitionInitiateInfo
     FlashSaleEnhancementInfo: MessageFlashSaleEnhancementInfo
-    FontStyle: MessageFontStyle
     MatchInfo: MessageMatchInfo
-    OptPairInfo: MessageOptPairInfo
     ReserveInfo: MessageReserveInfo
     SponsorshipInfo: MessageSponsorshipInfo
     UserBadge: MessageUserBadge
     UserInfo: MessageUserInfo
+
+  webcast/model/message/merged.ts:
+    FontStyle: MessageFontStyle
+    OptPairInfo: MessageOptPairInfo
 
   webcast/model/base/emoji.ts:
     EmoteWithIndex: EmojiEmoteWithIndex
@@ -58,5 +66,9 @@ v3:
     OwnRoom: SharedOwnRoom
 
   webcast/shared/merged.ts:
+    OperationInfo: SharedOperationInfo
+    OperationState: SharedOperationState
+
+  webcast/shared/operation_info.ts:
     OperationInfo: SharedOperationInfo
     OperationState: SharedOperationState

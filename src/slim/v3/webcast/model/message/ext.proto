@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package webcast.model.message.ext;
 
+import "webcast/im.proto";
 import "webcast/model/data/oec_msg.proto";
 import "webcast/model/message/messages.proto";
 import "webcast/shared/message.proto";
@@ -36,7 +37,8 @@ message TraceInfo {
 message WebcastOecLiveShoppingMessage {
 
   shared.message.CommonMessageData common = 1;
-  int32 action_type = 2;
+
+  im.OecLiveShoppingMessage_ActionType action_type = 2;
   int32 live_product_number = 3;
   PopProduct pop_product = 4;
   TraceInfo trace_info = 5;
@@ -46,7 +48,8 @@ message WebcastOecLiveShoppingMessage {
   ProductSnapShot product_snap_shot = 9;
   int64 pin_card_delay_time = 10;
   repeated FlashSaleAtmosphereInfo flash_sale_atmosphere_info = 11;
-  int32 card_type = 12;
+
+  im.CardType card_type = 12;
   BillboardInfo billboard_info = 13;
   BillboardDisplayResult billboard_display_result = 14;
   repeated DispersionInfo dispersion_info = 15;
@@ -54,7 +57,8 @@ message WebcastOecLiveShoppingMessage {
   CampaignBannerDisplayResult campaign_banner_display_result = 17;
   CampaignBannerDisplay campaign_banner_display = 18;
   RefreshLiveBagInfo refresh_live_bag_info = 19;
-  int32 anchor_pin_card_reset_type = 20;
+
+  im.AnchorPinCardResetType anchor_pin_card_reset_type = 20;
   Voucher voucher = 21;
   data.oec_msg.OecLiveShoppingMessageV2 oec_live_shopping_message_v2 = 100;
   string message_info = 200;

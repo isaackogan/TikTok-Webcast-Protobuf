@@ -14,6 +14,7 @@ import "webcast/model/base/messages.proto";
 import "webcast/model/base/user.proto";
 import "webcast/model/base/user_2.proto";
 import "webcast/model/color_group.proto";
+import "webcast/model/data/merged.proto";
 import "webcast/model/data/messages.proto";
 import "webcast/model/data/multi_guest_play.proto";
 import "webcast/model/gift/assets.proto";
@@ -35,9 +36,9 @@ import "webcast/model/message/linker/reply_message.proto";
 import "webcast/model/messages.proto";
 import "webcast/model/rank.proto";
 import "webcast/model/viewer_picks.proto";
-import "webcast/shared/merged.proto";
 import "webcast/shared/message.proto";
 import "webcast/shared/messages.proto";
+import "webcast/shared/operation_info.proto";
 import "webcast/synthetic_enums.proto";
 
 message AccessControlCaptcha {
@@ -56,7 +57,8 @@ message ActionButton {
 }
 
 message AddToCartButton {
-  int32 status = 1;
+
+  im.AddToCartButtonStatus status = 1;
   string click_hint_starling = 2;
 }
 
@@ -92,7 +94,8 @@ message AnimationData {
 }
 
 message AtmosphereTagInfo {
-  int32 tag_type = 1;
+
+  im.AtmosphereTagType tag_type = 1;
   repeated ProductAtmosphereTag atmosphere_tags = 2;
   repeated ProductAtmosphereTag pin_atmosphere_tags = 3;
 }
@@ -161,17 +164,21 @@ message BattleInviteeGiftPermission {
 }
 
 message BillboardDisplayResult {
-  int32 billboard_type = 1;
+
+  im.BillboardType billboard_type = 1;
   string billboard_id = 2;
-  int32 display_result = 3;
+
+  im.DisplayResult display_result = 3;
 }
 
 message BillboardInfo {
-  int32 billboard_type = 1;
+
+  im.BillboardType billboard_type = 1;
   repeated string billboard_ids = 2;
   int32 source_from = 3;
   string born_time_ms = 4;
-  int32 billboard_version = 5;
+
+  im.BillboardVersion billboard_version = 5;
   map<string, string> da_info = 6;
 }
 
@@ -186,7 +193,8 @@ message CampaignBannerDisplay {
   bool campaign_banner_is_display = 2;
   int32 source_from = 3;
   string born_time_ms = 4;
-  int32 billboard_version = 5;
+
+  im.BillboardVersion billboard_version = 5;
   map<string, string> da_info = 6;
 }
 
@@ -280,8 +288,10 @@ message CapsuleBizParamsModeratorGuide {
 
 message CapsuleBizParamsMultiGuestApplyGuide {
   base.user.User apply_user = 1;
-  int32 display_strategy = 2;
+
+  im.LinkmicAudienceApplyNoticeDisplayStrategy display_strategy = 2;
   string linkmic_audience_apply_notice_reason = 3;
+
   int32 notice_type = 4;
   LinkmicAudienceApplyGuide apply_notice_guide = 5;
 }
@@ -296,8 +306,10 @@ message CapsuleBizParamsMultiGuestApplyGuideV2 {
 
 message CapsuleBizParamsMultiGuestInviteGuide {
   base.user.User invitee_user = 1;
-  int32 display_strategy = 2;
+
+  im.LinkmicAudienceInviteNoticeDisplayStrategy display_strategy = 2;
   string linkmic_audience_invite_notice_reason = 3;
+
   int32 notice_type = 4;
   LinkMicAudienceTurnOnGuide turn_on_guide = 5;
   LinkMicAudienceInviteGuide notice_guide = 6;
@@ -403,7 +415,8 @@ message Detail {
 }
 
 message DispersionInfo {
-  int32 dispersion_path = 1;
+
+  im.DispersionPath dispersion_path = 1;
   DelayParam delay_param = 2;
 }
 
@@ -419,6 +432,18 @@ message EntranceGuidanceContainer {
   common.Text text = 2;
   string schema = 3;
   map<string, string> extra = 101;
+}
+
+message EntranceGuidanceData {
+  common.Text text = 1;
+  base.ImageModel icon = 2;
+
+  im.EntranceGuidanceType guidance_type = 5;
+  string freq_control_key = 6;
+  int64 freq_control_duration = 7;
+  int32 freq_control_value = 8;
+  int64 fragment_id = 9;
+  EntranceGuidanceContainer entrance_guidance_container = 103;
 }
 
 message ExpChangeData {
@@ -454,13 +479,26 @@ message FanTicketRoomNoticeContent {
   im.ScoreType score_type = 9;
 }
 
+message FansEventData {
+  NewFansData new_fans_data = 1;
+  TaskCompleteData task_complete_data = 2;
+  GetUnclaimedPoints get_unclaimed_points = 3;
+  TeamRankUpdate team_rank_update = 4;
+  ExpChangeData exp_change_data = 5;
+  EntranceGuidanceData entrance_guidance_data = 6;
+  PersonalisedGift personalized_gift_data = 7;
+  repeated int32 trigger_task_types = 101;
+  repeated string trigger_new_task_types = 102;
+}
+
 message Filter {
   int32 type = 1;
   int64 value = 2;
 }
 
 message FlashSaleAtmosphere {
-  int32 status = 1;
+
+  im.LiveFlashSaleStatus status = 1;
   int64 start_time = 2;
   int64 end_time = 3;
   int64 preheat_time = 4;
@@ -475,7 +513,8 @@ message FlashSaleAtmosphereInfo {
   FlashSaleStock flash_sale_stock = 4;
   bool pinned_product = 5;
   bool live_only_channel = 6;
-  int32 creator_limit_type = 7;
+
+  im.CreatorLimitType creator_limit_type = 7;
 }
 
 message FlashSaleEnhancementInfo {
@@ -485,7 +524,8 @@ message FlashSaleEnhancementInfo {
 }
 
 message FlashSaleStock {
-  int32 activity_stock_status = 1;
+
+  im.LiveFlashSaleActivityStockStatus activity_stock_status = 1;
   int32 activity_stock = 2;
   string activity_stock_text = 3;
   int32 total_stock = 4;
@@ -549,7 +589,8 @@ message GiftMonitorInfo {
 }
 
 message GoalData {
-  int32 status = 1;
+
+  im.GoalData_Status status = 1;
   map<int64, Progress> goal_progress = 2;
 }
 
@@ -586,6 +627,7 @@ message LinkMicAudienceInviteGuide {
   LinkMicAudienceNoticeText content = 1;
   LinkMicAudienceNoticeText button_content = 2;
   base.user.User user = 3;
+
   int32 display_strategy = 4;
   string linkmic_audience_invite_notice_reason = 5;
   string linker_session_id = 6;
@@ -639,6 +681,7 @@ message LinkmicAudienceApplyGuide {
   LinkMicAudienceNoticeText content = 1;
   LinkMicAudienceNoticeText button_content = 2;
   base.user.User user = 3;
+
   int32 display_strategy = 4;
   string linkmic_audience_apply_notice_reason = 5;
   int64 display_position = 6;
@@ -689,13 +732,6 @@ message LivePermissionInfo {
   string reason = 2;
 }
 
-message MessageDisplayInfo {
-  int32 duration_type = 1;
-  int64 show_duration_ms = 2;
-  int64 incr_duration_ms = 3;
-  int32 stay_style = 4;
-}
-
 message MessageEntity {
   WebcastRoomNotifyMessage notify = 1;
 }
@@ -742,21 +778,6 @@ message OfflineGameInfo {
   string game_id = 6;
 
   data.GamepadTaskType task_type = 7;
-}
-
-message OperationInfo {
-  OperationState initial_state = 1;
-  OperationState success_state = 2;
-  OperationState failure_state = 3;
-}
-
-message OperationState {
-  string scene = 1;
-  base.ImageModel icon = 2;
-  common.Text text = 3;
-  string schema = 4;
-  int64 animation_style = 5;
-  int64 duration = 6;
 }
 
 message PersonalisedGift {
@@ -829,7 +850,8 @@ message ProductSnapShot {
   string product_id = 1;
   string title = 2;
   Img cover = 3;
-  int32 stock_type = 4;
+
+  im.StockType stock_type = 4;
   int64 timestamp = 5;
   AddToCartButton add_to_cart_button = 6;
 }
@@ -861,9 +883,9 @@ message PublicAreaMessageCommon {
   PortraitInfo portrait_info = 7;
   UserInteractionInfo user_interaction_info = 8;
   int64 admin_fold_type = 9;
-  MessageDisplayInfo display_info = 10;
+  shared.MessageDisplayInfo display_info = 10;
   bool hide_above_scroll_area = 11;
-  OperationInfo operation_info = 12;
+  shared.OperationInfo operation_info = 12;
   common.Text dynamic_display_text = 13;
 }
 
@@ -1217,8 +1239,10 @@ message ValidRanks {
 message Voucher {
   int64 voucher_type_id = 1;
   int64 task_id = 2;
-  int32 task_type = 3;
-  int32 live_voucher_type = 4;
+
+  im.InteractiveTaskType task_type = 3;
+
+  im.LiveVoucherType live_voucher_type = 4;
   string creator_operation_unique_id = 5;
   string voucher_max_face_value = 6;
 }
@@ -1310,7 +1334,8 @@ message WebcastCapsuleMessage {
   common.Text desc = 3;
   common.Text button_text = 4;
   string schema = 5;
-  int32 type = 6;
+
+  im.CapsuleType type = 6;
   string scene = 7;
   CapsuleBizParams biz_params = 8;
   string sub_scene = 9;
@@ -1388,6 +1413,17 @@ message WebcastEmoteChatMessage {
   repeated base.emoji.EmoteModel emote_list = 3;
   data.MsgFilter msg_filter = 4;
   data.UserIdentity user_identity = 5;
+}
+
+message WebcastFansEventMessage {
+
+  shared.message.CommonMessageData common = 1;
+  base.user.User user = 2;
+
+  im.FansEventType event_type = 11;
+  data.FansLevelInfo fans_level_info = 12;
+  data.FansLevelUpgradeInfo fans_level_upgrade_info = 13;
+  FansEventData data = 21;
 }
 
 message WebcastGameRankNotifyMessage {
@@ -1818,7 +1854,8 @@ message WebcastLiveIntroMessage {
 
   shared.message.CommonMessageData common = 1;
   int64 id = 2;
-  int32 audit_status = 3;
+
+  im.AuditStatus audit_status = 3;
   string content = 4;
   base.user.User user = 5;
   int32 intro_mode = 6;
@@ -1881,10 +1918,12 @@ message WebcastMemberMessage {
 message WebcastMsgDetectMessage {
 
   shared.message.CommonMessageData common = 1;
+
   int32 d_type = 2;
   TriggerCondition t_condition = 3;
   TimeInfo t_info = 4;
-  int32 trigger_by = 5;
+
+  im.MsgDetectMessage_TriggerBy trigger_by = 5;
   string from_region = 6;
 }
 

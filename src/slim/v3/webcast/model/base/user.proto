@@ -114,13 +114,6 @@ message FansClubInfo {
   string fans_club_name = 6;
 }
 
-message FollowInfo {
-  int64 following_count = 1;
-  int64 follower_count = 2;
-  int64 follow_status = 3;
-  int64 push_status = 4;
-}
-
 message FontStyle {
   int32 font_size = 1;
   int32 font_width = 2;
@@ -149,12 +142,6 @@ message NumberConfig {
   int64 number = 1;
   FontStyle font_style = 2;
   CombineBadgeBackground background = 3;
-}
-
-message OwnRoom {
-  repeated int64 room_ids = 1;
-
-  repeated string room_ids_str = 2;
 }
 
 message PaddingInfo {

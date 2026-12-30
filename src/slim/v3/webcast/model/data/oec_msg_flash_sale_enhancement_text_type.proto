@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package webcast.model.data.oec_msg;
+
+enum FlashSaleEnhancementTextType {
+  FLASH_SALE_ENHANCEMENT_TEXT_TYPE_DEFAULT = 0;
+  PDP_VIEW = 1;
+  STOCK_LEFT = 2;
+  STOCK_ONLY_LEFT = 3;
+}
