@@ -74,7 +74,7 @@ Every target ships three versions of the schema side by side, and you import the
 
 ## Repository Layout
 
-| Path                | What it holds                                                                                                         |
+| Path                | What it contains                                                                                                      |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------|
 | `src/slim/v{1,2,3}` | The public schemas. Every language target is generated from these.                                                    |
 | `src/full`          | The full `v3` schema, a private submodule. It is empty in a clone, and only the TypeScript `full` packages need it. |
