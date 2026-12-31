@@ -6,12 +6,16 @@
 __all__ = (
     "AccessControlCaptcha",
     "ActionButton",
+    "ActivityConfigItem",
     "AddToCartButton",
     "AffiliatedInfo",
     "AnchorLeftCardRefundNotice",
     "AnchorPair",
     "AnimationData",
+    "AskDemoInfo",
     "AtmosphereTagInfo",
+    "AuctionActivityData",
+    "AuctionResult",
     "AwardCardNotice",
     "Background",
     "Backoff",
@@ -22,8 +26,20 @@ __all__ = (
     "BarrageTypeSubscribeGiftParam",
     "BarrageTypeUserGradeParam",
     "BattleInviteeGiftPermission",
+    "BigSaleConfig",
+    "Billboard",
     "BillboardDisplayResult",
+    "BillboardGwpConfig",
+    "BillboardGwpItem",
+    "BillboardGwpTier",
+    "BillboardImageConfig",
     "BillboardInfo",
+    "BillboardKeyMessageConfig",
+    "BillboardProductConfig",
+    "BillboardProductPrice",
+    "BillboardPromotionConfig",
+    "BillboardSizeGuidanceConfig",
+    "BillboardSizeGuidanceConfigItem",
     "BoostCard",
     "CampaignBannerDisplay",
     "CampaignBannerDisplayResult",
@@ -71,11 +87,17 @@ __all__ = (
     "FrequencyControl",
     "GalleryData",
     "GameAction",
+    "GameplayActivityData",
     "GetUnclaimedPoints",
     "GiftImPriority",
     "GiftInfo",
     "GiftMonitorInfo",
+    "GiveawayInfo",
     "GoalData",
+    "GroupConfig",
+    "GroupLevelOne",
+    "GroupLevelThree",
+    "GroupLevelTwo",
     "GuideMessageFrequencyRule",
     "HourlyRankRewardInfo",
     "Img",
@@ -111,9 +133,12 @@ __all__ = (
     "PollOptionInfo",
     "PollStartContent",
     "PollUpdateVotesContent",
+    "PopUp",
     "PortraitInfo",
     "PortraitTag",
+    "Product",
     "ProductAtmosphereTag",
+    "ProductPrice",
     "ProductSnapShot",
     "Progress",
     "PromotionInfo",
@@ -121,6 +146,7 @@ __all__ = (
     "PublicAreaMessageCommon",
     "PublicAreaMessageCommonV2",
     "PunishEventInfo",
+    "PurchaseProductInfo",
     "Question",
     "RankAnimationInfo",
     "RankListTabInfo",
@@ -132,9 +158,11 @@ __all__ = (
     "RoomBasedGifts",
     "RoomNotifyMessageEventTracking",
     "RoomNotifyMessageExtra",
+    "Sku",
     "SpecialEffectNotice",
     "SpecifiedDisplayText",
     "SponsorshipInfo",
+    "SubscriptionInfo",
     "TagItem",
     "TaskCompleteData",
     "TeamRankUpdate",
@@ -157,6 +185,7 @@ __all__ = (
     "UseTop3Card",
     "UseVaultGloveCard",
     "UseWaveCard",
+    "UserBadge",
     "UserCountdownInfo",
     "UserFanTicket",
     "UserInfo",
@@ -165,6 +194,7 @@ __all__ = (
     "UserModelPredictionData",
     "UserPlayInfo",
     "ValidRanks",
+    "ViolationInfo",
     "Voucher",
     "WaveAlgorithmData",
     "WebcastAccessControlMessage",
@@ -204,6 +234,8 @@ __all__ = (
     "WebcastMemberMessage",
     "WebcastMsgDetectMessage",
     "WebcastNoticeMessage",
+    "WebcastOecLiveBillboardMessage",
+    "WebcastOecLiveManagerMessage",
     "WebcastPartnershipDropsUpdateMessage",
     "WebcastPartnershipGameOfflineMessage",
     "WebcastPartnershipPunishMessage",
@@ -281,6 +313,48 @@ class ActionButton(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.message", "ActionButton", ActionButton
+)
+
+
+@dataclass(eq=False, repr=False)
+class ActivityConfigItem(betterproto2.Message):
+    chosen: "bool" = betterproto2.field(1, betterproto2.TYPE_BOOL)
+
+    activity_type: "__im__.ActivityConfigItemActivityType" = betterproto2.field(
+        2,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.ActivityConfigItemActivityType(0),
+    )
+
+    activity_sub_type: "__im__.ActivityConfigItemActivitySubType" = betterproto2.field(
+        3,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.ActivityConfigItemActivitySubType(0),
+    )
+
+    text: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        4, betterproto2.TYPE_STRING
+    )
+
+    extra_text: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        5, betterproto2.TYPE_STRING
+    )
+
+    activity_sub_value: "list[typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]]" = betterproto2.field(
+        6, betterproto2.TYPE_STRING, repeated=True
+    )
+
+    activity_type_int: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        7, betterproto2.TYPE_INT32
+    )
+
+    activity_sub_type_int: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        8, betterproto2.TYPE_INT32
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "ActivityConfigItem", ActivityConfigItem
 )
 
 
@@ -411,6 +485,30 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class AskDemoInfo(betterproto2.Message):
+    user: "_base__user__.User | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product: "Product | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    ask_demo_count: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT32)
+    )
+
+    product_index: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(4, betterproto2.TYPE_INT32)
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "AskDemoInfo", AskDemoInfo
+)
+
+
+@dataclass(eq=False, repr=False)
 class AtmosphereTagInfo(betterproto2.Message):
     tag_type: "__im__.AtmosphereTagType" = betterproto2.field(
         1, betterproto2.TYPE_ENUM, default_factory=lambda: __im__.AtmosphereTagType(0)
@@ -427,6 +525,64 @@ class AtmosphereTagInfo(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.message", "AtmosphereTagInfo", AtmosphereTagInfo
+)
+
+
+@dataclass(eq=False, repr=False)
+class AuctionActivityData(betterproto2.Message):
+    user: "_base__user__.User | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product: "Product | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    sku: "Sku | None" = betterproto2.field(3, betterproto2.TYPE_MESSAGE, optional=True)
+
+    surprise_set_name: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        4, betterproto2.TYPE_STRING
+    )
+
+    main_order_create_time: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        5, betterproto2.TYPE_INT64
+    )
+
+    main_order_payment_time: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        6, betterproto2.TYPE_INT64
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "AuctionActivityData", AuctionActivityData
+)
+
+
+@dataclass(eq=False, repr=False)
+class AuctionResult(betterproto2.Message):
+    user: "_base__user__.User | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product: "Product | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product_index: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT32)
+    )
+
+    main_order_create_time: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        4, betterproto2.TYPE_INT64
+    )
+
+    main_order_payment_time: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        5, betterproto2.TYPE_INT64
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "AuctionResult", AuctionResult
 )
 
 
@@ -637,6 +793,124 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class BigSaleConfig(betterproto2.Message):
+    image_url: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    image_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    big_sale_version: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        3, betterproto2.TYPE_STRING
+    )
+
+    height: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(4, betterproto2.TYPE_INT32)
+    )
+
+    width: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(5, betterproto2.TYPE_INT32)
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "BigSaleConfig", BigSaleConfig
+)
+
+
+@dataclass(eq=False, repr=False)
+class Billboard(betterproto2.Message):
+    id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    author_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    title: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        3, betterproto2.TYPE_STRING
+    )
+
+    type: "__im__.BillboardBillboardType" = betterproto2.field(
+        4,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.BillboardBillboardType(0),
+    )
+
+    status: "__im__.BillboardBillboardStatus" = betterproto2.field(
+        5,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.BillboardBillboardStatus(0),
+    )
+
+    promotion_config: "BillboardPromotionConfig | None" = betterproto2.field(
+        6, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    image_config: "BillboardImageConfig | None" = betterproto2.field(
+        7, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product_config: "BillboardProductConfig | None" = betterproto2.field(
+        8, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    big_sale_config: "BigSaleConfig | None" = betterproto2.field(
+        9, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    desc: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        10, betterproto2.TYPE_STRING
+    )
+
+    schema: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        11, betterproto2.TYPE_STRING
+    )
+
+    billboard_type_int: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        12, betterproto2.TYPE_INT32
+    )
+
+    ui_type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(13, betterproto2.TYPE_INT32)
+    )
+
+    size_guidance_config: "BillboardSizeGuidanceConfig | None" = betterproto2.field(
+        14, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    key_message_config: "BillboardKeyMessageConfig | None" = betterproto2.field(
+        15, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    gwp_config: "BillboardGwpConfig | None" = betterproto2.field(
+        16, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    auction_config: "GroupConfig | None" = betterproto2.field(
+        17, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    c_schema: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        18, betterproto2.TYPE_STRING
+    )
+
+    support_auto_set: "bool" = betterproto2.field(19, betterproto2.TYPE_BOOL)
+
+    trigger_source: "__im__.OecLiveBillboardMessageTriggerSource" = betterproto2.field(
+        20,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.OecLiveBillboardMessageTriggerSource(0),
+    )
+
+
+default_message_pool.register_message("webcast.model.message", "Billboard", Billboard)
+
+
+@dataclass(eq=False, repr=False)
 class BillboardDisplayResult(betterproto2.Message):
     billboard_type: "__im__.BillboardType" = betterproto2.field(
         1, betterproto2.TYPE_ENUM, default_factory=lambda: __im__.BillboardType(0)
@@ -653,6 +927,88 @@ class BillboardDisplayResult(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.message", "BillboardDisplayResult", BillboardDisplayResult
+)
+
+
+@dataclass(eq=False, repr=False)
+class BillboardGwpConfig(betterproto2.Message):
+    max_chosen_activity_num: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        1, betterproto2.TYPE_INT32
+    )
+
+    items: "list[BillboardGwpItem]" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "BillboardGwpConfig", BillboardGwpConfig
+)
+
+
+@dataclass(eq=False, repr=False)
+class BillboardGwpItem(betterproto2.Message):
+    activity_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    tiers: "list[BillboardGwpTier]" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+    chosen: "bool" = betterproto2.field(3, betterproto2.TYPE_BOOL)
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "BillboardGwpItem", BillboardGwpItem
+)
+
+
+@dataclass(eq=False, repr=False)
+class BillboardGwpTier(betterproto2.Message):
+    tier_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    image_url: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    gift_value_text: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        3, betterproto2.TYPE_STRING
+    )
+
+    threshold_text: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        4, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "BillboardGwpTier", BillboardGwpTier
+)
+
+
+@dataclass(eq=False, repr=False)
+class BillboardImageConfig(betterproto2.Message):
+    image_url: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    image_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    width: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT32)
+    )
+
+    height: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(4, betterproto2.TYPE_INT32)
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "BillboardImageConfig", BillboardImageConfig
 )
 
 
@@ -689,6 +1045,124 @@ class BillboardInfo(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.message", "BillboardInfo", BillboardInfo
+)
+
+
+@dataclass(eq=False, repr=False)
+class BillboardKeyMessageConfig(betterproto2.Message):
+    text: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "BillboardKeyMessageConfig", BillboardKeyMessageConfig
+)
+
+
+@dataclass(eq=False, repr=False)
+class BillboardProductConfig(betterproto2.Message):
+    product_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT64)
+    )
+
+    product_image_url: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    shop_bag_index: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT64)
+    )
+
+    product_price: "BillboardProductPrice | None" = betterproto2.field(
+        4, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product_name: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        5, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "BillboardProductConfig", BillboardProductConfig
+)
+
+
+@dataclass(eq=False, repr=False)
+class BillboardProductPrice(betterproto2.Message):
+    original_price: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    promotion_price: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    original_price_with_currency: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        3, betterproto2.TYPE_STRING
+    )
+
+    promotion_price_with_currency: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        4, betterproto2.TYPE_STRING
+    )
+
+    currency: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        5, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "BillboardProductPrice", BillboardProductPrice
+)
+
+
+@dataclass(eq=False, repr=False)
+class BillboardPromotionConfig(betterproto2.Message):
+    max_chosen_activity_num: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        1, betterproto2.TYPE_INT32
+    )
+
+    activity_config_items: "list[ActivityConfigItem]" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "BillboardPromotionConfig", BillboardPromotionConfig
+)
+
+
+@dataclass(eq=False, repr=False)
+class BillboardSizeGuidanceConfig(betterproto2.Message):
+    max_input_item: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT32)
+    )
+
+    size_guidance_config_items: "list[BillboardSizeGuidanceConfigItem]" = (
+        betterproto2.field(2, betterproto2.TYPE_MESSAGE, repeated=True)
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "BillboardSizeGuidanceConfig", BillboardSizeGuidanceConfig
+)
+
+
+@dataclass(eq=False, repr=False)
+class BillboardSizeGuidanceConfigItem(betterproto2.Message):
+    key: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    value: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message",
+    "BillboardSizeGuidanceConfigItem",
+    BillboardSizeGuidanceConfigItem,
 )
 
 
@@ -1949,6 +2423,26 @@ default_message_pool.register_message("webcast.model.message", "GameAction", Gam
 
 
 @dataclass(eq=False, repr=False)
+class GameplayActivityData(betterproto2.Message):
+    user: "_base__user__.User | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product: "Product | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product_index: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT32)
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "GameplayActivityData", GameplayActivityData
+)
+
+
+@dataclass(eq=False, repr=False)
 class GetUnclaimedPoints(betterproto2.Message):
     unclaimed_points: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
         1, betterproto2.TYPE_INT64
@@ -2065,6 +2559,22 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class GiveawayInfo(betterproto2.Message):
+    winner: "_base__user__.User | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product: "Product | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "GiveawayInfo", GiveawayInfo
+)
+
+
+@dataclass(eq=False, repr=False)
 class GoalData(betterproto2.Message):
     status: "__im__.GoalDataStatus" = betterproto2.field(
         1, betterproto2.TYPE_ENUM, default_factory=lambda: __im__.GoalDataStatus(0)
@@ -2080,6 +2590,92 @@ class GoalData(betterproto2.Message):
 
 
 default_message_pool.register_message("webcast.model.message", "GoalData", GoalData)
+
+
+@dataclass(eq=False, repr=False)
+class GroupConfig(betterproto2.Message):
+    group_one_list: "list[GroupLevelOne]" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "GroupConfig", GroupConfig
+)
+
+
+@dataclass(eq=False, repr=False)
+class GroupLevelOne(betterproto2.Message):
+    title: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    type: "__im__.GroupLevelOneGroupLevelOneType" = betterproto2.field(
+        2,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.GroupLevelOneGroupLevelOneType(0),
+    )
+
+    group_two_list: "list[GroupLevelTwo]" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "GroupLevelOne", GroupLevelOne
+)
+
+
+@dataclass(eq=False, repr=False)
+class GroupLevelThree(betterproto2.Message):
+    title: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    desc: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    type: "__im__.GroupLevelThreeGroupLevelThreeType" = betterproto2.field(
+        3,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.GroupLevelThreeGroupLevelThreeType(0),
+    )
+
+    chosen: "bool" = betterproto2.field(4, betterproto2.TYPE_BOOL)
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "GroupLevelThree", GroupLevelThree
+)
+
+
+@dataclass(eq=False, repr=False)
+class GroupLevelTwo(betterproto2.Message):
+    title: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    desc: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    type: "__im__.GroupLevelTwoGroupLevelTwoType" = betterproto2.field(
+        3,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.GroupLevelTwoGroupLevelTwoType(0),
+    )
+
+    chosen: "bool" = betterproto2.field(4, betterproto2.TYPE_BOOL)
+
+    group_three_list: "list[GroupLevelThree]" = betterproto2.field(
+        5, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "GroupLevelTwo", GroupLevelTwo
+)
 
 
 @dataclass(eq=False, repr=False)
@@ -2971,6 +3567,18 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class PopUp(betterproto2.Message):
+    need_show: "bool" = betterproto2.field(1, betterproto2.TYPE_BOOL)
+
+    schema: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message("webcast.model.message", "PopUp", PopUp)
+
+
+@dataclass(eq=False, repr=False)
 class PortraitInfo(betterproto2.Message):
     user_metrics: "list[UserMetrics]" = betterproto2.field(
         1, betterproto2.TYPE_MESSAGE, repeated=True
@@ -3011,6 +3619,28 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class Product(betterproto2.Message):
+    title: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    cover: "_base__.ImageModel | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    price: "ProductPrice | None" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        4, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message("webcast.model.message", "Product", Product)
+
+
+@dataclass(eq=False, repr=False)
 class ProductAtmosphereTag(betterproto2.Message):
     product_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
         1, betterproto2.TYPE_STRING
@@ -3027,6 +3657,18 @@ class ProductAtmosphereTag(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.message", "ProductAtmosphereTag", ProductAtmosphereTag
+)
+
+
+@dataclass(eq=False, repr=False)
+class ProductPrice(betterproto2.Message):
+    format_price: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "ProductPrice", ProductPrice
 )
 
 
@@ -3261,6 +3903,34 @@ class PunishEventInfo(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.message", "PunishEventInfo", PunishEventInfo
+)
+
+
+@dataclass(eq=False, repr=False)
+class PurchaseProductInfo(betterproto2.Message):
+    user: "_base__user__.User | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product: "Product | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    product_index: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT32)
+    )
+
+    main_order_create_time: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        4, betterproto2.TYPE_INT64
+    )
+
+    main_order_payment_time: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = betterproto2.field(
+        5, betterproto2.TYPE_INT64
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "PurchaseProductInfo", PurchaseProductInfo
 )
 
 
@@ -3535,6 +4205,28 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class Sku(betterproto2.Message):
+    title: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        1, betterproto2.TYPE_STRING
+    )
+
+    cover: "_base__.ImageModel | None" = betterproto2.field(
+        2, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    price: "ProductPrice | None" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    sku_id: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        4, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message("webcast.model.message", "Sku", Sku)
+
+
+@dataclass(eq=False, repr=False)
 class SpecialEffectNotice(betterproto2.Message):
     score: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
         betterproto2.field(1, betterproto2.TYPE_INT64)
@@ -3617,6 +4309,32 @@ class SponsorshipInfo(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.message", "SponsorshipInfo", SponsorshipInfo
+)
+
+
+@dataclass(eq=False, repr=False)
+class SubscriptionInfo(betterproto2.Message):
+    user: "_base__user__.User | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    total_subscribers: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = betterproto2.field(
+        2, betterproto2.TYPE_INT32
+    )
+
+    sub_months: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(3, betterproto2.TYPE_INT32)
+    )
+
+    subscription_type: "__im__.SubscriptionInfoSubscriptionType" = betterproto2.field(
+        4,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.SubscriptionInfoSubscriptionType(0),
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "SubscriptionInfo", SubscriptionInfo
 )
 
 
@@ -3979,6 +4697,24 @@ default_message_pool.register_message(
 
 
 @dataclass(eq=False, repr=False)
+class UserBadge(betterproto2.Message):
+    type: "typing.Annotated[int, pydantic.Field(ge=-2**31, le=2**31 - 1)]" = (
+        betterproto2.field(1, betterproto2.TYPE_INT32)
+    )
+
+    badge_text: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        2, betterproto2.TYPE_STRING
+    )
+
+    badge_detail_text: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        3, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message("webcast.model.message", "UserBadge", UserBadge)
+
+
+@dataclass(eq=False, repr=False)
 class UserCountdownInfo(betterproto2.Message):
     countdown_id: "typing.Annotated[int, pydantic.Field(ge=-2**63, le=2**63 - 1)]" = (
         betterproto2.field(1, betterproto2.TYPE_INT64)
@@ -4318,6 +5054,20 @@ class ValidRanks(betterproto2.Message):
 
 
 default_message_pool.register_message("webcast.model.message", "ValidRanks", ValidRanks)
+
+
+@dataclass(eq=False, repr=False)
+class ViolationInfo(betterproto2.Message):
+    violation_type: "__im__.ViolationInfoViolationType" = betterproto2.field(
+        1,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.ViolationInfoViolationType(0),
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message", "ViolationInfo", ViolationInfo
+)
 
 
 @dataclass(eq=False, repr=False)
@@ -6667,6 +7417,130 @@ class WebcastNoticeMessage(betterproto2.Message):
 
 default_message_pool.register_message(
     "webcast.model.message", "WebcastNoticeMessage", WebcastNoticeMessage
+)
+
+
+@dataclass(eq=False, repr=False)
+class WebcastOecLiveBillboardMessage(betterproto2.Message):
+    common: "__shared__message__.CommonMessageData | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    action_type: "__im__.OecLiveBillboardMessageActionType" = betterproto2.field(
+        2,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.OecLiveBillboardMessageActionType(0),
+    )
+
+    trigger_source: "__im__.OecLiveBillboardMessageTriggerSource" = betterproto2.field(
+        3,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.OecLiveBillboardMessageTriggerSource(0),
+    )
+
+    born_time_ms: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        4, betterproto2.TYPE_STRING
+    )
+
+    current_display_billboards: "list[Billboard]" = betterproto2.field(
+        5, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+    operated_billboards: "list[Billboard]" = betterproto2.field(
+        6, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+    da_info: "dict[str, str]" = betterproto2.field(
+        7,
+        betterproto2.TYPE_MAP,
+        map_meta=betterproto2.map_meta(
+            betterproto2.TYPE_STRING, betterproto2.TYPE_STRING
+        ),
+    )
+
+    pop_up: "PopUp | None" = betterproto2.field(
+        8, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    need_request_refresh: "bool" = betterproto2.field(9, betterproto2.TYPE_BOOL)
+
+    dispersion_info: "DispersionInfo | None" = betterproto2.field(
+        10, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    current_display_billboards_json: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        11, betterproto2.TYPE_STRING
+    )
+
+    operated_billboards_json: "typing.Annotated[str, pydantic.AfterValidator(betterproto2.validators.validate_string)]" = betterproto2.field(
+        12, betterproto2.TYPE_STRING
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message",
+    "WebcastOecLiveBillboardMessage",
+    WebcastOecLiveBillboardMessage,
+)
+
+
+@dataclass(eq=False, repr=False)
+class WebcastOecLiveManagerMessage(betterproto2.Message):
+    common: "__shared__message__.CommonMessageData | None" = betterproto2.field(
+        1, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    message_type: "__im__.OecLiveManagerMessageMessageType" = betterproto2.field(
+        2,
+        betterproto2.TYPE_ENUM,
+        default_factory=lambda: __im__.OecLiveManagerMessageMessageType(0),
+    )
+
+    purchase_product_info: "PurchaseProductInfo | None" = betterproto2.field(
+        3, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    subscription_info: "SubscriptionInfo | None" = betterproto2.field(
+        4, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    giveaway_info: "GiveawayInfo | None" = betterproto2.field(
+        5, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    ask_demo_info: "AskDemoInfo | None" = betterproto2.field(
+        6, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    add_to_cart_info: "bytes" = betterproto2.field(7, betterproto2.TYPE_BYTES)
+
+    browse_pdp_info: "bytes" = betterproto2.field(8, betterproto2.TYPE_BYTES)
+
+    violation_info: "ViolationInfo | None" = betterproto2.field(
+        9, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    auction_result: "AuctionResult | None" = betterproto2.field(
+        10, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    auction_activity_data: "AuctionActivityData | None" = betterproto2.field(
+        11, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+    user_badges: "list[UserBadge]" = betterproto2.field(
+        12, betterproto2.TYPE_MESSAGE, repeated=True
+    )
+
+    gameplay_activity_data: "GameplayActivityData | None" = betterproto2.field(
+        13, betterproto2.TYPE_MESSAGE, optional=True
+    )
+
+
+default_message_pool.register_message(
+    "webcast.model.message",
+    "WebcastOecLiveManagerMessage",
+    WebcastOecLiveManagerMessage,
 )
 
 

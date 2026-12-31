@@ -4,6 +4,8 @@
 # This file has been @generated
 
 __all__ = (
+    "ActivityConfigItemActivitySubType",
+    "ActivityConfigItemActivityType",
     "AddToCartButtonStatus",
     "AnchorPinCardResetType",
     "AtmosphereTagType",
@@ -17,6 +19,8 @@ __all__ = (
     "BattleRewardSettleRewardStatus",
     "BattleTaskMessageType",
     "BattleTaskSettleResult",
+    "BillboardBillboardStatus",
+    "BillboardBillboardType",
     "BillboardType",
     "BillboardVersion",
     "BizLayoutExtra",
@@ -48,6 +52,9 @@ __all__ = (
     "GiftSource",
     "GoalDataStatus",
     "GroupChangeContent",
+    "GroupLevelOneGroupLevelOneType",
+    "GroupLevelThreeGroupLevelThreeType",
+    "GroupLevelTwoGroupLevelTwoType",
     "HeartBeatMessage",
     "HitAbStatus",
     "InteractiveTaskType",
@@ -84,6 +91,9 @@ __all__ = (
     "MultiGuestBizSpotExtra",
     "MusicEffectTier",
     "MuteStatus",
+    "OecLiveBillboardMessageActionType",
+    "OecLiveBillboardMessageTriggerSource",
+    "OecLiveManagerMessageMessageType",
     "OecLiveShoppingMessageActionType",
     "OldSubscribeStatus",
     "OpType",
@@ -111,9 +121,11 @@ __all__ = (
     "SubPinEventMessageActionType",
     "SubscribeType",
     "SubscribingStatus",
+    "SubscriptionInfoSubscriptionType",
     "SystemMessage",
     "TextType",
     "UnionAnimationInfoType",
+    "ViolationInfoViolationType",
     "WebcastImEnterRoomMessage",
     "WebcastLinkMicLayoutStateMessage",
     "WebcastLinkStateMessage",
@@ -131,6 +143,68 @@ from ...message_pool import default_message_pool
 
 _COMPILER_VERSION = "0.9.0"
 betterproto2.check_compiler_version(_COMPILER_VERSION)
+
+
+class ActivityConfigItemActivitySubType(betterproto2.Enum):
+    UNDEFINED_ACTIVITY_SUBTYPE = 0
+
+    FLASH_SALE_SUBTYPE = 1
+
+    FLASH_SALE_UP_TO_XX_OFF = 2
+
+    FREE_SHIPPING_SUBTYPE = 3
+
+    BUY_X_SAVE_Y_PERCENT = 4
+
+    BUY_X_SAVE_Y_PERCENT_WITH_X_CURRENCY = 5
+
+    BUY_X_SAVE_Y_WITH_Y_CURRENCY = 6
+
+    BUY_X_SAVE_Y_WITH_BOTH_CURRENCY = 7
+
+    BUY_X_TO_GET_GIFT = 8
+
+    BUY_X_TO_GET_GIFT_WITH_CURRENCY = 9
+
+    CODES_AVEX_PERCENT = 10
+
+    CODES_AVEX_PERCENT_WITH_CAP = 11
+
+    CODES_AVEX_WITH_CURRENCY = 12
+
+    CODE_BUY_X_SAVE_Y_WITH_BOTH_CURRENCY = 13
+
+    CODE_BUY_X_SAVE_Y_PERCENT_WITH_X_CURRENCY = 14
+
+    CODE_BUY_X_SAVE_Y_PERCENT_WITH_X_CURRENCY_AND_CAP = 15
+
+
+class ActivityConfigItemActivityType(betterproto2.Enum):
+    UNDEFINED = 0
+
+    FLASH_SALE = 1
+
+    FREE_SHIPPING = 2
+
+    BUY_MORE_SAVE_MORE = 3
+
+    GIFT_WITH_PURCHASE = 4
+
+    PROMOTION_CODE = 5
+
+    SHOP_BAG_DISCOUNT_TYPE = 6
+
+    USER_RIGHT_FREE_RETURN = 7
+
+    USER_RIGHT_DELIVERY_GUARANTEE = 8
+
+    USER_RIGHT_MONEY_BACK_GUARANTEE = 9
+
+    USER_RIGHT_PROFESSIONAL_AUTHENTICATION = 10
+
+    USER_RIGHT_SECURE_PAYMENT = 11
+
+    USER_RIGHT_DATA_PRIVACY = 12
 
 
 class AddToCartButtonStatus(betterproto2.Enum):
@@ -339,6 +413,38 @@ class BattleTaskSettleResult(betterproto2.Enum):
     BOTH_SUCCEED = 2
 
 
+class BillboardBillboardStatus(betterproto2.Enum):
+    BILLBOARD_BILLBOARD_STATUS_DEFAULT = 0
+
+    NOT_DISPLAY = 1
+
+    ON_DISPLAY = 2
+
+    DELETED = 3
+
+
+class BillboardBillboardType(betterproto2.Enum):
+    BILLBOARD_BILLBOARD_TYPE_UNDEFINED = 0
+
+    PROMOTION = 1
+
+    MAIN_PROMOTED = 2
+
+    BIG_SALE = 3
+
+    IMAGE = 4
+
+    CAMPAIGN_BANNER = 5
+
+    USER_RIGHT = 6
+
+    SIZE_GUIDANCE = 7
+
+    KEY_MESSAGE = 8
+
+    AUCTION = 9
+
+
 class BillboardType(betterproto2.Enum):
     TEMPLATE_TYPE = 0
 
@@ -440,7 +546,7 @@ class CardType(betterproto2.Enum):
 
     VOUCHER = 3
 
-    AUCTION = 99
+    CARD_TYPE_AUCTION = 99
 
 
 class CommentTag(betterproto2.Enum):
@@ -684,7 +790,37 @@ class GoalDataStatus(betterproto2.Enum):
 
     FINISHED = 3
 
-    DELETED = 4
+    GOAL_DATA_STATUS_DELETED = 4
+
+
+class GroupLevelOneGroupLevelOneType(betterproto2.Enum):
+    GROUP_LEVEL_ONE_GROUP_LEVEL_ONE_TYPE_DEFAULT = 0
+
+    AUCTION_RULE = 1
+
+    AUCTION_GAMEPLAY = 2
+
+
+class GroupLevelThreeGroupLevelThreeType(betterproto2.Enum):
+    GROUP_LEVEL_THREE_GROUP_LEVEL_THREE_TYPE_DEFAULT = 0
+
+    AUCTION_SHIP_POLICY_SHIP_ALL = 1
+
+    AUCTION_SHIP_POLICY_SHIP_ONLY_HIT = 2
+
+
+class GroupLevelTwoGroupLevelTwoType(betterproto2.Enum):
+    GROUP_LEVEL_TWO_GROUP_LEVEL_TWO_TYPE_DEFAULT = 0
+
+    AUCTION_FINAL_SALE_POLICY = 1
+
+    PRICE_NOTE = 2
+
+    AUCTION_SURPRISE_SET = 3
+
+    AUCTION_SUDDEN_DEATH = 4
+
+    AUCTION_EXTEND_BIDDING = 5
 
 
 class HitAbStatus(betterproto2.Enum):
@@ -1227,6 +1363,52 @@ class MuteStatus(betterproto2.Enum):
         }
 
 
+class OecLiveBillboardMessageActionType(betterproto2.Enum):
+    UN_DEFINE_ACTION_TYPE = 0
+
+    OEC_LIVE_BILLBOARD_MESSAGE_ACTION_TYPE_ON_DISPLAY = 1
+
+    OEC_LIVE_BILLBOARD_MESSAGE_ACTION_TYPE_NOT_DISPLAY = 2
+
+    DELETE = 3
+
+
+class OecLiveBillboardMessageTriggerSource(betterproto2.Enum):
+    UN_DEFINE_TRIGGER_SOURCE = 0
+
+    APP = 1
+
+    PC = 2
+
+    TIMER_TASK = 3
+
+
+class OecLiveManagerMessageMessageType(betterproto2.Enum):
+    MESSAGE_TYPE_PURCHASE_PRODUCT = 0
+
+    MESSAGE_TYPE_SUBSCRIPTION = 1
+
+    MESSAGE_TYPE_GIVEAWAY = 2
+
+    MESSAGE_TYPE_ASK_DEMO = 3
+
+    MESSAGE_TYPE_ADD_TO_CART = 4
+
+    MESSAGE_TYPE_BROWSE_PDP = 5
+
+    MESSAGE_TYPE_VIOLATION = 6
+
+    MESSAGE_TYPE_AUCTION_RESULT = 7
+
+    MESSAGE_TYPE_AUCTION_BID = 8
+
+    MESSAGE_TYPE_AUCTION_PAYMENT_FAILURE = 9
+
+    MESSAGE_TYPE_AUCTION_CREATE_ORDER_FAILURE = 10
+
+    MESSAGE_TYPE_SURPRISE_SET_ITEM_SELECTION = 11
+
+
 class OecLiveShoppingMessageActionType(betterproto2.Enum):
     LIVE_PRODUCT_NUMBER_CHANGE = 0
 
@@ -1523,6 +1705,12 @@ class SubscribingStatus(betterproto2.Enum):
     SUBSCRIBING_STATUS_NOT_IN_GRACE_PERIOD = 6
 
 
+class SubscriptionInfoSubscriptionType(betterproto2.Enum):
+    SUBSCRIPTION_TYPE_AUTO_RENEWAL = 0
+
+    SUBSCRIPTION_TYPE_FOR_MONTHS = 1
+
+
 class TextType(betterproto2.Enum):
     DISPLAY_TEXT = 0
 
@@ -1541,6 +1729,16 @@ class UnionAnimationInfoType(betterproto2.Enum):
     LOCK = 2
 
     UNION_ANIMATION_INFO_TYPE_LOCK = 2
+
+
+class ViolationInfoViolationType(betterproto2.Enum):
+    VIOLATION_TYPE_GNE = 0
+
+    VIOLATION_TYPE_DE_BOOST = 1
+
+    VIOLATION_TYPE_TNS = 2
+
+    VIOLATION_TYPE_PRODUCT_DE_BOOST = 3
 
 
 @dataclass(eq=False, repr=False)
