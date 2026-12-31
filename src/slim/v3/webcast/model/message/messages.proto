@@ -56,6 +56,19 @@ message ActionButton {
   bool enable_button_inactive_text = 5;
 }
 
+message ActivityConfigItem {
+  bool chosen = 1;
+
+  im.ActivityConfigItem_ActivityType activity_type = 2;
+
+  im.ActivityConfigItem_ActivitySubType activity_sub_type = 3;
+  string text = 4;
+  string extra_text = 5;
+  repeated string activity_sub_value = 6;
+  int32 activity_type_int = 7;
+  int32 activity_sub_type_int = 8;
+}
+
 message AddToCartButton {
 
   im.AddToCartButtonStatus status = 1;
@@ -93,11 +106,35 @@ message AnimationData {
   int64 right_offset = 5;
 }
 
+message AskDemoInfo {
+  base.user.User user = 1;
+  Product product = 2;
+  int32 ask_demo_count = 3;
+  int32 product_index = 4;
+}
+
 message AtmosphereTagInfo {
 
   im.AtmosphereTagType tag_type = 1;
   repeated ProductAtmosphereTag atmosphere_tags = 2;
   repeated ProductAtmosphereTag pin_atmosphere_tags = 3;
+}
+
+message AuctionActivityData {
+  base.user.User user = 1;
+  Product product = 2;
+  Sku sku = 3;
+  string surprise_set_name = 4;
+  int64 main_order_create_time = 5;
+  int64 main_order_payment_time = 6;
+}
+
+message AuctionResult {
+  base.user.User user = 1;
+  Product product = 2;
+  int32 product_index = 3;
+  int64 main_order_create_time = 4;
+  int64 main_order_payment_time = 5;
 }
 
 message AwardCardNotice {
@@ -163,12 +200,71 @@ message BattleInviteeGiftPermission {
   int32 gift_permission_type = 2;
 }
 
+message BigSaleConfig {
+  string image_url = 1;
+  string image_id = 2;
+  string big_sale_version = 3;
+  int32 height = 4;
+  int32 width = 5;
+}
+
+message Billboard {
+  string id = 1;
+  string author_id = 2;
+  string title = 3;
+
+  im.Billboard_BillboardType type = 4;
+
+  im.Billboard_BillboardStatus status = 5;
+  BillboardPromotionConfig promotion_config = 6;
+  BillboardImageConfig image_config = 7;
+  BillboardProductConfig product_config = 8;
+  BigSaleConfig big_sale_config = 9;
+  string desc = 10;
+  string schema = 11;
+  int32 billboard_type_int = 12;
+  int32 ui_type = 13;
+  BillboardSizeGuidanceConfig size_guidance_config = 14;
+  BillboardKeyMessageConfig key_message_config = 15;
+  BillboardGwpConfig gwp_config = 16;
+  GroupConfig auction_config = 17;
+  string c_schema = 18;
+  bool support_auto_set = 19;
+
+  im.OecLiveBillboardMessage_TriggerSource trigger_source = 20;
+}
+
 message BillboardDisplayResult {
 
   im.BillboardType billboard_type = 1;
   string billboard_id = 2;
 
   im.DisplayResult display_result = 3;
+}
+
+message BillboardGwpConfig {
+  int32 max_chosen_activity_num = 1;
+  repeated BillboardGwpItem items = 2;
+}
+
+message BillboardGwpItem {
+  string activity_id = 1;
+  repeated BillboardGwpTier tiers = 2;
+  bool chosen = 3;
+}
+
+message BillboardGwpTier {
+  string tier_id = 1;
+  string image_url = 2;
+  string gift_value_text = 3;
+  string threshold_text = 4;
+}
+
+message BillboardImageConfig {
+  string image_url = 1;
+  string image_id = 2;
+  int32 width = 3;
+  int32 height = 4;
 }
 
 message BillboardInfo {
@@ -180,6 +276,41 @@ message BillboardInfo {
 
   im.BillboardVersion billboard_version = 5;
   map<string, string> da_info = 6;
+}
+
+message BillboardKeyMessageConfig {
+  string text = 1;
+}
+
+message BillboardProductConfig {
+  int64 product_id = 1;
+  string product_image_url = 2;
+  int64 shop_bag_index = 3;
+  BillboardProductPrice product_price = 4;
+  string product_name = 5;
+}
+
+message BillboardProductPrice {
+  string original_price = 1;
+  string promotion_price = 2;
+  string original_price_with_currency = 3;
+  string promotion_price_with_currency = 4;
+  string currency = 5;
+}
+
+message BillboardPromotionConfig {
+  int32 max_chosen_activity_num = 1;
+  repeated ActivityConfigItem activity_config_items = 2;
+}
+
+message BillboardSizeGuidanceConfig {
+  int32 max_input_item = 1;
+  repeated BillboardSizeGuidanceConfigItem size_guidance_config_items = 2;
+}
+
+message BillboardSizeGuidanceConfigItem {
+  string key = 1;
+  string value = 2;
 }
 
 message BoostCard {
@@ -554,6 +685,12 @@ message GameAction {
   base.ImageModel icon = 6;
 }
 
+message GameplayActivityData {
+  base.user.User user = 1;
+  Product product = 2;
+  int32 product_index = 3;
+}
+
 message GetUnclaimedPoints {
   int64 unclaimed_points = 1;
   int64 expire_timestamp = 2;
@@ -588,10 +725,43 @@ message GiftMonitorInfo {
   string from_version = 11;
 }
 
+message GiveawayInfo {
+  base.user.User winner = 1;
+  Product product = 2;
+}
+
 message GoalData {
 
   im.GoalData_Status status = 1;
   map<int64, Progress> goal_progress = 2;
+}
+
+message GroupConfig {
+  repeated GroupLevelOne group_one_list = 1;
+}
+
+message GroupLevelOne {
+  string title = 1;
+
+  im.GroupLevelOne_GroupLevelOneType type = 2;
+  repeated GroupLevelTwo group_two_list = 3;
+}
+
+message GroupLevelThree {
+  string title = 1;
+  string desc = 2;
+
+  im.GroupLevelThree_GroupLevelThreeType type = 3;
+  bool chosen = 4;
+}
+
+message GroupLevelTwo {
+  string title = 1;
+  string desc = 2;
+
+  im.GroupLevelTwo_GroupLevelTwoType type = 3;
+  bool chosen = 4;
+  repeated GroupLevelThree group_three_list = 5;
 }
 
 message GuideMessageFrequencyRule {
@@ -828,6 +998,11 @@ message PollUpdateVotesContent {
   base.user.User operator = 3;
 }
 
+message PopUp {
+  bool need_show = 1;
+  string schema = 2;
+}
+
 message PortraitInfo {
   repeated UserMetrics user_metrics = 1;
   repeated PortraitTag portrait_tag = 2;
@@ -840,10 +1015,21 @@ message PortraitTag {
   string show_args = 4;
 }
 
+message Product {
+  string title = 1;
+  base.ImageModel cover = 2;
+  ProductPrice price = 3;
+  string product_id = 4;
+}
+
 message ProductAtmosphereTag {
   string product_id = 1;
   string tag_desc = 2;
   int64 count = 3;
+}
+
+message ProductPrice {
+  string format_price = 1;
 }
 
 message ProductSnapShot {
@@ -900,6 +1086,14 @@ message PublicAreaMessageCommonV2 {
   bool hide_above_scroll_area = 8;
   bool is_anchor_marked = 9;
   common.Text dynamic_display_text = 10;
+}
+
+message PurchaseProductInfo {
+  base.user.User user = 1;
+  Product product = 2;
+  int32 product_index = 3;
+  int64 main_order_create_time = 4;
+  int64 main_order_payment_time = 5;
 }
 
 message Question {
@@ -986,6 +1180,13 @@ message RoomNotifyMessage_EventTracking {
   int64 gift_sub_order_create_time = 4;
 }
 
+message Sku {
+  string title = 1;
+  base.ImageModel cover = 2;
+  ProductPrice price = 3;
+  string sku_id = 4;
+}
+
 message SpecialEffectNotice {
   int64 score = 1;
   int64 from_user_id = 2;
@@ -1012,6 +1213,14 @@ message SponsorshipInfo {
 
   data.GiftTrayStyle gift_tray_style = 7;
   bool become_all_sponsored = 21;
+}
+
+message SubscriptionInfo {
+  base.user.User user = 1;
+  int32 total_subscribers = 2;
+  int32 sub_months = 3;
+
+  im.SubscriptionInfo_SubscriptionType subscription_type = 4;
 }
 
 message TagItem {
@@ -1174,6 +1383,12 @@ message UseWaveCard {
   common.Text display_content = 3;
 }
 
+message UserBadge {
+  int32 type = 1;
+  string badge_text = 2;
+  string badge_detail_text = 3;
+}
+
 message UserCountdownInfo {
   int64 countdown_id = 1;
   int64 score = 2;
@@ -1234,6 +1449,11 @@ message ValidRanks {
   bool is_effect = 1;
 
   repeated data.ProfitRankType rank_types = 2;
+}
+
+message ViolationInfo {
+
+  im.ViolationInfo_ViolationType violation_type = 1;
 }
 
 message Voucher {
@@ -1941,6 +2161,44 @@ message WebcastNoticeMessage {
   common.Text notice_title = 10;
   common.Text notice_content = 11;
   string scene = 12;
+}
+
+message WebcastOecLiveBillboardMessage {
+
+  shared.message.CommonMessageData common = 1;
+
+  im.OecLiveBillboardMessage_ActionType action_type = 2;
+
+  im.OecLiveBillboardMessage_TriggerSource trigger_source = 3;
+  string born_time_ms = 4;
+  repeated Billboard current_display_billboards = 5;
+  repeated Billboard operated_billboards = 6;
+  map<string, string> da_info = 7;
+  PopUp pop_up = 8;
+  bool need_request_refresh = 9;
+  DispersionInfo dispersion_info = 10;
+  string current_display_billboards_json = 11;
+  string operated_billboards_json = 12;
+}
+
+message WebcastOecLiveManagerMessage {
+
+  shared.message.CommonMessageData common = 1;
+
+  im.OecLiveManagerMessage_MessageType message_type = 2;
+  PurchaseProductInfo purchase_product_info = 3;
+  SubscriptionInfo subscription_info = 4;
+  GiveawayInfo giveaway_info = 5;
+  AskDemoInfo ask_demo_info = 6;
+
+  bytes add_to_cart_info = 7;
+
+  bytes browse_pdp_info = 8;
+  ViolationInfo violation_info = 9;
+  AuctionResult auction_result = 10;
+  AuctionActivityData auction_activity_data = 11;
+  repeated UserBadge user_badges = 12;
+  GameplayActivityData gameplay_activity_data = 13;
 }
 
 message WebcastPartnershipDropsUpdateMessage {

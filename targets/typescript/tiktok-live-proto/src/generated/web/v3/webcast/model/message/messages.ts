@@ -14,6 +14,8 @@ import {
   GiftGalleryBadgeSection,
 } from "../../chatroom/model/interact/messages.js";
 import {
+  ActivityConfigItemActivitySubType,
+  ActivityConfigItemActivityType,
   AddToCartButtonStatus,
   AtmosphereTagType,
   AuditStatus,
@@ -24,6 +26,8 @@ import {
   BarrageMessageShowType,
   BattleCardMsgType,
   BattleTaskMessageType,
+  BillboardBillboardStatus,
+  BillboardBillboardType,
   BillboardType,
   BillboardVersion,
   BizType,
@@ -42,6 +46,9 @@ import {
   GiftMessageVersion,
   GiftSource,
   GoalDataStatus,
+  GroupLevelOneGroupLevelOneType,
+  GroupLevelThreeGroupLevelThreeType,
+  GroupLevelTwoGroupLevelTwoType,
   HitABStatus,
   InteractiveTaskType,
   JumpPage,
@@ -56,6 +63,9 @@ import {
   MessageType,
   MsgDetectMessageTriggerBy,
   MusicEffectTier,
+  OecLiveBillboardMessageActionType,
+  OecLiveBillboardMessageTriggerSource,
+  OecLiveManagerMessageMessageType,
   OldSubscribeStatus,
   OpType,
   PartnershipDropsUpdateMessageChangeMode,
@@ -72,8 +82,10 @@ import {
   SubPinEventMessageActionType,
   SubscribeType,
   SubscribingStatus,
+  SubscriptionInfoSubscriptionType,
   TextType,
   UnionAnimationInfoType,
+  ViolationInfoViolationType,
 } from "../../im.js";
 import { LayoutData, LinkerMediaChangeOperator } from "../../linkmic/common.js";
 import { DisplayControl, RankUserEnigmaInfo, UserSummary } from "../../message_proto.js";
@@ -205,6 +217,17 @@ export interface ActionButton {
   enableButtonInactiveText: boolean;
 }
 
+export interface ActivityConfigItem {
+  chosen: boolean;
+  activityType: ActivityConfigItemActivityType;
+  activitySubType: ActivityConfigItemActivitySubType;
+  text: string;
+  extraText: string;
+  activitySubValue: string[];
+  activityTypeInt: number;
+  activitySubTypeInt: number;
+}
+
 export interface AddToCartButton {
   status: AddToCartButtonStatus;
   clickHintStarling: string;
@@ -245,10 +268,34 @@ export interface AnimationData {
   rightOffset: string;
 }
 
+export interface AskDemoInfo {
+  user: User | undefined;
+  product: Product | undefined;
+  askDemoCount: number;
+  productIndex: number;
+}
+
 export interface AtmosphereTagInfo {
   tagType: AtmosphereTagType;
   atmosphereTags: ProductAtmosphereTag[];
   pinAtmosphereTags: ProductAtmosphereTag[];
+}
+
+export interface AuctionActivityData {
+  user: User | undefined;
+  product: Product | undefined;
+  sku: Sku | undefined;
+  surpriseSetName: string;
+  mainOrderCreateTime: string;
+  mainOrderPaymentTime: string;
+}
+
+export interface AuctionResult {
+  user: User | undefined;
+  product: Product | undefined;
+  productIndex: number;
+  mainOrderCreateTime: string;
+  mainOrderPaymentTime: string;
 }
 
 export interface AwardCardNotice {
@@ -318,10 +365,66 @@ export interface BattleInviteeGiftPermission {
   giftPermissionType: number;
 }
 
+export interface BigSaleConfig {
+  imageUrl: string;
+  imageId: string;
+  bigSaleVersion: string;
+  height: number;
+  width: number;
+}
+
+export interface Billboard {
+  id: string;
+  authorId: string;
+  title: string;
+  type: BillboardBillboardType;
+  status: BillboardBillboardStatus;
+  promotionConfig: BillboardPromotionConfig | undefined;
+  imageConfig: BillboardImageConfig | undefined;
+  productConfig: BillboardProductConfig | undefined;
+  bigSaleConfig: BigSaleConfig | undefined;
+  desc: string;
+  schema: string;
+  billboardTypeInt: number;
+  uiType: number;
+  sizeGuidanceConfig: BillboardSizeGuidanceConfig | undefined;
+  keyMessageConfig: BillboardKeyMessageConfig | undefined;
+  gwpConfig: BillboardGwpConfig | undefined;
+  auctionConfig: GroupConfig | undefined;
+  cSchema: string;
+  supportAutoSet: boolean;
+  triggerSource: OecLiveBillboardMessageTriggerSource;
+}
+
 export interface BillboardDisplayResult {
   billboardType: BillboardType;
   billboardId: string;
   displayResult: DisplayResult;
+}
+
+export interface BillboardGwpConfig {
+  maxChosenActivityNum: number;
+  items: BillboardGwpItem[];
+}
+
+export interface BillboardGwpItem {
+  activityId: string;
+  tiers: BillboardGwpTier[];
+  chosen: boolean;
+}
+
+export interface BillboardGwpTier {
+  tierId: string;
+  imageUrl: string;
+  giftValueText: string;
+  thresholdText: string;
+}
+
+export interface BillboardImageConfig {
+  imageUrl: string;
+  imageId: string;
+  width: number;
+  height: number;
 }
 
 export interface BillboardInfo {
@@ -334,6 +437,41 @@ export interface BillboardInfo {
 }
 
 export interface BillboardInfo_DaInfoEntry {
+  key: string;
+  value: string;
+}
+
+export interface BillboardKeyMessageConfig {
+  text: string;
+}
+
+export interface BillboardProductConfig {
+  productId: string;
+  productImageUrl: string;
+  shopBagIndex: string;
+  productPrice: BillboardProductPrice | undefined;
+  productName: string;
+}
+
+export interface BillboardProductPrice {
+  originalPrice: string;
+  promotionPrice: string;
+  originalPriceWithCurrency: string;
+  promotionPriceWithCurrency: string;
+  currency: string;
+}
+
+export interface BillboardPromotionConfig {
+  maxChosenActivityNum: number;
+  activityConfigItems: ActivityConfigItem[];
+}
+
+export interface BillboardSizeGuidanceConfig {
+  maxInputItem: number;
+  sizeGuidanceConfigItems: BillboardSizeGuidanceConfigItem[];
+}
+
+export interface BillboardSizeGuidanceConfigItem {
   key: string;
   value: string;
 }
@@ -708,6 +846,12 @@ export interface GameAction {
   icon: ImageModel | undefined;
 }
 
+export interface GameplayActivityData {
+  user: User | undefined;
+  product: Product | undefined;
+  productIndex: number;
+}
+
 export interface GetUnclaimedPoints {
   unclaimedPoints: string;
   expireTimestamp: string;
@@ -742,6 +886,11 @@ export interface GiftMonitorInfo {
   fromVersion: string;
 }
 
+export interface GiveawayInfo {
+  winner: User | undefined;
+  product: Product | undefined;
+}
+
 export interface GoalData {
   status: GoalDataStatus;
   goalProgress: { [key: string]: Progress };
@@ -750,6 +899,31 @@ export interface GoalData {
 export interface GoalData_GoalProgressEntry {
   key: string;
   value: Progress | undefined;
+}
+
+export interface GroupConfig {
+  groupOneList: GroupLevelOne[];
+}
+
+export interface GroupLevelOne {
+  title: string;
+  type: GroupLevelOneGroupLevelOneType;
+  groupTwoList: GroupLevelTwo[];
+}
+
+export interface GroupLevelThree {
+  title: string;
+  desc: string;
+  type: GroupLevelThreeGroupLevelThreeType;
+  chosen: boolean;
+}
+
+export interface GroupLevelTwo {
+  title: string;
+  desc: string;
+  type: GroupLevelTwoGroupLevelTwoType;
+  chosen: boolean;
+  groupThreeList: GroupLevelThree[];
 }
 
 export interface GuideMessageFrequencyRule {
@@ -980,6 +1154,11 @@ export interface PollUpdateVotesContent {
   operator: User | undefined;
 }
 
+export interface PopUp {
+  needShow: boolean;
+  schema: string;
+}
+
 export interface PortraitInfo {
   userMetrics: UserMetrics[];
   portraitTag: PortraitTag[];
@@ -992,10 +1171,21 @@ export interface PortraitTag {
   showArgs: string;
 }
 
+export interface Product {
+  title: string;
+  cover: ImageModel | undefined;
+  price: ProductPrice | undefined;
+  productId: string;
+}
+
 export interface ProductAtmosphereTag {
   productId: string;
   tagDesc: string;
   count: string;
+}
+
+export interface ProductPrice {
+  formatPrice: string;
 }
 
 export interface ProductSnapShot {
@@ -1051,6 +1241,14 @@ export interface PublicAreaMessageCommonV2 {
   hideAboveScrollArea: boolean;
   isAnchorMarked: boolean;
   dynamicDisplayText: Text | undefined;
+}
+
+export interface PurchaseProductInfo {
+  user: User | undefined;
+  product: Product | undefined;
+  productIndex: number;
+  mainOrderCreateTime: string;
+  mainOrderPaymentTime: string;
 }
 
 export interface Question {
@@ -1138,6 +1336,13 @@ export interface RoomNotifyMessageEventTracking {
   giftSubOrderCreateTime: string;
 }
 
+export interface Sku {
+  title: string;
+  cover: ImageModel | undefined;
+  price: ProductPrice | undefined;
+  skuId: string;
+}
+
 export interface SpecialEffectNotice {
   score: string;
   fromUserId: string;
@@ -1162,6 +1367,13 @@ export interface SponsorshipInfo {
   giftGalleryClickSponsor: boolean;
   giftTrayStyle: GiftTrayStyle;
   becomeAllSponsored: boolean;
+}
+
+export interface SubscriptionInfo {
+  user: User | undefined;
+  totalSubscribers: number;
+  subMonths: number;
+  subscriptionType: SubscriptionInfoSubscriptionType;
 }
 
 export interface TagItem {
@@ -1322,6 +1534,12 @@ export interface UseWaveCard {
   displayContent: Text | undefined;
 }
 
+export interface UserBadge {
+  type: number;
+  badgeText: string;
+  badgeDetailText: string;
+}
+
 export interface UserCountdownInfo {
   countdownId: string;
   score: string;
@@ -1383,6 +1601,10 @@ export interface UserPlayInfo {
 export interface ValidRanks {
   isEffect: boolean;
   rankTypes: ProfitRankType[];
+}
+
+export interface ViolationInfo {
+  violationType: ViolationInfoViolationType;
 }
 
 export interface Voucher {
@@ -2052,6 +2274,42 @@ export interface WebcastNoticeMessage {
   scene: string;
 }
 
+export interface WebcastOecLiveBillboardMessage {
+  common: CommonMessageData | undefined;
+  actionType: OecLiveBillboardMessageActionType;
+  triggerSource: OecLiveBillboardMessageTriggerSource;
+  bornTimeMs: string;
+  currentDisplayBillboards: Billboard[];
+  operatedBillboards: Billboard[];
+  daInfo: { [key: string]: string };
+  popUp: PopUp | undefined;
+  needRequestRefresh: boolean;
+  dispersionInfo: DispersionInfo | undefined;
+  currentDisplayBillboardsJson: string;
+  operatedBillboardsJson: string;
+}
+
+export interface WebcastOecLiveBillboardMessage_DaInfoEntry {
+  key: string;
+  value: string;
+}
+
+export interface WebcastOecLiveManagerMessage {
+  common: CommonMessageData | undefined;
+  messageType: OecLiveManagerMessageMessageType;
+  purchaseProductInfo: PurchaseProductInfo | undefined;
+  subscriptionInfo: SubscriptionInfo | undefined;
+  giveawayInfo: GiveawayInfo | undefined;
+  askDemoInfo: AskDemoInfo | undefined;
+  addToCartInfo: Uint8Array;
+  browsePdpInfo: Uint8Array;
+  violationInfo: ViolationInfo | undefined;
+  auctionResult: AuctionResult | undefined;
+  auctionActivityData: AuctionActivityData | undefined;
+  userBadges: UserBadge[];
+  gameplayActivityData: GameplayActivityData | undefined;
+}
+
 export interface WebcastPartnershipDropsUpdateMessage {
   common: CommonMessageData | undefined;
   changeMode: PartnershipDropsUpdateMessageChangeMode;
@@ -2400,6 +2658,129 @@ export const ActionButton: MessageFns<ActionButton> = {
           }
 
           message.enableButtonInactiveText = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseActivityConfigItem(): ActivityConfigItem {
+  return {
+    chosen: false,
+    activityType: 0,
+    activitySubType: 0,
+    text: "",
+    extraText: "",
+    activitySubValue: [],
+    activityTypeInt: 0,
+    activitySubTypeInt: 0,
+  };
+}
+
+export const ActivityConfigItem: MessageFns<ActivityConfigItem> = {
+  encode(message: ActivityConfigItem, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.chosen !== false) {
+      writer.uint32(8).bool(message.chosen);
+    }
+    if (message.activityType !== 0) {
+      writer.uint32(16).int32(message.activityType);
+    }
+    if (message.activitySubType !== 0) {
+      writer.uint32(24).int32(message.activitySubType);
+    }
+    if (message.text !== "") {
+      writer.uint32(34).string(message.text);
+    }
+    if (message.extraText !== "") {
+      writer.uint32(42).string(message.extraText);
+    }
+    for (const v of message.activitySubValue) {
+      writer.uint32(50).string(v!);
+    }
+    if (message.activityTypeInt !== 0) {
+      writer.uint32(56).int32(message.activityTypeInt);
+    }
+    if (message.activitySubTypeInt !== 0) {
+      writer.uint32(64).int32(message.activitySubTypeInt);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ActivityConfigItem {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseActivityConfigItem();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.chosen = reader.bool();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.activityType = reader.int32() as any;
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.activitySubType = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.text = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.extraText = reader.string();
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.activitySubValue.push(reader.string());
+          continue;
+        }
+        case 7: {
+          if (tag !== 56) {
+            break;
+          }
+
+          message.activityTypeInt = reader.int32();
+          continue;
+        }
+        case 8: {
+          if (tag !== 64) {
+            break;
+          }
+
+          message.activitySubTypeInt = reader.int32();
           continue;
         }
       }
@@ -2824,6 +3205,76 @@ export const AnimationData: MessageFns<AnimationData> = {
   },
 };
 
+function createBaseAskDemoInfo(): AskDemoInfo {
+  return { user: undefined, product: undefined, askDemoCount: 0, productIndex: 0 };
+}
+
+export const AskDemoInfo: MessageFns<AskDemoInfo> = {
+  encode(message: AskDemoInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.user !== undefined) {
+      User.encode(message.user, writer.uint32(10).fork()).join();
+    }
+    if (message.product !== undefined) {
+      Product.encode(message.product, writer.uint32(18).fork()).join();
+    }
+    if (message.askDemoCount !== 0) {
+      writer.uint32(24).int32(message.askDemoCount);
+    }
+    if (message.productIndex !== 0) {
+      writer.uint32(32).int32(message.productIndex);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AskDemoInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAskDemoInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.user = User.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.product = Product.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.askDemoCount = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.productIndex = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseAtmosphereTagInfo(): AtmosphereTagInfo {
   return { tagType: 0, atmosphereTags: [], pinAtmosphereTags: [] };
 }
@@ -2871,6 +3322,186 @@ export const AtmosphereTagInfo: MessageFns<AtmosphereTagInfo> = {
           }
 
           message.pinAtmosphereTags.push(ProductAtmosphereTag.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseAuctionActivityData(): AuctionActivityData {
+  return {
+    user: undefined,
+    product: undefined,
+    sku: undefined,
+    surpriseSetName: "",
+    mainOrderCreateTime: "0",
+    mainOrderPaymentTime: "0",
+  };
+}
+
+export const AuctionActivityData: MessageFns<AuctionActivityData> = {
+  encode(message: AuctionActivityData, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.user !== undefined) {
+      User.encode(message.user, writer.uint32(10).fork()).join();
+    }
+    if (message.product !== undefined) {
+      Product.encode(message.product, writer.uint32(18).fork()).join();
+    }
+    if (message.sku !== undefined) {
+      Sku.encode(message.sku, writer.uint32(26).fork()).join();
+    }
+    if (message.surpriseSetName !== "") {
+      writer.uint32(34).string(message.surpriseSetName);
+    }
+    if (message.mainOrderCreateTime !== "0") {
+      writer.uint32(40).int64(message.mainOrderCreateTime);
+    }
+    if (message.mainOrderPaymentTime !== "0") {
+      writer.uint32(48).int64(message.mainOrderPaymentTime);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AuctionActivityData {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAuctionActivityData();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.user = User.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.product = Product.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.sku = Sku.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.surpriseSetName = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.mainOrderCreateTime = reader.int64().toString();
+          continue;
+        }
+        case 6: {
+          if (tag !== 48) {
+            break;
+          }
+
+          message.mainOrderPaymentTime = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseAuctionResult(): AuctionResult {
+  return { user: undefined, product: undefined, productIndex: 0, mainOrderCreateTime: "0", mainOrderPaymentTime: "0" };
+}
+
+export const AuctionResult: MessageFns<AuctionResult> = {
+  encode(message: AuctionResult, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.user !== undefined) {
+      User.encode(message.user, writer.uint32(10).fork()).join();
+    }
+    if (message.product !== undefined) {
+      Product.encode(message.product, writer.uint32(18).fork()).join();
+    }
+    if (message.productIndex !== 0) {
+      writer.uint32(24).int32(message.productIndex);
+    }
+    if (message.mainOrderCreateTime !== "0") {
+      writer.uint32(32).int64(message.mainOrderCreateTime);
+    }
+    if (message.mainOrderPaymentTime !== "0") {
+      writer.uint32(40).int64(message.mainOrderPaymentTime);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): AuctionResult {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseAuctionResult();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.user = User.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.product = Product.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.productIndex = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.mainOrderCreateTime = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.mainOrderPaymentTime = reader.int64().toString();
           continue;
         }
       }
@@ -3554,6 +4185,354 @@ export const BattleInviteeGiftPermission: MessageFns<BattleInviteeGiftPermission
   },
 };
 
+function createBaseBigSaleConfig(): BigSaleConfig {
+  return { imageUrl: "", imageId: "", bigSaleVersion: "", height: 0, width: 0 };
+}
+
+export const BigSaleConfig: MessageFns<BigSaleConfig> = {
+  encode(message: BigSaleConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.imageUrl !== "") {
+      writer.uint32(10).string(message.imageUrl);
+    }
+    if (message.imageId !== "") {
+      writer.uint32(18).string(message.imageId);
+    }
+    if (message.bigSaleVersion !== "") {
+      writer.uint32(26).string(message.bigSaleVersion);
+    }
+    if (message.height !== 0) {
+      writer.uint32(32).int32(message.height);
+    }
+    if (message.width !== 0) {
+      writer.uint32(40).int32(message.width);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BigSaleConfig {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBigSaleConfig();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.imageUrl = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.imageId = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.bigSaleVersion = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.height = reader.int32();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.width = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboard(): Billboard {
+  return {
+    id: "",
+    authorId: "",
+    title: "",
+    type: 0,
+    status: 0,
+    promotionConfig: undefined,
+    imageConfig: undefined,
+    productConfig: undefined,
+    bigSaleConfig: undefined,
+    desc: "",
+    schema: "",
+    billboardTypeInt: 0,
+    uiType: 0,
+    sizeGuidanceConfig: undefined,
+    keyMessageConfig: undefined,
+    gwpConfig: undefined,
+    auctionConfig: undefined,
+    cSchema: "",
+    supportAutoSet: false,
+    triggerSource: 0,
+  };
+}
+
+export const Billboard: MessageFns<Billboard> = {
+  encode(message: Billboard, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== "") {
+      writer.uint32(10).string(message.id);
+    }
+    if (message.authorId !== "") {
+      writer.uint32(18).string(message.authorId);
+    }
+    if (message.title !== "") {
+      writer.uint32(26).string(message.title);
+    }
+    if (message.type !== 0) {
+      writer.uint32(32).int32(message.type);
+    }
+    if (message.status !== 0) {
+      writer.uint32(40).int32(message.status);
+    }
+    if (message.promotionConfig !== undefined) {
+      BillboardPromotionConfig.encode(message.promotionConfig, writer.uint32(50).fork()).join();
+    }
+    if (message.imageConfig !== undefined) {
+      BillboardImageConfig.encode(message.imageConfig, writer.uint32(58).fork()).join();
+    }
+    if (message.productConfig !== undefined) {
+      BillboardProductConfig.encode(message.productConfig, writer.uint32(66).fork()).join();
+    }
+    if (message.bigSaleConfig !== undefined) {
+      BigSaleConfig.encode(message.bigSaleConfig, writer.uint32(74).fork()).join();
+    }
+    if (message.desc !== "") {
+      writer.uint32(82).string(message.desc);
+    }
+    if (message.schema !== "") {
+      writer.uint32(90).string(message.schema);
+    }
+    if (message.billboardTypeInt !== 0) {
+      writer.uint32(96).int32(message.billboardTypeInt);
+    }
+    if (message.uiType !== 0) {
+      writer.uint32(104).int32(message.uiType);
+    }
+    if (message.sizeGuidanceConfig !== undefined) {
+      BillboardSizeGuidanceConfig.encode(message.sizeGuidanceConfig, writer.uint32(114).fork()).join();
+    }
+    if (message.keyMessageConfig !== undefined) {
+      BillboardKeyMessageConfig.encode(message.keyMessageConfig, writer.uint32(122).fork()).join();
+    }
+    if (message.gwpConfig !== undefined) {
+      BillboardGwpConfig.encode(message.gwpConfig, writer.uint32(130).fork()).join();
+    }
+    if (message.auctionConfig !== undefined) {
+      GroupConfig.encode(message.auctionConfig, writer.uint32(138).fork()).join();
+    }
+    if (message.cSchema !== "") {
+      writer.uint32(146).string(message.cSchema);
+    }
+    if (message.supportAutoSet !== false) {
+      writer.uint32(152).bool(message.supportAutoSet);
+    }
+    if (message.triggerSource !== 0) {
+      writer.uint32(160).int32(message.triggerSource);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Billboard {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboard();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.id = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.authorId = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.title = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.type = reader.int32() as any;
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.status = reader.int32() as any;
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.promotionConfig = BillboardPromotionConfig.decode(reader, reader.uint32());
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.imageConfig = BillboardImageConfig.decode(reader, reader.uint32());
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.productConfig = BillboardProductConfig.decode(reader, reader.uint32());
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.bigSaleConfig = BigSaleConfig.decode(reader, reader.uint32());
+          continue;
+        }
+        case 10: {
+          if (tag !== 82) {
+            break;
+          }
+
+          message.desc = reader.string();
+          continue;
+        }
+        case 11: {
+          if (tag !== 90) {
+            break;
+          }
+
+          message.schema = reader.string();
+          continue;
+        }
+        case 12: {
+          if (tag !== 96) {
+            break;
+          }
+
+          message.billboardTypeInt = reader.int32();
+          continue;
+        }
+        case 13: {
+          if (tag !== 104) {
+            break;
+          }
+
+          message.uiType = reader.int32();
+          continue;
+        }
+        case 14: {
+          if (tag !== 114) {
+            break;
+          }
+
+          message.sizeGuidanceConfig = BillboardSizeGuidanceConfig.decode(reader, reader.uint32());
+          continue;
+        }
+        case 15: {
+          if (tag !== 122) {
+            break;
+          }
+
+          message.keyMessageConfig = BillboardKeyMessageConfig.decode(reader, reader.uint32());
+          continue;
+        }
+        case 16: {
+          if (tag !== 130) {
+            break;
+          }
+
+          message.gwpConfig = BillboardGwpConfig.decode(reader, reader.uint32());
+          continue;
+        }
+        case 17: {
+          if (tag !== 138) {
+            break;
+          }
+
+          message.auctionConfig = GroupConfig.decode(reader, reader.uint32());
+          continue;
+        }
+        case 18: {
+          if (tag !== 146) {
+            break;
+          }
+
+          message.cSchema = reader.string();
+          continue;
+        }
+        case 19: {
+          if (tag !== 152) {
+            break;
+          }
+
+          message.supportAutoSet = reader.bool();
+          continue;
+        }
+        case 20: {
+          if (tag !== 160) {
+            break;
+          }
+
+          message.triggerSource = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseBillboardDisplayResult(): BillboardDisplayResult {
   return { billboardType: 0, billboardId: "", displayResult: 0 };
 }
@@ -3601,6 +4580,253 @@ export const BillboardDisplayResult: MessageFns<BillboardDisplayResult> = {
           }
 
           message.displayResult = reader.int32() as any;
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboardGwpConfig(): BillboardGwpConfig {
+  return { maxChosenActivityNum: 0, items: [] };
+}
+
+export const BillboardGwpConfig: MessageFns<BillboardGwpConfig> = {
+  encode(message: BillboardGwpConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.maxChosenActivityNum !== 0) {
+      writer.uint32(8).int32(message.maxChosenActivityNum);
+    }
+    for (const v of message.items) {
+      BillboardGwpItem.encode(v!, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BillboardGwpConfig {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboardGwpConfig();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.maxChosenActivityNum = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.items.push(BillboardGwpItem.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboardGwpItem(): BillboardGwpItem {
+  return { activityId: "", tiers: [], chosen: false };
+}
+
+export const BillboardGwpItem: MessageFns<BillboardGwpItem> = {
+  encode(message: BillboardGwpItem, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.activityId !== "") {
+      writer.uint32(10).string(message.activityId);
+    }
+    for (const v of message.tiers) {
+      BillboardGwpTier.encode(v!, writer.uint32(18).fork()).join();
+    }
+    if (message.chosen !== false) {
+      writer.uint32(24).bool(message.chosen);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BillboardGwpItem {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboardGwpItem();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.activityId = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.tiers.push(BillboardGwpTier.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.chosen = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboardGwpTier(): BillboardGwpTier {
+  return { tierId: "", imageUrl: "", giftValueText: "", thresholdText: "" };
+}
+
+export const BillboardGwpTier: MessageFns<BillboardGwpTier> = {
+  encode(message: BillboardGwpTier, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.tierId !== "") {
+      writer.uint32(10).string(message.tierId);
+    }
+    if (message.imageUrl !== "") {
+      writer.uint32(18).string(message.imageUrl);
+    }
+    if (message.giftValueText !== "") {
+      writer.uint32(26).string(message.giftValueText);
+    }
+    if (message.thresholdText !== "") {
+      writer.uint32(34).string(message.thresholdText);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BillboardGwpTier {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboardGwpTier();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.tierId = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.imageUrl = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.giftValueText = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.thresholdText = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboardImageConfig(): BillboardImageConfig {
+  return { imageUrl: "", imageId: "", width: 0, height: 0 };
+}
+
+export const BillboardImageConfig: MessageFns<BillboardImageConfig> = {
+  encode(message: BillboardImageConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.imageUrl !== "") {
+      writer.uint32(10).string(message.imageUrl);
+    }
+    if (message.imageId !== "") {
+      writer.uint32(18).string(message.imageId);
+    }
+    if (message.width !== 0) {
+      writer.uint32(24).int32(message.width);
+    }
+    if (message.height !== 0) {
+      writer.uint32(32).int32(message.height);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BillboardImageConfig {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboardImageConfig();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.imageUrl = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.imageId = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.width = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.height = reader.int32();
           continue;
         }
       }
@@ -3727,6 +4953,355 @@ export const BillboardInfo_DaInfoEntry: MessageFns<BillboardInfo_DaInfoEntry> = 
     const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
     const end = length === undefined ? reader.len : reader.pos + length;
     const message = createBaseBillboardInfo_DaInfoEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.key = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.value = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboardKeyMessageConfig(): BillboardKeyMessageConfig {
+  return { text: "" };
+}
+
+export const BillboardKeyMessageConfig: MessageFns<BillboardKeyMessageConfig> = {
+  encode(message: BillboardKeyMessageConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.text !== "") {
+      writer.uint32(10).string(message.text);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BillboardKeyMessageConfig {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboardKeyMessageConfig();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.text = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboardProductConfig(): BillboardProductConfig {
+  return { productId: "0", productImageUrl: "", shopBagIndex: "0", productPrice: undefined, productName: "" };
+}
+
+export const BillboardProductConfig: MessageFns<BillboardProductConfig> = {
+  encode(message: BillboardProductConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.productId !== "0") {
+      writer.uint32(8).int64(message.productId);
+    }
+    if (message.productImageUrl !== "") {
+      writer.uint32(18).string(message.productImageUrl);
+    }
+    if (message.shopBagIndex !== "0") {
+      writer.uint32(24).int64(message.shopBagIndex);
+    }
+    if (message.productPrice !== undefined) {
+      BillboardProductPrice.encode(message.productPrice, writer.uint32(34).fork()).join();
+    }
+    if (message.productName !== "") {
+      writer.uint32(42).string(message.productName);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BillboardProductConfig {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboardProductConfig();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.productId = reader.int64().toString();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.productImageUrl = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.shopBagIndex = reader.int64().toString();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.productPrice = BillboardProductPrice.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.productName = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboardProductPrice(): BillboardProductPrice {
+  return {
+    originalPrice: "",
+    promotionPrice: "",
+    originalPriceWithCurrency: "",
+    promotionPriceWithCurrency: "",
+    currency: "",
+  };
+}
+
+export const BillboardProductPrice: MessageFns<BillboardProductPrice> = {
+  encode(message: BillboardProductPrice, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.originalPrice !== "") {
+      writer.uint32(10).string(message.originalPrice);
+    }
+    if (message.promotionPrice !== "") {
+      writer.uint32(18).string(message.promotionPrice);
+    }
+    if (message.originalPriceWithCurrency !== "") {
+      writer.uint32(26).string(message.originalPriceWithCurrency);
+    }
+    if (message.promotionPriceWithCurrency !== "") {
+      writer.uint32(34).string(message.promotionPriceWithCurrency);
+    }
+    if (message.currency !== "") {
+      writer.uint32(42).string(message.currency);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BillboardProductPrice {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboardProductPrice();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.originalPrice = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.promotionPrice = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.originalPriceWithCurrency = reader.string();
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.promotionPriceWithCurrency = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.currency = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboardPromotionConfig(): BillboardPromotionConfig {
+  return { maxChosenActivityNum: 0, activityConfigItems: [] };
+}
+
+export const BillboardPromotionConfig: MessageFns<BillboardPromotionConfig> = {
+  encode(message: BillboardPromotionConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.maxChosenActivityNum !== 0) {
+      writer.uint32(8).int32(message.maxChosenActivityNum);
+    }
+    for (const v of message.activityConfigItems) {
+      ActivityConfigItem.encode(v!, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BillboardPromotionConfig {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboardPromotionConfig();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.maxChosenActivityNum = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.activityConfigItems.push(ActivityConfigItem.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboardSizeGuidanceConfig(): BillboardSizeGuidanceConfig {
+  return { maxInputItem: 0, sizeGuidanceConfigItems: [] };
+}
+
+export const BillboardSizeGuidanceConfig: MessageFns<BillboardSizeGuidanceConfig> = {
+  encode(message: BillboardSizeGuidanceConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.maxInputItem !== 0) {
+      writer.uint32(8).int32(message.maxInputItem);
+    }
+    for (const v of message.sizeGuidanceConfigItems) {
+      BillboardSizeGuidanceConfigItem.encode(v!, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BillboardSizeGuidanceConfig {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboardSizeGuidanceConfig();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.maxInputItem = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.sizeGuidanceConfigItems.push(BillboardSizeGuidanceConfigItem.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseBillboardSizeGuidanceConfigItem(): BillboardSizeGuidanceConfigItem {
+  return { key: "", value: "" };
+}
+
+export const BillboardSizeGuidanceConfigItem: MessageFns<BillboardSizeGuidanceConfigItem> = {
+  encode(message: BillboardSizeGuidanceConfigItem, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    if (message.value !== "") {
+      writer.uint32(18).string(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): BillboardSizeGuidanceConfigItem {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseBillboardSizeGuidanceConfigItem();
     while (reader.pos < end) {
       const tag = reader.uint32();
       switch (tag >>> 3) {
@@ -7676,6 +9251,65 @@ export const GameAction: MessageFns<GameAction> = {
   },
 };
 
+function createBaseGameplayActivityData(): GameplayActivityData {
+  return { user: undefined, product: undefined, productIndex: 0 };
+}
+
+export const GameplayActivityData: MessageFns<GameplayActivityData> = {
+  encode(message: GameplayActivityData, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.user !== undefined) {
+      User.encode(message.user, writer.uint32(10).fork()).join();
+    }
+    if (message.product !== undefined) {
+      Product.encode(message.product, writer.uint32(18).fork()).join();
+    }
+    if (message.productIndex !== 0) {
+      writer.uint32(24).int32(message.productIndex);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GameplayActivityData {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGameplayActivityData();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.user = User.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.product = Product.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.productIndex = reader.int32();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseGetUnclaimedPoints(): GetUnclaimedPoints {
   return {
     unclaimedPoints: "0",
@@ -8053,6 +9687,54 @@ export const GiftMonitorInfo: MessageFns<GiftMonitorInfo> = {
   },
 };
 
+function createBaseGiveawayInfo(): GiveawayInfo {
+  return { winner: undefined, product: undefined };
+}
+
+export const GiveawayInfo: MessageFns<GiveawayInfo> = {
+  encode(message: GiveawayInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.winner !== undefined) {
+      User.encode(message.winner, writer.uint32(10).fork()).join();
+    }
+    if (message.product !== undefined) {
+      Product.encode(message.product, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GiveawayInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGiveawayInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.winner = User.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.product = Product.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseGoalData(): GoalData {
   return { status: 0, goalProgress: {} };
 }
@@ -8140,6 +9822,253 @@ export const GoalData_GoalProgressEntry: MessageFns<GoalData_GoalProgressEntry> 
           }
 
           message.value = Progress.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGroupConfig(): GroupConfig {
+  return { groupOneList: [] };
+}
+
+export const GroupConfig: MessageFns<GroupConfig> = {
+  encode(message: GroupConfig, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.groupOneList) {
+      GroupLevelOne.encode(v!, writer.uint32(10).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GroupConfig {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGroupConfig();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.groupOneList.push(GroupLevelOne.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGroupLevelOne(): GroupLevelOne {
+  return { title: "", type: 0, groupTwoList: [] };
+}
+
+export const GroupLevelOne: MessageFns<GroupLevelOne> = {
+  encode(message: GroupLevelOne, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.title !== "") {
+      writer.uint32(10).string(message.title);
+    }
+    if (message.type !== 0) {
+      writer.uint32(16).int32(message.type);
+    }
+    for (const v of message.groupTwoList) {
+      GroupLevelTwo.encode(v!, writer.uint32(26).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GroupLevelOne {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGroupLevelOne();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.title = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.type = reader.int32() as any;
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.groupTwoList.push(GroupLevelTwo.decode(reader, reader.uint32()));
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGroupLevelThree(): GroupLevelThree {
+  return { title: "", desc: "", type: 0, chosen: false };
+}
+
+export const GroupLevelThree: MessageFns<GroupLevelThree> = {
+  encode(message: GroupLevelThree, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.title !== "") {
+      writer.uint32(10).string(message.title);
+    }
+    if (message.desc !== "") {
+      writer.uint32(18).string(message.desc);
+    }
+    if (message.type !== 0) {
+      writer.uint32(24).int32(message.type);
+    }
+    if (message.chosen !== false) {
+      writer.uint32(32).bool(message.chosen);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GroupLevelThree {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGroupLevelThree();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.title = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.desc = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.type = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.chosen = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseGroupLevelTwo(): GroupLevelTwo {
+  return { title: "", desc: "", type: 0, chosen: false, groupThreeList: [] };
+}
+
+export const GroupLevelTwo: MessageFns<GroupLevelTwo> = {
+  encode(message: GroupLevelTwo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.title !== "") {
+      writer.uint32(10).string(message.title);
+    }
+    if (message.desc !== "") {
+      writer.uint32(18).string(message.desc);
+    }
+    if (message.type !== 0) {
+      writer.uint32(24).int32(message.type);
+    }
+    if (message.chosen !== false) {
+      writer.uint32(32).bool(message.chosen);
+    }
+    for (const v of message.groupThreeList) {
+      GroupLevelThree.encode(v!, writer.uint32(42).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): GroupLevelTwo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseGroupLevelTwo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.title = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.desc = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.type = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.chosen = reader.bool();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.groupThreeList.push(GroupLevelThree.decode(reader, reader.uint32()));
           continue;
         }
       }
@@ -10503,6 +12432,54 @@ export const PollUpdateVotesContent: MessageFns<PollUpdateVotesContent> = {
   },
 };
 
+function createBasePopUp(): PopUp {
+  return { needShow: false, schema: "" };
+}
+
+export const PopUp: MessageFns<PopUp> = {
+  encode(message: PopUp, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.needShow !== false) {
+      writer.uint32(8).bool(message.needShow);
+    }
+    if (message.schema !== "") {
+      writer.uint32(18).string(message.schema);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PopUp {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePopUp();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.needShow = reader.bool();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.schema = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBasePortraitInfo(): PortraitInfo {
   return { userMetrics: [], portraitTag: [] };
 }
@@ -10621,6 +12598,76 @@ export const PortraitTag: MessageFns<PortraitTag> = {
   },
 };
 
+function createBaseProduct(): Product {
+  return { title: "", cover: undefined, price: undefined, productId: "" };
+}
+
+export const Product: MessageFns<Product> = {
+  encode(message: Product, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.title !== "") {
+      writer.uint32(10).string(message.title);
+    }
+    if (message.cover !== undefined) {
+      ImageModel.encode(message.cover, writer.uint32(18).fork()).join();
+    }
+    if (message.price !== undefined) {
+      ProductPrice.encode(message.price, writer.uint32(26).fork()).join();
+    }
+    if (message.productId !== "") {
+      writer.uint32(34).string(message.productId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Product {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseProduct();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.title = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.cover = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.price = ProductPrice.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.productId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseProductAtmosphereTag(): ProductAtmosphereTag {
   return { productId: "", tagDesc: "", count: "0" };
 }
@@ -10668,6 +12715,43 @@ export const ProductAtmosphereTag: MessageFns<ProductAtmosphereTag> = {
           }
 
           message.count = reader.int64().toString();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseProductPrice(): ProductPrice {
+  return { formatPrice: "" };
+}
+
+export const ProductPrice: MessageFns<ProductPrice> = {
+  encode(message: ProductPrice, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.formatPrice !== "") {
+      writer.uint32(10).string(message.formatPrice);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ProductPrice {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseProductPrice();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.formatPrice = reader.string();
           continue;
         }
       }
@@ -11256,6 +13340,87 @@ export const PublicAreaMessageCommonV2: MessageFns<PublicAreaMessageCommonV2> = 
           }
 
           message.dynamicDisplayText = Text.decode(reader, reader.uint32());
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBasePurchaseProductInfo(): PurchaseProductInfo {
+  return { user: undefined, product: undefined, productIndex: 0, mainOrderCreateTime: "0", mainOrderPaymentTime: "0" };
+}
+
+export const PurchaseProductInfo: MessageFns<PurchaseProductInfo> = {
+  encode(message: PurchaseProductInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.user !== undefined) {
+      User.encode(message.user, writer.uint32(10).fork()).join();
+    }
+    if (message.product !== undefined) {
+      Product.encode(message.product, writer.uint32(18).fork()).join();
+    }
+    if (message.productIndex !== 0) {
+      writer.uint32(24).int32(message.productIndex);
+    }
+    if (message.mainOrderCreateTime !== "0") {
+      writer.uint32(32).int64(message.mainOrderCreateTime);
+    }
+    if (message.mainOrderPaymentTime !== "0") {
+      writer.uint32(40).int64(message.mainOrderPaymentTime);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PurchaseProductInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBasePurchaseProductInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.user = User.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.product = Product.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.productIndex = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.mainOrderCreateTime = reader.int64().toString();
+          continue;
+        }
+        case 5: {
+          if (tag !== 40) {
+            break;
+          }
+
+          message.mainOrderPaymentTime = reader.int64().toString();
           continue;
         }
       }
@@ -12159,6 +14324,76 @@ export const RoomNotifyMessageEventTracking: MessageFns<RoomNotifyMessageEventTr
   },
 };
 
+function createBaseSku(): Sku {
+  return { title: "", cover: undefined, price: undefined, skuId: "" };
+}
+
+export const Sku: MessageFns<Sku> = {
+  encode(message: Sku, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.title !== "") {
+      writer.uint32(10).string(message.title);
+    }
+    if (message.cover !== undefined) {
+      ImageModel.encode(message.cover, writer.uint32(18).fork()).join();
+    }
+    if (message.price !== undefined) {
+      ProductPrice.encode(message.price, writer.uint32(26).fork()).join();
+    }
+    if (message.skuId !== "") {
+      writer.uint32(34).string(message.skuId);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Sku {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseSku();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.title = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.cover = ImageModel.decode(reader, reader.uint32());
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.price = ProductPrice.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.skuId = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseSpecialEffectNotice(): SpecialEffectNotice {
   return {
     score: "0",
@@ -12429,6 +14664,76 @@ export const SponsorshipInfo: MessageFns<SponsorshipInfo> = {
           }
 
           message.becomeAllSponsored = reader.bool();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseSubscriptionInfo(): SubscriptionInfo {
+  return { user: undefined, totalSubscribers: 0, subMonths: 0, subscriptionType: 0 };
+}
+
+export const SubscriptionInfo: MessageFns<SubscriptionInfo> = {
+  encode(message: SubscriptionInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.user !== undefined) {
+      User.encode(message.user, writer.uint32(10).fork()).join();
+    }
+    if (message.totalSubscribers !== 0) {
+      writer.uint32(16).int32(message.totalSubscribers);
+    }
+    if (message.subMonths !== 0) {
+      writer.uint32(24).int32(message.subMonths);
+    }
+    if (message.subscriptionType !== 0) {
+      writer.uint32(32).int32(message.subscriptionType);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): SubscriptionInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseSubscriptionInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.user = User.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.totalSubscribers = reader.int32();
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.subMonths = reader.int32();
+          continue;
+        }
+        case 4: {
+          if (tag !== 32) {
+            break;
+          }
+
+          message.subscriptionType = reader.int32() as any;
           continue;
         }
       }
@@ -14075,6 +16380,65 @@ export const UseWaveCard: MessageFns<UseWaveCard> = {
   },
 };
 
+function createBaseUserBadge(): UserBadge {
+  return { type: 0, badgeText: "", badgeDetailText: "" };
+}
+
+export const UserBadge: MessageFns<UserBadge> = {
+  encode(message: UserBadge, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.type !== 0) {
+      writer.uint32(8).int32(message.type);
+    }
+    if (message.badgeText !== "") {
+      writer.uint32(18).string(message.badgeText);
+    }
+    if (message.badgeDetailText !== "") {
+      writer.uint32(26).string(message.badgeDetailText);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): UserBadge {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseUserBadge();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.type = reader.int32();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.badgeText = reader.string();
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.badgeDetailText = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
 function createBaseUserCountdownInfo(): UserCountdownInfo {
   return { countdownId: "0", score: "0", targetScore: "0", completionProgressPercent: 0 };
 }
@@ -14728,6 +17092,43 @@ export const ValidRanks: MessageFns<ValidRanks> = {
           }
 
           break;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseViolationInfo(): ViolationInfo {
+  return { violationType: 0 };
+}
+
+export const ViolationInfo: MessageFns<ViolationInfo> = {
+  encode(message: ViolationInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.violationType !== 0) {
+      writer.uint32(8).int32(message.violationType);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ViolationInfo {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseViolationInfo();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 8) {
+            break;
+          }
+
+          message.violationType = reader.int32() as any;
+          continue;
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
@@ -22295,6 +24696,411 @@ export const WebcastNoticeMessage: MessageFns<WebcastNoticeMessage> = {
           }
 
           message.scene = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseWebcastOecLiveBillboardMessage(): WebcastOecLiveBillboardMessage {
+  return {
+    common: undefined,
+    actionType: 0,
+    triggerSource: 0,
+    bornTimeMs: "",
+    currentDisplayBillboards: [],
+    operatedBillboards: [],
+    daInfo: {},
+    popUp: undefined,
+    needRequestRefresh: false,
+    dispersionInfo: undefined,
+    currentDisplayBillboardsJson: "",
+    operatedBillboardsJson: "",
+  };
+}
+
+export const WebcastOecLiveBillboardMessage: MessageFns<WebcastOecLiveBillboardMessage> = {
+  encode(message: WebcastOecLiveBillboardMessage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.common !== undefined) {
+      CommonMessageData.encode(message.common, writer.uint32(10).fork()).join();
+    }
+    if (message.actionType !== 0) {
+      writer.uint32(16).int32(message.actionType);
+    }
+    if (message.triggerSource !== 0) {
+      writer.uint32(24).int32(message.triggerSource);
+    }
+    if (message.bornTimeMs !== "") {
+      writer.uint32(34).string(message.bornTimeMs);
+    }
+    for (const v of message.currentDisplayBillboards) {
+      Billboard.encode(v!, writer.uint32(42).fork()).join();
+    }
+    for (const v of message.operatedBillboards) {
+      Billboard.encode(v!, writer.uint32(50).fork()).join();
+    }
+    globalThis.Object.entries(message.daInfo).forEach(([key, value]: [string, string]) => {
+      WebcastOecLiveBillboardMessage_DaInfoEntry.encode({ key: key as any, value }, writer.uint32(58).fork()).join();
+    });
+    if (message.popUp !== undefined) {
+      PopUp.encode(message.popUp, writer.uint32(66).fork()).join();
+    }
+    if (message.needRequestRefresh !== false) {
+      writer.uint32(72).bool(message.needRequestRefresh);
+    }
+    if (message.dispersionInfo !== undefined) {
+      DispersionInfo.encode(message.dispersionInfo, writer.uint32(82).fork()).join();
+    }
+    if (message.currentDisplayBillboardsJson !== "") {
+      writer.uint32(90).string(message.currentDisplayBillboardsJson);
+    }
+    if (message.operatedBillboardsJson !== "") {
+      writer.uint32(98).string(message.operatedBillboardsJson);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): WebcastOecLiveBillboardMessage {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseWebcastOecLiveBillboardMessage();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.common = CommonMessageData.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.actionType = reader.int32() as any;
+          continue;
+        }
+        case 3: {
+          if (tag !== 24) {
+            break;
+          }
+
+          message.triggerSource = reader.int32() as any;
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.bornTimeMs = reader.string();
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.currentDisplayBillboards.push(Billboard.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.operatedBillboards.push(Billboard.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          const entry7 = WebcastOecLiveBillboardMessage_DaInfoEntry.decode(reader, reader.uint32());
+          if (entry7.value !== undefined) {
+            message.daInfo[entry7.key] = entry7.value;
+          }
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.popUp = PopUp.decode(reader, reader.uint32());
+          continue;
+        }
+        case 9: {
+          if (tag !== 72) {
+            break;
+          }
+
+          message.needRequestRefresh = reader.bool();
+          continue;
+        }
+        case 10: {
+          if (tag !== 82) {
+            break;
+          }
+
+          message.dispersionInfo = DispersionInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 11: {
+          if (tag !== 90) {
+            break;
+          }
+
+          message.currentDisplayBillboardsJson = reader.string();
+          continue;
+        }
+        case 12: {
+          if (tag !== 98) {
+            break;
+          }
+
+          message.operatedBillboardsJson = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseWebcastOecLiveBillboardMessage_DaInfoEntry(): WebcastOecLiveBillboardMessage_DaInfoEntry {
+  return { key: "", value: "" };
+}
+
+export const WebcastOecLiveBillboardMessage_DaInfoEntry: MessageFns<WebcastOecLiveBillboardMessage_DaInfoEntry> = {
+  encode(message: WebcastOecLiveBillboardMessage_DaInfoEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    if (message.value !== "") {
+      writer.uint32(18).string(message.value);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): WebcastOecLiveBillboardMessage_DaInfoEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseWebcastOecLiveBillboardMessage_DaInfoEntry();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.key = reader.string();
+          continue;
+        }
+        case 2: {
+          if (tag !== 18) {
+            break;
+          }
+
+          message.value = reader.string();
+          continue;
+        }
+      }
+      if ((tag & 7) === 4 || tag === 0) {
+        break;
+      }
+      reader.skip(tag & 7);
+    }
+    return message;
+  },
+};
+
+function createBaseWebcastOecLiveManagerMessage(): WebcastOecLiveManagerMessage {
+  return {
+    common: undefined,
+    messageType: 0,
+    purchaseProductInfo: undefined,
+    subscriptionInfo: undefined,
+    giveawayInfo: undefined,
+    askDemoInfo: undefined,
+    addToCartInfo: new Uint8Array(0),
+    browsePdpInfo: new Uint8Array(0),
+    violationInfo: undefined,
+    auctionResult: undefined,
+    auctionActivityData: undefined,
+    userBadges: [],
+    gameplayActivityData: undefined,
+  };
+}
+
+export const WebcastOecLiveManagerMessage: MessageFns<WebcastOecLiveManagerMessage> = {
+  encode(message: WebcastOecLiveManagerMessage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.common !== undefined) {
+      CommonMessageData.encode(message.common, writer.uint32(10).fork()).join();
+    }
+    if (message.messageType !== 0) {
+      writer.uint32(16).int32(message.messageType);
+    }
+    if (message.purchaseProductInfo !== undefined) {
+      PurchaseProductInfo.encode(message.purchaseProductInfo, writer.uint32(26).fork()).join();
+    }
+    if (message.subscriptionInfo !== undefined) {
+      SubscriptionInfo.encode(message.subscriptionInfo, writer.uint32(34).fork()).join();
+    }
+    if (message.giveawayInfo !== undefined) {
+      GiveawayInfo.encode(message.giveawayInfo, writer.uint32(42).fork()).join();
+    }
+    if (message.askDemoInfo !== undefined) {
+      AskDemoInfo.encode(message.askDemoInfo, writer.uint32(50).fork()).join();
+    }
+    if (message.addToCartInfo.length !== 0) {
+      writer.uint32(58).bytes(message.addToCartInfo);
+    }
+    if (message.browsePdpInfo.length !== 0) {
+      writer.uint32(66).bytes(message.browsePdpInfo);
+    }
+    if (message.violationInfo !== undefined) {
+      ViolationInfo.encode(message.violationInfo, writer.uint32(74).fork()).join();
+    }
+    if (message.auctionResult !== undefined) {
+      AuctionResult.encode(message.auctionResult, writer.uint32(82).fork()).join();
+    }
+    if (message.auctionActivityData !== undefined) {
+      AuctionActivityData.encode(message.auctionActivityData, writer.uint32(90).fork()).join();
+    }
+    for (const v of message.userBadges) {
+      UserBadge.encode(v!, writer.uint32(98).fork()).join();
+    }
+    if (message.gameplayActivityData !== undefined) {
+      GameplayActivityData.encode(message.gameplayActivityData, writer.uint32(106).fork()).join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): WebcastOecLiveManagerMessage {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const end = length === undefined ? reader.len : reader.pos + length;
+    const message = createBaseWebcastOecLiveManagerMessage();
+    while (reader.pos < end) {
+      const tag = reader.uint32();
+      switch (tag >>> 3) {
+        case 1: {
+          if (tag !== 10) {
+            break;
+          }
+
+          message.common = CommonMessageData.decode(reader, reader.uint32());
+          continue;
+        }
+        case 2: {
+          if (tag !== 16) {
+            break;
+          }
+
+          message.messageType = reader.int32() as any;
+          continue;
+        }
+        case 3: {
+          if (tag !== 26) {
+            break;
+          }
+
+          message.purchaseProductInfo = PurchaseProductInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 4: {
+          if (tag !== 34) {
+            break;
+          }
+
+          message.subscriptionInfo = SubscriptionInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 5: {
+          if (tag !== 42) {
+            break;
+          }
+
+          message.giveawayInfo = GiveawayInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.askDemoInfo = AskDemoInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.addToCartInfo = reader.bytes();
+          continue;
+        }
+        case 8: {
+          if (tag !== 66) {
+            break;
+          }
+
+          message.browsePdpInfo = reader.bytes();
+          continue;
+        }
+        case 9: {
+          if (tag !== 74) {
+            break;
+          }
+
+          message.violationInfo = ViolationInfo.decode(reader, reader.uint32());
+          continue;
+        }
+        case 10: {
+          if (tag !== 82) {
+            break;
+          }
+
+          message.auctionResult = AuctionResult.decode(reader, reader.uint32());
+          continue;
+        }
+        case 11: {
+          if (tag !== 90) {
+            break;
+          }
+
+          message.auctionActivityData = AuctionActivityData.decode(reader, reader.uint32());
+          continue;
+        }
+        case 12: {
+          if (tag !== 98) {
+            break;
+          }
+
+          message.userBadges.push(UserBadge.decode(reader, reader.uint32()));
+          continue;
+        }
+        case 13: {
+          if (tag !== 106) {
+            break;
+          }
+
+          message.gameplayActivityData = GameplayActivityData.decode(reader, reader.uint32());
           continue;
         }
       }
