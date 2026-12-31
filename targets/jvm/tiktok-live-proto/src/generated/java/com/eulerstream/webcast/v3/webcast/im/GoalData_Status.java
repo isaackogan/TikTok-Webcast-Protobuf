@@ -17,7 +17,7 @@ public enum GoalData_Status implements WireEnum {
 
   FINISHED(3),
 
-  DELETED(4);
+  GOAL_DATA_STATUS_DELETED(4);
 
   public static final ProtoAdapter<GoalData_Status> ADAPTER = new ProtoAdapter_GoalData_Status();
 
@@ -36,7 +36,7 @@ public enum GoalData_Status implements WireEnum {
       case 1: return NOT_START;
       case 2: return ONGOING;
       case 3: return FINISHED;
-      case 4: return DELETED;
+      case 4: return GOAL_DATA_STATUS_DELETED;
       default: return null;
     }
   }

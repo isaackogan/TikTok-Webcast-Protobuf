@@ -17,7 +17,7 @@ public enum CardType implements WireEnum {
 
   VOUCHER(3),
 
-  AUCTION(99);
+  CARD_TYPE_AUCTION(99);
 
   public static final ProtoAdapter<CardType> ADAPTER = new ProtoAdapter_CardType();
 
@@ -36,7 +36,7 @@ public enum CardType implements WireEnum {
       case 1: return POP_PRODUCT;
       case 2: return SHOPPING_BAG_LIST;
       case 3: return VOUCHER;
-      case 99: return AUCTION;
+      case 99: return CARD_TYPE_AUCTION;
       default: return null;
     }
   }

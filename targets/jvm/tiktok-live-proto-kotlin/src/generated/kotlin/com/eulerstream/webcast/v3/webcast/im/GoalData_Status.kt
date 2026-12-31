@@ -23,7 +23,7 @@ public enum class GoalData_Status(
   NOT_START(1),
   ONGOING(2),
   FINISHED(3),
-  DELETED(4),
+  GOAL_DATA_STATUS_DELETED(4),
   ;
 
   public companion object {
@@ -42,7 +42,7 @@ public enum class GoalData_Status(
       1 -> NOT_START
       2 -> ONGOING
       3 -> FINISHED
-      4 -> DELETED
+      4 -> GOAL_DATA_STATUS_DELETED
       else -> null
     }
   }

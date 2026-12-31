@@ -23,7 +23,7 @@ public enum class CardType(
   POP_PRODUCT(1),
   SHOPPING_BAG_LIST(2),
   VOUCHER(3),
-  AUCTION(99),
+  CARD_TYPE_AUCTION(99),
   ;
 
   public companion object {
@@ -42,7 +42,7 @@ public enum class CardType(
       1 -> POP_PRODUCT
       2 -> SHOPPING_BAG_LIST
       3 -> VOUCHER
-      99 -> AUCTION
+      99 -> CARD_TYPE_AUCTION
       else -> null
     }
   }
