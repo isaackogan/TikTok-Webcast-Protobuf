@@ -1,11 +1,11 @@
 # tiktok-live-proto (JVM)
 
-Multi-module Gradle build that publishes two artifacts to the same Maven repo:
+Multi-module Gradle build that publishes two artifacts to Maven Central:
 
 | Module | Artifact | Purpose |
 |---|---|---|
-| `:tiktok-live-proto` | `com.isaackogan:tiktok-live-proto` | Java emit from the slim protos via Square Wire. Importable from Java *and* Kotlin. |
-| `:tiktok-live-proto-kotlin` | `com.isaackogan:tiktok-live-proto-kotlin` | Kotlin extensions that depend on the Java module — DSL builders, coroutine helpers, etc. |
+| `:tiktok-live-proto` | `com.eulerstream:tiktok-live-proto` | Java emit from the slim protos via Square Wire. Importable from Java *and* Kotlin. |
+| `:tiktok-live-proto-kotlin` | `com.eulerstream:tiktok-live-proto-kotlin` | Kotlin extensions that depend on the Java module — DSL builders, coroutine helpers, etc. |
 
 ## Layout
 
@@ -15,9 +15,10 @@ targets/jvm/
 ├── build.gradle.kts             # shared config (publishing repo, toolchain)
 ├── gradle.properties            # group + version (single source of truth)
 ├── gradlew, gradle/wrapper/...  # Gradle 9.1 wrapper
+├── scripts/prepare_protos.py    # stages the slim protos for Wire
 ├── tiktok-live-proto/
 │   ├── build.gradle.kts         # Wire java {} emit
-│   └── scripts/prepare_protos.py
+│   └── src/generated/java/...   # generated, committed
 └── tiktok-live-proto-kotlin/
     ├── build.gradle.kts         # depends on :tiktok-live-proto
     └── src/main/kotlin/...      # extensions
@@ -27,16 +28,15 @@ targets/jvm/
 
 | Schema | Java package |
 |---|---|
-| v1 | `com.isaackogan.webcast.v1.*` |
-| v2 | `com.isaackogan.webcast.v2.*` |
-| v3 (proto pkg `webcast.envelope`) | `com.isaackogan.webcast.v3.webcast.envelope.*` |
+| v1 | `com.eulerstream.webcast.v1.*` |
+| v2 | `com.eulerstream.webcast.v2.*` |
+| v3 (proto pkg `webcast.im`) | `com.eulerstream.webcast.v3.webcast.im.*` |
 | ... | ... |
 
 ## Build
 
 ```sh
 ./gradlew build           # both modules
-./gradlew publish         # both modules → MAVEN_REPO_URL
 ```
 
 Requires Python 3.10+ on `PATH` (for the proto staging step). Java toolchain
@@ -44,11 +44,14 @@ Requires Python 3.10+ on `PATH` (for the proto staging step). Java toolchain
 
 ## Publish
 
-`publishing` reads `MAVEN_REPO_URL`, `MAVEN_USERNAME`, `MAVEN_PASSWORD` from
-the environment. CI populates these from GitHub secrets.
+Run the `release-jvm.yml` workflow. It bumps the version in `gradle.properties`
+and publishes both modules to Maven Central:
 
 ```sh
-MAVEN_REPO_URL=https://maven.cloudsmith.io/eulerstream/maven/ \
-MAVEN_USERNAME=... MAVEN_PASSWORD=... \
-./gradlew publish
+./gradlew publishAggregationToCentralPortal
 ```
+
+That reads `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD`,
+`MAVEN_GPG_PRIVATE_KEY` and `MAVEN_GPG_PASSPHRASE` from the environment, which CI
+populates from GitHub secrets. Without a GPG key the artifacts are not signed,
+and Maven Central refuses unsigned ones.

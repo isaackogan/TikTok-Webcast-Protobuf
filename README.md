@@ -17,7 +17,7 @@ Canonical Protobuf schemas for TikTok's Webcast WebSocket protocol, plus auto-ge
 > 
 > The Protocol Buffer definitions in this repository were produced through a clean-room reverse-engineering process. They are intended to describe interface behavior and wire-format compatibility, not to copy TikTok’s implementation code, internal systems, proprietary documentation, branding, or other protected expressive materials.
 > 
-> This project is based on the good-faith position that independently reimplemented interface definitions used for interoperability is permissible under applicable law, including principles reflected in *Google LLC v. Oracle America, Inc.*, > 593 U.S. 1 (2021), where the U.S. Supreme Court held that limited reuse of software interface material for a transformative interoperability-related purpose constituted fair use.
+> This project is based on the good-faith position that independently reimplemented interface definitions used for interoperability is permissible under applicable law, including principles reflected in *Google LLC v. Oracle America, Inc.*, 593 U.S. 1 (2021), where the U.S. Supreme Court held that limited reuse of software interface material for a transformative interoperability-related purpose constituted fair use.
 >
 > Nothing in this repository is intended to:
 > - misappropriate trade secrets;
@@ -33,41 +33,60 @@ Canonical Protobuf schemas for TikTok's Webcast WebSocket protocol, plus auto-ge
 
 ## Table of Contents
 
-- [Repository Layout](#repository-layout)
-- [Language Targets](#language-targets)
-- [Contributing a New Target](#contributing-a-new-target)
 - [Community](#community)
-- [Licensing](#license)
+- [Language Targets](#language-targets)
+- [Schema Versions](#schema-versions)
+- [Repository Layout](#repository-layout)
+- [Contributing a New Target](#contributing-a-new-target)
+- [License](#license)
 - [Contributors](#contributors)
 
 ## Community
 
 Join the [TikTokLive discord](https://discord.gg/e2XwPNTBBr) for questions, contributions, and ideas.
 
-## Repository Layout
-
-Only `src/**/*.proto` is hand-edited. Generated bindings live under each target package's `src/` tree and are rewritten by CI whenever a `.proto` file changes.
-
 ## Language Targets
 
-| Target     | Package                                                    | Status    |
-|------------|------------------------------------------------------------|-----------|
-| TypeScript | [`tiktok-live-proto`](https://www.npmjs.com/package/tiktok-live-proto) on npm | ✅ Supported |
-| Python     | [`TikTokLiveProto`](targets/python/TikTokLiveProto) | ✅ Supported |
-| Go         | —                                                          | Planned   |
-| Rust       | —                                                          | Planned   |
-| Kotlin       | —                                                          | Planned   |
-| Java       | —                                                          | Planned   |
+| Target     | Package                                                                                                                              | Status       |
+|------------|--------------------------------------------------------------------------------------------------------------------------------------|--------------|
+| TypeScript | [`tiktok-live-proto`](https://www.npmjs.com/package/tiktok-live-proto) on npm                                                        | ✅ Supported |
+| Python     | [`TikTokLiveProto`](https://pypi.org/project/TikTokLiveProto/) on PyPI                                                               | ✅ Supported |
+| Java       | [`com.eulerstream:tiktok-live-proto`](https://central.sonatype.com/artifact/com.eulerstream/tiktok-live-proto) on Maven Central               | ✅ Supported |
+| Kotlin     | [`com.eulerstream:tiktok-live-proto-kotlin`](https://central.sonatype.com/artifact/com.eulerstream/tiktok-live-proto-kotlin) on Maven Central | ✅ Supported |
+| Go         | —                                                                                                                                    | Planned      |
+| Rust       | —                                                                                                                                    | Planned      |
 
-The Python target uses `betterproto2` with Pydantic-backed generated
-dataclasses, versioned directly under `v1` and `v2`, and imported as
-`TikTokLiveProto.v1` and `TikTokLiveProto.v2`.
+Each target has a README of its own, with how to install and import it: [TypeScript](targets/typescript/tiktok-live-proto), [Python](targets/python/TikTokLiveProto), [Java and Kotlin](targets/jvm).
+
+For TypeScript there is also [`tiktok-live-proto-full-types`](https://www.npmjs.com/package/tiktok-live-proto-full-types) on npm: the types of the full schema, with nothing to encode or decode a message.
+
+## Schema Versions
+
+Every target ships three versions of the schema side by side, and you import the one you want:
+
+| Version | TypeScript             | Python               | Java                          |
+|---------|------------------------|----------------------|-------------------------------|
+| `v1`    | `tiktok-live-proto/v1` | `TikTokLiveProto.v1` | `com.eulerstream.webcast.v1`   |
+| `v2`    | `tiktok-live-proto/v2` | `TikTokLiveProto.v2` | `com.eulerstream.webcast.v2`   |
+| `v3`    | `tiktok-live-proto/v3` | `TikTokLiveProto.v3` | `com.eulerstream.webcast.v3.*` |
+
+`v3` is the newest, and the only one split into several protobuf packages (`webcast.im`, `webcast.model` and so on). Python and Java keep that split in their import paths; TypeScript puts all of it in one module.
+
+## Repository Layout
+
+| Path                | What it holds                                                                                                         |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------|
+| `src/slim/v{1,2,3}` | The public schemas. Every language target is generated from these.                                                    |
+| `src/full`          | The full `v3` schema, a private submodule. It is empty in a clone, and only the TypeScript `full` packages need it. |
+| `targets/`          | One folder for each language, with its packages.                                                                      |
+
+The `.proto` files are the source of truth. The bindings generated from them are committed under each package's `src/` tree and rewritten by CI whenever a `.proto` file changes, so never edit those by hand.
 
 ## Contributing a New Target
 
 Each target lives under `targets/<language>/<package-name>/` with:
 
-1. A build script that reads the canonical `src/v{1,2}/*.proto` files and emits committed bindings under the package's `src/` tree.
+1. A build script that reads the canonical `src/slim/v{1,2,3}/**/*.proto` files and emits committed bindings under the package's `src/` tree.
 2. A native package manifest (e.g. `package.json`, `pyproject.toml`, `Cargo.toml`).
 3. Two GitHub workflows:
    - `generate-<language>.yml` — regenerates and commits bindings on `.proto` change.
